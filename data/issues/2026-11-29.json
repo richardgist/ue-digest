@@ -1,0 +1,22 @@
+{
+  "date": "2026-11-29",
+  "items": [
+    {
+      "title": "论坛：UE 5.8 在 iOS/Metal 上压缩 RVT 基色会因缺少 ETC2/EAC 的 sRGB 格式映射而发浅发灰",
+      "url": "https://forums.unrealengine.com/t/ios-metal-compressed-rvt-base-color-looks-washed-out-due-to-missing-etc2-eac-srgb-pixel-format-mappings/2874180",
+      "source": "Epic Developer Community Forums",
+      "published": "2026-11-28",
+      "ue_version": "UE 5.8",
+      "summary": "作者 @Edenlia 报告：在 iOS 上，开启压缩的 Runtime Virtual Texture（材质类型为 Base Color, Normal, Specular）后，RVT 基色层会因设备不支持 BC 而回退到 ETC2/EAC（PF_ETC2_RGB / PF_ETC2_RGBA → MTLPixelFormatETC2_RGB8 / MTLPixelFormatEAC_RGBA8）。该层按 sRGB 压缩（CompressBlock_ETC2_SRGB(A)），采样时依赖硬件 sRGB 解码；但 MetalRHI 里 UEToMetalFormat（MetalTexture.cpp）的 Apple GPU 分支没有把 ETC2_RGB8 / EAC_RGBA8 映射到 ETC2_RGB8_sRGB / EAC_RGBA8_sRGB，物理纹理和它的 sRGB SRV 都以线性格式创建，于是 sRGB 编码的数据被当成线性采样。真机上的 RVT 基色会比编辑器更浅、更去饱和，像是 gamma 被加了两次。该问题在 Mac 上不会复现，因为 Mac 支持 BC1/BC3 并映射到对应的 _sRGB 格式。发帖时没有 Epic 答复。作者给出的修复是在 Apple GPU 分支补上上述两个 case，并附了修复前后的对照图。",
+      "try_points": [
+        "按原文复现：让 Landscape 写入压缩 RVT（Material Type = Base Color, Normal, Specular，并开启 Compress Textures），用 Landscape 或植被材质采样该 RVT 的 BaseColor，打包到 iOS 真机，和编辑器以及 iOS ES3.1 预览对照基色是否发浅发灰",
+        "若使用源码编译的 5.8，可在 MetalTexture.cpp 的 UEToMetalFormat Apple GPU 分支为 MTL::PixelFormatETC2_RGB8、MTL::PixelFormatEAC_RGBA8 分别映射到 ETC2_RGB8_sRGB、EAC_RGBA8_sRGB，再打包到真机验证。不要用 Mac 编辑器预览代替 iOS 结果，Mac 走的是 BC 路径",
+        "这是社区给出的引擎侧补丁建议，不是官方已合入的修复；5.8 仍被列为受影响"
+      ],
+      "topics": [
+        "移动端",
+        "渲染"
+      ]
+    }
+  ]
+}
