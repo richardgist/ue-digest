@@ -1,0 +1,60 @@
+{
+  "date": "2026-11-29",
+  "items": [
+    {
+      "title": "ReMeDi：从单张图估计 PBR 材质时，把金属与介质两套 albedo 分开预测再按金属度混合（论文）",
+      "url": "https://arxiv.org/abs/2611.34284",
+      "source": "arXiv",
+      "published": "2026-11-25",
+      "category": "前沿",
+      "direction": "图形渲染",
+      "summary": "北京大学、腾讯与南京大学作者在 arXiv 发布 ReMeDi（提交于 2026-11-25）。文中指出，从单张图估计 metallic–roughness 工作流的 PBR 贴图时，决定反照率的贴图本身带有“intended metalness”；若 base color 按介质假设估出、却配上高金属度，渲染会把材质解错（文中举例 SuperMat 把偏暗的介质 base color 配上高金属度，渲染过暗）。ReMeDi 把 base color（以及 roughness）重参数化为金属度加权混合：分别在“全部是金属”和“全部是介质”两种假设下估计变体，再按金属度混合，使 intended metalness 与金属度贴图在构造上一致；又因监督无法让同一网络在每个像素同时学会两种假设，作者给两种假设各用一个网络（各自 LoRA），金属度由独立网络预测。在自建 SynTest（从 Objaverse-XL 选出、对比方法训练集未见过的 365 个资产，1024×1024，带真值贴图）上，作者报告 ReMeDi 在前景平均的 base color PSNR 为 21.33、si-PSNR 23.79、SSIM 0.956、LPIPS 0.039，金属度 RMSE 0.197、准确率 0.913，粗糙度 RMSE 0.170，重打光 PSNR 22.34、SSIM 0.965、LPIPS 0.031，均优于所列基线中最好的 SuperMat（对应为 18.47、20.62、0.920、0.094、0.266、0.847、0.191、19.60、0.937、0.065）。以上数字来自论文与项目页表格，本机未复现；另有无真值的 WildTest 仅作定性对比。项目页为 https://costrice.github.io/remedi/ ，本机未见公开代码仓库。",
+      "why_useful": "若你从照片或生成图提取可重打光的 metallic–roughness 贴图，这篇把“base color 和金属度假设不一致”的失败模式写清楚了，并给出与 SuperMat 等在 365 张合成测试上的对照数字。",
+      "try_it": "阅读 https://arxiv.org/abs/2611.34284 与项目页 https://costrice.github.io/remedi/ 的方法说明和 SynTest 表。把表中数字当作论文评测，注意 WildTest 没有真值。本机未实现或复现实验。"
+    },
+    {
+      "title": "Unity CLI 1.1.0：安装 Pipeline 时自动带上 unity-pipeline 技能，文档目录增加给智能体用的 markdownUrl",
+      "url": "https://public-cdn.cloud.unity3d.com/hub/prod/cli/1.1.0/CHANGELOG.md",
+      "source": "Unity",
+      "published": "2026-11-25",
+      "category": "工具",
+      "direction": "游戏开发",
+      "summary": "Unity 于 2026-11-25 发布 CLI 1.1.0（发布日期来自已打开核对的官方 11 月发行说明页；本条链接是该版本随包变更日志，内容已核对）。`unity pipeline install` / `upgrade` 会为当前智能体以及已安装 Unity 技能的客户端安装或更新 `unity-pipeline` 技能，已编辑过的副本会保留，`--no-skill` 可跳过。deb/rpm 包会安装 bash、zsh 和 fish 补全。`unity build --android-debug-key` 可用 Unity 调试密钥签名 Android 包并忽略 Player Settings 里的 keystore，不能与 `--android-keystore-base64` 等一起用。`unity docs toc` 的 json/ndjson 输出为脚本参考和手册条目增加 `markdownUrl`（Markdown 版，`text/markdown`），`url` 仍指向 HTML，说明是为了让智能体引用 HTML 地址、同时用 Markdown 少消耗 token。安全方面：`unity install` 会从模块名提示里去掉终端转义与链接，避免被篡改的发行目录改写提示；判断编辑器是否打开项目时，不再把作为符号链接的 `Temp/UnityLockfile` 当成正在运行的编辑器，也不再把可执行文件不在已知安装位置、进程名却叫 Unity 的进程算进去。本机未安装该版本。",
+      "why_useful": "若你已经用 Unity CLI 让编码智能体驱动编辑器或流水线，1.1.0 把 Pipeline 技能安装和文档的 Markdown 地址做成默认路径，并补了 Android 调试签名和几处提示注入防护。",
+      "try_it": "查看 https://public-cdn.cloud.unity3d.com/hub/prod/cli/1.1.0/CHANGELOG.md ，或在已有 CLI 上升级到 1.1.0 后试 `unity docs toc --format json` 是否出现 `markdownUrl`。本机未升级。"
+    },
+    {
+      "title": "Qwen Code v0.29.0：Hosted Harness 在 Broker 故障转移后可恢复中断的 Turn，工作区记忆可跨 task worktree 保留",
+      "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.29.0",
+      "source": "GitHub",
+      "published": "2026-11-28",
+      "category": "工具",
+      "direction": "AI 工具",
+      "summary": "Qwen Code 于 2026-11-28 发布 v0.29.0。发行说明称没有已知破坏性变更。主要变化包括：Hosted Harness 在 Broker 故障转移后，会在结果与检查点校验通过后恢复原来的 Turn；Web Shell 的归档对话支持本地即时搜索、类型/排序下拉、工作区过滤和按工作区的游标分页；`/auth` 里自定义供应商的设置与重连会自动拉取 OpenAI 与 Anthropic 兼容端点的模型列表，可搜索、开关和手动输入；工作区记忆会绑定到会话起始目录或已注册工作区，并在 task worktree 之间保留，同时提供 `/memory migrate-worktree`；Web Shell 对话视图显示会话内计划任务，可暂停、立即运行、删除和停止；托管会话增加按能力开放的用量与上下文占用详情。Kubernetes Helm chart 默认启用两成员 Hosted Harness 池。以上为发行说明内容，本机未安装该版本。",
+      "why_useful": "若你在用 Qwen Code 的托管会话或 Web Shell，这次版本主要补的是故障转移后的续跑、跨 worktree 记忆和归档检索，不必再为这些改流程。",
+      "try_it": "查看 https://github.com/QwenLM/qwen-code/releases/tag/v0.29.0 后升级到 v0.29.0。若使用自定义供应商，可在 `/auth` 里看是否自动列出模型。本机未安装该版本。"
+    },
+    {
+      "title": "Simon Willison：用代码生成的插图比专用图像模型更好改，并写到游戏资产也可以这样出",
+      "url": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/",
+      "source": "Simon Willison",
+      "published": "2026-11-28",
+      "category": "效率",
+      "direction": "AI 工具",
+      "summary": "Simon Willison 于 2026-11-28 发文，认为 2026 年下半年以来的前沿文本模型在视觉推理和设计上明显强于前代：用它们写代码来生成二维图或三维模型，往往能得到可用甚至美观的结果，而且因为图像由代码定义，后续可用代码继续改，而不必像“文本进、位图出”的图像模型那样越改越糊。他在 Google AI Studio 用 Gemini 4 Neon 迭代做了一张宣传 Kakapo 恢复项目的 1970s 风格 SVG 海报，并核过模型检索到的数字属实；文中说明 AI Studio 本身不渲染 SVG，模型需要人工辅助才能发现视觉错误。文章还写到，接上编码智能体后，模型可以跑脚本生成 HTML/CSS、Canvas、Blender、WebGPU、PDF 等；他认为近期“vibe game development”增多，部分是因为 Claude Opus 5.5、GPT-6 Astra 和 Gemini 4 Neon 能通过写代码做出够用的 3D 模型、贴图和精灵。对比专用图像模型时，他指出位图模型仍可能在细节上出现毛刺、文字不是真字体，也很难直接操作单个图层；文中补充 Ideogram 4.0 宣称可用结构化 JSON 做 bounding-box 布局控制，这是他成文后才得知的厂商说法，本机未验证。作者认为写实照片仍适合专用图像模型，但示意图、可编辑海报、UI、可视化和游戏资产，他更倾向代码生成。以上为作者个人观察与示例，不是系统评测。",
+      "why_useful": "若你在做示意图、海报、UI 或游戏占位资产，这篇文章把“让模型写 SVG/脚本、再用代码迭代”的工作流写具体了，并点明了专用图像模型在文字和图层控制上的限制。",
+      "try_it": "阅读 https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/ 。若要复现海报示例，文中附了从 AI Studio 导出的对话记录；本机未重跑该提示。"
+    },
+    {
+      "title": "Hugging Face：上线面向 AMD Ryzen / Radeon 的 llama.cpp 基准看板，可对比不同量化与构建的吞吐",
+      "url": "https://huggingface.co/blog/ggml-org/llamacpp-amd-bench",
+      "source": "Hugging Face",
+      "published": "2026-11-26",
+      "category": "工具",
+      "direction": "AI 工具",
+      "summary": "ggml-org 团队于 2026-11-26 在 Hugging Face 博客介绍 llama.cpp × AMD 基准看板。页面可按硬件、模型和 llama.cpp 构建筛选，对比量化，并查看构建历史与上下文变长时的生成速度。当前可选硬件是 Radeon 8060S（gfx1151）和 Radeon AI Pro R9700S（gfx1201）。概览页给出两类 llama-bench 指标，均从上下文深度 0 起测、单位为 token/s 均值（avg_ts）：PP512 为处理 512 个输入 token 且不生成，TG128 为生成 128 个 token 且无预置上下文。基准用 llama-install.sh 分发的预构建二进制，公共 gfx1151 与 gfx1201 工作流按周运行，Flash Attention 开/关各测，每配置重复 10 次。模型集合会调整，文中举例包括 Inkling 2 Mini、Qwen、Gemma、gpt-oss 和 LFM，量化包括 Q4_K_M、Q8_0 以及 BF16/F16 等。结果存放在公开的 ggml-org/install.sh-benches-data 存储桶，图表旁可打开对应构建/硬件/模型目录。文中感谢 AMD 提供测试基础设施并协助验证；本机未核对看板上的具体数值。",
+      "why_useful": "若你在 AMD 显卡或 Ryzen AI 设备上跑本地 llama.cpp，可以用这套公开数据对照量化与构建，而不是只看某一两次本地实测。",
+      "try_it": "打开 https://huggingface.co/blog/ggml-org/llamacpp-amd-bench 进入看板，选一块列出的硬件和目标模型，先看 Overview 的 PP512/TG128，再按需看 Build history。注意目前只有两款 AMD GPU，结果不能外推到其他型号。"
+    }
+  ]
+}
