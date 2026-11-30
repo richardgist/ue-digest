@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30T08:57+08:00",
+ "updated": "2026-11-30T09:32+08:00",
  "keep_days": 30,
  "status": {
   "Unreal Engine 官方": {
@@ -8,7 +8,7 @@
    "ok": true,
    "error": null,
    "title": "Unreal Engine - News, Developer Interviews, Spotlights, Tech Blogs",
-   "checked": "2026-11-30T08:57+08:00",
+   "checked": "2026-11-30T09:32+08:00",
    "last_new": 0
   },
   "NVIDIA Technical Blog": {
@@ -17,7 +17,7 @@
    "ok": true,
    "error": null,
    "title": "NVIDIA Technical Blog",
-   "checked": "2026-11-30T08:57+08:00",
+   "checked": "2026-11-30T09:32+08:00",
    "last_new": 0
   },
   "AMD GPUOpen": {
@@ -26,7 +26,7 @@
    "ok": true,
    "error": null,
    "title": "AMD GPUOpen",
-   "checked": "2026-11-30T08:57+08:00",
+   "checked": "2026-11-30T09:32+08:00",
    "last_new": 0
   },
   "Jendrik Illner(Graphics Programming Weekly)": {
@@ -35,7 +35,7 @@
    "ok": true,
    "error": null,
    "title": "Jendrik Illner - 3D Programmer on Jendrik Illner - 3D Programmer",
-   "checked": "2026-11-30T08:57+08:00",
+   "checked": "2026-11-30T09:32+08:00",
    "last_new": 0
   },
   "Aras Pranckevičius": {
@@ -44,7 +44,7 @@
    "ok": true,
    "error": null,
    "title": "Aras' website",
-   "checked": "2026-11-30T08:57+08:00",
+   "checked": "2026-11-30T09:32+08:00",
    "last_new": 0
   },
   "Tom Looman(UE 性能与渲染)": {
@@ -53,7 +53,7 @@
    "ok": true,
    "error": null,
    "title": "Tom Looman",
-   "checked": "2026-11-30T08:57+08:00",
+   "checked": "2026-11-30T09:32+08:00",
    "last_new": 0
   },
   "Unity Blog": {
@@ -62,7 +62,7 @@
    "ok": true,
    "error": null,
    "title": "Unity Blog RSS Feed",
-   "checked": "2026-11-30T08:57+08:00",
+   "checked": "2026-11-30T09:32+08:00",
    "last_new": 0
   },
   "Game Developer": {
@@ -71,7 +71,7 @@
    "ok": false,
    "error": "HTTPError: HTTP Error 403: Forbidden",
    "title": "gamedeveloper",
-   "checked": "2026-11-30T08:57+08:00",
+   "checked": "2026-11-30T09:32+08:00",
    "last_new": 0
   },
   "Godot Engine": {
@@ -80,7 +80,7 @@
    "ok": true,
    "error": null,
    "title": "Godot Engine Official",
-   "checked": "2026-11-30T08:57+08:00",
+   "checked": "2026-11-30T09:32+08:00",
    "last_new": 0
   },
   "Simon Willison": {
@@ -89,8 +89,8 @@
    "ok": true,
    "error": null,
    "title": "Simon Willison's Weblog",
-   "checked": "2026-11-30T08:57+08:00",
-   "last_new": 3
+   "checked": "2026-11-30T09:32+08:00",
+   "last_new": 0
   },
   "Hacker News 首页(250 分以上)": {
    "url": "https://hnrss.org/frontpage?points=250",
@@ -98,8 +98,8 @@
    "ok": true,
    "error": null,
    "title": "Hacker News: Front Page",
-   "checked": "2026-11-30T08:57+08:00",
-   "last_new": 6
+   "checked": "2026-11-30T09:32+08:00",
+   "last_new": 0
   },
   "Hugging Face Blog": {
    "url": "https://huggingface.co/blog/feed.xml",
@@ -107,7 +107,7 @@
    "ok": true,
    "error": null,
    "title": "Hugging Face - Blog",
-   "checked": "2026-11-30T08:57+08:00",
+   "checked": "2026-11-30T09:32+08:00",
    "last_new": 0
   }
  },
@@ -138,7 +138,7 @@
    "id": "b5fca64eb7e3",
    "title": "Why I can't sell you a €1 email inbox",
    "link": "https://www.jannis.io/why-i-cant-sell-you-a-eur1-email-inbox/",
-   "summary": "Hacker News 热度:640 分,308 条评论",
+   "summary": "Hacker News 热度:656 分,314 条评论",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=50690685",
@@ -149,7 +149,7 @@
    "id": "27ccb8ae5b5f",
    "title": "If you want failover to work well, use it often",
    "link": "https://bencane.com/posts/2026-11-25-failover-often/",
-   "summary": "Hacker News 热度:276 分,71 条评论",
+   "summary": "Hacker News 热度:286 分,74 条评论",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=50689816",
@@ -182,7 +182,7 @@
    "id": "9350759a071f",
    "title": "Google Antigravity ACP using \"custom-agent\" consumes 4x quota per token",
    "link": "https://github.com/google-antigravity/antigravity-cli/issues/1890",
-   "summary": "Hacker News 热度:586 分,293 条评论",
+   "summary": "Hacker News 热度:593 分,294 条评论",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=50686688",
@@ -380,7 +380,7 @@
    "id": "3a7e91bf126c",
    "title": "The Math Behind Counter-Strike Surfing",
    "link": "https://healeycodes.com/the-math-behind-counter-strike-surfing",
-   "summary": "Hacker News 热度:277 分,46 条评论",
+   "summary": "Hacker News 热度:286 分,47 条评论",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=50665337",

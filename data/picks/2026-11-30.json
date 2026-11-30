@@ -1,0 +1,60 @@
+{
+  "date": "2026-11-30",
+  "items": [
+    {
+      "title": "LiveRelight：在重建的室内高斯场景里做亚秒级全局光照编辑，不必每次优化（论文）",
+      "url": "https://arxiv.org/abs/2611.34226",
+      "source": "arXiv",
+      "published": "2026-11-25",
+      "category": "前沿",
+      "direction": "图形渲染",
+      "summary": "哥本哈根大学与 Google DeepMind 作者在 arXiv 发布 LiveRelight（提交于 2026-11-25）。方法针对已从多视图重建的室内场景：不预计算某组光源的光照响应，而是预计算几何光交换，编辑时再做一次较便宜的传输求解，从而在不每次优化的情况下改发射、表面反射，以及变换或插入灯具。直接光在重建的 2D 高斯上用可见性感知的单侧光源采样；漫反射互反射走三角代理上的稀疏辐射度，再用经高斯 alpha 合成拟合的稀疏投影把代理解转到重建结果上。作者在一块 RTX 4090 上报告：合成场景一次光照编辑更新合成图需 0.15–0.31 秒，真实场景 0.36–0.52 秒；随后在 540×360 下以 8–22 FPS 预览，受 NEE 通道限制。合成测试套件的八种重打光条件上，作者称相对先前的路径追踪编辑（文中基线为 EAG-PT）平均提高约 5 dB PSNR，并把编辑延迟最多降低约三个数量级；例如 Table 1 中 Bitterli-Kitchen 重打光为 30.78 PSNR / 0.153 秒，对比 EAG-PT 的 28.89 / 183.5 秒。预计算本身不是免费的：文中写 20 万代理的交换算子 F 需 9–11 分钟。以上数字来自论文，本机未复现；文中未给出公开代码或项目页。",
+      "why_useful": "若你在用高斯溅射重建室内场景后又想改灯、改反照率或挪灯具，这篇把“预计算几何交换、编辑时再求解”写清楚了，并给出了在 RTX 4090 上的亚秒级延迟和与 EAG-PT 的对照数字。",
+      "try_it": "阅读 https://arxiv.org/abs/2611.34226 中的方法与 Table 1、补充材料 Table S8 的分辨率缩放时间。把表中数字当作论文评测，注意预计算也要计入工作流。本机未见公开代码，也未复现实验。"
+    },
+    {
+      "title": "LuxAvatar：从单张肖像做可动画、可重打光的头部，作者称在一块 RTX 5090 D 上约 20 FPS（论文）",
+      "url": "https://arxiv.org/abs/2611.34940",
+      "source": "arXiv",
+      "published": "2026-11-25",
+      "category": "前沿",
+      "direction": "图形渲染",
+      "summary": "哈工大、清华与港科大作者在 arXiv 发布 LuxAvatar（提交于 2026-11-25）。这是一个前馈框架：从单张肖像生成可动画、可重打光的头部，把合成拆成可驱动的 3D 内在高斯代理，以及因果自回归神经着色器。代理分离规范几何与反射属性，把变形后的高斯快速光栅化为视角和运动一致的 PBR 缓冲；着色器把正向渲染做成条件视频扩散，绕开显式 PBR 计算，在目标光照下合成着色。实时流式来自异构蒸馏：把预训练的多步双向重打光教师压成两步因果着色器，并在混合重打光数据上做头部域微调。作者在一块 NVIDIA RTX 5090 D 上按 57 帧片段的总推理时间计算吞吐量，报告单卡 20.31 FPS；开启推理优化后，双卡端到端流水线在 984 帧上为 26.02 FPS（GPU 1 做两步去噪，GPU 2 并行做高斯重建、光栅化、条件编码和潜变量解码）。作者称在视觉保真、运动控制和光照准确性上优于所列 SOTA。文中也写了限制：基于 FLAME 的代理没有显式舌头，后脑因训练数据缺少多视图而不够约束。项目页为 https://sypj-98.github.io/luxavatar/ 。以上帧率为论文自报，本机未复现。",
+      "why_useful": "若你关心可重打光的实时头部或角色资产，这篇把“高斯代理出 PBR 缓冲 + 两步因果着色器流式生成”的拆分写清楚了，并给出了在 RTX 5090 D 上的吞吐数字。",
+      "try_it": "阅读 https://arxiv.org/abs/2611.34940 与项目页 https://sypj-98.github.io/luxavatar/ 的方法说明和帧率表。注意 FPS 按 57 帧片段总推理时间计算，且主要数字是在 RTX 5090 D 上测的。本机未实现或复现实验。"
+    },
+    {
+      "title": "OpenCode v2.4.3：桌面端上线 Automations 视图，可查看并暂停跨服务器的定时与事件自动化",
+      "url": "https://opencode.ai/changelog/v2.4.3",
+      "source": "OpenCode",
+      "published": "2026-11-29",
+      "category": "工具",
+      "direction": "AI 工具",
+      "summary": "OpenCode 于 2026-11-29 发布 v2.4.3。官方变更说明称，可从侧边栏或 Home 打开 Automations，查看各服务器上的定时与事件驱动自动化、它们唤醒的会话，并直接暂停、恢复或删除。桌面端新增 11 套主题（Modus、Alabaster、VS Code、Cyberdream、Poimandres、Oxocarbon、Sakura、Espresso、Witch Hazel、E-Ink、Dune），并把其余 35 套非默认主题按 WCAG 2.2 对比度做了校准；代码块和内置终端默认改用带 Nerd Font 图标的 OpenMono，已有自定义字体设置保持不变。其他改进包括：语音/嵌入/转写模型改为从模型配置和 Console 设置读取，不再假定托管语音始终开启；Markdown agent 文件可用可选的 name 前置字段设定 agent ID；发往 OpenCode 端点的请求体改为 gzip；Claude Agent 子代理空闲后会自动停止；从 MCP 服务器加载 skill 时增加按版本的审批提示；Code Mode 里的 agent() / llm()（需打开 codemode_agents）以及原生 Windows machine worker（需打开 machines）仍为实验开关。桌面还增加退出时的后台继续运行说明、默认关闭的退出时安装更新和 Linux 平滑滚动开关。以上为官方变更说明，本机未升级该版本。",
+      "why_useful": "若你已经在用 OpenCode 桌面端跑定时或事件唤醒的会话，2.4.3 把这些自动化收进统一视图，不必再分散管理。",
+      "try_it": "查看 https://opencode.ai/changelog/v2.4.3 后升级到 v2.4.3，在桌面端侧边栏或 Home 打开 Automations。本机未升级。"
+    },
+    {
+      "title": "MCP 参考服务器 v2.6.0：修复 git、memory、fetch 上的八个漏洞，并补完 v2.5.0 留下的两处修复",
+      "url": "https://github.com/modelcontextprotocol/servers/releases/tag/v2.6.0",
+      "source": "GitHub",
+      "published": "2026-11-27",
+      "category": "工具",
+      "direction": "AI 工具",
+      "summary": "modelcontextprotocol/servers 于 2026-11-27 发布 v2.6.0（发布时间来自 GitHub Release）。发行说明称本次修复三个服务器上的八个漏洞，并补完 v2.5.0 留下的两处修复。需要升级的包版本为：mcp-server-git 升到 2026.11.27（受影响至 2026.11.18）、@modelcontextprotocol/server-memory 升到 2.2.2（1.0.0 至 2.2.1）、mcp-server-fetch 升到 2026.11.27（2026.10.10 至 2026.11.18）；在 Windows 上还要把 @modelcontextprotocol/server-filesystem 升到 2.4.1（至 2.4.0）。git 服务器方面，发行说明写到：仓库配置里的 Git LFS 程序不再被执行，LFS 下载被关闭；--repository 根不能再指向另一个仓库；git_remote 不再因特制的远程名或 URL 返回凭据；repo_path 不再做环境变量展开；带 --repository 时只从该仓库自己的对象库读对象；git_merge 会拒绝将覆盖被忽略本地文件（例如 .env）的合并。以上为发行说明中的修复范围，本机未部署或复现这些漏洞。",
+      "why_useful": "若你的编码智能体连着官方 git / memory / fetch（或 Windows 上的 filesystem）参考服务器，这是一次应尽快跟上的安全更新，尤其是 git 服务器上的凭据与仓库越界问题。",
+      "try_it": "查看 https://github.com/modelcontextprotocol/servers/releases/tag/v2.6.0 后，把上述四个包升到发行说明给出的修复版本。本机未升级。"
+    },
+    {
+      "title": "Unity：建议把 CLI 和智能体用在界面、原型和编辑器工具上，CAD 导入、权限和资产管理仍买现成基础设施",
+      "url": "https://unity.com/blog/ai-vibe-coding-vs-buying-managed-infrastructure",
+      "source": "Unity",
+      "published": "2026-11-23",
+      "category": "效率",
+      "direction": "游戏开发",
+      "summary": "Unity 于 2026-11-23 发文（Unity Industry 视角），讨论工业实时 3D 工作流里哪些适合用智能体快速写，哪些应继续用托管基础设施。文中建议：CLI 与智能体最适合做“上层功能”，例如原型、UI、自定义编辑器工具，以及连接动画、音频、NPC 行为的 C# 脚本；CLI 的 Eval 可在 Unity 编辑器里直接跑 C# 且无需 domain reload。需要买现成基础的，包括专有 CAD 导入（CATIA、NX、Creo、SolidWorks 等）、资产管理、安全、版本管理、合规和多人工作流。文章的判断是：临时、个人或表层的脚本、工具、UI 和原型可以让模型来写；涉及封闭 CAD 格式、凭证，或要在原作者离开后仍稳定运行两年的系统，应购买而不是现场生成。这是厂商对自身 CLI 与托管产品的分工建议，不是独立评测；本机未按文中流程验证。",
+      "why_useful": "若你已经在用 Unity CLI 让编码智能体改编辑器和场景，这篇把“哪些适合现场生成、哪些不要交给智能体重构”写成了可执行的分界，尤其是 CAD、凭证和长期资产管理。",
+      "try_it": "阅读 https://unity.com/blog/ai-vibe-coding-vs-buying-managed-infrastructure 的 takeaway 和“vibe or buy”一节。若已安装 Unity CLI，可只把原型和编辑器工具交给智能体，把 CAD 导入与权限配置留在托管流程里。文中建议来自 Unity，本机未按该流程验证。"
+    }
+  ]
+}
