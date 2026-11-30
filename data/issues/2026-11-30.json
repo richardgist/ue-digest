@@ -1,0 +1,21 @@
+{
+  "date": "2026-11-30",
+  "items": [
+    {
+      "title": "论坛：UE 5.8 在 Apple silicon 上因未使用 MTLResidencySet，打包后的开放世界会出现 30–120 秒的全通道 GPU 卡顿（约 5–10 倍）",
+      "url": "https://forums.unrealengine.com/t/mac-metal-gpu-memory-taken-out-of-residency-mid-game-every-pass-slows-5-10x-for-30-120-s-per-encoder-residency-metalcommandencoder-residency-caching-broken/2874692",
+      "source": "Epic Developer Community Forums",
+      "published": "2026-11-29",
+      "ue_version": "UE 5.8 / 5.8.4",
+      "summary": "作者 @jlognn 报告：在 Apple silicon、macOS 15 及以上，打包后的开放世界（World Partition、Nanite、Nanite Landscape、Lumen）全屏以 4K 输出运行时，关卡加载约 2 分钟后，或大批资源被释放并重建（例如重建载具 Actor）后不久，帧时间会从约 30 ms 升到 150–300 ms，持续 30–120 秒后自行恢复。ProfileGPU 显示包括清空缓冲（约 5 ms）、64×64 云层通道（3.9 ms）、CanvasBatchedElements（8.8 ms）在内的所有通道都变慢，符合 GPU 把已被换出的显存页故障调回的特征，而不是某一通道本身变贵。当时 Metal 的 currentAllocatedSize 只有约 7.9 GB，远低于 recommendedMaxWorkingSetSize 的 28.7 GB，系统内存也约有 45% 空闲。11 月 28 日的 spindump 里，440 个采样中有 362 个卡在 IOGPUEventMachine::waitForStamp，GPU 大多空闲，引擎 RHI 线程在等待这次提交。作者指出 Metal RHI 只按 encoder 用 useResource / useHeaps 声明驻留，从未使用 MTLResidencySet；MetalCommandEncoder.cpp 里 FMetalCommandEncoder::UseResource（约第 1584 行）有注释 “TODO: Rework residency caching (current one is broken)”。用 sudo sysctl iogpu.disable_wired_collector=1 关掉 macOS 的 GPU wired-memory collector 后不再复现。作者验证的修复是：在启动时拦截 MTLDevice 创建的 buffer、texture、heap 以及 IOSurface 纹理，全部加入一个挂到每条 MTLCommandQueue 上的 MTLResidencySet（addResidencySet），每 0.5 秒 commit 并 requestResidency，引擎释放分配后再移除。这覆盖了约 99.6% 的 GPU 分配（7.37 / 7.41 GB）。修复前几乎每次驾驶都会卡顿；修复后硬件光追开关各跑 2 次都不再出现。缺少 requestResidency 或漏掉 IOSurface 纹理的早期版本只会把恢复时间缩短到 30–60 秒。硬件光追（r.RayTracing、r.Lumen.HardwareRayTracing）会提高发生率但不是必要条件；更高渲染分辨率、以面板原生分辨率全屏、以及大批释放/重建也会提高几率。发帖时没有 Epic 答复。这是社区给出的引擎侧变通，不是官方已合入的修复。",
+      "try_points": [
+        "按原文复现：在 Apple silicon（macOS 15 或更高）上打包带 World Partition、Nanite Landscape、Nanite 网格和 Lumen 的关卡，全屏以 4K 输出（渲染缩放 75–100%）驾驶或飞行 2–5 分钟，或多次销毁并重生大型 Actor；用 stat unit 观察 GPU 时间是否放大 5–10 倍并持续 30–120 秒，再用 ProfileGPU 确认是否所有通道（含很轻的通道）一起变慢",
+        "若要先确认是否是 wired collector 换出：可临时执行 sudo sysctl iogpu.disable_wired_collector=1 对照。这是诊断手段，不是可随包装配的正式方案",
+        "若使用源码编译的 5.8 / 5.8.4：可按作者做法建一个 MTLResidencySet，挂到 RHI 创建的每条命令队列，把设备创建的 buffer、texture、heap 以及 IOSurface 纹理都加进去，每 0.5 秒 commit 并 requestResidency，释放时再移除。务必同时包含 requestResidency 和 IOSurface 纹理，否则只能减轻而不能消除。这不是官方已合入的修复"
+      ],
+      "topics": [
+        "渲染"
+      ]
+    }
+  ]
+}
