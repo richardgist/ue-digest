@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-01",
+  "items": [
+    {
+      "title": "4EVER：用 4D 椭球在光栅化里做体视频的精确渲染，并带移动端 WebGL 查看器（论文）",
+      "url": "https://arxiv.org/abs/2611.37956",
+      "source": "arXiv",
+      "published": "2026-11-27",
+      "category": "前沿",
+      "direction": "图形渲染",
+      "summary": "TU Braunschweig、Würzburg 大学、马普所信息学研究所与 University of New Mexico 的作者在 arXiv 发布 4EVER（提交于 2026-11-27）。文章指出，基于 4D 高斯的动态场景重建会继承 3DGS 光栅化的近似：把图元投影而不是沿光线积分、按每视图全局深度排序混合，以及采样时不考虑像素 footprint 和帧率，从而出现弹出、走样和闪烁。此前的 Exact Volumetric Ellipsoid Rendering（EVER）对静态场景去掉了前两项近似，但需要光线追踪，硬边图元也难以表示火和烟。4EVER 用 4D 椭球表示场景（时间切片是 3D 椭球），并加上软的 Epanechnikov 边缘以及时空抗锯齿；光栅化对每个像素最近的图元做包含重叠的精确积分，其余按 tile 内深度顺序混合，并用正则把不透明度集中到最近的图元上。对快速运动，作者给运动内容做带速度的稠密初始化，并给每个图元单独的优化时钟，以免短寿命图元在观测之间淡出。Table 1 在一块 RTX 4090 上（时间含初始化）：在 Neural 3D Video 上本文为 mPSNR 32.61 / PSNR 33.70 / SSIM 0.950 / LPIPS 0.175、训练 1 小时 16 分，所列基线里次高 PSNR 为 ST Gaussians 的 33.44；在 SelfCap 上本文为 mPSNR 25.22 / PSNR 27.77、训练 30 分钟，PSNR 高于所列基线（次高为 MoRel 的 26.94），但 SSIM 和 LPIPS 略逊于 4D-Rotor GS（0.899 / 0.192，对本文的 0.897 / 0.194）。文中称完整模型预算为 100 万图元。Table 2 中，Epanechnikov 加上本文默认模式在 Neural 3D Video 上为 252 FPS（同样在 RTX 4090，时间不含初始化）。Table 4 写 WebGL 查看器在 MacBook Pro 和 iPhone 18 Pro 上每帧一个随机样本；正文称 CUDA 光栅化为 179–454 FPS，该查看器在笔记本上为 39–112 FPS、在手机上为 17–53 FPS。摘要还写在既有基准上相对先前工作平均把 MSE 降低超过 10%。项目页 https://fhahlbohm.github.io/4ever 目前标注 Code Coming Soon、Viewer Coming Soon。以上数字来自论文，本机未复现。",
+      "why_useful": "若你在做动态高斯/体视频，或被弹出、走样和闪烁困扰，这篇把“只在最近图元上做精确积分、其余按 tile 近似”写清楚了，并给出了 RTX 4090 上的训练时间和帧率，以及笔记本/手机 WebGL 的对照数字。",
+      "try_it": "阅读 https://arxiv.org/abs/2611.37956 的方法、Table 1 与 Table 2、以及补充材料 Table 4。项目页目前写明代码和查看器尚未放出。把表中数字当作论文评测，本机未复现实验。"
+    },
+    {
+      "title": "Epic 11 月免费学习内容：Unreal MCP 十课、风格化 MetaHuman、Mover 跑酷，以及 5.8 中已标为 Production-Ready 的 MegaLights",
+      "url": "https://www.unrealengine.com/learning/november-epic-learning-content-ai-workflows-stylized-metahumans-mover-and-more",
+      "source": "Unreal Engine",
+      "published": "2026-11-30",
+      "category": "效率",
+      "direction": "游戏开发",
+      "summary": "Unreal Engine 于 2026-11-30 发布 11 月免费学习内容汇总。官方新增教程包括：十课的 Unreal MCP 入门课程，介绍如何把智能体接到编辑器里创建、修改、测试和迭代；面向有经验角色美术的风格化 MetaHuman 教程（使用 MetaHuman Creator、Maya 与 MetaHuman for Maya 插件，以及 Substance 或 Photoshop 等贴图工具），成品 Vampire 在 Fab 上免费提供；用 C++、Mover 和蓝图从新的 C++ 项目做跑酷平台游戏，包含冲刺修正、钩爪与跑墙移动模式，以及检查点、重生和记录最佳时间的计时障碍关。社区教程包括：为大型代码加二进制资源的项目设置 MIT 许可的开源版本控制 Lore；Huseyin Onur 写的用 Sequencer、Control Rig、电影摄像机和蓝图，把 AI 预可视化做成可控制的实时电影；以及把 Game Animation Sample 做成可更新的 UE 5.8 插件。另外两场 Epic Office Hours 录像分别介绍 5.8 中实验性的 MCP 插件，以及文中写到在 5.8 已标为 Production-Ready 的 MegaLights。Fab 上的 Mutable 示例项目用于展示运行时角色自定义，文中同样写 Mutable 在 5.8 为 Production-Ready。以上均为官方介绍，本机未跟做这些课程。",
+      "why_useful": "若你在跟 5.8 的 MCP、MegaLights、Mover 或 MetaHuman，这一期把当月官方课、社区教程和 Office Hours 录像收在一起，比单独翻发布说明更容易下手试。",
+      "try_it": "打开 https://www.unrealengine.com/learning/november-epic-learning-content-ai-workflows-stylized-metahumans-mover-and-more ，按自己的方向选 Unreal MCP 十课、Mover 跑酷或风格化 MetaHuman。MegaLights 与 Mutable 的 Production-Ready 表述来自这篇文章，本机未跟做或在 5.8 项目里核对。"
+    },
+    {
+      "title": "Claude Code 2.1.333：本地 /code-review 会遵循仓库默认分支根目录的 REVIEW.md，并可只停工作流里的某一个 agent",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.333",
+      "source": "GitHub",
+      "published": "2026-11-30",
+      "category": "工具",
+      "direction": "AI 工具",
+      "summary": "Anthropic 于 2026-11-30 发布 Claude Code 2.1.333（发布时间来自 GitHub Release）。发行说明的主要新增包括：本地 /code-review 会遵循仓库默认分支根目录的 REVIEW.md；Claude 可以只停止工作流里正在运行的某一个 agent，其余继续；Gateway 在用户达到消费上限的 429 中增加 error.details.error_code: spend_limit_reached；可用 CLAUDE_CODE_DISABLE_POWERSHELL_PARSER_OVERLAP=1 避免慢的 PowerShell 解析器与其重试叠跑；自托管 runner 上，被新进程恢复的子 agent 会收到一次性提示，说明此前未推送的文件改动可能已丢失。/plugin 增加 Built-in 分页，按组列出内置插件及组织设置锁定的开关。面向 mod 的 API 有大幅扩展，例如 $.prompt.submit 的 consent 与 wait: false、$.session.load、可否决 /resume /clear /branch /rewind 的 session.load 事件、$.ui.render、$.http.stream，以及把状态设为 lasts: \"transcript\" 以便在恢复、fork、rewind 和压缩后保留。以上为官方发行说明，本机未升级该版本。",
+      "why_useful": "若你已经在用 Claude Code 做本地 code review 或多 agent 工作流，2.1.333 让审查可以按仓库自己的 REVIEW.md 走，也可以只停某一个还在跑的 agent。",
+      "try_it": "查看 https://github.com/anthropics/claude-code/releases/tag/v2.1.333 后升级到 2.1.333。若要统一审查口径，把 REVIEW.md 放在默认分支仓库根目录，再跑 /code-review。本机未升级。"
+    },
+    {
+      "title": "Olmicro：Ai2 开源五档 275M–2.7B 混合架构基座模型，并放出中间检查点与训练配方",
+      "url": "https://huggingface.co/blog/allenai/olmicro",
+      "source": "Hugging Face",
+      "published": "2026-11-30",
+      "category": "前沿",
+      "direction": "AI 工具",
+      "summary": "Ai2（艾伦人工智能研究所）于 2026-11-30 发布 Olmicro（Hugging Face 博客与 Ai2 官网为同一篇介绍）。这是一套五个完全开放的基座语言模型，参数量为 275M、450M、810M、1.4B 和 2.7B，面向在有限算力上做研究和适配。所有规格共用同一套三阶段配方：预训练 4230 亿到 5.07 万亿 token（随规格变化），中期训练再加 1000 亿精选 token，长上下文扩展再加 1000 亿，把上下文做到 64K。架构在 Olmo Hybrid 上把循环 Gated DeltaNet 与全注意力层的比例提到 4:1（即 80%/20%），并且去掉位置编码；作者估计 Olmicro 2.7B 在 65,536 token 下的上下文内存为 1.55 GiB，约为同等全注意力模型的五分之一（7.50 GiB）。作者称在 OlmoBaseEval 五个任务簇上，2.7B 平均 56.5，与 SmolLM3 3B 的 56.7 大致相当，但训练 token 更少（5.27 万亿对 11.2 万亿）。直接从基座做 400 步强化学习（无先前指令微调）后，2.7B 在 MATH-500 上从 37.4% 提到 77.3%，在 AIME 2026 上 pass@1 从 1.5% 提到 14.5%；用 Dolci 3 Think SFT 做监督微调后，2.7B 在 AIME 2026 上为 35%。五个规格、三个训练阶段共放出 1,707 个中间检查点。模型与完整训练状态在 https://huggingface.co/collections/allenai/olmicro 。以上分数和内存数字为官方自报，本机未训练或复现评测。",
+      "why_useful": "若你想在消费级或单机节点上做小模型的架构、长上下文或强化学习实验，这套把五档规格、中间检查点和评测协议一起公开了，并给出了作者自称的显存与数学微调数字。",
+      "try_it": "阅读 https://huggingface.co/blog/allenai/olmicro ，再到 https://huggingface.co/collections/allenai/olmicro 查看各规格基座模型和完整训练状态。把文中分数和 1.55 GiB 上下文内存当作官方自报，本机未下载权重或复现评测。"
+    }
+  ]
+}
