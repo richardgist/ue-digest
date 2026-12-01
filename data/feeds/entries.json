@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30T09:32+08:00",
+ "updated": "2026-12-01T08:57+08:00",
  "keep_days": 30,
  "status": {
   "Unreal Engine 官方": {
@@ -8,8 +8,8 @@
    "ok": true,
    "error": null,
    "title": "Unreal Engine - News, Developer Interviews, Spotlights, Tech Blogs",
-   "checked": "2026-11-30T09:32+08:00",
-   "last_new": 0
+   "checked": "2026-12-01T08:57+08:00",
+   "last_new": 1
   },
   "NVIDIA Technical Blog": {
    "url": "https://developer.nvidia.com/blog/feed/",
@@ -17,8 +17,8 @@
    "ok": true,
    "error": null,
    "title": "NVIDIA Technical Blog",
-   "checked": "2026-11-30T09:32+08:00",
-   "last_new": 0
+   "checked": "2026-12-01T08:57+08:00",
+   "last_new": 1
   },
   "AMD GPUOpen": {
    "url": "https://gpuopen.com/feed/",
@@ -26,7 +26,7 @@
    "ok": true,
    "error": null,
    "title": "AMD GPUOpen",
-   "checked": "2026-11-30T09:32+08:00",
+   "checked": "2026-12-01T08:57+08:00",
    "last_new": 0
   },
   "Jendrik Illner(Graphics Programming Weekly)": {
@@ -35,7 +35,7 @@
    "ok": true,
    "error": null,
    "title": "Jendrik Illner - 3D Programmer on Jendrik Illner - 3D Programmer",
-   "checked": "2026-11-30T09:32+08:00",
+   "checked": "2026-12-01T08:57+08:00",
    "last_new": 0
   },
   "Aras Pranckevičius": {
@@ -44,7 +44,7 @@
    "ok": true,
    "error": null,
    "title": "Aras' website",
-   "checked": "2026-11-30T09:32+08:00",
+   "checked": "2026-12-01T08:57+08:00",
    "last_new": 0
   },
   "Tom Looman(UE 性能与渲染)": {
@@ -53,7 +53,7 @@
    "ok": true,
    "error": null,
    "title": "Tom Looman",
-   "checked": "2026-11-30T09:32+08:00",
+   "checked": "2026-12-01T08:57+08:00",
    "last_new": 0
   },
   "Unity Blog": {
@@ -62,8 +62,8 @@
    "ok": true,
    "error": null,
    "title": "Unity Blog RSS Feed",
-   "checked": "2026-11-30T09:32+08:00",
-   "last_new": 0
+   "checked": "2026-12-01T08:57+08:00",
+   "last_new": 2
   },
   "Game Developer": {
    "url": "https://www.gamedeveloper.com/rss.xml",
@@ -71,7 +71,7 @@
    "ok": false,
    "error": "HTTPError: HTTP Error 403: Forbidden",
    "title": "gamedeveloper",
-   "checked": "2026-11-30T09:32+08:00",
+   "checked": "2026-12-01T08:57+08:00",
    "last_new": 0
   },
   "Godot Engine": {
@@ -80,7 +80,7 @@
    "ok": true,
    "error": null,
    "title": "Godot Engine Official",
-   "checked": "2026-11-30T09:32+08:00",
+   "checked": "2026-12-01T08:57+08:00",
    "last_new": 0
   },
   "Simon Willison": {
@@ -89,8 +89,8 @@
    "ok": true,
    "error": null,
    "title": "Simon Willison's Weblog",
-   "checked": "2026-11-30T09:32+08:00",
-   "last_new": 0
+   "checked": "2026-12-01T08:57+08:00",
+   "last_new": 1
   },
   "Hacker News 首页(250 分以上)": {
    "url": "https://hnrss.org/frontpage?points=250",
@@ -98,8 +98,8 @@
    "ok": true,
    "error": null,
    "title": "Hacker News: Front Page",
-   "checked": "2026-11-30T09:32+08:00",
-   "last_new": 0
+   "checked": "2026-12-01T08:57+08:00",
+   "last_new": 9
   },
   "Hugging Face Blog": {
    "url": "https://huggingface.co/blog/feed.xml",
@@ -107,11 +107,209 @@
    "ok": true,
    "error": null,
    "title": "Hugging Face - Blog",
-   "checked": "2026-11-30T09:32+08:00",
-   "last_new": 0
+   "checked": "2026-12-01T08:57+08:00",
+   "last_new": 5
   }
  },
  "entries": [
+  {
+   "id": "ddeb044c2cee",
+   "title": "State of Open Source on Hugging Face: Fall 2026",
+   "link": "https://huggingface.co/blog/huggingface/state-of-os-hf-fall-2026",
+   "summary": "",
+   "source": "Hugging Face Blog",
+   "topic": "AI 工具",
+   "comments": null,
+   "date": "2026-12-01T06:15+08:00",
+   "first_seen": "2026-12-01T08:57+08:00"
+  },
+  {
+   "id": "e079f3a28e0e",
+   "title": "Week Progress",
+   "link": "https://simonwillison.net/2026/Nov/30/week-progress/",
+   "summary": "Tool: Week Progress Another extremely specific tool: my Anthropic subscription limits reset every Wednesday at 11am, but Claude Code reports quotas in terms of percentages. I'm currently 72% of the way through my allowance and it's Monday at 2:30pm - so I built this tool to visualize my progress through the week as a percentage that I can compare with my Anthropic allowance. Tags: anthropic , tools",
+   "source": "Simon Willison",
+   "topic": "AI 工具",
+   "comments": null,
+   "date": "2026-12-01T03:57+08:00",
+   "first_seen": "2026-12-01T08:57+08:00"
+  },
+  {
+   "id": "4bca3258d802",
+   "title": "CrowdGPT – A Collaboratively Trained AI",
+   "link": "https://www.crowdgpt.net/",
+   "summary": "Hacker News 热度:279 分,110 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50705136",
+   "date": "2026-12-01T03:48+08:00",
+   "first_seen": "2026-12-01T08:57+08:00"
+  },
+  {
+   "id": "3bd9e367d5ef",
+   "title": "Philip Emanuel Weidmann, developer of Heretic, found dead",
+   "link": "https://www.reddit.com/r/LocalLLaMA/comments/1y9gsrf/philip_emanuel_weidmann_developer_of_heretic/",
+   "summary": "Hacker News 热度:383 分,129 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50704546",
+   "date": "2026-12-01T03:15+08:00",
+   "first_seen": "2026-12-01T08:57+08:00"
+  },
+  {
+   "id": "5cba1e9a9160",
+   "title": "A 5090 has more transistors than existed on the planet in 1972",
+   "link": "https://piyh.github.io/transistor-history-vs-flagship-devices/",
+   "summary": "Hacker News 热度:313 分,138 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50703799",
+   "date": "2026-12-01T02:28+08:00",
+   "first_seen": "2026-12-01T08:57+08:00"
+  },
+  {
+   "id": "627fa2b2a575",
+   "title": "Post-Train NVIDIA Nemotron 3.5 Super VL for Specialized Computer-Use Agents",
+   "link": "https://developer.nvidia.com/blog/post-train-nvidia-nemotron-3-5-super-vl-for-specialized-computer-use-agents/",
+   "summary": "Train Nemotron 3.5 Super VL on a browser workflow with NeMo Gym and NeMo RL, then measure where its behavior changes Computer-use agents must understand what is...",
+   "source": "NVIDIA Technical Blog",
+   "topic": "图形渲染",
+   "comments": null,
+   "date": "2026-12-01T01:00+08:00",
+   "first_seen": "2026-12-01T08:57+08:00"
+  },
+  {
+   "id": "120555713e88",
+   "title": "Introducing Olmicro: Small, efficient hybrid models built in the open",
+   "link": "https://huggingface.co/blog/allenai/olmicro",
+   "summary": "",
+   "source": "Hugging Face Blog",
+   "topic": "AI 工具",
+   "comments": null,
+   "date": "2026-12-01T00:17+08:00",
+   "first_seen": "2026-12-01T08:57+08:00"
+  },
+  {
+   "id": "28dcf37be65d",
+   "title": "Cryptanalytic result from Anthropic: paper title leaked",
+   "link": "https://twitter.com/justalexoki/status/2127397764250456277",
+   "summary": "See also https://www.theguardian.com/technology/2026/nov/30/anthropic... https://scottaaronson.blog/?p=10405 Comments URL: https://news.ycombinator.com/item?id=50701252 Points: 503 # Comments: 698",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50701252",
+   "date": "2026-11-30T23:41+08:00",
+   "first_seen": "2026-12-01T08:57+08:00"
+  },
+  {
+   "id": "71331debdae3",
+   "title": "Granite Docling V2: Compact Vision-Language Models for End-to-End Document Conversion",
+   "link": "https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models",
+   "summary": "",
+   "source": "Hugging Face Blog",
+   "topic": "AI 工具",
+   "comments": null,
+   "date": "2026-11-30T23:10+08:00",
+   "first_seen": "2026-12-01T08:57+08:00"
+  },
+  {
+   "id": "735dcabb1412",
+   "title": "AutoFA: Towards Targeted AI Improvement",
+   "link": "https://huggingface.co/blog/nvidia/autofa",
+   "summary": "",
+   "source": "Hugging Face Blog",
+   "topic": "AI 工具",
+   "comments": null,
+   "date": "2026-11-30T21:56+08:00",
+   "first_seen": "2026-12-01T08:57+08:00"
+  },
+  {
+   "id": "67a42df11643",
+   "title": "We Must Pace the Frontier, Part 2",
+   "link": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
+   "summary": "https://www.cnn.com/2026/11/30/tech/anthropic-pause-ai-model... Comments URL: https://news.ycombinator.com/item?id=50699609 Points: 353 # Comments: 688",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50699609",
+   "date": "2026-11-30T21:35+08:00",
+   "first_seen": "2026-12-01T08:57+08:00"
+  },
+  {
+   "id": "0e1b82f27f88",
+   "title": "Uncovering Hidden TCP Throttling in the Linux Kernel",
+   "link": "https://www.cdn77.com/blog/debugging-nginx-linux-contribution",
+   "summary": "Hacker News 热度:304 分,36 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50699391",
+   "date": "2026-11-30T21:15+08:00",
+   "first_seen": "2026-12-01T08:57+08:00"
+  },
+  {
+   "id": "4bd5b88a671c",
+   "title": "I built an LLM where Gemini 4 wrote the initial weights as code",
+   "link": "https://weights-as-code.pages.dev/",
+   "summary": "Hacker News 热度:475 分,154 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50699217",
+   "date": "2026-11-30T21:00+08:00",
+   "first_seen": "2026-12-01T08:57+08:00"
+  },
+  {
+   "id": "b9b21100930e",
+   "title": "Nvdriver is a clean-room, open-source Rust Linux kernel driver for Nvidia GPUs",
+   "link": "https://github.com/QuixiAI/nvdriver",
+   "summary": "Hacker News 热度:786 分,392 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50698903",
+   "date": "2026-11-30T20:24+08:00",
+   "first_seen": "2026-12-01T08:57+08:00"
+  },
+  {
+   "id": "5afb8401d159",
+   "title": "Roc version 0.1.0, eight years in the making",
+   "link": "https://rtfeldman.com/roc-0.1.0",
+   "summary": "Hacker News 热度:434 分,114 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50698834",
+   "date": "2026-11-30T20:15+08:00",
+   "first_seen": "2026-12-01T08:57+08:00"
+  },
+  {
+   "id": "119438c9751b",
+   "title": "Edge AI in wonderland",
+   "link": "https://huggingface.co/blog/Arm/edge-ai-in-wonderland",
+   "summary": "",
+   "source": "Hugging Face Blog",
+   "topic": "AI 工具",
+   "comments": null,
+   "date": "2026-11-30T19:16+08:00",
+   "first_seen": "2026-12-01T08:57+08:00"
+  },
+  {
+   "id": "af85578979f1",
+   "title": "November Epic learning content: AI workflows, stylized MetaHumans, Mover, and more",
+   "link": "https://www.unrealengine.com/learning/november-epic-learning-content-ai-workflows-stylized-metahumans-mover-and-more",
+   "summary": "Take a look at this month’s fresh batch of free Unreal Engine learning content! Sharpen your skills with tutorials covering AI workflows, stylized MetaHumans, parkour gameplay, MegaLights, and more.",
+   "source": "Unreal Engine 官方",
+   "topic": "图形渲染",
+   "comments": null,
+   "date": "2026-11-30T08:00+08:00",
+   "first_seen": "2026-12-01T08:57+08:00"
+  },
+  {
+   "id": "a2fef70a586d",
+   "title": "Simulating the invisible: How Outsight uses Unity to prove LiDAR sensor placement before installation",
+   "link": "https://unity.com/blog/outsight-unity-lidar-simulation",
+   "summary": "See how Outsight uses Unity to test LiDAR sensor placement in virtual airports before installation, and how SHIFT Simulator works.",
+   "source": "Unity Blog",
+   "topic": "游戏开发",
+   "comments": null,
+   "date": "2026-11-30T08:00+08:00",
+   "first_seen": "2026-12-01T08:57+08:00"
+  },
   {
    "id": "54ecffd44c07",
    "title": "Lenny's Podcast: Coding is solved—now what do we do? - Simon Willison",
@@ -430,6 +628,17 @@
    "comments": null,
    "date": "2026-11-27T08:00+08:00",
    "first_seen": "2026-11-29T09:00+08:00"
+  },
+  {
+   "id": "146e9115bbbf",
+   "title": "From first campaign to ROAS: your step-by-step guide to user acquisition with Unity Ads",
+   "link": "https://unity.com/blog/from-first-campaign-to-roas-your-step-by-step-guide-to-user-acquisition-with-unity-ads",
+   "summary": "Step-by-step guide to user acquisition (UA) with Unity Ads: set up a campaign, build playable ads, and analyze ROAS in a free video series and ebook.",
+   "source": "Unity Blog",
+   "topic": "游戏开发",
+   "comments": null,
+   "date": "2026-11-27T08:00+08:00",
+   "first_seen": "2026-12-01T08:57+08:00"
   },
   {
    "id": "b39aca2571fd",
@@ -4766,94 +4975,6 @@
    "first_seen": "2026-11-07T08:57+08:00"
   },
   {
-   "id": "82edef8e8b94",
-   "title": "How We Took Over ChatGPT Accounts",
-   "link": "https://simonwillison.net/2026/Oct/31/how-we-took-over-chatgpt-accounts/",
-   "summary": "How We Took Over ChatGPT Accounts Parameter Labs describe an exploit they found against ChatGPT's implementation of the artifacts pattern (OpenAI used to call this \"Canvas\" but it looks like the latest revision is called HTML previews ), where interactive custom HTML apps are displayed in a sandboxed iframe. It's important that HTML in these stays tightly sandboxed to avoid untrusted code interacting with OpenAI APIs and accessing private data. Parameter found quite a complex attack chain…",
-   "source": "Simon Willison",
-   "topic": "AI 工具",
-   "comments": null,
-   "date": "2026-11-01T07:15+08:00",
-   "first_seen": "2026-11-01T09:30+08:00"
-  },
-  {
-   "id": "3da40622d341",
-   "title": "An Italian farmer found some unknown seeds in his attic and planted them",
-   "link": "https://www.smithsonianmag.com/science-nature/italian-farmer-found-unknown-seeds-attic-with-nothing-lose-planted-them-result-biblical-180989644/",
-   "summary": "Hacker News 热度:768 分,197 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50320963",
-   "date": "2026-11-01T06:41+08:00",
-   "first_seen": "2026-11-02T08:58+08:00"
-  },
-  {
-   "id": "7108e33c7fcd",
-   "title": "datasette-llm 0.1a9",
-   "link": "https://simonwillison.net/2026/Oct/31/datasette-llm/",
-   "summary": "Release: datasette-llm 0.1a9 I have some big upgrades to Datasette Agent in the pipeline, but in the meantime here's a tiny user experience improvement to the underlying datasette-llm plugin. It now picks up the default model used by LLM , which means you can start using Datasette Agent without needing to explicitly configure a default model: uvx --with datasette-agent datasette content.db --internal internal.db Previously you would also need to specify a model with -s…",
-   "source": "Simon Willison",
-   "topic": "AI 工具",
-   "comments": null,
-   "date": "2026-11-01T06:10+08:00",
-   "first_seen": "2026-11-01T09:30+08:00"
-  },
-  {
-   "id": "d696d50b5810",
-   "title": "HackerTube: YouTube built from videos recommended by HN",
-   "link": "https://karpathy.bearblog.dev/hacker-tube/",
-   "summary": "YouTube-style UI over 6,454 videos sourced from 39,834 HN comments since 2007. https://hackertube.org/ Comments URL: https://news.ycombinator.com/item?id=50319510 Points: 2277 # Comments: 538",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50319510",
-   "date": "2026-11-01T03:56+08:00",
-   "first_seen": "2026-11-01T09:30+08:00"
-  },
-  {
-   "id": "c9f8678f3a3b",
-   "title": "TCP Use-After-Free: CVE-2026-98432 / CVSS 9.8",
-   "link": "https://atlasum.net/blog/cve-2026-98432-linux-ipv4-tcp-uaf",
-   "summary": "Hacker News 热度:327 分,154 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50319143",
-   "date": "2026-11-01T03:16+08:00",
-   "first_seen": "2026-11-01T09:30+08:00"
-  },
-  {
-   "id": "b3aa3ecd4b47",
-   "title": "Do the math: How we took over ChatGPT accounts",
-   "link": "https://www.parameter.ai/labs/we-found-a-gap-at-openai",
-   "summary": "Hacker News 热度:302 分,149 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50314699",
-   "date": "2026-10-31T18:30+08:00",
-   "first_seen": "2026-11-01T09:30+08:00"
-  },
-  {
-   "id": "00420241e7b8",
-   "title": "Molly (Signal fork) has not been updated since 3 months and is vulnerable",
-   "link": "https://piefed.world/post/1503394",
-   "summary": "Hacker News 热度:301 分,176 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50314666",
-   "date": "2026-10-31T18:23+08:00",
-   "first_seen": "2026-11-01T09:30+08:00"
-  },
-  {
-   "id": "bee6a342d8b9",
-   "title": "Serbia just elected the world's brainiest parliament",
-   "link": "https://www.science.org/content/article/serbia-just-elected-world-s-brainiest-parliament",
-   "summary": "Hacker News 热度:806 分,462 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50314654",
-   "date": "2026-10-31T18:21+08:00",
-   "first_seen": "2026-11-01T09:30+08:00"
-  },
-  {
    "id": "ea581be10401",
    "title": "Dev snapshot: Godot 4.8 beta 2",
    "link": "https://godotengine.org/article/dev-snapshot-godot-4-8-beta-2/",
@@ -5060,28 +5181,6 @@
    "topic": "图形渲染",
    "comments": null,
    "date": "2026-10-05T18:05+08:00",
-   "first_seen": "2026-10-12T11:59+08:00"
-  },
-  {
-   "id": "45d2f676df1c",
-   "title": "Advanced Shader Delivery State Object Compiler now available",
-   "link": "https://gpuopen.com/news/asd-compiler-launch/",
-   "summary": "Prepare games for Microsoft® Advanced Shader Delivery support on AMD Radeon™ graphics hardware using the new AMD Direct3D® 12 State Object Compiler plugin.",
-   "source": "AMD GPUOpen",
-   "topic": "图形渲染",
-   "comments": null,
-   "date": "2026-10-01T20:00+08:00",
-   "first_seen": "2026-10-12T11:59+08:00"
-  },
-  {
-   "id": "7e9fc239aa31",
-   "title": "Fast blur with animated radius",
-   "link": "https://aras-p.info/blog/2026/10/01/Fast-blur-with-animated-radius/",
-   "summary": "Almost a year ago, while testing some Blender compositor related things, I noticed that their “Fast Blur” mode is not very fast in some cases, and I started to wonder maybe Blender should get a Dual Kawase blur mode, but that had limitations, and after a whole bunch of poofing around I assembled a bunch of existing blurry ideas into Smol Gaussian. So! As everyone knows, doing a Gaussian blur in the most naïve way is a cost that grows up as square of the blur radius.",
-   "source": "Aras Pranckevičius",
-   "topic": "图形渲染",
-   "comments": null,
-   "date": "2026-10-01T18:05+08:00",
    "first_seen": "2026-10-12T11:59+08:00"
   },
   {
