@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-02",
+  "items": [
+    {
+      "title": "Unreal Fest Tokyo 2026：ACE COMBAT 8 在 100 km 实尺地图上选用 Nanite/VSM，并因 HLOD 构建成本放弃 World Partition",
+      "url": "https://www.docswell.com/s/EpicGamesJapan/ZJWJ4V-2026-12-01-154627",
+      "source": "Unreal Fest Tokyo 2026 / Epic Games Japan（Docswell）",
+      "published": "2026-12-01",
+      "ue_version": "UE 5.4.3",
+      "summary": "万代南梦宫 Aces、ORCA、ILCA 在 Unreal Fest Tokyo 2026 分享《ACE COMBAT 8: WINGS OF THEVE》战役模式背景与渲染选型。任务背景为 100 km×100 km 实尺（前作约 1/10 缩放，本作用 LWC）。在 5.4.3 上采用 Nanite（网格可流送、GPU 剔除、减少手作 LOD）和 Virtual Shadow Map（尽量把高分辨率阴影拉到可见远处）。Lumen 因范围与性能权衡，不用于任务飞行，只留在座舱视角和过场。Streaming Virtual Texture 因空中俯视遮挡少、虚拟化收益低而未用。World Partition 的吸引力是远景网格可 HLOD 化、流送比传统关卡流送更高效，但需要构建 HLOD、应对流送峰值，并把现有游戏系统改到 WP 上，团队评估对应成本过高后放弃。光照以 Q-Games 的 Cloudly 做物理体积云与日照：太阳按 10 万 lux，夜 EV 0、昼 EV 14，并以 TrueHDRI 作参考；天空按高度设 4 张 SkyLight Cubemap、中间为混合带，再用 CloudDensity 与云内外混合，因引擎自带 Set Cubemap Blend 只能混两张，他们加了第三路混合。引擎改造还包括：为透视低 FOV 望远镜相机做 VSM 原点偏移（正交已有 r.Ortho.VSM.ProjectViewOrigin / ClipmapLODBias，他们加了 r.Perspective.VSM.ProjectViewOrigin、ClipmapLODBias、DistanceToOrigin）；SSR 改用上一帧半透明之前的 SceneColor，避免夜海面错误反射导弹光；新增 After Distortion 半透明通道，让带折射的座舱盖能吃到 DOF；以及 SceneColorEx 节点，在采样前刷完已排队的半透明，让热扭曲作用到座舱，但会等待 GPU，需限制使用。色调映射用 OpenColorIO 的自定义 SDR/HDR LUT 替代默认 Filmic。",
+      "try_points": [
+        "超大范围、低遮挡的飞行或俯视关卡，不要默认全开 Lumen / SVT / World Partition：可先复用本讲的取舍——几何与远影走 Nanite + VSM，Lumen 只放进需要间接光的座舱或过场，SVT 先用俯视遮挡率判断是否真能省内存",
+        "若低 FOV 望远镜镜头下 VSM 阴影发锯齿或发糊，先看引擎已有的正交变量 r.Ortho.VSM.ProjectViewOrigin、r.Ortho.VSM.ClipmapLODBias；有源码时再对照他们为透视相机加的 r.Perspective.VSM.ProjectViewOrigin / ClipmapLODBias / DistanceToOrigin，把阴影分辨率的计算原点移到指定距离",
+        "评估 World Partition 时把 HLOD 构建和现有系统改造成本算进去，不要只看远景 Draw Call 下降；若关卡本来就几乎全在视野里，HLOD 的收益可能抵不过接入成本",
+        "带折射的座舱或风挡若开 After DOF 会不吃景深、开 Before DOF 又会和折射错位，可参考他们在 Distortion 之后插入的 After Distortion 半透明通道；SceneColorEx 能在采样前刷新已排队的半透明，但会等 GPU，只宜少量使用"
+      ],
+      "topics": [
+        "渲染",
+        "HLOD"
+      ]
+    },
+    {
+      "title": "Unreal Fest Tokyo 2026：《龙之国 符文工厂》在 Switch 上用 Mobile Forward，并给出草地、径向模糊与绘制预算",
+      "url": "https://www.docswell.com/s/EpicGamesJapan/KE12XG-2026-12-01-160026",
+      "source": "Unreal Fest Tokyo 2026 / Epic Games Japan（Docswell）",
+      "published": "2026-12-01",
+      "ue_version": "UE 5.4",
+      "summary": "Marvelous 平泽直树、佐藤达彦分享《龙之国 符文工厂》（UE 5.4）的图形与里山编辑。平台划分：Switch 为低端，走 Mobile Forward，他们测得比 Desktop Forward 快约 3–4 ms，缺的功能用引擎扩展补，并提到 Mobile Forward 独有 bug、画面偏白需用亮度设置补偿；Switch 2 及其他平台走 Desktop Deferred。3D 分辨率按平台给了区间，例如 Switch 掌机 540p–720p 可变、底座 675p–900p 可变。Switch 上背景在轻量化后以每帧约 50 万三角形为宜，Draw Call 目标约 1000，但合并过多会伤剔除效率，他们用引擎的合并功能再调回去；地面 Cast Shadow 常常可关。角色预算也按平台拆开：独特角色无描边约 1.5 万三角、含描边约 3 万；Switch 贴图 512–2K，群众角色约 1K，Switch 2/PC 觉得满 4K 性价比低而收到最大 2K。Switch 优化包括：草地用不透明而非 Masked（三角更多但更好画），靠近相机再切 Masked 做溶解，GPU 收益高、CPU 略增；径向模糊在高端机采样 14 次，Switch 只用 Interleaved Gradient Noise 抖动 UV 后采 1 次；齿轮关卡若用 Transform 旋转在 Switch 上约 10 FPS，对纯视觉部分改到顶点着色器旋转。里山编辑用 HISM 加 Actor，作物按每帧约 100 个实例分帧生成，Switch 上关闭 Cast Shadow。",
+      "try_points": [
+        "在 Switch 或同级移动前向路径上，先对比 Mobile Forward 与 Desktop Forward 的帧时间；他们测得前者约快 3–4 ms，缺的特性再按项目补，不要默认桌面前向就是掌机方案",
+        "可先拿他们的 Switch 背景预算做对照：每帧约 50 万三角形、Draw Call 约 1000 为起点，合并过多若伤害剔除就再用引擎合并功能往回调；地面投影经常可以关掉",
+        "草地优先试不透明代替 Masked，只在相机靠近需要溶解时再切回 Masked；径向模糊在低端用 IGN 抖动后单次采样，旋转装饰用顶点着色器而不是 Transform（他们用 Transform 时 Switch 约 10 FPS）"
+      ],
+      "topics": [
+        "移动端",
+        "渲染"
+      ]
+    }
+  ]
+}
