@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02T08:55+08:00",
+ "updated": "2026-12-02T09:26+08:00",
  "keep_days": 30,
  "status": {
   "Unreal Engine 官方": {
@@ -8,7 +8,7 @@
    "ok": true,
    "error": null,
    "title": "Unreal Engine - News, Developer Interviews, Spotlights, Tech Blogs",
-   "checked": "2026-12-02T08:55+08:00",
+   "checked": "2026-12-02T09:26+08:00",
    "last_new": 0
   },
   "NVIDIA Technical Blog": {
@@ -17,8 +17,8 @@
    "ok": true,
    "error": null,
    "title": "NVIDIA Technical Blog",
-   "checked": "2026-12-02T08:55+08:00",
-   "last_new": 5
+   "checked": "2026-12-02T09:26+08:00",
+   "last_new": 0
   },
   "AMD GPUOpen": {
    "url": "https://gpuopen.com/feed/",
@@ -26,7 +26,7 @@
    "ok": true,
    "error": null,
    "title": "AMD GPUOpen",
-   "checked": "2026-12-02T08:55+08:00",
+   "checked": "2026-12-02T09:26+08:00",
    "last_new": 0
   },
   "Jendrik Illner(Graphics Programming Weekly)": {
@@ -35,8 +35,8 @@
    "ok": true,
    "error": null,
    "title": "Jendrik Illner - 3D Programmer on Jendrik Illner - 3D Programmer",
-   "checked": "2026-12-02T08:55+08:00",
-   "last_new": 1
+   "checked": "2026-12-02T09:26+08:00",
+   "last_new": 0
   },
   "Aras Pranckevičius": {
    "url": "https://aras-p.info/atom.xml",
@@ -44,7 +44,7 @@
    "ok": true,
    "error": null,
    "title": "Aras' website",
-   "checked": "2026-12-02T08:55+08:00",
+   "checked": "2026-12-02T09:26+08:00",
    "last_new": 0
   },
   "Tom Looman(UE 性能与渲染)": {
@@ -53,7 +53,7 @@
    "ok": true,
    "error": null,
    "title": "Tom Looman",
-   "checked": "2026-12-02T08:55+08:00",
+   "checked": "2026-12-02T09:26+08:00",
    "last_new": 0
   },
   "Unity Blog": {
@@ -62,8 +62,8 @@
    "ok": true,
    "error": null,
    "title": "Unity Blog RSS Feed",
-   "checked": "2026-12-02T08:55+08:00",
-   "last_new": 1
+   "checked": "2026-12-02T09:26+08:00",
+   "last_new": 0
   },
   "Game Developer": {
    "url": "https://www.gamedeveloper.com/rss.xml",
@@ -71,7 +71,7 @@
    "ok": false,
    "error": "HTTPError: HTTP Error 403: Forbidden",
    "title": "gamedeveloper",
-   "checked": "2026-12-02T08:55+08:00",
+   "checked": "2026-12-02T09:26+08:00",
    "last_new": 0
   },
   "Godot Engine": {
@@ -80,8 +80,8 @@
    "ok": true,
    "error": null,
    "title": "Godot Engine Official",
-   "checked": "2026-12-02T08:55+08:00",
-   "last_new": 1
+   "checked": "2026-12-02T09:26+08:00",
+   "last_new": 0
   },
   "Simon Willison": {
    "url": "https://simonwillison.net/atom/everything/",
@@ -89,8 +89,8 @@
    "ok": true,
    "error": null,
    "title": "Simon Willison's Weblog",
-   "checked": "2026-12-02T08:55+08:00",
-   "last_new": 6
+   "checked": "2026-12-02T09:26+08:00",
+   "last_new": 0
   },
   "Hacker News 首页(250 分以上)": {
    "url": "https://hnrss.org/frontpage?points=250",
@@ -98,8 +98,8 @@
    "ok": true,
    "error": null,
    "title": "Hacker News: Front Page",
-   "checked": "2026-12-02T08:55+08:00",
-   "last_new": 10
+   "checked": "2026-12-02T09:26+08:00",
+   "last_new": 0
   },
   "Hugging Face Blog": {
    "url": "https://huggingface.co/blog/feed.xml",
@@ -107,8 +107,8 @@
    "ok": true,
    "error": null,
    "title": "Hugging Face - Blog",
-   "checked": "2026-12-02T08:55+08:00",
-   "last_new": 2
+   "checked": "2026-12-02T09:26+08:00",
+   "last_new": 0
   }
  },
  "entries": [
@@ -138,7 +138,7 @@
    "id": "2bcc8dfb844a",
    "title": "Warren Buffett has died",
    "link": "https://www.cnbc.com/2026/12/01/warren-buffett-dies-at-age-96.html",
-   "summary": "https://berkshirehathaway.com/dec0126.pdf https://www.nbcnews.com/business/business-news/warren-buffet... Comments URL: https://news.ycombinator.com/item?id=50722317 Points: 767 # Comments: 287",
+   "summary": "https://berkshirehathaway.com/dec0126.pdf https://www.nbcnews.com/business/business-news/warren-buffet... Comments URL: https://news.ycombinator.com/item?id=50722317 Points: 913 # Comments: 358",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=50722317",
@@ -215,7 +215,7 @@
    "id": "11c4e45c48d0",
    "title": "Amazon Ergo: A fast, cost-effective open-weights model",
    "link": "https://www.aboutamazon.com/amazon-ergo",
-   "summary": "https://techcrunch.com/2026/12/01/amazon-releases-its-first-... https://huggingface.co/Amazon-FMR/Ergo , https://huggingface.co/collections/Amazon-FMR/amazon-ergo Comments URL: https://news.ycombinator.com/item?id=50718402 Points: 898 # Comments: 378",
+   "summary": "https://techcrunch.com/2026/12/01/amazon-releases-its-first-... https://huggingface.co/Amazon-FMR/Ergo , https://huggingface.co/collections/Amazon-FMR/amazon-ergo Comments URL: https://news.ycombinator.com/item?id=50718402 Points: 931 # Comments: 387",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=50718402",
@@ -226,7 +226,7 @@
    "id": "b4e5c4f591ae",
    "title": "Michael Caine has died",
    "link": "https://deadline.com/2026/12/michael-caine-dead-2-1237237066/",
-   "summary": "https://www.bbc.com/news/live/cq99erdvv2v4t https://www.theguardian.com/film/2026/dec/01/michael-caine-a... https://www.nytimes.com/2026/12/01/movies/michael-caine-dead... , https://archive.is/bTKjQ Comments URL: https://news.ycombinator.com/item?id=50717648 Points: 505 # Comments: 160",
+   "summary": "https://www.bbc.com/news/live/cq99erdvv2v4t https://www.theguardian.com/film/2026/dec/01/michael-caine-a... https://www.nytimes.com/2026/12/01/movies/michael-caine-dead... , https://archive.is/bTKjQ Comments URL: https://news.ycombinator.com/item?id=50717648 Points: 533 # Comments: 160",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=50717648",
@@ -237,7 +237,7 @@
    "id": "6cc4bc8edac0",
    "title": "Ty 1.0: Fast Python type checker and language server",
    "link": "https://astral.sh/blog/ty-1.0",
-   "summary": "Hacker News 热度:412 分,100 条评论",
+   "summary": "Hacker News 热度:424 分,106 条评论",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=50717444",
@@ -248,7 +248,7 @@
    "id": "59600ede0042",
    "title": "Claude 5-minute prompt cache vs GPT 30-minute cache: the cost of pauses",
    "link": "https://www.requesty.ai/blog/claude-5-minute-prompt-cache",
-   "summary": "Hacker News 热度:328 分,141 条评论",
+   "summary": "Hacker News 热度:332 分,143 条评论",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=50717029",
@@ -292,7 +292,7 @@
    "id": "1a4836281493",
    "title": "Cryptopocalypse",
    "link": "https://www.argmin.net/p/cryptopocalypse",
-   "summary": "https://www.fastcompany.com/91650570/chaotic-rollout-anthrop... Comments URL: https://news.ycombinator.com/item?id=50716305 Points: 457 # Comments: 254",
+   "summary": "https://www.fastcompany.com/91650570/chaotic-rollout-anthrop... Comments URL: https://news.ycombinator.com/item?id=50716305 Points: 469 # Comments: 267",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=50716305",
@@ -303,7 +303,7 @@
    "id": "cf23bbce57c5",
    "title": "Micromorts – visualizing your chances of dying doing everyday activities",
    "link": "https://hugo0.com/micromorts",
-   "summary": "Hacker News 热度:297 分,163 条评论",
+   "summary": "Hacker News 热度:299 分,165 条评论",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=50715275",
@@ -325,7 +325,7 @@
    "id": "33e48c806411",
    "title": "Goals don't work. Rely on your values",
    "link": "https://adam.ci/train/goals-do-not-work/",
-   "summary": "Hacker News 热度:407 分,157 条评论",
+   "summary": "Hacker News 热度:414 分,163 条评论",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=50713342",
@@ -336,7 +336,7 @@
    "id": "1b37f6becede",
    "title": "C++ needs to catch up",
    "link": "https://www.vinniefalco.com/p/c-needs-to-catch-up-and-fast",
-   "summary": "Hacker News 热度:308 分,324 条评论",
+   "summary": "Hacker News 热度:313 分,326 条评论",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=50712143",
@@ -534,7 +534,7 @@
    "id": "e85e947fa643",
    "title": "Advent of Code 2026",
    "link": "https://adventofcode.com/",
-   "summary": "Hacker News 热度:344 分,500 条评论",
+   "summary": "Hacker News 热度:355 分,504 条评论",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=50698717",
