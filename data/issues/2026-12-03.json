@@ -1,0 +1,69 @@
+{
+  "date": "2026-12-03",
+  "items": [
+    {
+      "title": "Unreal Fest Tokyo 2026：用 UE 5.4 把 2D 插画角色做成可在 Android 上跑的水彩画风 LookDev",
+      "url": "https://www.docswell.com/s/EpicGamesJapan/KY83D3-TOONLOOKDEV_UFTOKYO26",
+      "source": "Unreal Fest Tokyo 2026 / ドクセル（Epic Games Japan）",
+      "published": "2026-12-01",
+      "ue_version": "UE 5.4（开发环境同时列出 KawaiiPhysics 1.17.1）",
+      "summary": "Hexadrive 的冈本鲤太郎在官方幻灯片里，介绍把现有手机应用《MakeS》的 2D 插画角色，用 UE 5.4 的 Toon 手法做成水彩画风 3D，并重做成可在 Android 上实时显示的 LookDev。事前影像阶段用 Overlay 材质做第二遍描边：法线方向的世界位置偏移、顶点色（红）调粗细、AtlasCurve 与 Fresnel 在内侧加白线，以及按光照方向和 PixelDepth 调颜色与粗细；Noise 节点在定稿后用 BP_BakeTexture 烘焙成纹理以降开销。该阶段还试过 SDF 脸部落影、Triplanar 与 WorldAligned 的影区排线、基于 WorldNormal 的 Sobel 棱线，以及用 Custom 节点实现的 Kuwahara 与放射状色差模糊，但这些被标为「含未使用技法」。面向手机时改用更轻的后处理：用 SceneTexture 邻域采样做 Lens 模糊，用 SceneDepth 做 Fog 模糊，并加上纸边效果；角色按脸/衣服把要素拆成材质函数，背景走运行时虚拟纹理（RVT），再用 Switch 的 IsMobile 分支切换。参数上可在水彩软边与偏动画的硬边、描边式边缘光之间调节，并控制刘海透度和随光源方向变化的发色。现场还播放了在 Android 上跑通的实时画面。",
+      "try_points": [
+        "先用 Overlay 材质做第二遍描边：法线世界位置偏移出线，顶点色（红）控粗细；定稿后把 Noise 烘焙成纹理，不要把程序 Noise 直接带到真机",
+        "搬到移动端时，不要直接套事前影像里的 Kuwahara / 放射状色差模糊；先试他们的轻量方案：SceneTexture 邻域 Lens 模糊 + SceneDepth Fog 模糊，背景用 RVT，并用 IsMobile 把移动路径和桌面路径分开",
+        "角色材质按脸、衣服拆成材质函数再组合，用参数在水彩软边和偏动画的硬边、边缘光之间切换，便于在真机上看开销和风格是否站得住"
+      ],
+      "topics": [
+        "移动端",
+        "渲染"
+      ]
+    },
+    {
+      "title": "论坛：UE 5.9 里 Exponential Height Fog 的定向 Inscattering Color 会亮约 10 倍",
+      "url": "https://forums.unrealengine.com/t/exponential-height-fog-inscattering-color-10x-brighter-in-5-9/2876234",
+      "source": "Epic 开发者社区论坛",
+      "published": "2026-12-02",
+      "ue_version": "UE 5.9（报告者在 5.7 / 5.8 设好后再升到 5.9 观察到；平台写 Windows）",
+      "summary": "3DMoss 在 2026-12-02 报告：在 UE 5.7 或 5.8 里创建 Exponential Height Fog，并设定好定向 Inscattering Color 后，把项目升到 5.9，这项颜色会过曝。预期是升级后不应更亮，实际结果是 Inscattering 正好亮约 10 倍。影响版本写的是 5.9，平台为 Windows。帖内没有给出官方修复或引擎端补丁，也尚未看到 Epic 答复。",
+      "try_points": [
+        "从 5.7 / 5.8 升到 5.9 后，先单独核对着色器里的定向 Inscattering，不要把突然吹爆当成场景或曝光设置问题",
+        "在没有官方修复前，可先把该项颜色按约 1/10 试回，对照升级前的 5.7 / 5.8 画面是否恢复；改之前记下原值，便于之后对照热修"
+      ],
+      "topics": [
+        "渲染"
+      ]
+    },
+    {
+      "title": "论坛：UE 5.9 Preview 2 在关闭 RDG Validation 时，后处理材质 Pass 名会发生释放后使用并崩溃",
+      "url": "https://forums.unrealengine.com/t/5-9-preview-2-use-after-free-of-the-post-process-material-pass-name-with-r-rdg-validation-0-development/2876162",
+      "source": "Epic 开发者社区论坛",
+      "published": "2026-12-02",
+      "ue_version": "UE 5.9 Preview 2（源码构建，提交 2f66b3f912；作者写 2026-12-01 的 5.9 分支与 ue5-main 仍有同样代码）",
+      "summary": "Azzure99 报告：Development 构建在关闭渲染图校验（r.RDG.Validation 0）时，后处理材质 Pass 会用临时字符串给自己命名，渲染 Pass 随后读到已释放的内存。打包后的 Win64 Development 游戏会在 FRHICommandList::BeginRenderPass（wcslen）里访问违例。原因是 FRDGEventName 只在 GRDGValidation != 0 时才复制名称；PostProcessMaterial.cpp 在 #if RDG_EVENTS != RDG_EVENTS_STRING_COPY 的 #else 分支（Preview 2 的约 714、941 行）传入 FRDGEventName(*Material->GetAssetName())，而 GetAssetName() 返回的是按值 FString，表达式结束后即销毁。校验关闭时事件只留悬空指针。Shipping 和 Test 不受影响，因为它们编的是另一侧。作者在自有项目中复现，尚未在全新模板工程里验证，但认为只要视口里有生效的后处理材质就会同样出现。建议改用 RDG_EVENT_NAME(\"PostProcessMaterial %s\", *Material->GetAssetName())，作者尚未用该补丁编过引擎。打包 Development 在关闭校验后，曾在约 99 秒、11 分钟和 2 小时的游玩中各崩一次。",
+      "try_points": [
+        "若在 5.9 Preview 2 的 Win64 Development 包里使用后处理材质，先不要关 r.RDG.Validation；Shipping / Test 按作者所述走另一编译分支，不受这次释放后使用影响",
+        "要在编辑器里稳定复现，可用 -game 加上 stomp 分配器，打开带后处理材质的视口，再执行 r.RDG.Validation 0，并把 MallocStomp2 窗口收到 16–95 字节",
+        "自建引擎的团队可按帖内建议，把两处 FRDGEventName(*Material->GetAssetName()) 改成 RDG_EVENT_NAME(\"PostProcessMaterial %s\", *Material->GetAssetName())，改完再验证 Development 关闭校验时是否还崩"
+      ],
+      "topics": [
+        "渲染"
+      ]
+    },
+    {
+      "title": "Unreal Fest Tokyo 2026：用 XGRIDS SDK 在 UE 里渲染 3DGS，LCC2 可把数据压到标准 PLY 的约 8%",
+      "url": "https://www.docswell.com/s/EpicGamesJapan/Z27D81-XGRIDS_UFTOKYO26",
+      "source": "Unreal Fest Tokyo 2026 / ドクセル（Epic Games Japan）",
+      "published": "2026-12-02",
+      "ue_version": "原文未标注",
+      "summary": "XGRIDS JAPAN 的中村匠与 Arcnel 的板仓亮在官方幻灯片中，介绍从 XGRIDS 设备拍摄到用 SDK / LCC 插件把 3D Gaussian Splatting 送进 Unreal Engine 的流程。插件可本地渲染 LCC、LCC2、PLY、SOG、SPZ；文中称可导入并绘制数十亿 splat，且 LCC2 在不牺牲视觉质量的前提下，能把数据量降到标准 .ply 的最多约 8%。功能上支持用网格表面法线做重光照、3DGS 自阴影，以及 3DGS 与网格的混合绘制（幻灯片用有无混合的对比图说明阴影和反射），并可用扫描数据或 SplatTransform 生成的网格做碰撞。Arcnel 用同一空间对比了两条路径：XGRIDS 经 LCC Studio / LCC2 / LCC 插件，以及 360 度相机经 Postshot / PLY / WallGS Pro。结果是 XGRIDS 一侧招牌文字更清晰；把视点从接近拍摄高度往下移时，XGRIDS 一侧仍能保持形状，360 度相机一侧轮廓会明显垮掉。他们还把车和 3DGS 背景放在同一相机下，用 3DGS 的深度做随距离变化的景深，并让曝光同时作用于前景和背景；文中写用 LCC2 压低背景开销，把更多预算留给车的材质和零件。",
+      "try_points": [
+        "若要在 UE 里跑大规模实景 3DGS，可先走 LCC / LCC2 而不是直接丢标准 PLY；幻灯片称 LCC2 最多可把体量收到标准 .ply 的约 8%，再看内存和帧时间是否改善",
+        "需要和网格角色或载具同框时，打开混合绘制以得到自阴影和反射，并把 3DGS 深度、曝光接到同一台相机，避免背景和前景各管各的景深与亮度",
+        "评估采集方案时，不要只看接近拍摄高度的画面：把相机降低再看轮廓是否还能站住，他们在同一场地里观察到 360 度相机路径在低机位会明显崩形"
+      ],
+      "topics": [
+        "渲染"
+      ]
+    }
+  ]
+}

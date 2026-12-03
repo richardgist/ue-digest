@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02T09:26+08:00",
+ "updated": "2026-12-03T08:55+08:00",
  "keep_days": 30,
  "status": {
   "Unreal Engine 官方": {
@@ -8,7 +8,7 @@
    "ok": true,
    "error": null,
    "title": "Unreal Engine - News, Developer Interviews, Spotlights, Tech Blogs",
-   "checked": "2026-12-02T09:26+08:00",
+   "checked": "2026-12-03T08:55+08:00",
    "last_new": 0
   },
   "NVIDIA Technical Blog": {
@@ -17,8 +17,8 @@
    "ok": true,
    "error": null,
    "title": "NVIDIA Technical Blog",
-   "checked": "2026-12-02T09:26+08:00",
-   "last_new": 0
+   "checked": "2026-12-03T08:55+08:00",
+   "last_new": 2
   },
   "AMD GPUOpen": {
    "url": "https://gpuopen.com/feed/",
@@ -26,8 +26,8 @@
    "ok": true,
    "error": null,
    "title": "AMD GPUOpen",
-   "checked": "2026-12-02T09:26+08:00",
-   "last_new": 0
+   "checked": "2026-12-03T08:55+08:00",
+   "last_new": 1
   },
   "Jendrik Illner(Graphics Programming Weekly)": {
    "url": "https://www.jendrikillner.com/index.xml",
@@ -35,7 +35,7 @@
    "ok": true,
    "error": null,
    "title": "Jendrik Illner - 3D Programmer on Jendrik Illner - 3D Programmer",
-   "checked": "2026-12-02T09:26+08:00",
+   "checked": "2026-12-03T08:55+08:00",
    "last_new": 0
   },
   "Aras Pranckevičius": {
@@ -44,7 +44,7 @@
    "ok": true,
    "error": null,
    "title": "Aras' website",
-   "checked": "2026-12-02T09:26+08:00",
+   "checked": "2026-12-03T08:55+08:00",
    "last_new": 0
   },
   "Tom Looman(UE 性能与渲染)": {
@@ -53,7 +53,7 @@
    "ok": true,
    "error": null,
    "title": "Tom Looman",
-   "checked": "2026-12-02T09:26+08:00",
+   "checked": "2026-12-03T08:55+08:00",
    "last_new": 0
   },
   "Unity Blog": {
@@ -62,8 +62,8 @@
    "ok": true,
    "error": null,
    "title": "Unity Blog RSS Feed",
-   "checked": "2026-12-02T09:26+08:00",
-   "last_new": 0
+   "checked": "2026-12-03T08:55+08:00",
+   "last_new": 2
   },
   "Game Developer": {
    "url": "https://www.gamedeveloper.com/rss.xml",
@@ -71,7 +71,7 @@
    "ok": false,
    "error": "HTTPError: HTTP Error 403: Forbidden",
    "title": "gamedeveloper",
-   "checked": "2026-12-02T09:26+08:00",
+   "checked": "2026-12-03T08:55+08:00",
    "last_new": 0
   },
   "Godot Engine": {
@@ -80,7 +80,7 @@
    "ok": true,
    "error": null,
    "title": "Godot Engine Official",
-   "checked": "2026-12-02T09:26+08:00",
+   "checked": "2026-12-03T08:55+08:00",
    "last_new": 0
   },
   "Simon Willison": {
@@ -89,8 +89,8 @@
    "ok": true,
    "error": null,
    "title": "Simon Willison's Weblog",
-   "checked": "2026-12-02T09:26+08:00",
-   "last_new": 0
+   "checked": "2026-12-03T08:55+08:00",
+   "last_new": 2
   },
   "Hacker News 首页(250 分以上)": {
    "url": "https://hnrss.org/frontpage?points=250",
@@ -98,8 +98,8 @@
    "ok": true,
    "error": null,
    "title": "Hacker News: Front Page",
-   "checked": "2026-12-02T09:26+08:00",
-   "last_new": 0
+   "checked": "2026-12-03T08:55+08:00",
+   "last_new": 6
   },
   "Hugging Face Blog": {
    "url": "https://huggingface.co/blog/feed.xml",
@@ -107,11 +107,198 @@
    "ok": true,
    "error": null,
    "title": "Hugging Face - Blog",
-   "checked": "2026-12-02T09:26+08:00",
-   "last_new": 0
+   "checked": "2026-12-03T08:55+08:00",
+   "last_new": 3
   }
  },
  "entries": [
+  {
+   "id": "280b51e2599d",
+   "title": "Datasette Charts: Datasette Advent Day 2",
+   "link": "https://simonwillison.net/2026/Dec/2/datasette-charts/",
+   "summary": "Datasette Charts: Datasette Advent Day 2 Datasette Charts is a brand new plugin for Datasette, which suggests charts automatically based on the shape of your data. I recorded a new video demo where I take iNaturalist sightings of brown pelicans and explore them using maps, line charts, bar charts, calendar heatmaps and box charts. Tags: visualization , datasette , datasette-charts",
+   "source": "Simon Willison",
+   "topic": "AI 工具",
+   "comments": null,
+   "date": "2026-12-03T07:59+08:00",
+   "first_seen": "2026-12-03T08:55+08:00"
+  },
+  {
+   "id": "35a4a0c48f0b",
+   "title": "Post Quantum WireGuard, WireGuard v2, ongoing AI discoveries, and so forth",
+   "link": "https://lists.zx2c4.com/pipermail/wireguard/2026-December/009817.html",
+   "summary": "Hacker News 热度:382 分,90 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50736464",
+   "date": "2026-12-03T05:26+08:00",
+   "first_seen": "2026-12-03T08:55+08:00"
+  },
+  {
+   "id": "57fe2960deb8",
+   "title": "Anthropic and OpenAI should release their secret internal models",
+   "link": "https://www.dwarkesh.com/p/no-internal-external-gap",
+   "summary": "Hacker News 热度:478 分,310 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50735572",
+   "date": "2026-12-03T04:28+08:00",
+   "first_seen": "2026-12-03T08:55+08:00"
+  },
+  {
+   "id": "8e188fa8690f",
+   "title": "datasette 1.0a47",
+   "link": "https://simonwillison.net/2026/Dec/2/datasette/",
+   "summary": "Release: datasette 1.0a47 Several neat new features in today's Datasette alpha: Incoming many-to-one rows are now represented on the table page in the same way as many-to-many rows in Datasette 1.046 . You can now re-arrange the order in which columns are shown on the table in a way that mixes the relationship columns with the regular table content. Previously the relationships always came at the end. On desktop, table columns can be dragged relative to each other, rather than having to use a…",
+   "source": "Simon Willison",
+   "topic": "AI 工具",
+   "comments": null,
+   "date": "2026-12-03T04:09+08:00",
+   "first_seen": "2026-12-03T08:55+08:00"
+  },
+  {
+   "id": "31db0addea8e",
+   "title": "Shader Model 6.10 is now in retail: AMD support for Agility SDK 1.621 and DirectStorage 1.4",
+   "link": "https://gpuopen.com/learn/amd-directx12-agility-sdk-december-2026/",
+   "summary": "Microsoft® DirectX® 12 Agility SDK 1.621 brings Shader Model 6.10 to retail, including Linear Algebra, and DirectStorage 1.4 adds Zstd compression. See which AMD Radeon™ GPUs support each feature and which AMD driver you need.",
+   "source": "AMD GPUOpen",
+   "topic": "图形渲染",
+   "comments": null,
+   "date": "2026-12-03T04:00+08:00",
+   "first_seen": "2026-12-03T08:55+08:00"
+  },
+  {
+   "id": "cd5cfcf9bf18",
+   "title": "What to Make of the NSA Advisory",
+   "link": "https://words.filippo.io/nsa-advisory/",
+   "summary": "Hacker News 热度:487 分,147 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50734452",
+   "date": "2026-12-03T03:24+08:00",
+   "first_seen": "2026-12-03T08:55+08:00"
+  },
+  {
+   "id": "b75288d7f257",
+   "title": "Boost Protein Expression and Predict Variant Effects with CodonFM 5B",
+   "link": "https://developer.nvidia.com/blog/boost-protein-expression-and-predict-variant-effects-with-codonfm-5b/",
+   "summary": "Different RNA sequences can encode the same protein but produce different amounts, making sequence selection a major challenge for therapeutic RNA design. The...",
+   "source": "NVIDIA Technical Blog",
+   "topic": "图形渲染",
+   "comments": null,
+   "date": "2026-12-03T02:00+08:00",
+   "first_seen": "2026-12-03T08:55+08:00"
+  },
+  {
+   "id": "e44cefc8bfa2",
+   "title": "The end of freelance web development",
+   "link": "https://marcarea.com/weblog/2026/11/04/ai-and-me",
+   "summary": "Hacker News 热度:314 分,286 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50732864",
+   "date": "2026-12-03T02:00+08:00",
+   "first_seen": "2026-12-03T08:55+08:00"
+  },
+  {
+   "id": "3726a1bcbe28",
+   "title": "Post-Training NVIDIA Nemotron to Increase Accuracy in Your Scientific Domain",
+   "link": "https://developer.nvidia.com/blog/post-training-nvidia-nemotron-to-increase-accuracy-in-your-scientific-domain/",
+   "summary": "Agentic AI is reshaping scientific research and innovation. Researchers communicate complex scientific hypotheses in natural language and let autonomous agents...",
+   "source": "NVIDIA Technical Blog",
+   "topic": "图形渲染",
+   "comments": null,
+   "date": "2026-12-03T01:00+08:00",
+   "first_seen": "2026-11-17T08:51+08:00"
+  },
+  {
+   "id": "aa8d540101d4",
+   "title": "Introducing MolmoWeb 2: Advancing open visual web agents with reinforcement learning",
+   "link": "https://huggingface.co/blog/allenai/molmoweb2",
+   "summary": "",
+   "source": "Hugging Face Blog",
+   "topic": "AI 工具",
+   "comments": null,
+   "date": "2026-12-02T23:59+08:00",
+   "first_seen": "2026-12-03T08:55+08:00"
+  },
+  {
+   "id": "f248a652eb6d",
+   "title": "NSA advises immediate transition to post-quantum cryptography",
+   "link": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/",
+   "summary": "Hacker News 热度:1535 分,849 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50730738",
+   "date": "2026-12-02T23:52+08:00",
+   "first_seen": "2026-12-03T08:55+08:00"
+  },
+  {
+   "id": "89cfb54c0340",
+   "title": "Nvidia partners with SpaceX to launch datacenters into space",
+   "link": "https://www.nextplatform.com/compute/2026/12/02/nvidia-partners-with-spacex-to-launch-datacenters-into-space/5313880",
+   "summary": "Hacker News 热度:284 分,832 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50730556",
+   "date": "2026-12-02T23:41+08:00",
+   "first_seen": "2026-12-03T08:55+08:00"
+  },
+  {
+   "id": "f7ad6d5d7d37",
+   "title": "Run Low-Latency Quantum Workloads on NVIDIA Groq 3 LPX",
+   "link": "https://developer.nvidia.com/blog/run-low-latency-quantum-workloads-on-nvidia-groq-3-lpx/",
+   "summary": "Designed for low-latency AI inference, the language processing units (LPUs) within NVIDIA Groq 3 LPX offer a new approach to quantum error correction decoding....",
+   "source": "NVIDIA Technical Blog",
+   "topic": "图形渲染",
+   "comments": null,
+   "date": "2026-12-02T23:10+08:00",
+   "first_seen": "2026-12-03T08:55+08:00"
+  },
+  {
+   "id": "d37ae7d73212",
+   "title": "EVA-Bench Goes Multilingual: What English Scores Don't Tell You",
+   "link": "https://huggingface.co/blog/ServiceNow-AI/eva-bench-goes-multilingual",
+   "summary": "",
+   "source": "Hugging Face Blog",
+   "topic": "AI 工具",
+   "comments": null,
+   "date": "2026-12-02T23:06+08:00",
+   "first_seen": "2026-12-03T08:55+08:00"
+  },
+  {
+   "id": "852c17196f30",
+   "title": "How to use Unity Spark: A beginner’s guide",
+   "link": "https://unity.com/blog/how-to-use-unity-spark",
+   "summary": "New to Unity Spark? Learn what the main parts of the screen do and how to go from an empty starter scene to your first playtested video game.",
+   "source": "Unity Blog",
+   "topic": "游戏开发",
+   "comments": null,
+   "date": "2026-12-02T08:00+08:00",
+   "first_seen": "2026-12-03T08:55+08:00"
+  },
+  {
+   "id": "6bc0bb6423a7",
+   "title": "How a web manager (and his corgi) built a game with Unity Spark",
+   "link": "https://unity.com/blog/how-a-web-manager-built-a-video-game-with-unity-spark",
+   "summary": "A web manager with no coding background built Corgi Caretaker with Unity Spark in two days. Here is how the build went, from mechanics to playtests.",
+   "source": "Unity Blog",
+   "topic": "游戏开发",
+   "comments": null,
+   "date": "2026-12-02T08:00+08:00",
+   "first_seen": "2026-12-03T08:55+08:00"
+  },
+  {
+   "id": "034442edf20e",
+   "title": "Voice Code Bench joins the Open ASR Leaderboard",
+   "link": "https://huggingface.co/blog/voice-code-bench",
+   "summary": "",
+   "source": "Hugging Face Blog",
+   "topic": "AI 工具",
+   "comments": null,
+   "date": "2026-12-02T08:00+08:00",
+   "first_seen": "2026-12-03T08:55+08:00"
+  },
   {
    "id": "7a291f489d84",
    "title": "Large CSV imports in Datasette (Datasette Advent Day 1)",
@@ -2819,17 +3006,6 @@
    "first_seen": "2026-11-20T08:58+08:00"
   },
   {
-   "id": "3726a1bcbe28",
-   "title": "Post-Training NVIDIA Nemotron to Increase Accuracy in Your Scientific Domain",
-   "link": "https://developer.nvidia.com/blog/post-training-nvidia-nemotron-to-increase-accuracy-in-your-scientific-domain/",
-   "summary": "Agentic AI is reshaping scientific research and innovation. Researchers communicate complex scientific hypotheses in natural language and let autonomous agents...",
-   "source": "NVIDIA Technical Blog",
-   "topic": "图形渲染",
-   "comments": null,
-   "date": "2026-11-17T00:00+08:00",
-   "first_seen": "2026-11-17T08:51+08:00"
-  },
-  {
    "id": "70806650bbdf",
    "title": "NVIDIA Vera Rubin NVL72 Leads Agentic Inference Performance on MLPerf Endpoints v1.0",
    "link": "https://developer.nvidia.com/blog/nvidia-vera-rubin-nvl72-leads-agentic-inference-performance-on-mlperf-endpoints-v1-0/",
@@ -4975,149 +5151,6 @@
    "first_seen": "2026-11-04T09:04+08:00"
   },
   {
-   "id": "e84a4f4e5923",
-   "title": "CWE-bench v2: More coverage, quality, and transparency",
-   "link": "https://huggingface.co/blog/cwe-bench",
-   "summary": "",
-   "source": "Hugging Face Blog",
-   "topic": "AI 工具",
-   "comments": null,
-   "date": "2026-11-03T08:00+08:00",
-   "first_seen": "2026-11-04T09:04+08:00"
-  },
-  {
-   "id": "dd4cc698b532",
-   "title": "Transformers Model Integration Contracts",
-   "link": "https://huggingface.co/blog/transformers-mic",
-   "summary": "",
-   "source": "Hugging Face Blog",
-   "topic": "AI 工具",
-   "comments": null,
-   "date": "2026-11-03T08:00+08:00",
-   "first_seen": "2026-11-04T09:04+08:00"
-  },
-  {
-   "id": "fecb59e0a374",
-   "title": "llm 0.37",
-   "link": "https://simonwillison.net/2026/Nov/2/llm/",
-   "summary": "Release: llm 0.37 There's a lot of stuff in this new release of my LLM CLI tool and Python library, representing around two months of accumulated features and fixes. I added gpt-6.1-sol and gpt-6.1-terra , plus a new llm openai endpoint add command to make it easier to configure additional models that use OpenAI-compatible endpoints. I switched the default model (if you have not set your own default) to gpt-6-luna - half the price of the previous default, gpt-5.6-luna . LLM's support for…",
-   "source": "Simon Willison",
-   "topic": "AI 工具",
-   "comments": null,
-   "date": "2026-11-03T07:49+08:00",
-   "first_seen": "2026-11-03T09:35+08:00"
-  },
-  {
-   "id": "b26101e3d2aa",
-   "title": "Diagnose Distributed AI Workload Failures with NVIDIA Attribution",
-   "link": "https://developer.nvidia.com/blog/diagnose-distributed-ai-workload-failures-with-nvidia-attribution/",
-   "summary": "In distributed AI workloads, a single error can produce a cascade of symptoms. A GPU or fabric event may surface as NCCL errors on other ranks, scheduler state...",
-   "source": "NVIDIA Technical Blog",
-   "topic": "图形渲染",
-   "comments": null,
-   "date": "2026-11-03T07:39+08:00",
-   "first_seen": "2026-11-03T09:35+08:00"
-  },
-  {
-   "id": "8a125d797bf8",
-   "title": "Keep Distributed Training Running with Automated Workload Recovery",
-   "link": "https://developer.nvidia.com/blog/keep-distributed-training-running-with-automated-workload-recovery/",
-   "summary": "As distributed AI training scales, failures across hardware and software dependencies increasingly disrupt training progress, making fast, reliable recovery...",
-   "source": "NVIDIA Technical Blog",
-   "topic": "图形渲染",
-   "comments": null,
-   "date": "2026-11-03T06:43+08:00",
-   "first_seen": "2026-11-03T09:35+08:00"
-  },
-  {
-   "id": "9d16d25f14b8",
-   "title": "Ubuntu still has not released patch for Linux 0day RCE in almost 3 weeks",
-   "link": "https://freenode.net/article/ubuntu-lts-kernels-still-unfixed-for-critical-cve-2026-98432",
-   "summary": "Hacker News 热度:323 分,75 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50341462",
-   "date": "2026-11-03T02:39+08:00",
-   "first_seen": "2026-11-03T09:35+08:00"
-  },
-  {
-   "id": "cf0ceff712eb",
-   "title": "Astra can read and write weights to improve Qwen",
-   "link": "https://rikiyat.github.io/blog/weight-space-programming/",
-   "summary": "Hacker News 热度:1896 分,602 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50341174",
-   "date": "2026-11-03T02:21+08:00",
-   "first_seen": "2026-11-03T09:35+08:00"
-  },
-  {
-   "id": "5c85082324a7",
-   "title": "Making Kubernetes AI-Ready for NVIDIA Vera Rubin on Day One",
-   "link": "https://developer.nvidia.com/blog/making-kubernetes-ai-ready-for-nvidia-vera-rubin-on-day-one/",
-   "summary": "Configuring and optimizing Kubernetes for new GPU hardware such as NVIDIA Vera Rubin is complex and error-prone. Drivers, kernels, runtimes, networking,...",
-   "source": "NVIDIA Technical Blog",
-   "topic": "图形渲染",
-   "comments": null,
-   "date": "2026-11-03T02:00+08:00",
-   "first_seen": "2026-11-03T09:35+08:00"
-  },
-  {
-   "id": "7b2ad3ce9472",
-   "title": "Show HN: Subvocal – Talk to your computer without making noise",
-   "link": "https://news.ycombinator.com/item?id=50340088",
-   "summary": "Hi HN, we're Aarush and Arnav from The Subvocal Company (YC F26) ( https://subvocal.company/ ). We’re building smart glasses that let you talk to your computer without talking out loud. You can mouth words silently and discreetly and the glasses decode them to text at the speed of speech. Here's a video of Dave from YC trying it out: https://www.youtube.com/watch?v=9QdX1eObVYI (Edit: you don't actually have to move your lips or even open your mouth for this to work! Since the RF can see inside…",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50340088",
-   "date": "2026-11-03T01:16+08:00",
-   "first_seen": "2026-11-03T09:35+08:00"
-  },
-  {
-   "id": "388665cb1821",
-   "title": "Build World Models for Interactive Simulation with NVIDIA Cosmos",
-   "link": "https://developer.nvidia.com/blog/build-world-models-for-interactive-simulation-with-nvidia-cosmos/",
-   "summary": "Physical AI developers working with world models face two distinct challenges: adapting models to their sensors, tasks, and data, and getting those models into...",
-   "source": "NVIDIA Technical Blog",
-   "topic": "图形渲染",
-   "comments": null,
-   "date": "2026-11-03T01:00+08:00",
-   "first_seen": "2026-11-03T09:35+08:00"
-  },
-  {
-   "id": "6386a1f8ffbc",
-   "title": "US boy names that became girl names and vice versa",
-   "link": "https://namedaisy.com/blog/boy-names-that-became-girl-names",
-   "summary": "Hacker News 热度:286 分,304 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50339397",
-   "date": "2026-11-03T00:34+08:00",
-   "first_seen": "2026-11-03T09:35+08:00"
-  },
-  {
-   "id": "2c42cb4545d2",
-   "title": "Jailbreaking my car's navigation system just so I can change the time",
-   "link": "https://blog.nns.ee/2026/11/02/renault-hack/",
-   "summary": "Hacker News 热度:606 分,242 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50339288",
-   "date": "2026-11-03T00:29+08:00",
-   "first_seen": "2026-11-04T09:04+08:00"
-  },
-  {
-   "id": "2c2e97148b5b",
-   "title": "Support New AI Frameworks Faster Using NVIDIA Workload Map",
-   "link": "https://developer.nvidia.com/blog/support-new-ai-frameworks-faster-using-nvidia-workload-map/",
-   "summary": "NVIDIA DSX AI Factory Platform brings together technologies to help the ecosystem design, build, and operate more efficient AI factories, including open source,...",
-   "source": "NVIDIA Technical Blog",
-   "topic": "图形渲染",
-   "comments": null,
-   "date": "2026-11-03T00:00+08:00",
-   "first_seen": "2026-11-03T09:35+08:00"
-  },
-  {
    "id": "3bf1f8b6e99d",
    "title": "Rivian brings Ghostbusters universe to Halloween Mode, with real-time visuals in Unreal Engine",
    "link": "https://www.unrealengine.com/news/rivian-brings-ghostbusters-universe-to-halloween-mode-with-real-time-visuals-in-unreal-engine",
@@ -5127,50 +5160,6 @@
    "comments": null,
    "date": "2026-11-02T23:48+08:00",
    "first_seen": "2026-10-31T09:00+08:00"
-  },
-  {
-   "id": "1ff486a8b9eb",
-   "title": "WTF Ubuntu?",
-   "link": "https://chalmovsky.com/posts/wtf-ubuntu",
-   "summary": "Hacker News 热度:1311 分,583 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50337608",
-   "date": "2026-11-02T22:52+08:00",
-   "first_seen": "2026-11-03T09:35+08:00"
-  },
-  {
-   "id": "a823a22841c2",
-   "title": "Fujifilm to boost tape production 5x as AI fuels archiving demand",
-   "link": "https://arstechnica.com/gadgets/2026/10/fujifilm-to-boost-tape-production-5x-as-ai-fuels-archiving-demand/",
-   "summary": "Hacker News 热度:377 分,160 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50336918",
-   "date": "2026-11-02T22:02+08:00",
-   "first_seen": "2026-11-04T09:04+08:00"
-  },
-  {
-   "id": "6dbc4ee46b40",
-   "title": "The U.S. Census Bureau and “Super Intelligence”",
-   "link": "https://simonwillison.net/2026/Nov/2/census-bureau-super-intelligence/",
-   "summary": "I was reminded today of AI Adoption Rate Trending Down for Large Companies , a chart produced by Apollo Global Management in September 2025, which appeared to show a slowdown in U.S. corporate AI adoption based on numbers collected by the U.S. Census Bureau. At the time I used that chart to demonstrate GPT-5 data analysis , and then to experiment with Claude's new Code Interpreter . I decided to try running those numbers again to see what had changed over the past year, and in doing so learned…",
-   "source": "Simon Willison",
-   "topic": "AI 工具",
-   "comments": null,
-   "date": "2026-11-02T21:31+08:00",
-   "first_seen": "2026-11-03T09:35+08:00"
-  },
-  {
-   "id": "6ec527e39298",
-   "title": "If you love a website, back it up",
-   "link": "https://blog.mistys-internet.website/post/2026/10/29/if-you-love-a-website-back-it-up/",
-   "summary": "Hacker News 热度:392 分,93 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50336518",
-   "date": "2026-11-02T21:25+08:00",
-   "first_seen": "2026-11-03T09:35+08:00"
   },
   {
    "id": "f655aa0befea",
