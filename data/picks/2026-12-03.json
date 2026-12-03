@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-03",
+  "items": [
+    {
+      "title": "4K4World：用少于 10 张前向 4K 图，前馈重建可做 4K 新视角的三维高斯场景（论文）",
+      "url": "https://arxiv.org/abs/2612.01299",
+      "source": "arXiv",
+      "published": "2026-12-01",
+      "category": "前沿",
+      "direction": "图形渲染",
+      "summary": "华为 2012 实验室与香港科技大学的 Xue 等人在 arXiv 发布该文（提交于 2026-12-01）。文章指出，前馈 3D Gaussian Splatting 可在数秒内预测高斯，但扩到 2K/4K 时显存和计算代价很高，现有方法多在宽度 960 像素及以下。4K4World 先在稀疏、非均匀的视锥体素网格里融合多视图，近处密、远处疏；再把 2K 和 4K 图像特征逐步写入固定网格以恢复细节；最后用渲染结果与输入图的差异更新体素特征并修正高斯。作者称可由少于 10 张前向 4K 图像重建出用于 4K 新视角渲染的高斯场景。训练只用 DL3DV，在八块 48 GB 的 RTX 4090 上分三阶段训练，分辨率依次为 960×512、1920×1024、3840×2048。文中写训练时用五张 4K 输入，推理可接受 3–9 张。Table 1 在 DL3DV 的 140 个测试场景上，时间包含预处理、预测和精炼：4K 新视角上本文为 LPIPS 0.239 / SSIM 0.838 / PSNR 23.286、耗时 2.16 秒；LGTM-DS 为 0.291 / 0.815 / 21.737、0.87 秒；ReSplat 标为只能做到 1K，4K 新视角为 0.310 / 0.819 / 23.120、0.69 秒。Table 2 与逐场景优化方法比，4K 上 BoundedGS 为 0.279 / 0.821 / 22.277、226.57 秒，Mip-Splatting 为 0.280 / 0.831 / 22.255、796.89 秒；作者称 2.16 秒约为所测最快优化基线的 105 倍。Table 3 称只在 DL3DV 上训练后，在 DTU、Tanks and Temples、Mip-NeRF 360+LLFF 与合成 Syn-4K 五个设置里均为最低 LPIPS，其中四个为最高 PSNR；Syn-4K 新视角为 25.490 dB、LPIPS 0.167。表中未写明推理计时所用 GPU。项目页为 https://weiyixue999.github.io/4K4World.github.io/ 。以上数字来自论文，本机未复现。",
+      "why_useful": "若你在做高分辨率前馈高斯重建，这篇把 2K/4K 的前馈与逐场景优化对照、跨数据集迁移，以及约 2 秒量级的重建时间写进了表里。",
+      "try_it": "阅读 https://arxiv.org/abs/2612.01299 的方法、Table 1、Table 2 和 Table 3，以及项目页。把表中质量和耗时当作论文评测，推理 GPU 原文未写明，本机未复现。"
+    },
+    {
+      "title": "Fortnite 生态 v44.00 将于 12 月 5 日上线：自定义可玩角色、UEFN 内可接 Claude Code / Codex 等智能体",
+      "url": "https://forums.unrealengine.com/t/fortnite-ecosystem-v44-00-coming-december-5/2876324",
+      "source": "Epic Developer Community Forums",
+      "published": "2026-12-02",
+      "category": "工具",
+      "direction": "游戏开发",
+      "summary": "Epic 在开发者社区论坛于 2026-12-02 发公告（发帖人 Yuuhi），称 Fortnite 生态 v44.00 将在周六（12 月 5 日）上线。公告写到：可为岛添加自定义可玩角色，并用新的 Unreal Canvas 为这些角色生成服装。智能体工作流方面，可在 UEFN 里通过 Unreal Assistant 使用自己偏好的智能体，文中列出 Claude Code、Codex、Cursor 或 OpenCode，并称扩展后的 Python API 让更多 UEFN 功能可脚本化，从而让智能体能做更多事。Fab 上提供免费的 Shop 和 Pass 模板，含菜单、购买流程和领取流程，作者称为加上自己的物品、选好主题即可使用。Scene Graph 的相机 API、相机修饰器以及生命值与伤害管线将退出实验阶段，因而可以发布使用这些功能的岛；同时新增导航、战利品池和地图的实验性 API。创意模式还引入 Design Mode，一种新的编辑界面，文中称可在 PC、主机和移动端以新的方式搭建岛。公告把细节指向官方博客，并写还有更多内容。以上为发布前公告，功能在发文时尚未上线，本机未在 v44.00 中验证。",
+      "why_useful": "若你在做 UEFN 或创意岛，这次把自定义可玩角色、编辑器里直接接编码智能体，以及相机和伤害管线转正写在同一条预告里。",
+      "try_it": "阅读 https://forums.unrealengine.com/t/fortnite-ecosystem-v44-00-coming-december-5/2876324 ，并按帖内链接查看官方博客。功能要到 2026-12-05 才随 v44.00 上线，本机未实测。"
+    },
+    {
+      "title": "Unity：用 Spark 做第一款游戏的七步入门，强调先写具体玩法再逐项改（厂商推广）",
+      "url": "https://unity.com/blog/how-to-use-unity-spark",
+      "source": "Unity Blog",
+      "published": "2026-12-02",
+      "category": "效率",
+      "direction": "游戏开发",
+      "summary": "Unity 官方于 2026-12-02 发文，介绍如何在 Unity Spark 里从空白起步场景做到可试玩并发布。文章称 Spark 是浏览器里的游戏创作工具：在聊天里描述想做的游戏，Spark 用 Unity Asset Store 的艺术家资源或它生成的资源来搭建，然后再用对话或手工继续改；也可邀请朋友一起做。文中写明它处于封闭测试：面向部分地区 18 岁及以上创作者，需排队或获邀；获邀邮件里的登录链接 7 天过期；每次向智能体发请求会消耗 AI credits，余额在屏幕右上角。官方建议第一条提示写具体，覆盖扮演谁、在哪里、做什么、胜负条件和风格，并举例“在日落屋顶城市当快递员、在限时内跳楼送包裹”比只写“一个平台游戏”更有用。改动方面，文章建议描述你看到的问题而不是规定修法（如“角色在桥附近掉出地板”），一次只改一件事；可用 Annotate 在场景上圈出对象；也可用多个 session 并行，让不同智能体在同一项目里分别做事。试玩有三种：Guided（给你一份短清单）、Auto（Spark 自己玩并标问题、提出修复）和 Off。满意后可用工具栏的 Publish 发到 Unity Play 或 Playground。文章声明封闭测试期间功能和界面可能与截图不同。这是官方产品教程，带有等待名单入口，本机未获得封闭测试访问。",
+      "why_useful": "若你打算试 Spark，或想把“先写具体玩法、一次改一件、让智能体先玩一遍”用到其他游戏 AI 工作流里，这篇把界面分区和可操作的提示习惯写清楚了。",
+      "try_it": "阅读 https://unity.com/blog/how-to-use-unity-spark 中的七步和提示示例。若要实际试用，需在 https://unity.com/spark 排队；封闭测试有地区和年龄限制，且消耗 credits。本机未登录该测试。"
+    },
+    {
+      "title": "Claude Code 2.1.335：可用 claude mcp add --web 把远程 MCP 加成 claude.ai 连接器，并新增 harness-audit",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.335",
+      "source": "GitHub",
+      "published": "2026-12-03",
+      "category": "工具",
+      "direction": "AI 工具",
+      "summary": "Anthropic 于 2026-12-03 发布 Claude Code v2.1.335（发布时间来自 GitHub Release，00:17 UTC）。发行说明中的主要新增包括：在付费方案上可用 `claude mcp add --web`，从终端把远程 MCP 服务器加成 claude.ai 连接器；`/model`、`/effort`、`/mcp`、`/advisor`、`/tui` 和 `/color` 的参数支持 Tab 补全，在这些菜单以及 `/plugin`、`/config` 里，除非用方向键选中一行，否则 Enter 会执行你打出的内容；在全屏、非 VS Code、处于 git 仓库且窗口不少于 110 列时，可点击回复或工具行里的文件路径，在聊天旁打开该文件并跳到所指行；云端会话会加载仓库 `.claude/skills` 里的 plugins 和 mods，若 hook 用 `../` 走出插件目录，在该环境下会失败并可能阻止 shell 命令；Linux 桌面新增 `/desktop` 和 `claude --desktop`；新增 `/claude-api harness-audit`，用于查找为旧模型编写的智能体 harness 代码（循环限制、子智能体、上下文管理、注入的提醒、会话开始代码）并给出可作为 diff 的修改建议；还可在无显示器的 Linux 或 SSH 上，从 `/login` 完成通过组织身份提供者登录网关。发行说明还列出大量终端与 VS Code 修复，例如图表误读部分单元格、`claude -p` 被 SIGTERM 时丢失正在运行命令的结果，以及同时启动多个 worktree 隔离智能体时偶发 “failed to read commondir”。以上为官方发行说明，本机未升级或逐项复核。",
+      "why_useful": "若你已经在用 Claude Code，这个版本把远程 MCP 连到 claude.ai、点击路径看文件，以及检查旧 harness 是否还在用过时循环和提醒，都写进了同一条发行说明。",
+      "try_it": "查看 https://github.com/anthropics/claude-code/releases/tag/v2.1.335 后升级到 2.1.335。付费方案可用 `claude mcp add --web`；若要检查旧 harness，运行 `/claude-api harness-audit`。本机未升级。"
+    },
+    {
+      "title": "MolmoWeb 2：Ai2 开源 4B–27B 视觉网页智能体，并用在线强化学习提高长程浏览成功率",
+      "url": "https://huggingface.co/blog/allenai/molmoweb2",
+      "source": "Hugging Face",
+      "published": "2026-12-02",
+      "category": "前沿",
+      "direction": "AI 工具",
+      "summary": "Ai2（艾伦人工智能研究所）于 2026-12-02 发布 MolmoWeb 2，称是可开箱处理长程浏览任务的视觉网页智能体家族，并放出 4B 到 27B 三档权重与训练数据，以及数据生成流水线、训练代码、评测 harness 和技术报告。模型基于 Qwen3.5。训练先做两阶段监督微调（SFT），再在真实网站上做强化学习：智能体自行尝试任务，由模型评委判断是否成功；为提高效率采用异步 RL，文章称每一步训练大约比同步方式快三倍，并且评委对整次浏览只做一次调用，而不是每张截图单独调用。对 27B，文章给出的官方数字为：Online-Mind2Web 任务成功率从 SFT 后的 64.8% 升到 RL 后的 75.3%（评委为 GPT-6 Luna），对照 GLM-5.3-Flash 70.7%、Claude Opus 4.6 65.8%；4B 在该基准为 60.3%。在测试更长工作流的 Odysseys 上，27B 完美完成率从 37.8% 升到 46.0%，文中称高于 Claude Opus 4.6 已报道的 44.5%。WebVoyager 上 27B 为 94.2%，GLM-5.3-Flash 为 95.4%。安全方面，在第二阶段 SFT 中加入约 4,000 条单步拒绝样本后，WebTailBench-Refusals 的拒绝率从 61.9% 升到 95.5%，并在随后的 RL 中保持 95.5%。新数据集 MolmoWebMix 2 约有 34,000 条浏览轨迹。文章也写到，实时网站会变，不同判定方法可能得到不同结果。以上分数为官方自报，本机未下载权重或复现评测。",
+      "why_useful": "若你在做或评测网页智能体，这套把开源权重、在线 RL 配方，以及作者自称的成功率和拒绝率对照写在一起了，并提醒实时网站和评委差异会影响分数。",
+      "try_it": "阅读 https://huggingface.co/blog/allenai/molmoweb2 ，再按文中链接查看模型、数据集和技术报告。把文中分数当作官方自报，本机未复现评测。"
+    }
+  ]
+}

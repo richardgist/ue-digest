@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T08:55+08:00",
+ "updated": "2026-12-03T09:28+08:00",
  "keep_days": 30,
  "status": {
   "Unreal Engine 官方": {
@@ -8,7 +8,7 @@
    "ok": true,
    "error": null,
    "title": "Unreal Engine - News, Developer Interviews, Spotlights, Tech Blogs",
-   "checked": "2026-12-03T08:55+08:00",
+   "checked": "2026-12-03T09:28+08:00",
    "last_new": 0
   },
   "NVIDIA Technical Blog": {
@@ -17,8 +17,8 @@
    "ok": true,
    "error": null,
    "title": "NVIDIA Technical Blog",
-   "checked": "2026-12-03T08:55+08:00",
-   "last_new": 2
+   "checked": "2026-12-03T09:28+08:00",
+   "last_new": 0
   },
   "AMD GPUOpen": {
    "url": "https://gpuopen.com/feed/",
@@ -26,8 +26,8 @@
    "ok": true,
    "error": null,
    "title": "AMD GPUOpen",
-   "checked": "2026-12-03T08:55+08:00",
-   "last_new": 1
+   "checked": "2026-12-03T09:28+08:00",
+   "last_new": 0
   },
   "Jendrik Illner(Graphics Programming Weekly)": {
    "url": "https://www.jendrikillner.com/index.xml",
@@ -35,7 +35,7 @@
    "ok": true,
    "error": null,
    "title": "Jendrik Illner - 3D Programmer on Jendrik Illner - 3D Programmer",
-   "checked": "2026-12-03T08:55+08:00",
+   "checked": "2026-12-03T09:28+08:00",
    "last_new": 0
   },
   "Aras Pranckevičius": {
@@ -44,7 +44,7 @@
    "ok": true,
    "error": null,
    "title": "Aras' website",
-   "checked": "2026-12-03T08:55+08:00",
+   "checked": "2026-12-03T09:28+08:00",
    "last_new": 0
   },
   "Tom Looman(UE 性能与渲染)": {
@@ -53,7 +53,7 @@
    "ok": true,
    "error": null,
    "title": "Tom Looman",
-   "checked": "2026-12-03T08:55+08:00",
+   "checked": "2026-12-03T09:28+08:00",
    "last_new": 0
   },
   "Unity Blog": {
@@ -62,8 +62,8 @@
    "ok": true,
    "error": null,
    "title": "Unity Blog RSS Feed",
-   "checked": "2026-12-03T08:55+08:00",
-   "last_new": 2
+   "checked": "2026-12-03T09:28+08:00",
+   "last_new": 0
   },
   "Game Developer": {
    "url": "https://www.gamedeveloper.com/rss.xml",
@@ -71,7 +71,7 @@
    "ok": false,
    "error": "HTTPError: HTTP Error 403: Forbidden",
    "title": "gamedeveloper",
-   "checked": "2026-12-03T08:55+08:00",
+   "checked": "2026-12-03T09:28+08:00",
    "last_new": 0
   },
   "Godot Engine": {
@@ -80,7 +80,7 @@
    "ok": true,
    "error": null,
    "title": "Godot Engine Official",
-   "checked": "2026-12-03T08:55+08:00",
+   "checked": "2026-12-03T09:28+08:00",
    "last_new": 0
   },
   "Simon Willison": {
@@ -89,8 +89,8 @@
    "ok": true,
    "error": null,
    "title": "Simon Willison's Weblog",
-   "checked": "2026-12-03T08:55+08:00",
-   "last_new": 2
+   "checked": "2026-12-03T09:28+08:00",
+   "last_new": 0
   },
   "Hacker News 首页(250 分以上)": {
    "url": "https://hnrss.org/frontpage?points=250",
@@ -98,8 +98,8 @@
    "ok": true,
    "error": null,
    "title": "Hacker News: Front Page",
-   "checked": "2026-12-03T08:55+08:00",
-   "last_new": 6
+   "checked": "2026-12-03T09:28+08:00",
+   "last_new": 0
   },
   "Hugging Face Blog": {
    "url": "https://huggingface.co/blog/feed.xml",
@@ -107,8 +107,8 @@
    "ok": true,
    "error": null,
    "title": "Hugging Face - Blog",
-   "checked": "2026-12-03T08:55+08:00",
-   "last_new": 3
+   "checked": "2026-12-03T09:28+08:00",
+   "last_new": 0
   }
  },
  "entries": [
@@ -127,7 +127,7 @@
    "id": "35a4a0c48f0b",
    "title": "Post Quantum WireGuard, WireGuard v2, ongoing AI discoveries, and so forth",
    "link": "https://lists.zx2c4.com/pipermail/wireguard/2026-December/009817.html",
-   "summary": "Hacker News 热度:382 分,90 条评论",
+   "summary": "Hacker News 热度:427 分,98 条评论",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=50736464",
@@ -138,7 +138,7 @@
    "id": "57fe2960deb8",
    "title": "Anthropic and OpenAI should release their secret internal models",
    "link": "https://www.dwarkesh.com/p/no-internal-external-gap",
-   "summary": "Hacker News 热度:478 分,310 条评论",
+   "summary": "Hacker News 热度:512 分,332 条评论",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=50735572",
@@ -171,7 +171,7 @@
    "id": "cd5cfcf9bf18",
    "title": "What to Make of the NSA Advisory",
    "link": "https://words.filippo.io/nsa-advisory/",
-   "summary": "Hacker News 热度:487 分,147 条评论",
+   "summary": "Hacker News 热度:526 分,155 条评论",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=50734452",
@@ -193,7 +193,7 @@
    "id": "e44cefc8bfa2",
    "title": "The end of freelance web development",
    "link": "https://marcarea.com/weblog/2026/11/04/ai-and-me",
-   "summary": "Hacker News 热度:314 分,286 条评论",
+   "summary": "Hacker News 热度:335 分,295 条评论",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=50732864",
@@ -226,7 +226,7 @@
    "id": "f248a652eb6d",
    "title": "NSA advises immediate transition to post-quantum cryptography",
    "link": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/",
-   "summary": "Hacker News 热度:1535 分,849 条评论",
+   "summary": "Hacker News 热度:1580 分,859 条评论",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=50730738",
@@ -237,7 +237,7 @@
    "id": "89cfb54c0340",
    "title": "Nvidia partners with SpaceX to launch datacenters into space",
    "link": "https://www.nextplatform.com/compute/2026/12/02/nvidia-partners-with-spacex-to-launch-datacenters-into-space/5313880",
-   "summary": "Hacker News 热度:284 分,832 条评论",
+   "summary": "Hacker News 热度:305 分,873 条评论",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=50730556",
