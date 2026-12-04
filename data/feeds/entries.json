@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T08:54+08:00",
+ "updated": "2026-12-04T09:26+08:00",
  "keep_days": 30,
  "status": {
   "Unreal Engine 官方": {
@@ -8,8 +8,8 @@
    "ok": true,
    "error": null,
    "title": "Unreal Engine - News, Developer Interviews, Spotlights, Tech Blogs",
-   "checked": "2026-12-04T08:54+08:00",
-   "last_new": 1
+   "checked": "2026-12-04T09:26+08:00",
+   "last_new": 0
   },
   "NVIDIA Technical Blog": {
    "url": "https://developer.nvidia.com/blog/feed/",
@@ -17,8 +17,8 @@
    "ok": true,
    "error": null,
    "title": "NVIDIA Technical Blog",
-   "checked": "2026-12-04T08:54+08:00",
-   "last_new": 3
+   "checked": "2026-12-04T09:26+08:00",
+   "last_new": 0
   },
   "AMD GPUOpen": {
    "url": "https://gpuopen.com/feed/",
@@ -26,7 +26,7 @@
    "ok": true,
    "error": null,
    "title": "AMD GPUOpen",
-   "checked": "2026-12-04T08:54+08:00",
+   "checked": "2026-12-04T09:26+08:00",
    "last_new": 0
   },
   "Jendrik Illner(Graphics Programming Weekly)": {
@@ -35,7 +35,7 @@
    "ok": true,
    "error": null,
    "title": "Jendrik Illner - 3D Programmer on Jendrik Illner - 3D Programmer",
-   "checked": "2026-12-04T08:54+08:00",
+   "checked": "2026-12-04T09:26+08:00",
    "last_new": 0
   },
   "Aras Pranckevičius": {
@@ -44,7 +44,7 @@
    "ok": true,
    "error": null,
    "title": "Aras' website",
-   "checked": "2026-12-04T08:54+08:00",
+   "checked": "2026-12-04T09:26+08:00",
    "last_new": 0
   },
   "Tom Looman(UE 性能与渲染)": {
@@ -53,7 +53,7 @@
    "ok": true,
    "error": null,
    "title": "Tom Looman",
-   "checked": "2026-12-04T08:54+08:00",
+   "checked": "2026-12-04T09:26+08:00",
    "last_new": 0
   },
   "Unity Blog": {
@@ -62,8 +62,8 @@
    "ok": true,
    "error": null,
    "title": "Unity Blog RSS Feed",
-   "checked": "2026-12-04T08:54+08:00",
-   "last_new": 3
+   "checked": "2026-12-04T09:26+08:00",
+   "last_new": 0
   },
   "Game Developer": {
    "url": "https://www.gamedeveloper.com/rss.xml",
@@ -71,8 +71,8 @@
    "ok": true,
    "error": null,
    "title": "gamedeveloper",
-   "checked": "2026-12-04T08:54+08:00",
-   "last_new": 12
+   "checked": "2026-12-04T09:26+08:00",
+   "last_new": 0
   },
   "Godot Engine": {
    "url": "https://godotengine.org/rss.xml",
@@ -80,7 +80,7 @@
    "ok": true,
    "error": null,
    "title": "Godot Engine Official",
-   "checked": "2026-12-04T08:54+08:00",
+   "checked": "2026-12-04T09:26+08:00",
    "last_new": 0
   },
   "Simon Willison": {
@@ -89,8 +89,8 @@
    "ok": true,
    "error": null,
    "title": "Simon Willison's Weblog",
-   "checked": "2026-12-04T08:54+08:00",
-   "last_new": 3
+   "checked": "2026-12-04T09:26+08:00",
+   "last_new": 0
   },
   "Hacker News 首页(250 分以上)": {
    "url": "https://hnrss.org/frontpage?points=250",
@@ -98,8 +98,8 @@
    "ok": true,
    "error": null,
    "title": "Hacker News: Front Page",
-   "checked": "2026-12-04T08:54+08:00",
-   "last_new": 9
+   "checked": "2026-12-04T09:26+08:00",
+   "last_new": 0
   },
   "Hugging Face Blog": {
    "url": "https://huggingface.co/blog/feed.xml",
@@ -107,8 +107,8 @@
    "ok": true,
    "error": null,
    "title": "Hugging Face - Blog",
-   "checked": "2026-12-04T08:54+08:00",
-   "last_new": 2
+   "checked": "2026-12-04T09:26+08:00",
+   "last_new": 0
   }
  },
  "entries": [
@@ -149,7 +149,7 @@
    "id": "6eca9688ab83",
    "title": "NixOS 26.11",
    "link": "https://nixos.org/blog/announcements/2026/nixos-2611/",
-   "summary": "Hacker News 热度:340 分,146 条评论",
+   "summary": "Hacker News 热度:364 分,154 条评论",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=50751083",
@@ -171,7 +171,7 @@
    "id": "e67ad7499664",
    "title": "Post-quantum key exchange in Tailscale v1.106",
    "link": "https://tailscale.com/blog/pqc-key-exchange",
-   "summary": "Hacker News 热度:272 分,48 条评论",
+   "summary": "Hacker News 热度:290 分,48 条评论",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=50750276",
@@ -204,7 +204,7 @@
    "id": "385a014fbb99",
    "title": "Prelude 9B open European model",
    "link": "https://openeurollm.eu/blog/prelude-announcement",
-   "summary": "Hacker News 热度:789 分,191 条评论",
+   "summary": "Hacker News 热度:806 分,199 条评论",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=50749376",
@@ -215,7 +215,7 @@
    "id": "6922056e4aca",
    "title": "Rex is now available to everyone",
    "link": "https://www.superlogical.com/updates/rex-available-to-everyone",
-   "summary": "Hacker News 热度:599 分,225 条评论",
+   "summary": "Hacker News 热度:616 分,230 条评论",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=50749139",
@@ -226,7 +226,7 @@
    "id": "ea2e199437d0",
    "title": "Laravel for COBOL",
    "link": "https://github.com/pihedy/laravel-cobol",
-   "summary": "Hacker News 热度:365 分,117 条评论",
+   "summary": "Hacker News 热度:373 分,118 条评论",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=50748433",
@@ -248,7 +248,7 @@
    "id": "d0acb04776bf",
    "title": "How Far Behind Are Open-Weight Models?",
    "link": "https://sebastianraschka.com/blog/2026/how-far-behind-are-open-weight-models.html",
-   "summary": "Hacker News 热度:481 分,410 条评论",
+   "summary": "Hacker News 热度:503 分,416 条评论",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=50748168",
@@ -281,7 +281,7 @@
    "id": "fa860da4b2d4",
    "title": "MiniMax-M4, an open-weight, natively multimodal Mixture-of-Experts model",
    "link": "https://github.com/MiniMax-AI/MiniMax-M4",
-   "summary": "Hacker News 热度:390 分,143 条评论",
+   "summary": "Hacker News 热度:400 分,144 条评论",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=50747624",
@@ -303,7 +303,7 @@
    "id": "e35e80f6173d",
    "title": "Cloudflare will be fully post-quantum in 2027",
    "link": "https://blog.cloudflare.com/project-quantum-leap/",
-   "summary": "Hacker News 热度:741 分,404 条评论",
+   "summary": "Hacker News 热度:753 分,404 条评论",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=50744609",
