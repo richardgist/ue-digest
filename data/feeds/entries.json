@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T09:28+08:00",
+ "updated": "2026-12-04T08:54+08:00",
  "keep_days": 30,
  "status": {
   "Unreal Engine 官方": {
@@ -8,8 +8,8 @@
    "ok": true,
    "error": null,
    "title": "Unreal Engine - News, Developer Interviews, Spotlights, Tech Blogs",
-   "checked": "2026-12-03T09:28+08:00",
-   "last_new": 0
+   "checked": "2026-12-04T08:54+08:00",
+   "last_new": 1
   },
   "NVIDIA Technical Blog": {
    "url": "https://developer.nvidia.com/blog/feed/",
@@ -17,8 +17,8 @@
    "ok": true,
    "error": null,
    "title": "NVIDIA Technical Blog",
-   "checked": "2026-12-03T09:28+08:00",
-   "last_new": 0
+   "checked": "2026-12-04T08:54+08:00",
+   "last_new": 3
   },
   "AMD GPUOpen": {
    "url": "https://gpuopen.com/feed/",
@@ -26,7 +26,7 @@
    "ok": true,
    "error": null,
    "title": "AMD GPUOpen",
-   "checked": "2026-12-03T09:28+08:00",
+   "checked": "2026-12-04T08:54+08:00",
    "last_new": 0
   },
   "Jendrik Illner(Graphics Programming Weekly)": {
@@ -35,7 +35,7 @@
    "ok": true,
    "error": null,
    "title": "Jendrik Illner - 3D Programmer on Jendrik Illner - 3D Programmer",
-   "checked": "2026-12-03T09:28+08:00",
+   "checked": "2026-12-04T08:54+08:00",
    "last_new": 0
   },
   "Aras Pranckevičius": {
@@ -44,7 +44,7 @@
    "ok": true,
    "error": null,
    "title": "Aras' website",
-   "checked": "2026-12-03T09:28+08:00",
+   "checked": "2026-12-04T08:54+08:00",
    "last_new": 0
   },
   "Tom Looman(UE 性能与渲染)": {
@@ -53,7 +53,7 @@
    "ok": true,
    "error": null,
    "title": "Tom Looman",
-   "checked": "2026-12-03T09:28+08:00",
+   "checked": "2026-12-04T08:54+08:00",
    "last_new": 0
   },
   "Unity Blog": {
@@ -62,17 +62,17 @@
    "ok": true,
    "error": null,
    "title": "Unity Blog RSS Feed",
-   "checked": "2026-12-03T09:28+08:00",
-   "last_new": 0
+   "checked": "2026-12-04T08:54+08:00",
+   "last_new": 3
   },
   "Game Developer": {
    "url": "https://www.gamedeveloper.com/rss.xml",
    "topic": "游戏开发",
-   "ok": false,
-   "error": "HTTPError: HTTP Error 403: Forbidden",
+   "ok": true,
+   "error": null,
    "title": "gamedeveloper",
-   "checked": "2026-12-03T09:28+08:00",
-   "last_new": 0
+   "checked": "2026-12-04T08:54+08:00",
+   "last_new": 12
   },
   "Godot Engine": {
    "url": "https://godotengine.org/rss.xml",
@@ -80,7 +80,7 @@
    "ok": true,
    "error": null,
    "title": "Godot Engine Official",
-   "checked": "2026-12-03T09:28+08:00",
+   "checked": "2026-12-04T08:54+08:00",
    "last_new": 0
   },
   "Simon Willison": {
@@ -89,8 +89,8 @@
    "ok": true,
    "error": null,
    "title": "Simon Willison's Weblog",
-   "checked": "2026-12-03T09:28+08:00",
-   "last_new": 0
+   "checked": "2026-12-04T08:54+08:00",
+   "last_new": 3
   },
   "Hacker News 首页(250 分以上)": {
    "url": "https://hnrss.org/frontpage?points=250",
@@ -98,8 +98,8 @@
    "ok": true,
    "error": null,
    "title": "Hacker News: Front Page",
-   "checked": "2026-12-03T09:28+08:00",
-   "last_new": 0
+   "checked": "2026-12-04T08:54+08:00",
+   "last_new": 9
   },
   "Hugging Face Blog": {
    "url": "https://huggingface.co/blog/feed.xml",
@@ -107,16 +107,291 @@
    "ok": true,
    "error": null,
    "title": "Hugging Face - Blog",
-   "checked": "2026-12-03T09:28+08:00",
-   "last_new": 0
+   "checked": "2026-12-04T08:54+08:00",
+   "last_new": 2
   }
  },
  "entries": [
   {
+   "id": "6a18d1196168",
+   "title": "Creating tables and data entry in Datasette (Datasette Advent Day 3)",
+   "link": "https://simonwillison.net/2026/Dec/3/creating-tables-and-data-entry/",
+   "summary": "Creating tables and data entry in Datasette (Datasette Advent Day 3) Today's video covers creating tables in Datasette, inserting and updating data, altering tables, and setting up foreign key and many-to-many relationships. It also features the new ability to set the \"label column\" for a table ( added in Datasette 1.0a47 ), so that when that table is included in a relationship Datasette knows which columns to use to summarize it. In this video I used this uvx command to launch Datasette…",
+   "source": "Simon Willison",
+   "topic": "AI 工具",
+   "comments": null,
+   "date": "2026-12-04T07:59+08:00",
+   "first_seen": "2026-12-04T08:54+08:00"
+  },
+  {
+   "id": "0ed283b43d51",
+   "title": "Activision acquires Methodical Games to develop next Halo title",
+   "link": "https://www.gamedeveloper.com/business/activision-acquires-methodical-games-to-develop-next-halo-title",
+   "summary": "Despite numerous layoffs and studio divestitures, Xbox has acquired Methodical Games to lead development on a future Halo game.",
+   "source": "Game Developer",
+   "topic": "游戏开发",
+   "comments": null,
+   "date": "2026-12-04T04:30+08:00",
+   "first_seen": "2026-12-04T08:54+08:00"
+  },
+  {
+   "id": "dd36e58981d9",
+   "title": "Activision QA testers win a victory with a ratified union contract",
+   "link": "https://www.gamedeveloper.com/production/activision-qa-testers-win-a-victory-with-a-ratified-union-contract",
+   "summary": "The three-year contract improves pay and working conditions, which the union hopes sends a message to other game studios.",
+   "source": "Game Developer",
+   "topic": "游戏开发",
+   "comments": null,
+   "date": "2026-12-04T03:30+08:00",
+   "first_seen": "2026-12-04T08:54+08:00"
+  },
+  {
+   "id": "6eca9688ab83",
+   "title": "NixOS 26.11",
+   "link": "https://nixos.org/blog/announcements/2026/nixos-2611/",
+   "summary": "Hacker News 热度:340 分,146 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50751083",
+   "date": "2026-12-04T03:24+08:00",
+   "first_seen": "2026-12-04T08:54+08:00"
+  },
+  {
+   "id": "9e90cb279c3a",
+   "title": "datasette-graphql 3.1a0",
+   "link": "https://simonwillison.net/2026/Dec/3/datasette-graphql/",
+   "summary": "Release: datasette-graphql 3.1a0 The most notable features in this release for the Datasette GraphQL API endpoint plugin: GraphQL queries now run as the signed-in actor, so they work on instances and tables that require authentication - whether the actor signed in with a cookie or an API token. #97 Upgraded the bundled GraphiQL from 1.5.1 to 4.1.2. #106 GraphiQL now sends queries to the correct endpoint when Datasette is running with a base_url , including in Datasette Lite . #106 Now requires…",
+   "source": "Simon Willison",
+   "topic": "AI 工具",
+   "comments": null,
+   "date": "2026-12-04T03:04+08:00",
+   "first_seen": "2026-12-04T08:54+08:00"
+  },
+  {
+   "id": "e67ad7499664",
+   "title": "Post-quantum key exchange in Tailscale v1.106",
+   "link": "https://tailscale.com/blog/pqc-key-exchange",
+   "summary": "Hacker News 热度:272 分,48 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50750276",
+   "date": "2026-12-04T02:29+08:00",
+   "first_seen": "2026-12-04T08:54+08:00"
+  },
+  {
+   "id": "24f6693c2e5d",
+   "title": "Combine Tile Code and SIMT Library Calls in One Kernel with NVIDIA CUDA Tile",
+   "link": "https://developer.nvidia.com/blog/combine-tile-code-and-simt-library-calls-in-one-kernel-with-nvidia-cuda-tile/",
+   "summary": "NVIDIA CUDA Tile enables you to write GPU kernels in terms of tiles instead of threads. You load a tile of data, operate on it as a whole, and store the result....",
+   "source": "NVIDIA Technical Blog",
+   "topic": "图形渲染",
+   "comments": null,
+   "date": "2026-12-04T02:00+08:00",
+   "first_seen": "2026-12-04T08:54+08:00"
+  },
+  {
+   "id": "f9de7a6c662c",
+   "title": "How to Validate an AI Factory Software Stack Ahead of Hardware Delivery",
+   "link": "https://developer.nvidia.com/blog/how-to-validate-an-ai-factory-software-stack-ahead-of-hardware-delivery/",
+   "summary": "Test the GPU stack without GPU hardware using NVIDIA Mokka, then run it on the NVIDIA DSX Air simulation platform. AI factories bring together some of the most...",
+   "source": "NVIDIA Technical Blog",
+   "topic": "图形渲染",
+   "comments": null,
+   "date": "2026-12-04T01:56+08:00",
+   "first_seen": "2026-12-04T08:54+08:00"
+  },
+  {
+   "id": "385a014fbb99",
+   "title": "Prelude 9B open European model",
+   "link": "https://openeurollm.eu/blog/prelude-announcement",
+   "summary": "Hacker News 热度:789 分,191 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50749376",
+   "date": "2026-12-04T01:32+08:00",
+   "first_seen": "2026-12-04T08:54+08:00"
+  },
+  {
+   "id": "6922056e4aca",
+   "title": "Rex is now available to everyone",
+   "link": "https://www.superlogical.com/updates/rex-available-to-everyone",
+   "summary": "Hacker News 热度:599 分,225 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50749139",
+   "date": "2026-12-04T01:20+08:00",
+   "first_seen": "2026-12-04T08:54+08:00"
+  },
+  {
+   "id": "ea2e199437d0",
+   "title": "Laravel for COBOL",
+   "link": "https://github.com/pihedy/laravel-cobol",
+   "summary": "Hacker News 热度:365 分,117 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50748433",
+   "date": "2026-12-04T00:37+08:00",
+   "first_seen": "2026-12-04T08:54+08:00"
+  },
+  {
+   "id": "cd55b75d1a7b",
+   "title": "Xbox outlines new developer initiatives, including an overhauled review process",
+   "link": "https://www.gamedeveloper.com/console/xbox-outlines-new-developer-initiatives-including-an-overhauled-review-process",
+   "summary": "Xbox is making changes to its developer pipeline that promises major technical and logistical improvements.",
+   "source": "Game Developer",
+   "topic": "游戏开发",
+   "comments": null,
+   "date": "2026-12-04T00:33+08:00",
+   "first_seen": "2026-12-04T08:54+08:00"
+  },
+  {
+   "id": "d0acb04776bf",
+   "title": "How Far Behind Are Open-Weight Models?",
+   "link": "https://sebastianraschka.com/blog/2026/how-far-behind-are-open-weight-models.html",
+   "summary": "Hacker News 热度:481 分,410 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50748168",
+   "date": "2026-12-04T00:22+08:00",
+   "first_seen": "2026-12-04T08:54+08:00"
+  },
+  {
+   "id": "a3173b773bbe",
+   "title": "Google unveils new AI game dev tool called Pillowfort",
+   "link": "https://www.gamedeveloper.com/pc/google-unveils-another-experimental-ai-game-dev-tool-called-pillowfort",
+   "summary": "Google's new 'experimental game creation tool,' called Pillowfort, is pitched as allowing developers to 'shape a playable 2D or 3D game within minutes.'",
+   "source": "Game Developer",
+   "topic": "游戏开发",
+   "comments": null,
+   "date": "2026-12-03T23:55+08:00",
+   "first_seen": "2026-12-04T08:54+08:00"
+  },
+  {
+   "id": "336fdff6cd8c",
+   "title": "Molmo 3: Bringing 3D understanding and grounding to an open vision-language model",
+   "link": "https://huggingface.co/blog/allenai/molmo3",
+   "summary": "",
+   "source": "Hugging Face Blog",
+   "topic": "AI 工具",
+   "comments": null,
+   "date": "2026-12-03T23:55+08:00",
+   "first_seen": "2026-12-04T08:54+08:00"
+  },
+  {
+   "id": "fa860da4b2d4",
+   "title": "MiniMax-M4, an open-weight, natively multimodal Mixture-of-Experts model",
+   "link": "https://github.com/MiniMax-AI/MiniMax-M4",
+   "summary": "Hacker News 热度:390 分,143 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50747624",
+   "date": "2026-12-03T23:52+08:00",
+   "first_seen": "2026-12-04T08:54+08:00"
+  },
+  {
+   "id": "8e1b71588345",
+   "title": "Enable Reasoning-Based Robotic Navigation with NVIDIA Alpamayo",
+   "link": "https://developer.nvidia.com/blog/enable-reasoning-based-robotic-navigation-with-nvidia-alpamayo/",
+   "summary": "As robots take on more varied tasks in complex environments, reasoning models become increasingly important for guiding their mobility using task intent and...",
+   "source": "NVIDIA Technical Blog",
+   "topic": "图形渲染",
+   "comments": null,
+   "date": "2026-12-03T23:00+08:00",
+   "first_seen": "2026-12-04T08:54+08:00"
+  },
+  {
+   "id": "e35e80f6173d",
+   "title": "Cloudflare will be fully post-quantum in 2027",
+   "link": "https://blog.cloudflare.com/project-quantum-leap/",
+   "summary": "Hacker News 热度:741 分,404 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50744609",
+   "date": "2026-12-03T20:26+08:00",
+   "first_seen": "2026-12-04T08:54+08:00"
+  },
+  {
+   "id": "629ff86d5caf",
+   "title": "Show HN: misa77 – Up to 3x faster decompression than zstd, with better ratios",
+   "link": "https://github.com/welcome-to-the-sunny-side/misa77/tree/main",
+   "summary": "Hacker News 热度:259 分,83 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50742379",
+   "date": "2026-12-03T16:07+08:00",
+   "first_seen": "2026-12-04T08:54+08:00"
+  },
+  {
+   "id": "d6e3af2188d0",
+   "title": "Quoting Matthew Prince",
+   "link": "https://simonwillison.net/2026/Dec/3/matthew-prince/",
+   "summary": "Do not ignore this. Do not underestimate it. Yes, we were briefed on something. Yes, it’s a big deal. No, we can’t give you all the details yet. But it is urgent to move encrypted systems to post-quantum (maybe more appropriately called post-AI) standards. — Matthew Prince , Cloudflare CEO, on the Joint statement from Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, and Oracle on transition to post-quantum cryptography Tags: apple , anthropic , encryption , openai , oracle …",
+   "source": "Simon Willison",
+   "topic": "AI 工具",
+   "comments": null,
+   "date": "2026-12-03T13:06+08:00",
+   "first_seen": "2026-12-04T08:54+08:00"
+  },
+  {
+   "id": "6133c0663f33",
+   "title": "VisionPsy2: Pushing the Sub-1B Frontier for On-Device VLMs",
+   "link": "https://huggingface.co/blog/qvac/visionpsy2-blog",
+   "summary": "",
+   "source": "Hugging Face Blog",
+   "topic": "AI 工具",
+   "comments": null,
+   "date": "2026-12-03T13:01+08:00",
+   "first_seen": "2026-12-04T08:54+08:00"
+  },
+  {
+   "id": "e28a175e1889",
+   "title": "UEFN for Unreal Engine developers: your UE skills, a whole new audience",
+   "link": "https://www.unrealengine.com/news/uefn-for-unreal-engine-developers-your-ue-skills-a-whole-new-audience",
+   "summary": "Small teams are reaching Fortnite’s audience of millions of connected players with tools you already use. Here’s what’s changed in UEFN, and how it sets you up for Unreal Engine 6.",
+   "source": "Unreal Engine 官方",
+   "topic": "图形渲染",
+   "comments": null,
+   "date": "2026-12-03T08:00+08:00",
+   "first_seen": "2026-12-04T08:54+08:00"
+  },
+  {
+   "id": "50ff4b57d126",
+   "title": "Unity and Google Play launch free game developer training in Nigeria, South Africa, and Kenya",
+   "link": "https://unity.com/blog/google-play-unity-program",
+   "summary": "Free Unity Certified Associate training for aspiring game developers in Nigeria, South Africa and Kenya, from Unity and Google Play. Apply by December 13, 2026.",
+   "source": "Unity Blog",
+   "topic": "游戏开发",
+   "comments": null,
+   "date": "2026-12-03T08:00+08:00",
+   "first_seen": "2026-12-04T08:54+08:00"
+  },
+  {
+   "id": "080fa5ee9010",
+   "title": "What happens when AI can test your machine software?",
+   "link": "https://unity.com/blog/ai-plc-testing-unity-digital-twin",
+   "summary": "AI can adjust PLC code. A Unity-based digital twin tests it against modeled machine physics before the real machine exists. See how neexo combines the two.",
+   "source": "Unity Blog",
+   "topic": "游戏开发",
+   "comments": null,
+   "date": "2026-12-03T08:00+08:00",
+   "first_seen": "2026-12-04T08:54+08:00"
+  },
+  {
+   "id": "065862a889d2",
+   "title": "Designing Greak 2: Alliance of the Storms for solo, local, and online co-op",
+   "link": "https://unity.com/blog/greak-2-unity-solo-local-online-co-op",
+   "summary": "Discover how Navegante uses Unity and Photon Fusion to build Greak 2 for solo, local, and online co-op, with shared systems and optimized performance.",
+   "source": "Unity Blog",
+   "topic": "游戏开发",
+   "comments": null,
+   "date": "2026-12-03T08:00+08:00",
+   "first_seen": "2026-12-04T08:54+08:00"
+  },
+  {
    "id": "280b51e2599d",
    "title": "Datasette Charts: Datasette Advent Day 2",
    "link": "https://simonwillison.net/2026/Dec/2/datasette-charts/",
-   "summary": "Datasette Charts: Datasette Advent Day 2 Datasette Charts is a brand new plugin for Datasette, which suggests charts automatically based on the shape of your data. I recorded a new video demo where I take iNaturalist sightings of brown pelicans and explore them using maps, line charts, bar charts, calendar heatmaps and box charts. Tags: visualization , datasette , datasette-charts",
+   "summary": "Datasette Charts: Datasette Advent Day 2 Datasette Charts is a brand new plugin for Datasette, which suggests charts automatically based on the shape of your data. I recorded a new video demo where I take iNaturalist sightings of brown pelicans and explore them using maps, line charts, bar charts, calendar heatmaps and box charts. Tags: visualization , youtube , datasette , datasette-charts",
    "source": "Simon Willison",
    "topic": "AI 工具",
    "comments": null,
@@ -160,7 +435,7 @@
    "id": "31db0addea8e",
    "title": "Shader Model 6.10 is now in retail: AMD support for Agility SDK 1.621 and DirectStorage 1.4",
    "link": "https://gpuopen.com/learn/amd-directx12-agility-sdk-december-2026/",
-   "summary": "Microsoft® DirectX® 12 Agility SDK 1.621 brings Shader Model 6.10 to retail, including Linear Algebra, and DirectStorage 1.4 adds Zstd compression. See which AMD Radeon™ GPUs support each feature and which AMD driver you need.",
+   "summary": "Microsoft DirectX® 12 Agility SDK 1.621 brings Shader Model 6.10 to retail, including Linear Algebra, and DirectStorage 1.4 adds Zstd compression. See which AMD Radeon™ GPUs support each feature and which AMD driver you need.",
    "source": "AMD GPUOpen",
    "topic": "图形渲染",
    "comments": null,
@@ -177,6 +452,17 @@
    "comments": "https://news.ycombinator.com/item?id=50734452",
    "date": "2026-12-03T03:24+08:00",
    "first_seen": "2026-12-03T08:55+08:00"
+  },
+  {
+   "id": "9ba68550035d",
+   "title": "Undead Labs links up with Star Wars: Galactic Racer publisher Secret Mode to release State of Decay 3",
+   "link": "https://www.gamedeveloper.com/business/state-of-decay-3-links-up-with-star-wars-galactic-racer-publisher-secret-mode",
+   "summary": "State of Decay 3, the former Xbox Game Studios title, will now be published by Secret Mode with an Early Access launch in March.",
+   "source": "Game Developer",
+   "topic": "游戏开发",
+   "comments": null,
+   "date": "2026-12-03T03:13+08:00",
+   "first_seen": "2026-12-04T08:54+08:00"
   },
   {
    "id": "b75288d7f257",
@@ -199,6 +485,17 @@
    "comments": "https://news.ycombinator.com/item?id=50732864",
    "date": "2026-12-03T02:00+08:00",
    "first_seen": "2026-12-03T08:55+08:00"
+  },
+  {
+   "id": "fe2c828febf8",
+   "title": "MindsEye developer Build a Rocket Boy reportedly suing YouTuber for alleged sabotage",
+   "link": "https://www.gamedeveloper.com/pc/mindseye-developer-build-a-rocket-boy-reportedly-suing-youtuber-for-alleged-sabotage",
+   "summary": "Update: Build a Rocket Boy silently removes MindsEye content targeting YouTuber the studio is suing.",
+   "source": "Game Developer",
+   "topic": "游戏开发",
+   "comments": null,
+   "date": "2026-12-03T01:07+08:00",
+   "first_seen": "2026-12-04T08:54+08:00"
   },
   {
    "id": "3726a1bcbe28",
@@ -344,6 +641,17 @@
    "first_seen": "2026-12-02T08:55+08:00"
   },
   {
+   "id": "8a9c0adfdf54",
+   "title": "Report: Xbox is close to finalizing a sale of Arkane Lyon",
+   "link": "https://www.gamedeveloper.com/business/report-a-mysterious-buyer-is-set-to-acquire-arkane-lyon-from-xbox",
+   "summary": "A report indicates that the deal will allow Arkane to finish Marvel's Blade, which will ship day one on Xbox Game Pass.",
+   "source": "Game Developer",
+   "topic": "游戏开发",
+   "comments": null,
+   "date": "2026-12-02T05:13+08:00",
+   "first_seen": "2026-12-04T08:54+08:00"
+  },
+  {
    "id": "5ee9a4e43255",
    "title": "AT Protocol: The Spaces Public Beta is Now Live",
    "link": "https://simonwillison.net/2026/Dec/1/at-protocol-spaces/",
@@ -353,6 +661,17 @@
    "comments": null,
    "date": "2026-12-02T04:48+08:00",
    "first_seen": "2026-12-02T08:55+08:00"
+  },
+  {
+   "id": "c4bf11f46661",
+   "title": "Blizzard establishes a team dedicated to managing older titles",
+   "link": "https://www.gamedeveloper.com/production/blizzard-establishes-a-team-dedicated-to-managing-older-titles",
+   "summary": "As the company moves forward, it is casting an eye to its past with a dedicated team to oversee older titles.",
+   "source": "Game Developer",
+   "topic": "游戏开发",
+   "comments": null,
+   "date": "2026-12-02T04:15+08:00",
+   "first_seen": "2026-12-04T08:54+08:00"
   },
   {
    "id": "9df1f5faa025",
@@ -397,6 +716,17 @@
    "comments": null,
    "date": "2026-12-02T03:00+08:00",
    "first_seen": "2026-12-02T08:55+08:00"
+  },
+  {
+   "id": "f7555dc92dc2",
+   "title": "Grand Theft Auto VI soundtrack hits number one on the Billboard top 100, a game industry first",
+   "link": "https://www.gamedeveloper.com/audio/grand-theft-auto-vi-the-album-debuts-at-number-one-on-the-billboard-top-200-the-first-video-game-soundtrack-to-ever-do-so",
+   "summary": "Full of new songs from popular artists, the soundtrack achieves something no other video game album before has done.",
+   "source": "Game Developer",
+   "topic": "游戏开发",
+   "comments": null,
+   "date": "2026-12-02T02:31+08:00",
+   "first_seen": "2026-12-04T08:54+08:00"
   },
   {
    "id": "11c4e45c48d0",
@@ -454,6 +784,17 @@
    "first_seen": "2026-12-02T08:55+08:00"
   },
   {
+   "id": "61db7d7a9f09",
+   "title": "Valve cancels upcoming Steam Next Fest, promises submission improvements after flood of AI-made games",
+   "link": "https://www.gamedeveloper.com/pc/valve-cancels-february-2027-steam-next-fest-to-make-improvements",
+   "summary": "Valve's problems with Steam overcrowding are pushing the company to cancel February's Steam Next-Fest as it explores solutions.",
+   "source": "Game Developer",
+   "topic": "游戏开发",
+   "comments": null,
+   "date": "2026-12-02T00:01+08:00",
+   "first_seen": "2026-12-04T08:54+08:00"
+  },
+  {
    "id": "5e8e8184e374",
    "title": "Introducing DR Tulu 2: An open deep research agent trained in diverse simulated environments",
    "link": "https://huggingface.co/blog/allenai/dr-tulu2",
@@ -485,6 +826,17 @@
    "comments": "https://news.ycombinator.com/item?id=50716305",
    "date": "2026-12-01T23:37+08:00",
    "first_seen": "2026-12-02T08:55+08:00"
+  },
+  {
+   "id": "f4924cdb01cb",
+   "title": "Behind DromEd and ShockEd: The tools that made Thief and System Shock",
+   "link": "https://www.gamedeveloper.com/programming/behind-dromed-and-shocked-the-tools-that-made-thief-and-system-shock",
+   "summary": "Designer and programmer Marc LeBlanc explains the history of Looking Glass Studios' DromEd and ShockEd game engines.",
+   "source": "Game Developer",
+   "topic": "游戏开发",
+   "comments": null,
+   "date": "2026-12-01T23:08+08:00",
+   "first_seen": "2026-12-04T08:54+08:00"
   },
   {
    "id": "cf23bbce57c5",
@@ -595,6 +947,17 @@
    "comments": "https://news.ycombinator.com/item?id=50704546",
    "date": "2026-12-01T03:15+08:00",
    "first_seen": "2026-12-01T08:57+08:00"
+  },
+  {
+   "id": "5eb24e0b502b",
+   "title": "Tencent-owned Yager files for insolvency after over a decade of tumultuous projects",
+   "link": "https://www.gamedeveloper.com/business/german-studio-yager-files-for-bankruptcy-after-a-quarter-century",
+   "summary": "Despite active work and Tencent majority ownership, the studio filed for insolvency with German authorities.",
+   "source": "Game Developer",
+   "topic": "游戏开发",
+   "comments": null,
+   "date": "2026-12-01T03:15+08:00",
+   "first_seen": "2026-12-04T08:54+08:00"
   },
   {
    "id": "5cba1e9a9160",
@@ -4920,17 +5283,6 @@
    "first_seen": "2026-11-05T08:54+08:00"
   },
   {
-   "id": "68105b5d15ce",
-   "title": "datasette-apps 0.3a0",
-   "link": "https://simonwillison.net/2026/Nov/4/datasette-apps/",
-   "summary": "Release: datasette-apps 0.3a0 Datasette Apps adds support for hosting and editing custom HTML applications inside of Datasette. These can be created by hand, but it's easier to create them using LLMs via Datasette Agent . This release improves that integration: Apps can now be tagged in Datasette Agent chat messages by typing # , which autocompletes from the apps the user has permission to view. New app_add_stored_queries() and app_remove_stored_queries() tools let the agent manage which stored…",
-   "source": "Simon Willison",
-   "topic": "AI 工具",
-   "comments": null,
-   "date": "2026-11-04T08:29+08:00",
-   "first_seen": "2026-11-05T08:54+08:00"
-  },
-  {
    "id": "7a999d6293b5",
    "title": "Unreal Engine Innovation Heads to I/ITSEC 2026",
    "link": "https://www.unrealengine.com/news/unreal-engine-innovation-heads-to-i-itsec-2026",
@@ -4942,72 +5294,6 @@
    "first_seen": "2026-11-05T08:54+08:00"
   },
   {
-   "id": "0ab49c2125d3",
-   "title": "How Ares Interactive runs live ops without waiting on client updates",
-   "link": "https://unity.com/blog/ares-interactive-live-service-games",
-   "summary": "How Baseball Hits 26 and The Walking Dead: Aftermath use remote config, versioned bundles, and CI to ship live ops changes without a client release.",
-   "source": "Unity Blog",
-   "topic": "游戏开发",
-   "comments": null,
-   "date": "2026-11-04T08:00+08:00",
-   "first_seen": "2026-11-05T08:54+08:00"
-  },
-  {
-   "id": "34eda31343c4",
-   "title": "The Immersive Edge: October 2026 industry content wrap-up",
-   "link": "https://unity.com/blog/october-2026-industry-content-wrap-up",
-   "summary": "The Immersive Edge, October 2026: 23 Unity Industry resources, from an F1 Academy simulator to five Industry Summit sessions.",
-   "source": "Unity Blog",
-   "topic": "游戏开发",
-   "comments": null,
-   "date": "2026-11-04T08:00+08:00",
-   "first_seen": "2026-11-05T08:54+08:00"
-  },
-  {
-   "id": "1e459b96af30",
-   "title": "How AI Is Actually Reshaping Mobile Gaming Advertising",
-   "link": "https://unity.com/blog/ai-in-mobile-gaming-advertising-reshaping-targeting-and-workflows",
-   "summary": "Move beyond buzzwords. Discover how AI is actually reshaping mobile gaming advertising through advanced targeting, dynamic creative, and automated workflows.",
-   "source": "Unity Blog",
-   "topic": "游戏开发",
-   "comments": null,
-   "date": "2026-11-04T08:00+08:00",
-   "first_seen": "2026-11-17T08:51+08:00"
-  },
-  {
-   "id": "e21b187842dc",
-   "title": "datasette-agent 0.5a0",
-   "link": "https://simonwillison.net/2026/Nov/3/datasette-agent/",
-   "summary": "Release: datasette-agent 0.5a0 This is a significant release of Datasette Agent . The most notable new feature is called the panel - it lets the agent chat open and then sit next to pages from Datasette, for example a table or query page. When combined with datasette-apps this means you can prompt a database-backed app into existence and then modify it from the chat that sits next to that app. You can try it by signing in with your GitHub account to agent.datasette.io . Tags: projects …",
-   "source": "Simon Willison",
-   "topic": "AI 工具",
-   "comments": null,
-   "date": "2026-11-04T07:13+08:00",
-   "first_seen": "2026-11-05T08:54+08:00"
-  },
-  {
-   "id": "79663c16cccb",
-   "title": "llm 0.37.1",
-   "link": "https://simonwillison.net/2026/Nov/3/llm/",
-   "summary": "Release: llm 0.37.1 A bugfix release for LLM , with contributions from Steven Huang , Tao An , Arjan Mossel , and XQ . Tags: llm",
-   "source": "Simon Willison",
-   "topic": "AI 工具",
-   "comments": null,
-   "date": "2026-11-04T05:41+08:00",
-   "first_seen": "2026-11-05T08:54+08:00"
-  },
-  {
-   "id": "ef1ab26cae35",
-   "title": "Safari introduces Adaptive Dark Mode in 27.3",
-   "link": "https://webkit.org/blog/18541/introducing-adaptive-dark-mode/",
-   "summary": "Hacker News 热度:279 分,183 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50358562",
-   "date": "2026-11-04T05:39+08:00",
-   "first_seen": "2026-11-04T09:04+08:00"
-  },
-  {
    "id": "a5012ad9e0f0",
    "title": "AMD supports the latest DirectX 12 Agility SDKs, including new DXR features",
    "link": "https://gpuopen.com/learn/amd-directx12-agility-sdk-october-2026/",
@@ -5016,127 +5302,6 @@
    "topic": "图形渲染",
    "comments": null,
    "date": "2026-11-04T02:00+08:00",
-   "first_seen": "2026-11-04T09:04+08:00"
-  },
-  {
-   "id": "2e948531deb5",
-   "title": "Postman silently auto-installs AI plugins and attempts to share all API data",
-   "link": "https://github.com/postmanlabs/postman-app-support/issues/14370",
-   "summary": "Hacker News 热度:1012 分,339 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50354960",
-   "date": "2026-11-04T01:22+08:00",
-   "first_seen": "2026-11-04T09:04+08:00"
-  },
-  {
-   "id": "740e2c0cc857",
-   "title": "StateBench: Testing how language models track state changes over long documents",
-   "link": "https://huggingface.co/blog/allenai/statebench",
-   "summary": "",
-   "source": "Hugging Face Blog",
-   "topic": "AI 工具",
-   "comments": null,
-   "date": "2026-11-04T01:15+08:00",
-   "first_seen": "2026-11-04T09:04+08:00"
-  },
-  {
-   "id": "35cc7ca68cb2",
-   "title": "Stringman, an $800 open-source room scale gripper robot",
-   "link": "https://neufangled.com/",
-   "summary": "Hacker News 热度:371 分,141 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50354358",
-   "date": "2026-11-04T00:47+08:00",
-   "first_seen": "2026-11-04T09:04+08:00"
-  },
-  {
-   "id": "faba7d4bfeeb",
-   "title": "AI is destroying my CS degree",
-   "link": "https://simonwillison.net/2026/Nov/3/hn-50354278/",
-   "summary": "My comment on AI is destroying my CS degree — Hacker News. I don't envy educators right now. AI clearly means you need to change how you teach and evaluate students. We are only a few years in though, and it's still extremely unclear what effective teaching with these tools looks like. The worst part is that the evaluation loop is measured in multiple years! If you start trying some new education mechanism today you won't get a robust idea of how well it works until your current cohort graduate…",
-   "source": "Simon Willison",
-   "topic": "AI 工具",
-   "comments": null,
-   "date": "2026-11-04T00:42+08:00",
-   "first_seen": "2026-11-10T08:57+08:00"
-  },
-  {
-   "id": "c3cda67991a2",
-   "title": "Palette: teaching a small model to build decks in your design language",
-   "link": "https://huggingface.co/blog/ibm-research/palette-deck-building",
-   "summary": "",
-   "source": "Hugging Face Blog",
-   "topic": "AI 工具",
-   "comments": null,
-   "date": "2026-11-04T00:35+08:00",
-   "first_seen": "2026-11-04T09:04+08:00"
-  },
-  {
-   "id": "fdf1822c9e67",
-   "title": "Qwen 3.8 27B on my laptop can interpret model weights, too",
-   "link": "https://simonwillison.net/2026/Nov/3/qwen-can-interpret-model-weights/",
-   "summary": "Yesterday's hot paper was Sparks of Weight-Space Programming: LLMs can natively read & write neural network weights by Rikiya Takehi, Jayden Teoh, Alex Zhang, and Omar Khattab. The paper (OK, the authors classify is as a \"blog post\", but it's paper-shaped) found that frontier models, in particular GPT-6 Astra, can both interpret and modify the raw weights of a machine learning model - literally a text description of the model containing a bunch of floating point numbers. I've been playing with…",
-   "source": "Simon Willison",
-   "topic": "AI 工具",
-   "comments": null,
-   "date": "2026-11-04T00:29+08:00",
-   "first_seen": "2026-11-04T09:04+08:00"
-  },
-  {
-   "id": "60e53e852f6e",
-   "title": "Mac at Any Scale",
-   "link": "https://namespace.so/blog/mac-at-any-scale",
-   "summary": "Hacker News 热度:312 分,181 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50352758",
-   "date": "2026-11-03T22:53+08:00",
-   "first_seen": "2026-11-04T09:04+08:00"
-  },
-  {
-   "id": "d799a9ad6b1e",
-   "title": "The 'Astra can read and write weights to improve Qwen' post is misleading",
-   "link": "https://honnibal.dev/blog/astra-read-write-misleading",
-   "summary": "Hacker News 热度:903 分,191 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50351111",
-   "date": "2026-11-03T20:21+08:00",
-   "first_seen": "2026-11-04T09:04+08:00"
-  },
-  {
-   "id": "6913e1d76a89",
-   "title": "Could a modern chess engine on a Pentium have defeated Kasparov in 1996?",
-   "link": "https://nicholas.carlini.com/writing/2026/algorithmic-improvements-chess.html",
-   "summary": "Hacker News 热度:447 分,211 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50349276",
-   "date": "2026-11-03T15:56+08:00",
-   "first_seen": "2026-11-04T09:04+08:00"
-  },
-  {
-   "id": "1d8f97c9e7f4",
-   "title": "I discovered a sound that leaks your exact location (and it's everywhere) - YouTube",
-   "link": "https://simonwillison.net/2026/Nov/3/a-sound-that-leaks-your-exact-location/",
-   "summary": "I discovered a sound that leaks your exact location (and it's everywhere) - YouTube Genius piece of OSINT by Colsto, who demonstrates how you can take almost imperceptible background noise of planes from a video soundtrack, figure out their Doppler curves, then cross reference them against ADS-B data to find the exact location of the video based on their speed, distance, and gaps between different flights. Via Lobste.rs Tags: privacy , youtube",
-   "source": "Simon Willison",
-   "topic": "AI 工具",
-   "comments": null,
-   "date": "2026-11-03T13:32+08:00",
-   "first_seen": "2026-11-04T09:04+08:00"
-  },
-  {
-   "id": "f0a59f26336d",
-   "title": "October sponsors-only newsletter",
-   "link": "https://simonwillison.net/2026/Nov/3/october-newsletter/",
-   "summary": "I sent out the October edition of my sponsors-only monthly newsletter . If you are a sponsor (or start a sponsorship now) you can access it here . This month: The October inflection point for vibe game development The vulnerability apocalypse gets hot LLM releases API credits for $100+/month subscriptions What I'm using right now My software releases My September newsletter can now be seen here , as a preview of what you'll get. Pay $10/month to stay a month ahead of the free copy! Tags…",
-   "source": "Simon Willison",
-   "topic": "AI 工具",
-   "comments": null,
-   "date": "2026-11-03T13:28+08:00",
    "first_seen": "2026-11-04T09:04+08:00"
   },
   {

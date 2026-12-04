@@ -1,0 +1,71 @@
+{
+  "date": "2026-12-04",
+  "items": [
+    {
+      "title": "论坛：UE 5.6.1 中 Nanite 着色 bin 编号超过 16383 会被静默截断，网格会套上无关材质",
+      "url": "https://forums.unrealengine.com/t/nanite-shading-bin-indices-above-16383-are-silently-truncated-causing-unrelated-materials-to-shade-visible-meshes/2876674",
+      "source": "Epic 开发者社区论坛",
+      "published": "2026-12-03",
+      "ue_version": "UE 5.6.1（Affects Versions 写 5.6；平台 Windows / DirectX 12）",
+      "summary": "ynqqqqqq 报告：这是场景级的 Nanite 着色 bin，不是单个网格的材质槽数量。FNaniteShadingPipelines::AllocateBin() 允许 16 位索引，但 NaniteDataDecode.ush 里的 PackShadingMask / UnpackShadingMask 只存、取 14 位，超过 16383 的编号会与更低的有效材质编号发生别名。按作者所述的复现路径，是在已有工程里堆足够多带独立动态材质实例的 Nanite 网格，再载入更多不同材质的 Nanite 网格；独立最小复现尚未验证。RenderDoc 抓到的例子是分配编号 16995、17167、17082 被截成 611、783、698，被别名到的材质有非零 shading dispatch，目标材质的 shading group 为 0，表面出现错误纹理和自发光。切换全屏等操作重建 cached rendering state 后，这些材质会重新拿到 14 位范围内的编号并恢复正常。作者认为 CPU 分配与 GPU 编码的范围应一致，超出时应给出明确诊断，而不是静默套上无关材质。",
+      "try_points": [
+        "Nanite 场景里动态材质实例很多时，先确认新注册材质的 shading bin 是否超过 16383；可用 RenderDoc 对照分配编号和实际解码出的索引",
+        "若已出现错材质或错误自发光，可先试切换全屏等会重建 cached rendering state 的操作，看是否暂时恢复，并记下恢复前后的 bin 编号",
+        "自建引擎的团队可核对本工程里 PackShadingMask / UnpackShadingMask 与 AllocateBin 的位宽是否一致；帖内没有给出官方修复"
+      ],
+      "topics": [
+        "渲染"
+      ]
+    },
+    {
+      "title": "论坛：UE 5.8 在 Metal 上从未把 PF_FloatRGBA 标为 TextureFilterable，Fog Screen Space Scattering 因此无法开启",
+      "url": "https://forums.unrealengine.com/t/metal-pf-floatrgba-rgba16float-is-never-reported-as-texturefilterable-although-apple-documents-it-as-filterable-on-every-gpu-family/2876550",
+      "source": "Epic 开发者社区论坛",
+      "published": "2026-12-03",
+      "ue_version": "UE 5.8（平台写 iOS / Mac）",
+      "summary": "Edenlia 报告：在 Metal 上，UE::PixelFormat::HasCapabilities(PF_FloatRGBA, TextureFilterable) 始终为假，而同一调用在 D3D11、D3D12、Vulkan 和 OpenGL 上为真。作者实测，用双线性采样器去采 RGBA16F 纹理在 Metal 上是可行的，限制来自引擎上报的能力标志，而不是硬件。他们的风场模拟把速度写入 PF_FloatRGBA 的 Texture2DArray，启动时会检查 Texture2D | TextureSample | TextureFilterable | UAV | TypedUAVStore，因此该功能在所有 Mac 和 iPhone 上被判不支持。根因是其他 RHI 会向驱动查询线性过滤能力，Metal 没有对应查询接口；FMetalDynamicRHI 目前只给 PF_R32_FLOAT（且仅在支持 GPUFamilyApple9 时）和 PF_G16R16 手工补上 TextureFilterable。Apple 的 Metal Feature Set Tables 将 RGBA16Float 在 Apple2 到 Apple11 都标为可过滤。受影响的引擎功能包括：FogSeparateComposition.cpp 的 DoesPlatformSupportFSSS() 因该标志缺失而永远无法开启 Fog Screen Space Scattering；MediaTextureResource 的 mip 会退回点采样。作者建议在 RHIInitDefaultPixelFormatCapabilities() 之后按该表补一张格式能力表，32 位浮点再参考 supports32BitFloatFiltering，并称已在 Mac 和 iOS 上对 PF_FloatRGBA 打了本地补丁。",
+      "try_points": [
+        "在 RHI 初始化之后打印 HasCapabilities(PF_FloatRGBA, TextureFilterable)，把 Windows（D3D12 或 Vulkan）和 Mac 的日志对照；作者在 Mac 上得到 0，在 Windows 上得到 1",
+        "在关卡里放 Exponential Height Fog 并打开 Screen Space Scattering（默认 r.Fog.ScreenSpaceScattering=1），看 Mac 上 FSSS 是否完全不出现",
+        "源码构建且需要 FSSS 或 PF_FloatRGBA 双线性采样时，可按帖内建议给 Metal 补 TextureFilterable 表后再验证；作者尚未说明已向上游提交 PR"
+      ],
+      "topics": [
+        "渲染",
+        "移动端"
+      ]
+    },
+    {
+      "title": "4Gamer 访谈：NTE 用自动批处理与 HLOD 压上空视距，并把 Cluster Shading 的 GPU 时间约降 40%",
+      "url": "https://www.4gamer.net/games/817/G081722/20261127029/",
+      "source": "4Gamer",
+      "published": "2026-12-02",
+      "ue_version": "原文未标注（文中提到 UE 5.6 引入的 FastGeo Streaming）",
+      "summary": "这是 Unreal Fest Tokyo 2026 上 Perfect World Games 演讲《NTE：都市规模的マルチプラットフォーム最適化》之后的邮件访谈，发布于 2026-12-02，平台写 PC / PS5 / iOS / Android。相对早前对同一场演讲的报道，这次补充了若干实操细节：为抑制无人机、滑翔机等高空俯瞰时的绘制调用，他们开发了自研自动批处理工具，对建筑和静态物体尽量合批，并使用 HLOD 做多层远景。Cluster Shading 首次引入 GPU Wave Intrinsics 后，称该项 GPU 时间约降 40%，省下的预算用于夜景霓虹、街灯、室内外光源和角色技能发光。天气系统把各时段环境数据预先捕获进环境贴图，运行时再按时间插值，以避免天气切换时的性能波动；点光采用 cluster 剔除，把计算限制在实际受影响的像素。开发团队还对比了 Lumen 与硬件光追：前者更多复用已有光照信息、负载相对稳定，后者每帧重新追踪、随场景光照变化更明显。移动端方面，iOS 的主要难点是内存，部分旧机型会出现难以游玩的情况；Android 则是多厂商 GPU 驱动兼容性。他们定位过 Vulkan 开放世界闪烁：引擎虽已取得显示缓冲索引，但若 GPU 过早开始写入，仍会在显示系统读完前覆盖该缓冲。修复是把等待集中到正确位置，并同时同步“直接拷贝画面”和“带旋转的一次绘制写入”两条路径。移动版 Lumen GI 被列为持续投入的方向，目标是在更广的移动设备上运行 GI 与反射。",
+      "try_points": [
+        "开放世界若有无人机或滑翔等高空镜头，可评估自动批处理加多层 HLOD 能否压住远景 draw call，而不只优化地面视距",
+        "夜景或多动态光源项目，可核对本工程的 Cluster Shading 是否已用 Wave Intrinsics，并试把各时段环境光预捕获进环境贴图再运行时插值，看天气切换时帧时是否更稳",
+        "Android Vulkan 若出现开放世界闪烁，不要只看渲染本身：检查 Present 缓冲的获取时机是否早于显示系统用完该缓冲，并分别验证直接拷贝和带旋转的提交路径"
+      ],
+      "topics": [
+        "移动端",
+        "HLOD",
+        "渲染"
+      ]
+    },
+    {
+      "title": "论坛：UE 5.9 里 Blueprint 的 Set Height Fog Offset 会把负值钳到 0",
+      "url": "https://forums.unrealengine.com/t/set-param-of-localfogvolume-not-working-properly/2876754",
+      "source": "Epic 开发者社区论坛",
+      "published": "2026-12-03",
+      "ue_version": "UE 5.9",
+      "summary": "bPatrik 报告：无法用 Blueprint 把默认 LocalFogVolume 的 Height Fog Offset 设成负值。复现步骤是在关卡里放置 LocalFogVolume，于 Begin Play 对其调用 Set Height Fog Offset，传入 -1.9；预期保持 -1.9，实际变成 0。帖内引用先前讨论的根因：LocalFogVolumeComponent.cpp 里该组件的浮点 setter 都来自同一宏，一律执行 MemberName = FMath::Max(MemberType(0), NewValue)，因此负偏移会被钳成 0，正值可以正常写入。该钳制对密度、衰减一类参数合理，但 Offset 在头文件里的 UIMin 是 -2；细节面板是直接写属性，所以能设到负值。",
+      "try_points": [
+        "若艺术上需要负的 Height Fog Offset，先在细节面板确认可以设到 -2，再单独测试 Blueprint 的 Set Height Fog Offset 是否被钳回 0",
+        "运行时不要走这个 setter 去写负偏移；源码构建可把 Offset 的下限从 Max(0, …) 放宽到与 UIMin（-2）一致后再验证"
+      ],
+      "topics": [
+        "渲染"
+      ]
+    }
+  ]
+}
