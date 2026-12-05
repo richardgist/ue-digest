@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T09:26+08:00",
+ "updated": "2026-12-05T09:04+08:00",
  "keep_days": 30,
  "status": {
   "Unreal Engine 官方": {
@@ -8,7 +8,7 @@
    "ok": true,
    "error": null,
    "title": "Unreal Engine - News, Developer Interviews, Spotlights, Tech Blogs",
-   "checked": "2026-12-04T09:26+08:00",
+   "checked": "2026-12-05T09:04+08:00",
    "last_new": 0
   },
   "NVIDIA Technical Blog": {
@@ -17,8 +17,8 @@
    "ok": true,
    "error": null,
    "title": "NVIDIA Technical Blog",
-   "checked": "2026-12-04T09:26+08:00",
-   "last_new": 0
+   "checked": "2026-12-05T09:04+08:00",
+   "last_new": 2
   },
   "AMD GPUOpen": {
    "url": "https://gpuopen.com/feed/",
@@ -26,8 +26,8 @@
    "ok": true,
    "error": null,
    "title": "AMD GPUOpen",
-   "checked": "2026-12-04T09:26+08:00",
-   "last_new": 0
+   "checked": "2026-12-05T09:04+08:00",
+   "last_new": 1
   },
   "Jendrik Illner(Graphics Programming Weekly)": {
    "url": "https://www.jendrikillner.com/index.xml",
@@ -35,7 +35,7 @@
    "ok": true,
    "error": null,
    "title": "Jendrik Illner - 3D Programmer on Jendrik Illner - 3D Programmer",
-   "checked": "2026-12-04T09:26+08:00",
+   "checked": "2026-12-05T09:04+08:00",
    "last_new": 0
   },
   "Aras Pranckevičius": {
@@ -44,7 +44,7 @@
    "ok": true,
    "error": null,
    "title": "Aras' website",
-   "checked": "2026-12-04T09:26+08:00",
+   "checked": "2026-12-05T09:04+08:00",
    "last_new": 0
   },
   "Tom Looman(UE 性能与渲染)": {
@@ -53,7 +53,7 @@
    "ok": true,
    "error": null,
    "title": "Tom Looman",
-   "checked": "2026-12-04T09:26+08:00",
+   "checked": "2026-12-05T09:04+08:00",
    "last_new": 0
   },
   "Unity Blog": {
@@ -62,8 +62,8 @@
    "ok": true,
    "error": null,
    "title": "Unity Blog RSS Feed",
-   "checked": "2026-12-04T09:26+08:00",
-   "last_new": 0
+   "checked": "2026-12-05T09:04+08:00",
+   "last_new": 2
   },
   "Game Developer": {
    "url": "https://www.gamedeveloper.com/rss.xml",
@@ -71,8 +71,8 @@
    "ok": true,
    "error": null,
    "title": "gamedeveloper",
-   "checked": "2026-12-04T09:26+08:00",
-   "last_new": 0
+   "checked": "2026-12-05T09:04+08:00",
+   "last_new": 2
   },
   "Godot Engine": {
    "url": "https://godotengine.org/rss.xml",
@@ -80,8 +80,8 @@
    "ok": true,
    "error": null,
    "title": "Godot Engine Official",
-   "checked": "2026-12-04T09:26+08:00",
-   "last_new": 0
+   "checked": "2026-12-05T09:04+08:00",
+   "last_new": 2
   },
   "Simon Willison": {
    "url": "https://simonwillison.net/atom/everything/",
@@ -89,8 +89,8 @@
    "ok": true,
    "error": null,
    "title": "Simon Willison's Weblog",
-   "checked": "2026-12-04T09:26+08:00",
-   "last_new": 0
+   "checked": "2026-12-05T09:04+08:00",
+   "last_new": 3
   },
   "Hacker News 首页(250 分以上)": {
    "url": "https://hnrss.org/frontpage?points=250",
@@ -98,8 +98,8 @@
    "ok": true,
    "error": null,
    "title": "Hacker News: Front Page",
-   "checked": "2026-12-04T09:26+08:00",
-   "last_new": 0
+   "checked": "2026-12-05T09:04+08:00",
+   "last_new": 11
   },
   "Hugging Face Blog": {
    "url": "https://huggingface.co/blog/feed.xml",
@@ -107,11 +107,286 @@
    "ok": true,
    "error": null,
    "title": "Hugging Face - Blog",
-   "checked": "2026-12-04T09:26+08:00",
-   "last_new": 0
+   "checked": "2026-12-05T09:04+08:00",
+   "last_new": 2
   }
  },
  "entries": [
+  {
+   "id": "463cf521afbd",
+   "title": "Talk Python: Hello Python 3.15, now we can use 3.11",
+   "link": "https://simonwillison.net/2026/Dec/4/talk-python/",
+   "summary": "Talk Python: Hello Python 3.15, now we can use 3.11 I'm the guest on the latest episode of the Talk Python podcast with Michael Kennedy. We talked about a bunch of different topics - Datasette Lite and Datasette Agent , my post about why Python 3.15 means I can start using Python 3.11 , and plenty of other fun tangents. I got a plug in for the PSF annual fundraiser and the Call for Proposals for PyCon US 2027 (deadline is December 19th) at the end as well. Tags: python , datasette …",
+   "source": "Simon Willison",
+   "topic": "AI 工具",
+   "comments": null,
+   "date": "2026-12-05T07:54+08:00",
+   "first_seen": "2026-12-05T09:04+08:00"
+  },
+  {
+   "id": "4b7c480bfd33",
+   "title": "Datasette in WebAssembly using Datasette Lite (Datasette Advent Day 4)",
+   "link": "https://simonwillison.net/2026/Dec/4/datasette-lite/",
+   "summary": "Datasette in WebAssembly using Datasette Lite (Datasette Advent Day 4) Datasette Lite at at lite.datasette.io runs the server-side Datasette Python web application entirely in the browser, thanks to WebAssembly and Pyodide . Here's a video intro to what that can do and why it's useful. Also features data from the 2019 Squirrel Census ! Here are those squirrels on a map in Datasette Lite . See the Datasette Lite documentation for full coverage of the different options supported by the tool…",
+   "source": "Simon Willison",
+   "topic": "AI 工具",
+   "comments": null,
+   "date": "2026-12-05T07:34+08:00",
+   "first_seen": "2026-12-05T09:04+08:00"
+  },
+  {
+   "id": "e54dbe8ed35c",
+   "title": "November sponsors-only newsletter",
+   "link": "https://simonwillison.net/2026/Dec/4/november/",
+   "summary": "I just sent the November edition of my sponsors-only monthly newsletter . If you are a sponsor (or start a sponsorship now) you can access it here . This month: LLM inflection points at AIE Code Summit Engineering impact of LLMs on Lenny's Podcast My month of Claude Fable 5.2 External sandboxing for coding agents Claude helped solve the Riemann hypothesis Model releases in November My October newsletter can now be seen here , as a preview of what you'll get. Pay $10/month to stay a month ahead…",
+   "source": "Simon Willison",
+   "topic": "AI 工具",
+   "comments": null,
+   "date": "2026-12-05T02:48+08:00",
+   "first_seen": "2026-12-05T09:04+08:00"
+  },
+  {
+   "id": "eab003470588",
+   "title": "Developers using Godot Engine can now port to console without going through W4 Games",
+   "link": "https://www.gamedeveloper.com/programming/godot-foundation-can-now-do-console-porting-without-going-through-w4",
+   "summary": "W4 Games has donated its console porting technology to the Godot Foundation, which will make its console porting tools available for free.",
+   "source": "Game Developer",
+   "topic": "游戏开发",
+   "comments": null,
+   "date": "2026-12-05T02:09+08:00",
+   "first_seen": "2026-12-05T09:04+08:00"
+  },
+  {
+   "id": "df4b60e21bc0",
+   "title": "Claude still falls for old jailbreak exploits",
+   "link": "https://spectrum.ieee.org/anthropic-ipo-security",
+   "summary": "Hacker News 热度:287 分,166 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50764475",
+   "date": "2026-12-05T02:03+08:00",
+   "first_seen": "2026-12-05T09:04+08:00"
+  },
+  {
+   "id": "6d625868bdf5",
+   "title": "How NVIDIA NIM Tuning Delivers 2x Throughput for Open Models",
+   "link": "https://developer.nvidia.com/blog/how-nvidia-nim-tuning-delivers-2x-throughput-for-open-models/",
+   "summary": "When a new open model is released, inference teams need to get it into production quickly and efficiently. That means selecting a compatible checkpoint,...",
+   "source": "NVIDIA Technical Blog",
+   "topic": "图形渲染",
+   "comments": null,
+   "date": "2026-12-05T01:49+08:00",
+   "first_seen": "2026-12-05T09:04+08:00"
+  },
+  {
+   "id": "dc9dee8937e2",
+   "title": "Into which trinitarian heresy hath ye fallen?",
+   "link": "https://blesswrong.com",
+   "summary": "Hacker News 热度:342 分,247 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50764235",
+   "date": "2026-12-05T01:48+08:00",
+   "first_seen": "2026-12-05T09:04+08:00"
+  },
+  {
+   "id": "9ad219f581a7",
+   "title": "PlayerUnknown Productions, from PUBG: Battlegrounds creator Brendan Greene, files for bankruptcy",
+   "link": "https://www.gamedeveloper.com/business/playerunknown-productions-from-pubg-creator-brendan-greene-files-for-bankruptcy",
+   "summary": "The independent studio started by Greene after PUBG's success appears to have filed for bankruptcy and subsequently closed down.",
+   "source": "Game Developer",
+   "topic": "游戏开发",
+   "comments": null,
+   "date": "2026-12-05T01:00+08:00",
+   "first_seen": "2026-12-05T09:04+08:00"
+  },
+  {
+   "id": "6b67e2ec61a0",
+   "title": "Measure GPU Compute Efficiency at Scale with NVIDIA Tensor Flop Utilization",
+   "link": "https://developer.nvidia.com/blog/measure-gpu-compute-efficiency-at-scale-with-nvidia-tensor-flop-utilization/",
+   "summary": "In LLM training, Model FLOPs Utilization (MFU) and Hardware FLOPs Utilization (HFU) are key measures of ML training efficiency. But how do we measure them at...",
+   "source": "NVIDIA Technical Blog",
+   "topic": "图形渲染",
+   "comments": null,
+   "date": "2026-12-05T00:00+08:00",
+   "first_seen": "2026-12-05T09:04+08:00"
+  },
+  {
+   "id": "243dac661a46",
+   "title": "GenSS: Generative supersampling for real-time path tracing",
+   "link": "https://gpuopen.com/learn/genss-generative-supersampling-research/",
+   "summary": "Read how GenSS, presented at SIGGRAPH Asia 2026, starts a generative model from the scene's geometry instead of noise and steers it with traced light to produce sharp path-traced frames from 0.25 samples per pixel.",
+   "source": "AMD GPUOpen",
+   "topic": "图形渲染",
+   "comments": null,
+   "date": "2026-12-05T00:00+08:00",
+   "first_seen": "2026-12-05T09:04+08:00"
+  },
+  {
+   "id": "a25d8414268e",
+   "title": "Did AI rediscover a cryptographic attack NSA had known since 2015?",
+   "link": "https://an.dywa.ng/ecc.html",
+   "summary": "Hacker News 热度:740 分,525 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50762585",
+   "date": "2026-12-05T00:00+08:00",
+   "first_seen": "2026-12-05T09:04+08:00"
+  },
+  {
+   "id": "daf38cb0ce96",
+   "title": "HN Jobs Trends",
+   "link": "https://hnjobs.mathieularose.com/",
+   "summary": "Hacker News 热度:300 分,167 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50762554",
+   "date": "2026-12-04T23:57+08:00",
+   "first_seen": "2026-12-05T09:04+08:00"
+  },
+  {
+   "id": "6d0c2a6677cc",
+   "title": "CleanYourTV: Remove Ads and Bloat from Android TV and Google TV",
+   "link": "https://cleanyour.tv",
+   "summary": "Hacker News 热度:395 分,147 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50762368",
+   "date": "2026-12-04T23:44+08:00",
+   "first_seen": "2026-12-05T09:04+08:00"
+  },
+  {
+   "id": "f59a5ae1cd02",
+   "title": "Ash: a leading Physical AI model built for the edge",
+   "link": "https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model",
+   "summary": "",
+   "source": "Hugging Face Blog",
+   "topic": "AI 工具",
+   "comments": null,
+   "date": "2026-12-04T23:30+08:00",
+   "first_seen": "2026-12-05T09:04+08:00"
+  },
+  {
+   "id": "51dc7f9aa0af",
+   "title": "Forms at U.S. banks sending hashed data, including SSNs, to X or Reddit",
+   "link": "https://www.melurna.com/research/psa-online-forms-can-collect-your-data-even-if-you-never-hit-submit/",
+   "summary": "Hacker News 热度:654 分,253 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50759957",
+   "date": "2026-12-04T20:37+08:00",
+   "first_seen": "2026-12-05T09:04+08:00"
+  },
+  {
+   "id": "68be9dc14086",
+   "title": "Release candidate: Godot 4.8 RC 2",
+   "link": "https://godotengine.org/article/release-candidate-godot-4-8-rc-2/",
+   "summary": "Race to the finish!",
+   "source": "Godot Engine",
+   "topic": "游戏开发",
+   "comments": null,
+   "date": "2026-12-04T20:00+08:00",
+   "first_seen": "2026-12-05T09:04+08:00"
+  },
+  {
+   "id": "701f0cb786c3",
+   "title": "Got PQC?",
+   "link": "https://www.gotpqc.com",
+   "summary": "Hacker News 热度:296 分,156 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50759568",
+   "date": "2026-12-04T19:50+08:00",
+   "first_seen": "2026-12-05T09:04+08:00"
+  },
+  {
+   "id": "e037979c64b2",
+   "title": "Godot Foundation Receives donation of console porting technology from W4 Games",
+   "link": "https://godotengine.org/article/godot-foundation-receives-donation-of-console-porting-technology-from-w4-games/",
+   "summary": "This major contribution will allow the Godot Foundation to make console porting tools available free of charge to authorized developers.",
+   "source": "Godot Engine",
+   "topic": "游戏开发",
+   "comments": null,
+   "date": "2026-12-04T18:00+08:00",
+   "first_seen": "2026-12-05T09:04+08:00"
+  },
+  {
+   "id": "6e0c83c96869",
+   "title": "An OS with no threads: The Actor Model",
+   "link": "https://www.timdbg.com/posts/dbgos-actor-model/",
+   "summary": "Hacker News 热度:289 分,141 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50758542",
+   "date": "2026-12-04T17:34+08:00",
+   "first_seen": "2026-12-05T09:04+08:00"
+  },
+  {
+   "id": "9995811396b1",
+   "title": "How I almost found the eMudhra d=4 Private Key",
+   "link": "https://blog.hboeck.de/archives/910-How-I-almost-found-the-eMudhra-d4-Private-Key.html",
+   "summary": "Hacker News 热度:345 分,71 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50758376",
+   "date": "2026-12-04T17:15+08:00",
+   "first_seen": "2026-12-05T09:04+08:00"
+  },
+  {
+   "id": "d54aa99c6e80",
+   "title": "Avoiding embarrassment is getting expensive",
+   "link": "https://tornikeo.com/avoiding-embarrassment/",
+   "summary": "Hacker News 热度:443 分,250 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50757548",
+   "date": "2026-12-04T15:29+08:00",
+   "first_seen": "2026-12-05T09:04+08:00"
+  },
+  {
+   "id": "9f9a3c8ca2cb",
+   "title": "Intellectual Debt After Generative AI",
+   "link": "https://www.noemamag.com/intellectual-debt-after-generative-ai/",
+   "summary": "Hacker News 热度:465 分,342 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50757517",
+   "date": "2026-12-04T15:24+08:00",
+   "first_seen": "2026-12-05T09:04+08:00"
+  },
+  {
+   "id": "83b9dcdf66a6",
+   "title": "Games made with Unity: November 2026 in review",
+   "link": "https://unity.com/blog/games-made-with-unity-november-2026-releases",
+   "summary": "Stay updated with the latest creations from the Unity community. Explore our list of standout games made with Unity in November 2026.",
+   "source": "Unity Blog",
+   "topic": "游戏开发",
+   "comments": null,
+   "date": "2026-12-04T08:00+08:00",
+   "first_seen": "2026-12-05T09:04+08:00"
+  },
+  {
+   "id": "4bbe0d245e37",
+   "title": "Data is king: What energy & offshore leaders are saying about AI-driven opportunities in real-time 3D simulation",
+   "link": "https://unity.com/blog/unity-u-day-houston-energy-digital-twins-ai",
+   "summary": "Learn about how leading energy companies can use Unity Industry's tools for AI-led, real-time 3D development, and get maximum value from their industry data.",
+   "source": "Unity Blog",
+   "topic": "游戏开发",
+   "comments": null,
+   "date": "2026-12-04T08:00+08:00",
+   "first_seen": "2026-12-05T09:04+08:00"
+  },
+  {
+   "id": "707b979c6447",
+   "title": "Welcome Qwen 4: Cutting-edge intelligence on-device",
+   "link": "https://huggingface.co/blog/qwen4",
+   "summary": "",
+   "source": "Hugging Face Blog",
+   "topic": "AI 工具",
+   "comments": null,
+   "date": "2026-12-04T08:00+08:00",
+   "first_seen": "2026-12-05T09:04+08:00"
+  },
   {
    "id": "6a18d1196168",
    "title": "Creating tables and data entry in Datasette (Datasette Advent Day 3)",
@@ -688,7 +963,7 @@
    "id": "c57969d49f40",
    "title": "NVIDIA Space Computing Platform Expands Computing in Orbit and Accelerates Geospatial Agents",
    "link": "https://developer.nvidia.com/blog/nvidia-space-computing-platform-expands-computing-in-orbit-and-accelerates-geospatial-agents/",
-   "summary": "Full-stack platform expands AI computing capacity beyond Earth and accelerates satellite-to-insight workflows that help protect our planet. The global space...",
+   "summary": "The global space economy is projected to reach $1.8 trillion by 2035, according to McKinsey & Company. As space-based applications and services expand,...",
    "source": "NVIDIA Technical Blog",
    "topic": "图形渲染",
    "comments": null,
@@ -5107,138 +5382,6 @@
    "first_seen": "2026-11-06T08:58+08:00"
   },
   {
-   "id": "db23cc4830e0",
-   "title": "A Closer Look at Phonon TTS. Launching High-Quality On-Device Speech That Tops the Benchmarks.",
-   "link": "https://huggingface.co/blog/phonon-tts",
-   "summary": "",
-   "source": "Hugging Face Blog",
-   "topic": "AI 工具",
-   "comments": null,
-   "date": "2026-11-05T08:00+08:00",
-   "first_seen": "2026-11-06T08:58+08:00"
-  },
-  {
-   "id": "e083fa935b25",
-   "title": "How NVIDIA Uses AI Agents to Streamline AI Factory Operations",
-   "link": "https://developer.nvidia.com/blog/how-nvidia-uses-ai-agents-to-streamline-ai-factory-operations/",
-   "summary": "As GPU clusters scale, operations span compute, network, hardware, and scheduling. Site reliability engineers (SREs) often have to examine multiple dashboards...",
-   "source": "NVIDIA Technical Blog",
-   "topic": "图形渲染",
-   "comments": null,
-   "date": "2026-11-05T06:00+08:00",
-   "first_seen": "2026-11-05T08:54+08:00"
-  },
-  {
-   "id": "e9091af45fa2",
-   "title": "Residential proxies detected on White House network",
-   "link": "https://layer3intel.com/blog/residential-proxies-white-house-network",
-   "summary": "Hacker News 热度:612 分,196 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50371246",
-   "date": "2026-11-05T04:45+08:00",
-   "first_seen": "2026-11-05T08:54+08:00"
-  },
-  {
-   "id": "801af3516247",
-   "title": "NVIDIA CUDA 13.5 Brings NVIDIA Vera Rubin GA Support",
-   "link": "https://developer.nvidia.com/blog/nvidia-cuda-13-5-brings-nvidia-vera-rubin-ga-support/",
-   "summary": "As artificial intelligence and accelerated computing continue to push the boundaries of what's possible, the latest NVIDIA CUDA release arrives to unlock...",
-   "source": "NVIDIA Technical Blog",
-   "topic": "图形渲染",
-   "comments": null,
-   "date": "2026-11-05T02:46+08:00",
-   "first_seen": "2026-11-05T08:54+08:00"
-  },
-  {
-   "id": "3a60ec25b6a6",
-   "title": "Dharma Field Extractor: Any Document In, Structured Fields in JSON Out",
-   "link": "https://huggingface.co/blog/Dharma-AI/dharma-field-extractor",
-   "summary": "",
-   "source": "Hugging Face Blog",
-   "topic": "AI 工具",
-   "comments": null,
-   "date": "2026-11-05T01:50+08:00",
-   "first_seen": "2026-11-05T08:54+08:00"
-  },
-  {
-   "id": "227a82b51e67",
-   "title": "Declarative Dragging",
-   "link": "https://declarative-dragging.github.io/",
-   "summary": "Hacker News 热度:337 分,40 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50368481",
-   "date": "2026-11-05T01:05+08:00",
-   "first_seen": "2026-11-09T09:34+08:00"
-  },
-  {
-   "id": "15bf9a7f724c",
-   "title": "How NVIDIA Factory Operations Blueprint Coordinates AI Agents to Investigate Production Issues",
-   "link": "https://developer.nvidia.com/blog/how-nvidia-factory-operations-blueprint-coordinates-ai-agents-to-investigate-production-issues/",
-   "summary": "A Siemens report estimates that unplanned downtime costs an average large plant in the surveyed sectors $253 million per year. Whether investigating a failed...",
-   "source": "NVIDIA Technical Blog",
-   "topic": "图形渲染",
-   "comments": null,
-   "date": "2026-11-05T01:00+08:00",
-   "first_seen": "2026-11-05T08:54+08:00"
-  },
-  {
-   "id": "1d2ea6d42235",
-   "title": "Use NVIDIA NeMo to Turn Agent Failures into Tests and Harness Fixes",
-   "link": "https://developer.nvidia.com/blog/use-nvidia-nemo-to-turn-agent-failures-into-tests-and-harness-fixes/",
-   "summary": "Turn production evidence into prioritized issues and custom evaluations that help you improve prompts, tools, models, memory, skills, and harness code. When you...",
-   "source": "NVIDIA Technical Blog",
-   "topic": "图形渲染",
-   "comments": null,
-   "date": "2026-11-05T00:00+08:00",
-   "first_seen": "2026-11-05T08:54+08:00"
-  },
-  {
-   "id": "836ec740f54d",
-   "title": "AMD expects to outsell Intel in Q4 for the first time in history",
-   "link": "https://www.tomshardware.com/pc-components/cpus/amd-expects-to-outsell-intel-in-q4-for-the-first-time-in-history-usd17b-guidance-would-exceed-intels-projections",
-   "summary": "Hacker News 热度:460 分,169 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50367125",
-   "date": "2026-11-04T23:38+08:00",
-   "first_seen": "2026-11-05T08:54+08:00"
-  },
-  {
-   "id": "5ce3511d0915",
-   "title": "Kimi K3.1 Pro model weights are out",
-   "link": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro",
-   "summary": "Hacker News 热度:366 分,99 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50366999",
-   "date": "2026-11-04T23:30+08:00",
-   "first_seen": "2026-11-05T08:54+08:00"
-  },
-  {
-   "id": "a1d3122acc27",
-   "title": "datasette-llm 0.1a10",
-   "link": "https://simonwillison.net/2026/Nov/4/datasette-llm/",
-   "summary": "Release: datasette-llm 0.1a10 Fixes a bug that affected my agent.datasette.io demo site, where the set of available LLM models was not correctly restricted to just those in the configuration. Tags: llm , datasette",
-   "source": "Simon Willison",
-   "topic": "AI 工具",
-   "comments": null,
-   "date": "2026-11-04T23:26+08:00",
-   "first_seen": "2026-11-05T08:54+08:00"
-  },
-  {
-   "id": "2092c7bbf899",
-   "title": "Guerrilla bike lanes: San Francisco makes illicit infrastructure permanent (2016)",
-   "link": "https://99percentinvisible.org/article/guerrilla-bike-lanes-san-francisco-makes-illicit-infrastructure-permanent/",
-   "summary": "Hacker News 热度:254 分,186 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50366522",
-   "date": "2026-11-04T23:01+08:00",
-   "first_seen": "2026-11-05T09:33+08:00"
-  },
-  {
    "id": "4f609bf8fb97",
    "title": "AMD FSR Upscaling 4.1.2 Comes to XBOX",
    "link": "https://gpuopen.com/learn/amd-fsr-upscaling-412-xbox/",
@@ -5248,39 +5391,6 @@
    "comments": null,
    "date": "2026-11-04T20:00+08:00",
    "first_seen": "2026-11-05T09:33+08:00"
-  },
-  {
-   "id": "2ed0ade1fe0e",
-   "title": "AI is forcing us to pay off 40 years of technical debt",
-   "link": "https://spectrum.ieee.org/ai-in-cybersecurity-php2shell-vulnerability",
-   "summary": "Hacker News 热度:1054 分,629 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50364336",
-   "date": "2026-11-04T19:52+08:00",
-   "first_seen": "2026-11-05T08:54+08:00"
-  },
-  {
-   "id": "b3d70e3703ce",
-   "title": "Incident with Pull Requests, Git Operations and Issues",
-   "link": "https://www.githubstatus.com/incidents/smtdswd1h2w4",
-   "summary": "Hacker News 热度:254 分,127 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50363378",
-   "date": "2026-11-04T18:00+08:00",
-   "first_seen": "2026-11-05T09:33+08:00"
-  },
-  {
-   "id": "0b9a72532823",
-   "title": "Nvidia RTX Spark encrypted firmware slows inference speed to 35% on Linux",
-   "link": "https://www.mindstudio.ai/blog/linux-nvidia-rtx-spark-laptop",
-   "summary": "Hacker News 热度:587 分,271 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50362905",
-   "date": "2026-11-04T16:46+08:00",
-   "first_seen": "2026-11-05T08:54+08:00"
   },
   {
    "id": "7a999d6293b5",
@@ -5533,17 +5643,6 @@
    "topic": "图形渲染",
    "comments": null,
    "date": "2026-10-07T01:00+08:00",
-   "first_seen": "2026-10-12T11:59+08:00"
-  },
-  {
-   "id": "0d770f1c7f5e",
-   "title": "Unroll a loop, make shader 10x faster",
-   "link": "https://aras-p.info/blog/2026/10/05/Unroll-a-loop-make-shader-10x-faster/",
-   "summary": "Loop unrolling is complexicated. Usual knowledge is that the compiler has way more knowledge than you might have about source code and the target machine, and so you should just write a loop, and let the compiler decide what to actually do with it. This is a good rule of thumb, most of the time. The other day I made one GPU compute shader in Blender 10 times (ten times!) faster by unrolling a loop though.",
-   "source": "Aras Pranckevičius",
-   "topic": "图形渲染",
-   "comments": null,
-   "date": "2026-10-05T18:05+08:00",
    "first_seen": "2026-10-12T11:59+08:00"
   },
   {

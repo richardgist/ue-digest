@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-05",
+  "items": [
+    {
+      "title": "技术博客：用共享 UDIM 图集把植被、树木、构件各收成一个 Nanite shading bin",
+      "url": "https://real-mrbeam.github.io/2026/11/25/Preemptive-UDIM-Atlases.html",
+      "source": "技术博客（Real-MrBeam / Trollheim: Gnomes）",
+      "published": "2026-11-25",
+      "ue_version": "原文未标注（配套开源工具 README 只写 UE 5）",
+      "summary": "Trollheim: Gnomes 是一片全 Nanite、经 PCG 大规模实例化的稠密开放世界。作者指出：Nanite 光栅侧几乎不再为实例数付钱，真正要盯的是 bin。光栅 bin 由混合模式、单双面、以及是否需要可编程光栅（WPO、像素深度偏移、Masked 等）决定；shading bin 则是可见性缓冲里的一份独立材质，每份都会变成一次间接计算 dispatch。CPU 必须把所有可能的 shading bin 都发出去，因为它事先不知道 GPU 剔除后哪些是空的——摄像机背后、山体遮住、远处亚像素的 bin 仍有开销。植被最糟：变化本身就是目的，一株植物也常因双面叶片、次表面浆果等拆成多个 bin，地被就可能先到数百。他们的对策是按域（植被、树木、构件等）各做一份支持 UDIM 的 Master Material，从一开始就把纹理写进共享 UDIM 图集，从而把同一域的资产收成一个材质实例、也就是一个 shading bin。选择 UDIM 而不是手工打包图集，是因为每块瓦片保留自己的 0–1 UV（例如 T_Foliage_C.1001.png、.1002.png），导入后 Unreal 会把整套收成一份 Virtual Texture；新增资产只需加瓦片、不必重排已有坐标，且 128×128 的石子可以和 2048×2048 的树皮并排。UDIM 依赖虚拟纹理，作者认为这与 Epic 对 Nanite 项目的建议并不冲突。文中给出图集前后的 shading bin 可视化对照：地被和树木（不含带苔藓的）几乎都收到一个 bin；因为这是制作早期就做的预防，作者没有给出前后帧时间数字。配套的独立工具 UDIM Builder 用配置检出和源文件同步来避免多人改同一套图集互相覆盖，一键导入 Unreal；去掉项目相关部分的版本放在 GitHub。",
+      "try_points": [
+        "先打开 Nanite 的 shading bin 调试可视化，确认植被、树木、构件是否因各自的材质实例而每种颜色一个 bin",
+        "按域共用一份支持 UDIM 的 Master Material，把每件资产的纹理做成独立 UDIM 瓦片（如 T_Foliage_C.1001.png），导入为 Virtual Texture；不要用手排 0–1 打包图集，以免加资产时还要重排 UV",
+        "作者开源了去掉项目相关部分的 UDIM Builder（https://github.com/Real-MrBeam/ue_tools/tree/main/UDIMBuilder）：独立程序生成瓦片与清单，编辑器侧用 Tools > UDIM Tools 导入；工具 README 写明大部分代码由 AI 辅助编写",
+        "光栅 bin 方面，尽量按距离关掉 WPO、置换等，让更多材质走固定功能光栅路径",
+        "文中没有前后帧时间数据，只有可视化对照；作者强调 bin 数量主要由管线结构决定，越早做成本越低，拖到后期再改 UV 和重导入会很贵"
+      ],
+      "topics": [
+        "渲染"
+      ]
+    }
+  ]
+}
