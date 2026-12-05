@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-05",
+  "items": [
+    {
+      "title": "GAMMA：从前向单目视频一次前馈预测 4D 高斯，作者称 A800 上约 3.5 秒重建 48 帧（论文）",
+      "url": "https://arxiv.org/abs/2612.04905",
+      "source": "arXiv",
+      "published": "2026-12-03",
+      "category": "前沿",
+      "direction": "图形渲染",
+      "summary": "Weiqi Zhang、Junsheng Zhou、Yu-Shen Liu 等人的论文 GAMMA 于 2026-12-03 挂上 arXiv。作者指出，多数动态场景方法需要多机位视频或按场景优化；GAMMA 在带相机位姿的单目视频上训练统一模型，一次前向直接预测 4D 高斯，无需按场景优化。做法是共享 transformer 同时读入各帧，深度头给出高斯中心，高斯头预测尺度、旋转、不透明度、颜色、时间戳、寿命以及线速度与角速度；每个基元在寿命内做匀速直线运动，不透明度在时间戳附近起伏。训练分两阶段：先惩罚短寿命，再用约束只加在寿命最长的 90% 基元上，让其余 10% 可在运动间断处提前结束。作者在 NVIDIA Dynamic Scenes、DyCheck、DynamicReplica 上与 L4GM、4DGT 比较，报告 GAMMA 的 PSNR 分别为 17.70、16.39、20.10，均高于对照；在同一块 A800 上，对 48 帧、378×518 的片段平均重建约 3.5 秒（4DGT 为 5.5 秒，L4GM 为 93 秒），重建后新视角光栅化称可达 100+ FPS。文中也写明限制：高度非线性运动仍难建模，全局注意力对片段长度有二次复杂度，且输入必须带位姿，不能直接用于未标定的野外视频。项目页为 https://weiqi-zhang.github.io/GAMMA/ 。以上数字均为作者评测，本机未复核。",
+      "why_useful": "若你在从单目视频做动态新视角，这篇把“一次前馈出 4D 高斯”的做法和耗时写清楚了，也标明了必须有相机位姿、以及线性运动假设的边界。",
+      "try_it": "阅读 https://arxiv.org/abs/2612.04905 ，演示见 https://weiqi-zhang.github.io/GAMMA/ 。文中耗时与 PSNR 是作者在指定分辨率和 A800 上的评测，换数据或相机标定质量不一定能得到同样结果。查阅时项目页未提供代码链接。"
+    },
+    {
+      "title": "Godot 4.8 RC 2：自 RC 1 起以回归修复为主，含 Metal 绑定缓存清理，并回退 PackedScene 元数据支持",
+      "url": "https://godotengine.org/article/release-candidate-godot-4-8-rc-2/",
+      "source": "Godot Engine",
+      "published": "2026-12-04",
+      "category": "工具",
+      "direction": "游戏开发",
+      "summary": "Godot 于 2026-12-04 发布 4.8 RC 2（commit 5ba7e0ac4）。官方称 RC 1 之后发现若干关键回归，本快照把精力放在修复这些阻滞上，变更政策收紧后改动不多：19 位贡献者提交了 28 项修复。与渲染和平台相关的包括：在渲染管线于参数缓冲区和直接绑定之间切换时清理 Metal 的 buffer binding 缓存（GH-125864）；即使没有 RenderingDevice 也暴露 RenderingServer.get_video_adapter_*（GH-126018）；macOS 在其他驱动失败或缺失时回退到 Metal/Vulkan（GH-125918）；修复运行中的游戏在实例化时拖尾卡顿（GH-125206）；Viewport.use_xr 设为 false 时清除 render region（GH-126025）。编辑器方面修复了 Game 视图快捷键回归，并防止检查器在不应复制时复制内置资源。已知问题写明：回退 PackedScene 的元数据支持（GH-126014）后，用过该功能的场景需要先去掉这些数据再升到 rc2。.NET 构建仍要求 .NET 10 或更新版本。以上摘自官方公告，本机未安装该版本验证。",
+      "why_useful": "若你已在测 4.8 RC 1，这次主要是回归修复；用过 PackedScene 元数据的项目升级前需要先清掉这些数据。",
+      "try_it": "从 https://godotengine.org/article/release-candidate-godot-4-8-rc-2/ 下载 4.8 rc2，先在工程副本上试。若场景用过 PackedScene 元数据，按公告在升级前移除。要用 C# 需安装 .NET 10 或更新版本。本机未安装该版本。"
+    },
+    {
+      "title": "UEFN：官方称 v44.00 起可发布自定义玩家外观，但永久替换官方 Outfit 的岛不再计入 Engagement Payout（厂商公告）",
+      "url": "https://www.fortnite.com/news/custom-player-character-outfits-are-coming-to-uefn",
+      "source": "Fortnite",
+      "published": "原文未标注",
+      "category": "工具",
+      "direction": "游戏开发",
+      "summary": "Fortnite 官方新闻写到，自 2026-12-05 起可在 UEFN 里创建自定义玩家角色外观：可用新的 Unreal Canvas 按文本提示或参考图生成网格并适配 Fortnite 骨骼，也可导入已蒙到 Fortnite 骨骼的骨骼网格，再用 Verse 配成自定义外观；官方称自定义玩家外观已达可发布状态。文中举例 Canvas 内置模型包括用于图像的 Nano Banana 2 和用于三维网格的 Tripo3D，带每月生成额度，也可自带 API key 接入其他模型；还可用 Verse 或角色预制体调节行走、冲刺、跳跃和滑翔等。同一篇文章明确了分成规则：Engagement Payout 来自道具商城收入分成，继续使用玩家已装备官方外观的岛仍可参与；在 2026-12-02 或之后发布、并永久把玩家外观换成自定义外观的新岛，不再计入该计划，但可通过岛内交易变现。2026-12-02 之前已这样发布的岛有宽限期，可保留资格至 2027-03-31，但若增加自定义外观数量或使用机会，则失去宽限。道具猎或感染模式这类按规则、对同一角色的全体玩家做临时替换的玩法仍可参与，且不必披露。官方还将于 12 月 5 日把新规则 1.23 写入开发者规则，并在 Fab 上线现成的商店与通行证模板。查阅时官方 “What's New in UEFN” 文档页尚未列出 v44.00，本机也未在编辑器中验证功能是否已经上线。",
+      "why_useful": "若你打算在 UEFN 里用自定义主角，先看清分成资格和宽限条件，再决定是继续用官方外观吃 Engagement Payout，还是改走岛内交易。",
+      "try_it": "阅读 https://www.fortnite.com/news/custom-player-character-outfits-are-coming-to-uefn ，对照开发者规则 1.23 和自己岛的发布日期。页面未标注发布日期；功能官方称为 12 月 5 日起可用，本机未在 v44.00 中验证。"
+    },
+    {
+      "title": "Qwen4-35B-A3B：开源约 35B、每 token 约 3.8B 激活的多模态 MoE，原生 100 万 token 上下文，Apache-2.0",
+      "url": "https://huggingface.co/blog/qwen4",
+      "source": "Hugging Face",
+      "published": "2026-12-04",
+      "category": "前沿",
+      "direction": "AI 工具",
+      "summary": "Hugging Face 于 2026-12-04 发文，介绍阿里云通义千问团队上线的 Qwen4-35B-A3B。文中写它是原生多模态混合专家模型，主参数约 35B，每 token 激活约 3.8B，另有约 20.5B 的 Per-Layer N-gram Embedding（PLE），合计约 56B；支持原生文本、图像和视频输入并输出文本，上下文窗口为 100 万 token，许可为 Apache-2.0。架构上，文本解码器以四层为一组重复十次：前三层用 Gated DeltaNet，第四层用 Qwen Sparse Attention，每次最多读取约 2048 个被选 token；视觉侧把图像切成 16×16 再按 2×2 合并为视觉 token，视频按每秒 2 帧采样并成对送入。官方与 Hugging Face 称已在 transformers、llama.cpp、Llama App、vLLM、SGLang、MLX、TRL 以及 Inference Providers / Endpoints 提供首日支持，并放出 BF16、FP8、OMLX 和 GGUF（文中列出 Q4_K_M、Q6_K、Q8_0）权重。文中给出的推理数字均为作者评测：在一块 NVIDIA H200 141GB 上用 vLLM 加 MTP（2 个草稿 token）时，单请求约 330 tok/s、首 token 约 90 ms，64 路并发总输出约 2660 tok/s；llama.cpp 在 Apple Silicon M5 的 Q4 量化上启用 MTP（最多 3 个草稿 token）称生成速度提高 22%。这些吞吐与“体积更小却可比更大模型”的说法未经本机复核。",
+      "why_useful": "若你要在本地或单卡上跑长上下文多模态模型，这是一个 Apache-2.0、当天就能用 llama.cpp / vLLM / MLX 拉起来的新权重。",
+      "try_it": "阅读 https://huggingface.co/blog/qwen4 。本地可先试：llama serve -hf ggml-org/Qwen4-35B-A3B-GGUF:Q6_K 。文中 H200 与 M5 的速度数字是 Hugging Face 的评测，换机器或量化不一定能复现。"
+    },
+    {
+      "title": "LiteRT-LM：可用单个 .litertlm 文件在笔记本上跑 Qwen4-35B-A3B，并提供本地 OpenAI 兼容接口（厂商文章）",
+      "url": "https://huggingface.co/blog/litert-community/qwen4-in-litertlm",
+      "source": "Hugging Face (LiteRT Community)",
+      "published": "2026-12-04",
+      "category": "效率",
+      "direction": "AI 工具",
+      "summary": "LiteRT Community 于 2026-12-04 发文，称 Google 的本地推理运行时 LiteRT-LM 在首日即可运行 Qwen4-35B-A3B，模型文件为 litert-community/Qwen4-35B-A3B 的单个 .litertlm，可在 macOS、Windows 和 Linux 上使用。默认上下文为 256K，可用 --max-num-tokens 提到最多 100 万；并支持图像理解和工具调用。安装示例为 uv tool install litert-lm-nightly，随后可用 litert-lm run --from-huggingface-repo=litert-community/Qwen4-35B-A3B ... --backend=gpu 对话，或 litert-lm serve 在本机 9379 端口提供 /v1/chat/completions，以便接到 Open WebUI 或文中展示的 Antigravity SDK。NVIDIA RTX 上需另装 ai-edge-litert-sdk-nvidia-nightly，并用 --backend=npu。文章称 100 万上下文可在 36 GB 内存的 Mac 上运行，并在 Apple Silicon 与 NVIDIA RTX 上达到交互速度，但文中没有按显卡、上下文长度和并发列出对比数据；评论区也有读者在要具体数字。以上速度与内存说法为厂商描述，本机未实测。安装包名为 nightly 预览，接口与性能可能还会变。",
+      "why_useful": "若你想把刚发布的 Qwen4 直接接到已有的 OpenAI 兼容客户端或本地智能体，不必先自己转量化格式。",
+      "try_it": "按 https://huggingface.co/blog/litert-community/qwen4-in-litertlm 安装 litert-lm-nightly 后运行 litert-lm run --from-huggingface-repo=litert-community/Qwen4-35B-A3B qwen4-35b-a3b.litertlm --backend=gpu --vision-backend=gpu 。这是 nightly 包，文中 36 GB Mac 跑 100 万上下文等说法未经本机验证。"
+    }
+  ]
+}

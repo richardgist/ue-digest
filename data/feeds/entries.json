@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T09:04+08:00",
+ "updated": "2026-12-05T09:29+08:00",
  "keep_days": 30,
  "status": {
   "Unreal Engine 官方": {
@@ -8,7 +8,7 @@
    "ok": true,
    "error": null,
    "title": "Unreal Engine - News, Developer Interviews, Spotlights, Tech Blogs",
-   "checked": "2026-12-05T09:04+08:00",
+   "checked": "2026-12-05T09:29+08:00",
    "last_new": 0
   },
   "NVIDIA Technical Blog": {
@@ -17,8 +17,8 @@
    "ok": true,
    "error": null,
    "title": "NVIDIA Technical Blog",
-   "checked": "2026-12-05T09:04+08:00",
-   "last_new": 2
+   "checked": "2026-12-05T09:29+08:00",
+   "last_new": 0
   },
   "AMD GPUOpen": {
    "url": "https://gpuopen.com/feed/",
@@ -26,8 +26,8 @@
    "ok": true,
    "error": null,
    "title": "AMD GPUOpen",
-   "checked": "2026-12-05T09:04+08:00",
-   "last_new": 1
+   "checked": "2026-12-05T09:29+08:00",
+   "last_new": 0
   },
   "Jendrik Illner(Graphics Programming Weekly)": {
    "url": "https://www.jendrikillner.com/index.xml",
@@ -35,7 +35,7 @@
    "ok": true,
    "error": null,
    "title": "Jendrik Illner - 3D Programmer on Jendrik Illner - 3D Programmer",
-   "checked": "2026-12-05T09:04+08:00",
+   "checked": "2026-12-05T09:29+08:00",
    "last_new": 0
   },
   "Aras Pranckevičius": {
@@ -44,7 +44,7 @@
    "ok": true,
    "error": null,
    "title": "Aras' website",
-   "checked": "2026-12-05T09:04+08:00",
+   "checked": "2026-12-05T09:29+08:00",
    "last_new": 0
   },
   "Tom Looman(UE 性能与渲染)": {
@@ -53,7 +53,7 @@
    "ok": true,
    "error": null,
    "title": "Tom Looman",
-   "checked": "2026-12-05T09:04+08:00",
+   "checked": "2026-12-05T09:29+08:00",
    "last_new": 0
   },
   "Unity Blog": {
@@ -62,8 +62,8 @@
    "ok": true,
    "error": null,
    "title": "Unity Blog RSS Feed",
-   "checked": "2026-12-05T09:04+08:00",
-   "last_new": 2
+   "checked": "2026-12-05T09:29+08:00",
+   "last_new": 0
   },
   "Game Developer": {
    "url": "https://www.gamedeveloper.com/rss.xml",
@@ -71,8 +71,8 @@
    "ok": true,
    "error": null,
    "title": "gamedeveloper",
-   "checked": "2026-12-05T09:04+08:00",
-   "last_new": 2
+   "checked": "2026-12-05T09:29+08:00",
+   "last_new": 0
   },
   "Godot Engine": {
    "url": "https://godotengine.org/rss.xml",
@@ -80,8 +80,8 @@
    "ok": true,
    "error": null,
    "title": "Godot Engine Official",
-   "checked": "2026-12-05T09:04+08:00",
-   "last_new": 2
+   "checked": "2026-12-05T09:29+08:00",
+   "last_new": 0
   },
   "Simon Willison": {
    "url": "https://simonwillison.net/atom/everything/",
@@ -89,8 +89,8 @@
    "ok": true,
    "error": null,
    "title": "Simon Willison's Weblog",
-   "checked": "2026-12-05T09:04+08:00",
-   "last_new": 3
+   "checked": "2026-12-05T09:29+08:00",
+   "last_new": 0
   },
   "Hacker News 首页(250 分以上)": {
    "url": "https://hnrss.org/frontpage?points=250",
@@ -98,8 +98,8 @@
    "ok": true,
    "error": null,
    "title": "Hacker News: Front Page",
-   "checked": "2026-12-05T09:04+08:00",
-   "last_new": 11
+   "checked": "2026-12-05T09:29+08:00",
+   "last_new": 1
   },
   "Hugging Face Blog": {
    "url": "https://huggingface.co/blog/feed.xml",
@@ -107,8 +107,8 @@
    "ok": true,
    "error": null,
    "title": "Hugging Face - Blog",
-   "checked": "2026-12-05T09:04+08:00",
-   "last_new": 2
+   "checked": "2026-12-05T09:29+08:00",
+   "last_new": 0
   }
  },
  "entries": [
@@ -133,6 +133,17 @@
    "comments": null,
    "date": "2026-12-05T07:34+08:00",
    "first_seen": "2026-12-05T09:04+08:00"
+  },
+  {
+   "id": "bacc89b4b7f8",
+   "title": "I just heard from a reliable source that ECC P-256 was broken",
+   "link": "https://www.schneier.com/blog/archives/2026/12/nsa-urging-transition-to-post-quantum-cryptography.html",
+   "summary": "Hacker News 热度:263 分,125 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50767100",
+   "date": "2026-12-05T05:25+08:00",
+   "first_seen": "2026-12-05T09:29+08:00"
   },
   {
    "id": "e54dbe8ed35c",
@@ -160,7 +171,7 @@
    "id": "df4b60e21bc0",
    "title": "Claude still falls for old jailbreak exploits",
    "link": "https://spectrum.ieee.org/anthropic-ipo-security",
-   "summary": "Hacker News 热度:287 分,166 条评论",
+   "summary": "Hacker News 热度:300 分,171 条评论",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=50764475",
@@ -182,7 +193,7 @@
    "id": "dc9dee8937e2",
    "title": "Into which trinitarian heresy hath ye fallen?",
    "link": "https://blesswrong.com",
-   "summary": "Hacker News 热度:342 分,247 条评论",
+   "summary": "Hacker News 热度:354 分,260 条评论",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=50764235",
@@ -226,7 +237,7 @@
    "id": "a25d8414268e",
    "title": "Did AI rediscover a cryptographic attack NSA had known since 2015?",
    "link": "https://an.dywa.ng/ecc.html",
-   "summary": "Hacker News 热度:740 分,525 条评论",
+   "summary": "Hacker News 热度:758 分,538 条评论",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=50762585",
@@ -237,7 +248,7 @@
    "id": "daf38cb0ce96",
    "title": "HN Jobs Trends",
    "link": "https://hnjobs.mathieularose.com/",
-   "summary": "Hacker News 热度:300 分,167 条评论",
+   "summary": "Hacker News 热度:303 分,169 条评论",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=50762554",
@@ -248,7 +259,7 @@
    "id": "6d0c2a6677cc",
    "title": "CleanYourTV: Remove Ads and Bloat from Android TV and Google TV",
    "link": "https://cleanyour.tv",
-   "summary": "Hacker News 热度:395 分,147 条评论",
+   "summary": "Hacker News 热度:406 分,151 条评论",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=50762368",
@@ -270,7 +281,7 @@
    "id": "51dc7f9aa0af",
    "title": "Forms at U.S. banks sending hashed data, including SSNs, to X or Reddit",
    "link": "https://www.melurna.com/research/psa-online-forms-can-collect-your-data-even-if-you-never-hit-submit/",
-   "summary": "Hacker News 热度:654 分,253 条评论",
+   "summary": "Hacker News 热度:659 分,256 条评论",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=50759957",
@@ -292,7 +303,7 @@
    "id": "701f0cb786c3",
    "title": "Got PQC?",
    "link": "https://www.gotpqc.com",
-   "summary": "Hacker News 热度:296 分,156 条评论",
+   "summary": "Hacker News 热度:300 分,157 条评论",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=50759568",
@@ -314,7 +325,7 @@
    "id": "6e0c83c96869",
    "title": "An OS with no threads: The Actor Model",
    "link": "https://www.timdbg.com/posts/dbgos-actor-model/",
-   "summary": "Hacker News 热度:289 分,141 条评论",
+   "summary": "Hacker News 热度:293 分,141 条评论",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=50758542",
@@ -325,7 +336,7 @@
    "id": "9995811396b1",
    "title": "How I almost found the eMudhra d=4 Private Key",
    "link": "https://blog.hboeck.de/archives/910-How-I-almost-found-the-eMudhra-d4-Private-Key.html",
-   "summary": "Hacker News 热度:345 分,71 条评论",
+   "summary": "Hacker News 热度:346 分,71 条评论",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=50758376",
@@ -336,7 +347,7 @@
    "id": "d54aa99c6e80",
    "title": "Avoiding embarrassment is getting expensive",
    "link": "https://tornikeo.com/avoiding-embarrassment/",
-   "summary": "Hacker News 热度:443 分,250 条评论",
+   "summary": "Hacker News 热度:446 分,250 条评论",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=50757548",
@@ -347,7 +358,7 @@
    "id": "9f9a3c8ca2cb",
    "title": "Intellectual Debt After Generative AI",
    "link": "https://www.noemamag.com/intellectual-debt-after-generative-ai/",
-   "summary": "Hacker News 热度:465 分,342 条评论",
+   "summary": "Hacker News 热度:475 分,343 条评论",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=50757517",
