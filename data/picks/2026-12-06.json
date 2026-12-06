@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-06",
+  "items": [
+    {
+      "title": "Tokenized Avatar Composition：把 USD 层映射到 ECS，作者称 iPhone 17 Pro Max 上换外观中位约 23 ms（论文）",
+      "url": "https://arxiv.org/abs/2612.05985",
+      "source": "arXiv",
+      "published": "2026-12-03",
+      "category": "前沿",
+      "direction": "游戏开发",
+      "summary": "这篇 cs.GR 论文于 2026-12-03 提交，提出把 Universal Scene Description 的层、composition arc 和 variant 选择映射到 ECS 状态，使受影响的组件可以更新、而不必重建整个角色；同一套声明式结构再序列化成受语法约束的 token，以便生成器从目录资产里产出符合 schema 的外观说明。作者在一台 iPhone 17 Pro Max（A19 Pro、12 GB 内存、iOS 26.5）上评测，显示被钉在 60 FPS：带实时面部跟踪的单角色 60 秒采集中，中位帧时间 16.7 ms，均值 22.0 ms，p95 为 33.3 ms（2731 帧），含 AR 会话的常驻内存约 581 MB。资产已在内存时，只重绑材质的外观切换中位 23.3 ms（n=20），完整场景重建中位 90.9 ms，约快 3.9 倍；若计入云端纹理传输，两者中位都约 0.6 秒（601.7 ms 与 577.2 ms），作者认为传输占了主导。1 到 50 个共享几何的克隆角色在稳态下每帧都赶上 16.67 ms 的 vsync，内存大约每多一个角色增加 2.4 MB。另外，对实时目录做的 1000 次语法约束采样全部通过 schema，无约束采样则是 0/1000。文中明确：这是单机、单套资产目录上的原型可行性，尚未证明跨引擎或不同复杂度；当前评估的是随机/偏好采样，不是已训练的序列生成器，也没有主观观感实验。以上数字均为作者评测，本机未复核。",
+      "why_useful": "若你在做可换装的实时角色或混合现实形象，这篇把 USD 模块化描述直接映射到可增量更新的运行时，并给出了移动端上的切换开销。",
+      "try_it": "先读 https://arxiv.org/abs/2612.05985 的评测与限制部分。作者没有在文中给出可直接运行的引擎插件；文中数字仅来自一台 iPhone 17 Pro Max，不能直接外推到其他设备。"
+    },
+    {
+      "title": "VKD3D-Proton 3.2：默认改走 Descriptor Heap，并重写 dxil-spirv 控制流结构化器",
+      "url": "https://github.com/HansKristian-Work/vkd3d-proton/releases/tag/v3.2",
+      "source": "GitHub (vkd3d-proton)",
+      "published": "2026-12-04",
+      "category": "工具",
+      "direction": "游戏开发",
+      "summary": "VKD3D-Proton 3.2 于 2026-12-04 在 GitHub 发布。维护者称这次后端改动较大，功能和性能变化不多。Descriptor Heap 现已全面默认开启，并默认打开 heap 稳健性；旧的 descriptor buffer 路径仍可用 VKD3D_CONFIG=no_descriptor_heap 回到。dxil-spirv 的控制流结构化器已完全重写，维护者称其大致基于 Mesa 实现并做了模糊测试，旧实现已移除，因此新游戏更可能开箱能跑。此外还改了 precise FMA 和 WRITE_BACK 内存分配的处理，发布说明写这两处长期被文档误导；并提醒 WRITE_BACK 的改动可能让不支持 cached-coherent 内存的老核显变慢，这是有意为之。其他修复包括 ClearUAV、拷贝屏障批处理回归、细分着色器边界情况，以及按样本着色的启用方式（维护者称在 Turnip 的某些边界情况下性能明显改善）。新特性方面增加了 Linear Swept Spheres、position fetch 等部分 NvAPI，并在支持时改用 VK_EXT_cooperative_matrix_maintenance1。应用规避和引擎识别改为数据驱动。以上为维护者说明，本机未在游戏中验证。",
+      "why_useful": "若你在 Linux 或 Steam Deck 上跑 Direct3D 12 游戏，或自己排 DX12/Vulkan 问题，这次结构化器重写和默认 Descriptor Heap 可能直接影响新游戏能不能开箱运行。",
+      "try_it": "从 https://github.com/HansKristian-Work/vkd3d-proton/releases/tag/v3.2 取 vkd3d-proton-3.2.tar.zst。若默认 Descriptor Heap 出问题，可先设 VKD3D_CONFIG=no_descriptor_heap 对照。本机未实测。"
+    },
+    {
+      "title": "NVIDIA Vulkan 开发者测试驱动：Windows 621.51 / Linux 621.73.03，新增 VK_EXT_cooperative_vector 等（厂商）",
+      "url": "https://developer.nvidia.com/vulkan-driver",
+      "source": "NVIDIA Developer",
+      "published": "2026-12-04",
+      "category": "工具",
+      "direction": "图形渲染",
+      "summary": "NVIDIA 开发者站点将 Windows 621.51 和 Linux 621.73.03 记为 2026-12-04 的 Vulkan 1.4 开发者测试驱动。官方列出的新增扩展为 VK_KHR_maintenance12、VK_EXT_cooperative_vector、VK_EXT_shader_early_and_late_fragment_tests、VK_EXT_vertex_address_binding_unrestricted 和 VK_NV_internal_handle。修复方面提到 Vulkan CTS 1.4.7.1、屏障/事件以及连续计算 dispatch 相关的 GPU hang 与同步问题、descriptor heap 稳定性、图形管线库链接与 pipeline binary key、光线追踪（管线库、加速结构构建和 scratch buffer 对齐）、协作矩阵的性能与正确性、H.264/H.265/AV1 的 Vulkan Video，以及交换链与呈现问题。官方明确：这类测试驱动主要面向实验特性和开发者修复，可能缺少正式版里的其他修复。以上为厂商发布说明，本机未安装验证。",
+      "why_useful": "若你在写 Vulkan 或查看协作向量、管线库和 descriptor heap 相关行为，这是目前官方提供的、带这些新扩展的测试驱动。",
+      "try_it": "到 https://developer.nvidia.com/vulkan-driver 下载对应的 Windows 621.51 或 Linux 621.73.03。这是开发者测试驱动，不要当成正式游戏驱动来装；本机未安装。"
+    },
+    {
+      "title": "Codex CLI 0.174.0：可用 codex --cloud 在终端开云端对话，并在 Agent Command Center 里同时看本地与云端任务",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.174.0",
+      "source": "GitHub (openai/codex)",
+      "published": "2026-12-04",
+      "category": "效率",
+      "direction": "AI 工具",
+      "summary": "OpenAI Codex 的 rust-v0.174.0 于 2026-12-04 发布。发布说明称可用 codex --cloud 从终端发起 Cloud 对话，用 codex resume --cloud 重新打开，并用 --env <ENV_ID> 为新对话选择环境；终端还会记住每个项目所选的环境。本地任务和已连接的 Cloud 任务可在 Agent Command Center 里一起浏览；打开 features.tui_workspace 后，宽终端可以把任务列表停靠在全屏对话旁边。/diff 可在对话旁打开，文件引用会高亮整段被引用的行范围，受支持的终端还能在回复里预览本地 Markdown 图片。新对话可在 /config 的 Sessions 里为推理摘要选择 Auto、Concise、Detailed 或 None，OpenAI 模型在终端默认 Auto。/status 改为带标签的报告，含实时用量、速率限制和当前对话已确认的权限。云端断线后，终端可尝试补回错过的回复并保住草稿；自动重连失败时可按 Ctrl+R。远程插件的安装和更新会在解压前校验签名归档的摘要和签名。以上为官方发布说明，本机未运行验证。",
+      "why_useful": "若你已经同时在用本地 Codex 和 Cloud 任务，这次可以把发起、恢复和查看都收进同一个终端工作流。",
+      "try_it": "更新到 0.174.0 后，用 codex --cloud 开一个云端对话，或用 codex resume --cloud 恢复。需要指定环境时加上 --env <ENV_ID>。本机未验证这些命令。"
+    },
+    {
+      "title": "Claude Code 2.1.337：终端可用 /plugin install 直接从 git 地址安装插件，技能也可放到后台跑",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.337",
+      "source": "GitHub (anthropics/claude-code)",
+      "published": "2026-12-04",
+      "category": "工具",
+      "direction": "AI 工具",
+      "summary": "Claude Code v2.1.337 于 2026-12-04 发布。终端新增 /plugin install，可输入或粘贴 git@、https:// 或 owner/repo 地址来安装插件并立刻使用。Desktop、cloud 和 Remote Control 会话里，正在运行的 skill 可选择 Run in background（第三方 provider 除外）；若 skill 的 frontmatter 写了 background: false，则会留在对话里。hooks 收到的 MCP 服务器详情新增 built_in 字段，Claude Desktop 会给自带、可能执行命令或控制电脑的服务器打上该标记。同版本还修了不少问题，包括压缩后丢失 git 分支与状态、关闭语法高亮时超长 diff 卡住、后台会话启动慢却被当成无响应而重启，以及 2.1.333 引入的 --allowedTools / --tools 旧工具名或裸 * 导致无法启动的回归。以上为官方发布说明，本机未安装验证。",
+      "why_useful": "若你要把仓库里的插件直接装进 Claude Code，或让较长的 skill 在桌面/云端会话里后台继续跑，这版补上了对应入口。",
+      "try_it": "更新到 2.1.337 后，在终端运行 /plugin install owner/repo（也可用 git@ 或 https 地址）。需要 skill 始终留在对话里时，在其 frontmatter 写 background: false。本机未验证。"
+    }
+  ]
+}

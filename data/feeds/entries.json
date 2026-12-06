@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T08:58+08:00",
+ "updated": "2026-12-06T09:28+08:00",
  "keep_days": 30,
  "status": {
   "Unreal Engine 官方": {
@@ -8,7 +8,7 @@
    "ok": true,
    "error": null,
    "title": "Unreal Engine - News, Developer Interviews, Spotlights, Tech Blogs",
-   "checked": "2026-12-06T08:58+08:00",
+   "checked": "2026-12-06T09:28+08:00",
    "last_new": 0
   },
   "NVIDIA Technical Blog": {
@@ -17,7 +17,7 @@
    "ok": true,
    "error": null,
    "title": "NVIDIA Technical Blog",
-   "checked": "2026-12-06T08:58+08:00",
+   "checked": "2026-12-06T09:28+08:00",
    "last_new": 0
   },
   "AMD GPUOpen": {
@@ -26,7 +26,7 @@
    "ok": true,
    "error": null,
    "title": "AMD GPUOpen",
-   "checked": "2026-12-06T08:58+08:00",
+   "checked": "2026-12-06T09:28+08:00",
    "last_new": 0
   },
   "Jendrik Illner(Graphics Programming Weekly)": {
@@ -35,7 +35,7 @@
    "ok": true,
    "error": null,
    "title": "Jendrik Illner - 3D Programmer on Jendrik Illner - 3D Programmer",
-   "checked": "2026-12-06T08:58+08:00",
+   "checked": "2026-12-06T09:28+08:00",
    "last_new": 0
   },
   "Aras Pranckevičius": {
@@ -44,7 +44,7 @@
    "ok": true,
    "error": null,
    "title": "Aras' website",
-   "checked": "2026-12-06T08:58+08:00",
+   "checked": "2026-12-06T09:28+08:00",
    "last_new": 0
   },
   "Tom Looman(UE 性能与渲染)": {
@@ -53,7 +53,7 @@
    "ok": true,
    "error": null,
    "title": "Tom Looman",
-   "checked": "2026-12-06T08:58+08:00",
+   "checked": "2026-12-06T09:28+08:00",
    "last_new": 0
   },
   "Unity Blog": {
@@ -62,7 +62,7 @@
    "ok": true,
    "error": null,
    "title": "Unity Blog RSS Feed",
-   "checked": "2026-12-06T08:58+08:00",
+   "checked": "2026-12-06T09:28+08:00",
    "last_new": 0
   },
   "Game Developer": {
@@ -71,7 +71,7 @@
    "ok": false,
    "error": "HTTPError: HTTP Error 403: Forbidden",
    "title": "gamedeveloper",
-   "checked": "2026-12-06T08:58+08:00",
+   "checked": "2026-12-06T09:28+08:00",
    "last_new": 0
   },
   "Godot Engine": {
@@ -80,7 +80,7 @@
    "ok": true,
    "error": null,
    "title": "Godot Engine Official",
-   "checked": "2026-12-06T08:58+08:00",
+   "checked": "2026-12-06T09:28+08:00",
    "last_new": 0
   },
   "Simon Willison": {
@@ -89,8 +89,8 @@
    "ok": true,
    "error": null,
    "title": "Simon Willison's Weblog",
-   "checked": "2026-12-06T08:58+08:00",
-   "last_new": 4
+   "checked": "2026-12-06T09:28+08:00",
+   "last_new": 0
   },
   "Hacker News 首页(250 分以上)": {
    "url": "https://hnrss.org/frontpage?points=250",
@@ -98,8 +98,8 @@
    "ok": true,
    "error": null,
    "title": "Hacker News: Front Page",
-   "checked": "2026-12-06T08:58+08:00",
-   "last_new": 5
+   "checked": "2026-12-06T09:28+08:00",
+   "last_new": 0
   },
   "Hugging Face Blog": {
    "url": "https://huggingface.co/blog/feed.xml",
@@ -107,7 +107,7 @@
    "ok": true,
    "error": null,
    "title": "Hugging Face - Blog",
-   "checked": "2026-12-06T08:58+08:00",
+   "checked": "2026-12-06T09:28+08:00",
    "last_new": 0
   }
  },
@@ -138,7 +138,7 @@
    "id": "cd7edfa49cc7",
    "title": "Anthropic is not living up to its ideals",
    "link": "https://www.lesswrong.com/posts/Drj97tmuiWF3e9Xya/anthropic-is-not-living-up-to-its-ideals",
-   "summary": "Hacker News 热度:253 分,166 条评论",
+   "summary": "Hacker News 热度:257 分,171 条评论",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=50777628",
@@ -160,7 +160,7 @@
    "id": "ea90b789fa15",
    "title": "Joint statement from Anthropic and OpenAI on recent advances in cryptography",
    "link": "https://www.anthropic.com/news/joint-statement-cryptography",
-   "summary": "https://openai.com/index/joint-statement-recent-advances-cry... Comments URL: https://news.ycombinator.com/item?id=50775641 Points: 865 # Comments: 636",
+   "summary": "https://openai.com/index/joint-statement-recent-advances-cry... Comments URL: https://news.ycombinator.com/item?id=50775641 Points: 872 # Comments: 644",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=50775641",
@@ -171,7 +171,7 @@
    "id": "145d633ece01",
    "title": "Mistral Vibe: The coding agent for chonky codebases",
    "link": "https://mistral.ai/products/vibe/",
-   "summary": "Hacker News 热度:315 分,115 条评论",
+   "summary": "Hacker News 热度:317 分,118 条评论",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=50774578",
@@ -182,7 +182,7 @@
    "id": "2cadde04a4f9",
    "title": "OpenSSH: \"switch default key type generated to ECDSA NISTP384\"",
    "link": "https://github.com/openssh/openssh-portable/commit/5b63da24d393ec5f08ec4371e09b692fc86587a8",
-   "summary": "https://www.undeadly.org/cgi?action=article;sid=202612051219... https://web.archive.org/web/20261205154533/https://www.undea... Comments URL: https://news.ycombinator.com/item?id=50772977 Points: 534 # Comments: 271",
+   "summary": "https://www.undeadly.org/cgi?action=article;sid=202612051219... https://web.archive.org/web/20261205154533/https://www.undea... Comments URL: https://news.ycombinator.com/item?id=50772977 Points: 540 # Comments: 271",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=50772977",
@@ -193,7 +193,7 @@
    "id": "e625cbba9f15",
    "title": "Your Attention Costs $100k",
    "link": "https://tornikeo.com/your-attention-costs-100k/",
-   "summary": "Hacker News 热度:997 分,432 条评论",
+   "summary": "Hacker News 热度:1003 分,434 条评论",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=50772169",
