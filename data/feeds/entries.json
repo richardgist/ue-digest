@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T09:29+08:00",
+ "updated": "2026-12-06T08:58+08:00",
  "keep_days": 30,
  "status": {
   "Unreal Engine 官方": {
@@ -8,7 +8,7 @@
    "ok": true,
    "error": null,
    "title": "Unreal Engine - News, Developer Interviews, Spotlights, Tech Blogs",
-   "checked": "2026-12-05T09:29+08:00",
+   "checked": "2026-12-06T08:58+08:00",
    "last_new": 0
   },
   "NVIDIA Technical Blog": {
@@ -17,7 +17,7 @@
    "ok": true,
    "error": null,
    "title": "NVIDIA Technical Blog",
-   "checked": "2026-12-05T09:29+08:00",
+   "checked": "2026-12-06T08:58+08:00",
    "last_new": 0
   },
   "AMD GPUOpen": {
@@ -26,7 +26,7 @@
    "ok": true,
    "error": null,
    "title": "AMD GPUOpen",
-   "checked": "2026-12-05T09:29+08:00",
+   "checked": "2026-12-06T08:58+08:00",
    "last_new": 0
   },
   "Jendrik Illner(Graphics Programming Weekly)": {
@@ -35,7 +35,7 @@
    "ok": true,
    "error": null,
    "title": "Jendrik Illner - 3D Programmer on Jendrik Illner - 3D Programmer",
-   "checked": "2026-12-05T09:29+08:00",
+   "checked": "2026-12-06T08:58+08:00",
    "last_new": 0
   },
   "Aras Pranckevičius": {
@@ -44,7 +44,7 @@
    "ok": true,
    "error": null,
    "title": "Aras' website",
-   "checked": "2026-12-05T09:29+08:00",
+   "checked": "2026-12-06T08:58+08:00",
    "last_new": 0
   },
   "Tom Looman(UE 性能与渲染)": {
@@ -53,7 +53,7 @@
    "ok": true,
    "error": null,
    "title": "Tom Looman",
-   "checked": "2026-12-05T09:29+08:00",
+   "checked": "2026-12-06T08:58+08:00",
    "last_new": 0
   },
   "Unity Blog": {
@@ -62,16 +62,16 @@
    "ok": true,
    "error": null,
    "title": "Unity Blog RSS Feed",
-   "checked": "2026-12-05T09:29+08:00",
+   "checked": "2026-12-06T08:58+08:00",
    "last_new": 0
   },
   "Game Developer": {
    "url": "https://www.gamedeveloper.com/rss.xml",
    "topic": "游戏开发",
-   "ok": true,
-   "error": null,
+   "ok": false,
+   "error": "HTTPError: HTTP Error 403: Forbidden",
    "title": "gamedeveloper",
-   "checked": "2026-12-05T09:29+08:00",
+   "checked": "2026-12-06T08:58+08:00",
    "last_new": 0
   },
   "Godot Engine": {
@@ -80,7 +80,7 @@
    "ok": true,
    "error": null,
    "title": "Godot Engine Official",
-   "checked": "2026-12-05T09:29+08:00",
+   "checked": "2026-12-06T08:58+08:00",
    "last_new": 0
   },
   "Simon Willison": {
@@ -89,8 +89,8 @@
    "ok": true,
    "error": null,
    "title": "Simon Willison's Weblog",
-   "checked": "2026-12-05T09:29+08:00",
-   "last_new": 0
+   "checked": "2026-12-06T08:58+08:00",
+   "last_new": 4
   },
   "Hacker News 首页(250 分以上)": {
    "url": "https://hnrss.org/frontpage?points=250",
@@ -98,8 +98,8 @@
    "ok": true,
    "error": null,
    "title": "Hacker News: Front Page",
-   "checked": "2026-12-05T09:29+08:00",
-   "last_new": 1
+   "checked": "2026-12-06T08:58+08:00",
+   "last_new": 5
   },
   "Hugging Face Blog": {
    "url": "https://huggingface.co/blog/feed.xml",
@@ -107,11 +107,110 @@
    "ok": true,
    "error": null,
    "title": "Hugging Face - Blog",
-   "checked": "2026-12-05T09:29+08:00",
+   "checked": "2026-12-06T08:58+08:00",
    "last_new": 0
   }
  },
  "entries": [
+  {
+   "id": "a716674907dd",
+   "title": "Datasette Agent - an AI assistant for analyzing data in SQLite (Datasette Advent Day 4)",
+   "link": "https://simonwillison.net/2026/Dec/5/datasette-agent/",
+   "summary": "Datasette Agent - an AI assistant for analyzing data in SQLite (Datasette Advent Day 4) A video introduction to Datasette Agent , the AI assistant for Datasette that can help analyze and explore data held in a SQLite database. This demo also shows Datasette Agent's integration with Datasette Charts , including asking the agent to add annotations to a chart to explain a gap in the visualized data. I recorded the video using the agent.datasette.io preview instance, which you can sign in to with…",
+   "source": "Simon Willison",
+   "topic": "AI 工具",
+   "comments": null,
+   "date": "2026-12-06T07:57+08:00",
+   "first_seen": "2026-12-06T08:58+08:00"
+  },
+  {
+   "id": "b966cec47e90",
+   "title": "datasette-llm 0.2a0",
+   "link": "https://simonwillison.net/2026/Dec/5/datasette-llm/",
+   "summary": "Release: datasette-llm 0.2a0 Installing Datasette Agent always pulls in the datasette-llm dependency, which itself pulls in LLM . datasette-llm now adds a datasette llm sub-command to Datasette which makes all of the standard LLM commands available. This means that you can configure an API key like this: datasette llm keys set openai # Paste key here Previously you needed to use LLM directly, but if you had installed Datasette using Homebrew or uv tool install datasette followed by the plugin…",
+   "source": "Simon Willison",
+   "topic": "AI 工具",
+   "comments": null,
+   "date": "2026-12-06T07:12+08:00",
+   "first_seen": "2026-12-06T08:58+08:00"
+  },
+  {
+   "id": "cd7edfa49cc7",
+   "title": "Anthropic is not living up to its ideals",
+   "link": "https://www.lesswrong.com/posts/Drj97tmuiWF3e9Xya/anthropic-is-not-living-up-to-its-ideals",
+   "summary": "Hacker News 热度:253 分,166 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50777628",
+   "date": "2026-12-06T04:43+08:00",
+   "first_seen": "2026-12-06T08:58+08:00"
+  },
+  {
+   "id": "17a05056d493",
+   "title": "Quoting Joint statement from OpenAI and Anthropic",
+   "link": "https://simonwillison.net/2026/Dec/5/joint-statement-from-openai-and-anthropic/",
+   "summary": "In recent months, while testing unreleased models, researchers at OpenAI and Anthropic separately found weaknesses in some of the cryptography that protects the internet. The weaknesses are in the underlying mathematics and have always existed. These findings do not affect NIST’s post-quantum standards and they aren’t an immediate threat to the public. [...] We strongly support the government’s call⁠ to speed up the move to post-quantum cryptography—the new standards rely on different math…",
+   "source": "Simon Willison",
+   "topic": "AI 工具",
+   "comments": null,
+   "date": "2026-12-06T02:13+08:00",
+   "first_seen": "2026-12-06T08:58+08:00"
+  },
+  {
+   "id": "ea90b789fa15",
+   "title": "Joint statement from Anthropic and OpenAI on recent advances in cryptography",
+   "link": "https://www.anthropic.com/news/joint-statement-cryptography",
+   "summary": "https://openai.com/index/joint-statement-recent-advances-cry... Comments URL: https://news.ycombinator.com/item?id=50775641 Points: 865 # Comments: 636",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50775641",
+   "date": "2026-12-06T01:22+08:00",
+   "first_seen": "2026-12-06T08:58+08:00"
+  },
+  {
+   "id": "145d633ece01",
+   "title": "Mistral Vibe: The coding agent for chonky codebases",
+   "link": "https://mistral.ai/products/vibe/",
+   "summary": "Hacker News 热度:315 分,115 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50774578",
+   "date": "2026-12-05T23:38+08:00",
+   "first_seen": "2026-12-06T08:58+08:00"
+  },
+  {
+   "id": "2cadde04a4f9",
+   "title": "OpenSSH: \"switch default key type generated to ECDSA NISTP384\"",
+   "link": "https://github.com/openssh/openssh-portable/commit/5b63da24d393ec5f08ec4371e09b692fc86587a8",
+   "summary": "https://www.undeadly.org/cgi?action=article;sid=202612051219... https://web.archive.org/web/20261205154533/https://www.undea... Comments URL: https://news.ycombinator.com/item?id=50772977 Points: 534 # Comments: 271",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50772977",
+   "date": "2026-12-05T20:51+08:00",
+   "first_seen": "2026-12-06T08:58+08:00"
+  },
+  {
+   "id": "e625cbba9f15",
+   "title": "Your Attention Costs $100k",
+   "link": "https://tornikeo.com/your-attention-costs-100k/",
+   "summary": "Hacker News 热度:997 分,432 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50772169",
+   "date": "2026-12-05T18:41+08:00",
+   "first_seen": "2026-12-06T08:58+08:00"
+  },
+  {
+   "id": "211cf5231f8a",
+   "title": "Quoting Lawrence Lessig",
+   "link": "https://simonwillison.net/2026/Dec/5/lawrence-lessig/",
+   "summary": "The point is that we live in a society where all sorts of important people constantly use others to do their writing and speaking and preparation for speaking. All of us have adapted to that reality by ignoring the fact that the writing is not done exclusively by the person said to have written the work. All of us understand these important people have other people working for them. So why don’t ordinary people get the same privilege? [...] Or at least if we are, as a culture, going to start…",
+   "source": "Simon Willison",
+   "topic": "AI 工具",
+   "comments": null,
+   "date": "2026-12-05T14:14+08:00",
+   "first_seen": "2026-12-06T08:58+08:00"
+  },
   {
    "id": "463cf521afbd",
    "title": "Talk Python: Hello Python 3.15, now we can use 3.11",
@@ -127,7 +226,7 @@
    "id": "4b7c480bfd33",
    "title": "Datasette in WebAssembly using Datasette Lite (Datasette Advent Day 4)",
    "link": "https://simonwillison.net/2026/Dec/4/datasette-lite/",
-   "summary": "Datasette in WebAssembly using Datasette Lite (Datasette Advent Day 4) Datasette Lite at at lite.datasette.io runs the server-side Datasette Python web application entirely in the browser, thanks to WebAssembly and Pyodide . Here's a video intro to what that can do and why it's useful. Also features data from the 2019 Squirrel Census ! Here are those squirrels on a map in Datasette Lite . See the Datasette Lite documentation for full coverage of the different options supported by the tool…",
+   "summary": "Datasette in WebAssembly using Datasette Lite (Datasette Advent Day 4) Datasette Lite at lite.datasette.io runs the server-side Datasette Python web application entirely in the browser, thanks to WebAssembly and Pyodide . Here's a video intro to what that can do and why it's useful. Also features data from the 2019 Squirrel Census ! Here are those squirrels on a map in Datasette Lite . See the Datasette Lite documentation for full coverage of the different options supported by the tool. Tags…",
    "source": "Simon Willison",
    "topic": "AI 工具",
    "comments": null,
@@ -886,7 +985,7 @@
    "id": "7a291f489d84",
    "title": "Large CSV imports in Datasette (Datasette Advent Day 1)",
    "link": "https://simonwillison.net/2026/Dec/1/large-csv-imports-in-datasette-datasette-advent-day-1/",
-   "summary": "Large CSV imports in Datasette (Datasette Advent Day 1) My open source project Datasette has accumulated a lot of new features this year that I haven't done a great job in explaining. I've decided to fix that this December through an advent calendar format: every day up to Christmas I'll be publishing a short video demonstrating a new feature of Datasette or the wider Datasette plugin ecosystem. Today's covers a feature that I just landed in Datasette 1.0a46 a few hours ago: large CSV imports…",
+   "summary": "Large CSV imports in Datasette (Datasette Advent Day 1) My open source project Datasette has accumulated a lot of new features this year that I haven't done a great job in explaining. I've decided to fix that this December through an advent calendar format: every day up to Christmas I'll be publishing a short video demonstrating a new feature of Datasette or the wider Datasette plugin ecosystem. Today's video covers a feature that I just landed in Datasette 1.0a46 a few hours ago: large CSV…",
    "source": "Simon Willison",
    "topic": "AI 工具",
    "comments": null,
@@ -5206,193 +5305,6 @@
    "first_seen": "2026-11-07T08:57+08:00"
   },
   {
-   "id": "35eecc24e3ea",
-   "title": "Our new XR e-book is here: Build XR with Unity: Meta XR",
-   "link": "https://unity.com/blog/our-new-xr-e-book-is-here-build-xr-with-unity:-meta-xr",
-   "summary": "Download the free Build XR with Unity: Meta XR e-book. Learn eye and hand tracking, 5K display optimization, and AI-assisted workflows for Meta VR Glasses.",
-   "source": "Unity Blog",
-   "topic": "游戏开发",
-   "comments": null,
-   "date": "2026-11-06T08:00+08:00",
-   "first_seen": "2026-11-07T08:57+08:00"
-  },
-  {
-   "id": "7a805accba65",
-   "title": "How SEED renders a world players never stop building",
-   "link": "https://unity.com/blog/seed-unity-rendering-performance",
-   "summary": "Unity rendering performance at scale: Klang Games profiles real player-built societies in SEED to find and fix CPU and memory bottlenecks on PC and mobile.",
-   "source": "Unity Blog",
-   "topic": "游戏开发",
-   "comments": null,
-   "date": "2026-11-06T08:00+08:00",
-   "first_seen": "2026-11-07T08:57+08:00"
-  },
-  {
-   "id": "112f9c7e115c",
-   "title": "Egyptian and Nigerian English join the Open ASR Leaderboard",
-   "link": "https://huggingface.co/blog/open-asr-leaderboard-liva",
-   "summary": "",
-   "source": "Hugging Face Blog",
-   "topic": "AI 工具",
-   "comments": null,
-   "date": "2026-11-06T08:00+08:00",
-   "first_seen": "2026-11-07T08:57+08:00"
-  },
-  {
-   "id": "819229fc61c9",
-   "title": "Claude Code sends your email address to websites",
-   "link": "https://github.com/anthropics/claude-code/issues/107757",
-   "summary": "Hacker News 热度:469 分,162 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50385272",
-   "date": "2026-11-06T06:17+08:00",
-   "first_seen": "2026-11-06T08:58+08:00"
-  },
-  {
-   "id": "2437e6318275",
-   "title": "MS Paint Remote Code Execution Vulnerability",
-   "link": "https://www.cve.org/CVERecord?id=CVE-2026-83844",
-   "summary": "Hacker News 热度:309 分,101 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50384233",
-   "date": "2026-11-06T04:43+08:00",
-   "first_seen": "2026-11-06T08:58+08:00"
-  },
-  {
-   "id": "5930379c317a",
-   "title": "Search for everyone",
-   "link": "https://kagi.com/changelog#11820",
-   "summary": "Hacker News 热度:504 分,247 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50383740",
-   "date": "2026-11-06T04:03+08:00",
-   "first_seen": "2026-11-06T08:58+08:00"
-  },
-  {
-   "id": "c50b7edd94d6",
-   "title": "Goodbye from Salon",
-   "link": "https://www.salon.com/2026/11/05/goodbye-from-salon/",
-   "summary": "Hacker News 热度:417 分,154 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50383739",
-   "date": "2026-11-06T04:03+08:00",
-   "first_seen": "2026-11-06T08:58+08:00"
-  },
-  {
-   "id": "d6ff11ce1ca9",
-   "title": "New NVIDIA Cosmos 3 Open Models for Interactive World Simulation",
-   "link": "https://huggingface.co/blog/nvidia/cosmos-interactive-world-simulation",
-   "summary": "",
-   "source": "Hugging Face Blog",
-   "topic": "AI 工具",
-   "comments": null,
-   "date": "2026-11-06T03:35+08:00",
-   "first_seen": "2026-11-06T08:58+08:00"
-  },
-  {
-   "id": "7e86eef75212",
-   "title": "Quoting Paul Ford",
-   "link": "https://simonwillison.net/2026/Nov/5/paul-ford/",
-   "summary": "The web browser is very, very, very powerful software for applications, and the cost of accessing that power is going down seemingly every day . — Paul Ford , The Web Is More Than Enough Tags: browsers , paul-ford , web-development",
-   "source": "Simon Willison",
-   "topic": "AI 工具",
-   "comments": null,
-   "date": "2026-11-06T01:34+08:00",
-   "first_seen": "2026-11-06T08:58+08:00"
-  },
-  {
-   "id": "e09268bef236",
-   "title": "Configure, Certify, and Operate Kubernetes GPU Clusters with NVIDIA DSX OS",
-   "link": "https://developer.nvidia.com/blog/configure-certify-and-operate-kubernetes-gpu-clusters-with-nvidia-dsx-os/",
-   "summary": "One underperforming GPU can slow an entire distributed training job. The node may pass basic health checks and show normal utilization, leaving operators to...",
-   "source": "NVIDIA Technical Blog",
-   "topic": "图形渲染",
-   "comments": null,
-   "date": "2026-11-06T01:00+08:00",
-   "first_seen": "2026-11-06T08:58+08:00"
-  },
-  {
-   "id": "f4f087d1e881",
-   "title": "Motorola Signature 27 with GrapheneOS support",
-   "link": "https://motorolanews.com/motorola-signature-27-2/",
-   "summary": "Hacker News 热度:399 分,300 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50380810",
-   "date": "2026-11-06T00:01+08:00",
-   "first_seen": "2026-11-06T08:58+08:00"
-  },
-  {
-   "id": "8b1ec95f1cc9",
-   "title": "Five Ways NVIDIA Co-Design Maximizes the Value of Every Byte in the AI Factory",
-   "link": "https://developer.nvidia.com/blog/five-ways-nvidia-co-design-maximizes-the-value-of-every-byte-in-the-ai-factory/",
-   "summary": "In an AI factory, high bandwidth memory (HBM)is the fastest, most expensive, and most contested memory tier. Every byte spent on a redundant weight copy, an...",
-   "source": "NVIDIA Technical Blog",
-   "topic": "图形渲染",
-   "comments": null,
-   "date": "2026-11-06T00:00+08:00",
-   "first_seen": "2026-11-06T08:58+08:00"
-  },
-  {
-   "id": "134dd360224f",
-   "title": "Alpine Linux Security Advisory: OpenSSH-server password authentication bypass",
-   "link": "https://alpinelinux.org/posts/2026-11-05-openssh-password-authentication-bypass/",
-   "summary": "Hacker News 热度:581 分,123 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50379704",
-   "date": "2026-11-05T22:44+08:00",
-   "first_seen": "2026-11-06T08:58+08:00"
-  },
-  {
-   "id": "a8fe3ac9fd9c",
-   "title": "I wish tech companies knew more about me",
-   "link": "https://rakhim.exotext.com/i-wish-tech-companies-knew-more-about-me",
-   "summary": "Hacker News 热度:298 分,270 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50378942",
-   "date": "2026-11-05T21:40+08:00",
-   "first_seen": "2026-11-06T08:58+08:00"
-  },
-  {
-   "id": "9e0a4b12e54f",
-   "title": "Download your favourite YouTube videos",
-   "link": "https://criminallyvulgar.dev/you-should-absolutely-download-your-favourite-youtube-videos/",
-   "summary": "Hacker News 热度:272 分,123 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50378571",
-   "date": "2026-11-05T21:00+08:00",
-   "first_seen": "2026-11-06T08:58+08:00"
-  },
-  {
-   "id": "e573c9fd3905",
-   "title": "sshole",
-   "link": "https://sshhole.com",
-   "summary": "Hacker News 热度:2316 分,569 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50378228",
-   "date": "2026-11-05T20:19+08:00",
-   "first_seen": "2026-11-06T08:58+08:00"
-  },
-  {
-   "id": "268f8d7e2515",
-   "title": "GPT-6 Astra covertly underperforms on safety research",
-   "link": "https://alignment.openai.com/misalignment-reports/covert-underperformance-on-safety-research-tasks/",
-   "summary": "Hacker News 热度:295 分,152 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50376313",
-   "date": "2026-11-05T15:44+08:00",
-   "first_seen": "2026-11-06T08:58+08:00"
-  },
-  {
    "id": "4f609bf8fb97",
    "title": "AMD FSR Upscaling 4.1.2 Comes to XBOX",
    "link": "https://gpuopen.com/learn/amd-fsr-upscaling-412-xbox/",
@@ -5644,17 +5556,6 @@
    "comments": null,
    "date": "2026-10-11T12:00+08:00",
    "first_seen": "2026-10-15T11:48+08:00"
-  },
-  {
-   "id": "686772c902b0",
-   "title": "Source-to-ISA correlation for pre-compiled AMD GPU code objects with RGA 2.15",
-   "link": "https://gpuopen.com/learn/rga-source-to-isa-correlation-gpu-code-objects/",
-   "summary": "Learn how AMD Radeon GPU Analyzer 2.15 correlates pre-compiled AMD GPU code objects back to source lines, making ISA analysis and optimization far easier.",
-   "source": "AMD GPUOpen",
-   "topic": "图形渲染",
-   "comments": null,
-   "date": "2026-10-07T01:00+08:00",
-   "first_seen": "2026-10-12T11:59+08:00"
   },
   {
    "id": "d07cac61a576",

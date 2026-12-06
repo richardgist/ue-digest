@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-06",
+  "items": [
+    {
+      "title": "论坛：UE 5.8.4 用编辑器二进制跑 -game 时，RDG 异步析构会与下一帧抢 Nanite 编辑器 updater 的任务句柄",
+      "url": "https://forums.unrealengine.com/t/use-after-free-race-in-nanite-end-when-the-rdg-async-deleter-runs-it-during-the-next-frame-editor-builds-only/2877148",
+      "source": "Epic 开发者社区论坛",
+      "published": "2026-12-04",
+      "ue_version": "UE 5.8.4（Launcher；作者称 5.9 Preview 源码里同一段仍在；平台 Windows 11 / D3D12；仅 WITH_EDITOR）",
+      "summary": "Artif3x 报告：在编辑器构建里用 UnrealEditor.exe -game 运行含 Nanite 网格的关卡时，前台 worker 可能在 UE::Tasks::Private::FTaskBase::TryRetractAndExecute 处读到无效地址并触发 EXCEPTION_ACCESS_VIOLATION。作者的诊断是：RDG 的异步析构器正在销毁上一帧的 FSceneExtensionsUpdaters，而 Nanite::FEditorSceneExtension::FUpdater::End()（NaniteEditor.cpp:479-494）会等待一个任务句柄；此时渲染线程已进入下一帧的 PostSceneUpdate（NaniteEditor.cpp:651），并把同一句柄重新赋值后释放。对象在 FScene::Update（RendererScene.cpp:5620）分配，在 RenderGraphBuilder.cpp:692 异步删除。该路径只存在于 WITH_EDITOR，打包后的游戏不受影响。作者称 5.9 Preview 源码中仍是同一段代码。这次崩溃大约在 87,000 帧里只见到一次，发生前约 3 秒窗口失焦并打开了暂停菜单，但作者未确定失焦是否相关。变通是 r.Nanite.Editor.DrawLists.AsyncUpdates=0；作者明确写了 r.RDG.ParallelDestruction=0 无法避开。",
+      "try_points": [
+        "用编辑器二进制做长时间 -game 跑测且出现前台 worker 的 Nanite FUpdater::End 访问违例时，先把 r.Nanite.Editor.DrawLists.AsyncUpdates 设为 0 再复测；不要指望只关 r.RDG.ParallelDestruction",
+        "确认崩溃是否只出现在 UnrealEditor.exe -game / WITH_EDITOR；按作者所述，打包后的游戏不会走这条编辑器 updater 路径",
+        "源码构建可对照 NaniteEditor.cpp 里 End() 等待的任务句柄，是否会被下一帧 PostSceneUpdate 重新赋值；帖内没有官方修复"
+      ],
+      "topics": [
+        "渲染"
+      ]
+    },
+    {
+      "title": "论坛：UEFN 纹理 Downscale 下拉框里的 PortableConsole 对 Switch 1 无效，需写入原始 Switch 键",
+      "url": "https://forums.unrealengine.com/t/texture-downscale-editor-ui-omits-switch-ios-android-portableconsole-has-no-effect/2877236",
+      "source": "Epic 开发者社区论坛",
+      "published": "2026-12-04",
+      "ue_version": "UEFN 43.x（原文按该版本在 Switch 1 / iOS / Android 真机上验证）",
+      "summary": "OohWowow 报告：Texture2D 细节面板里，UTexture::Downscale（FPerPlatformFloat）的按平台覆盖下拉框会给出 PortableConsole 这类平台组名称，但把它设成 8.0 后，Nintendo Switch 1 上的 cook 仍按全分辨率显示，没有缩小。作者随后更正：iOS 和 Android 其实可以在下拉框里选到，缺失的是原始平台键 Switch。通过编辑器 Python / MCP 把 raw 键写入后，在真机上符合预期：例如 (Default=0.0,PerPlatform=((\"Switch\",8.0))) 会在 Switch 1 上明显缩小，PC 仍保持全分辨率；\"IOS\" 和 \"Android\" 也在真机上验证过。作者称这是避免 Switch 1 和移动端 OOM、同时不降低 PC / 主机画质的高杠杆手段，在他们的一个岛上为 UI 纹理省下约 88 MiB。另外两个静默陷阱：除非 Mip Gen Settings 为 NoMipmaps，否则 Downscale 会被忽略，且对 Texture2DArray 也会被忽略；若缩小后的边长不能被 4 整除，块压缩格式（如 BC7）会静默退回未压缩的 BGRA8，内存不降反升。该报告已建立 FORT-1208459，状态为 Unconfirmed。",
+      "try_points": [
+        "不要用 PortableConsole 组名去赌 Switch 1 的 Downscale；在 UEFN 里用 Python / MCP 写入原始键，例如 (Default=0.0,PerPlatform=((\"Switch\",4.0),(\"IOS\",2.0),(\"Android\",2.0)))，并在真机上对照 PC",
+        "先把目标纹理的 Mip Gen Settings 设为 NoMipmaps，并避开 Texture2DArray；块压缩格式还要确认缩小后的宽高能被 4 整除，否则可能退回 BGRA8、内存不降反升",
+        "作者是在 UEFN 43.x 上验证的，不要直接当成普通 UE 项目的编辑器行为；普通工程若也用 FPerPlatformFloat，需单独确认下拉框给出的是平台组名还是 Switch / IOS / Android 原始键"
+      ],
+      "topics": [
+        "移动端"
+      ]
+    }
+  ]
+}
