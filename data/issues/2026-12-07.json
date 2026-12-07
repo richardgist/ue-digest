@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-07",
+  "items": [
+    {
+      "title": "社区教程：拆穿 5 个可能反而伤性能的 UE 优化误区（合并网格、LOD、Nanite、主材质、无阴影点光）",
+      "url": "https://dev.epicgames.com/community/learning/tutorials/dLZlw/5-unreal-engine-optimization-myths-that-can-hurt-performance",
+      "source": "Epic Developer Community",
+      "published": "2026-12-06",
+      "ue_version": "原文未标注（正文只写 Unreal Engine 5 / UE5）",
+      "summary": "3D Dreamer（Sergey Maryshev）于 2026-12-06 在 Epic 开发者社区发布这篇教程，并配有 2026-12-05 上传、时长约 3 分钟的同主题视频。文章针对五条常见“优化口诀”逐条纠偏：把大量小物件合成一张大网格，可能增加材质槽、内存和磁盘占用，还会失去逐物件剔除——只露出其中一只桶时，引擎仍可能绘制整组；给每个物体堆很多 LOD 并不总是更省，额外 LOD 会增加网格数据，小道具各级之间观感差异可能很小；把 Nanite 开到所有 Megascans 上并不等于几何免费，overdraw、网格复杂度和材质特性仍有开销；用一个万能 Master Material 塞进所有功能，可能增加渲染成本并更难维护，更稳妥的是按植被、场景物件、道具等分组做聚焦的主材质；关掉点光阴影能降低成本，但灯光计算还在，同一区域多盏灯会叠加，作者的对照测试里，无阴影点光仍略贵于所比较的 Emissive 方案。结论是这些手段本身都可用，但不要盲从，要用 profiler 拿数字说话。",
+      "try_points": [
+        "合并小物件前先数材质槽，并用剖视或剔除验证：只露出其中一只桶时，整组网格是否仍被绘制",
+        "小道具不要无脑堆很多 LOD；先看额外网格数据换来的画面差异，再用 profiler 确认是否真省了开销",
+        "不要把所有 Megascans 一键开 Nanite 当成免费几何；仍要准备资产，并关注 overdraw、网格复杂度和材质特性",
+        "按植被 / 场景物件 / 道具拆分聚焦的 Master Material，避免一个万能主材质塞进所有功能",
+        "关掉点光阴影后仍要测开销；原文对照里无阴影点光仍略贵于 Emissive 方案，以自己场景里的数字为准"
+      ],
+      "topics": [
+        "渲染"
+      ]
+    },
+    {
+      "title": "Digital Dragons 2026：把 UE5 作品《Cronos: The New Dawn》移植到 Switch 2，覆盖 World Partition、灯光剔除与 LOD",
+      "url": "https://www.youtube.com/watch?v=XsTl03vJifk",
+      "source": "Digital Dragons",
+      "published": "2026-11-26",
+      "ue_version": "UE 5（原文未标注具体小版本）",
+      "summary": "Digital Dragons 官方频道于 2026-11-26 上传这场约 45 分钟的演讲（游戏メーカーズ 2026-12-06 作了报道），由 Bloober Team 与 PixelAnt Games 介绍如何把 UE5 生存恐怖游戏《Cronos: The New Dawn》移植到 Nintendo Switch 2，并与其他平台同期发行。官方简介强调尽早做平台规划、跨团队协作，以及平台专用优化来保持多平台一致。视频章节依次覆盖：实例化静态网格、遮蔽剔除及其结果、World Partition、Data Layer 管理、阴影优化、灯光剔除及演示、Tick 聚合及其结果、资产处理、LOD 处理与资产 LOD 配置、碰撞分析与校验、Chaos 与邻近、敌人 AI 优化、Niagara 与粒子 / Data Channels、后处理，以及平台特性与事后总结、问答。游戏メーカーズ的报道还写到，讲者讨论了描画优化和 DLSS，以在 Switch 2 上兼顾性能与画质；具体参数与数据以视频为准，本文未从字幕中逐条核对数字。",
+      "try_points": [
+        "从 9:04 的 World Partition 与 10:38 的 Data Layer management 对照本项目：在 Switch 2 这类目标上如何用分区和 Data Layers 做平台裁剪",
+        "看 5:08 Instanced static meshes、6:09–8:01 occlusion culling，以及 12:26–16:20 的阴影优化与 light culling（含演示），再决定自己场景里实例化、剔除和灯光范围的取舍",
+        "对照 19:40–21:55 的 LOD processing / Asset LOD configuration，检查资产 LOD 是否按目标平台分开配置，而不是套用主机档",
+        "31:26 后处理与 33:44 Platform features 可与游戏メーカー兹报道中的描画优化、DLSS 对照；讲者实际展示了哪些平台特性，以视频为准"
+      ],
+      "topics": [
+        "移动端",
+        "渲染"
+      ]
+    }
+  ]
+}

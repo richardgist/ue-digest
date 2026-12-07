@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T09:28+08:00",
+ "updated": "2026-12-07T09:05+08:00",
  "keep_days": 30,
  "status": {
   "Unreal Engine 官方": {
@@ -8,7 +8,7 @@
    "ok": true,
    "error": null,
    "title": "Unreal Engine - News, Developer Interviews, Spotlights, Tech Blogs",
-   "checked": "2026-12-06T09:28+08:00",
+   "checked": "2026-12-07T09:05+08:00",
    "last_new": 0
   },
   "NVIDIA Technical Blog": {
@@ -17,7 +17,7 @@
    "ok": true,
    "error": null,
    "title": "NVIDIA Technical Blog",
-   "checked": "2026-12-06T09:28+08:00",
+   "checked": "2026-12-07T09:05+08:00",
    "last_new": 0
   },
   "AMD GPUOpen": {
@@ -26,7 +26,7 @@
    "ok": true,
    "error": null,
    "title": "AMD GPUOpen",
-   "checked": "2026-12-06T09:28+08:00",
+   "checked": "2026-12-07T09:05+08:00",
    "last_new": 0
   },
   "Jendrik Illner(Graphics Programming Weekly)": {
@@ -35,7 +35,7 @@
    "ok": true,
    "error": null,
    "title": "Jendrik Illner - 3D Programmer on Jendrik Illner - 3D Programmer",
-   "checked": "2026-12-06T09:28+08:00",
+   "checked": "2026-12-07T09:05+08:00",
    "last_new": 0
   },
   "Aras Pranckevičius": {
@@ -44,7 +44,7 @@
    "ok": true,
    "error": null,
    "title": "Aras' website",
-   "checked": "2026-12-06T09:28+08:00",
+   "checked": "2026-12-07T09:05+08:00",
    "last_new": 0
   },
   "Tom Looman(UE 性能与渲染)": {
@@ -53,7 +53,7 @@
    "ok": true,
    "error": null,
    "title": "Tom Looman",
-   "checked": "2026-12-06T09:28+08:00",
+   "checked": "2026-12-07T09:05+08:00",
    "last_new": 0
   },
   "Unity Blog": {
@@ -62,7 +62,7 @@
    "ok": true,
    "error": null,
    "title": "Unity Blog RSS Feed",
-   "checked": "2026-12-06T09:28+08:00",
+   "checked": "2026-12-07T09:05+08:00",
    "last_new": 0
   },
   "Game Developer": {
@@ -71,7 +71,7 @@
    "ok": false,
    "error": "HTTPError: HTTP Error 403: Forbidden",
    "title": "gamedeveloper",
-   "checked": "2026-12-06T09:28+08:00",
+   "checked": "2026-12-07T09:05+08:00",
    "last_new": 0
   },
   "Godot Engine": {
@@ -80,7 +80,7 @@
    "ok": true,
    "error": null,
    "title": "Godot Engine Official",
-   "checked": "2026-12-06T09:28+08:00",
+   "checked": "2026-12-07T09:05+08:00",
    "last_new": 0
   },
   "Simon Willison": {
@@ -89,8 +89,8 @@
    "ok": true,
    "error": null,
    "title": "Simon Willison's Weblog",
-   "checked": "2026-12-06T09:28+08:00",
-   "last_new": 0
+   "checked": "2026-12-07T09:05+08:00",
+   "last_new": 1
   },
   "Hacker News 首页(250 分以上)": {
    "url": "https://hnrss.org/frontpage?points=250",
@@ -98,8 +98,8 @@
    "ok": true,
    "error": null,
    "title": "Hacker News: Front Page",
-   "checked": "2026-12-06T09:28+08:00",
-   "last_new": 0
+   "checked": "2026-12-07T09:05+08:00",
+   "last_new": 8
   },
   "Hugging Face Blog": {
    "url": "https://huggingface.co/blog/feed.xml",
@@ -107,16 +107,93 @@
    "ok": true,
    "error": null,
    "title": "Hugging Face - Blog",
-   "checked": "2026-12-06T09:28+08:00",
+   "checked": "2026-12-07T09:05+08:00",
    "last_new": 0
   }
  },
  "entries": [
   {
+   "id": "7440ab4628ed",
+   "title": "Datasette Apps - build custom HTML+JS apps against your data in Datasette (Datasette Advent Day 6)",
+   "link": "https://simonwillison.net/2026/Dec/6/datasette-apps/",
+   "summary": "Datasette Apps - build custom HTML+JS apps against your data in Datasette (Datasette Advent Day 6) Datasette Apps are HTML+JavaScript applications that live inside Datasette, running in a sandbox that allows them controlled access to run queries against attached databases. In this video demo I use Datasette Apps to build a custom dashboard app against iNaturalist pelican sightings data. Read more about the plugin in the datasette-apps README . Tags: datasette , datasette-apps",
+   "source": "Simon Willison",
+   "topic": "AI 工具",
+   "comments": null,
+   "date": "2026-12-07T05:40+08:00",
+   "first_seen": "2026-12-07T09:05+08:00"
+  },
+  {
+   "id": "ad3849a206fd",
+   "title": "Lutnick Meddled in Nvidia Probes So Much That His Deputies Went to FBI",
+   "link": "https://newrepublic.com/post/218584/lutnick-intefered-nvidia-probes-deputies-fbi",
+   "summary": "Hacker News 热度:402 分,244 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50787332",
+   "date": "2026-12-07T04:21+08:00",
+   "first_seen": "2026-12-07T09:05+08:00"
+  },
+  {
+   "id": "116d81c4d96b",
+   "title": "Cracking the cryptogram in a Zürich law firm's window",
+   "link": "https://www.dogatekin.com/blog/zurich-cryptogram/",
+   "summary": "Hacker News 热度:405 分,69 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50785014",
+   "date": "2026-12-07T00:20+08:00",
+   "first_seen": "2026-12-07T09:05+08:00"
+  },
+  {
+   "id": "8d22e897ee7f",
+   "title": "Making open-source models reliable research assistants for mathematicians",
+   "link": "https://hy.tencent.ai/research/hymath?langVersion=en",
+   "summary": "Hacker News 热度:755 分,281 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50784883",
+   "date": "2026-12-07T00:04+08:00",
+   "first_seen": "2026-12-07T09:05+08:00"
+  },
+  {
+   "id": "ad96c8e2ea51",
+   "title": "LLM UI smells and how to avoid them",
+   "link": "https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb",
+   "summary": "Hacker News 热度:687 分,278 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50783703",
+   "date": "2026-12-06T21:36+08:00",
+   "first_seen": "2026-12-07T09:05+08:00"
+  },
+  {
+   "id": "aa48eafdc7a5",
+   "title": "Local models are good enough now",
+   "link": "https://www.potluria.com/blog/local-models-are-good-enough-now",
+   "summary": "Hacker News 热度:502 分,404 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50783316",
+   "date": "2026-12-06T20:32+08:00",
+   "first_seen": "2026-12-07T09:05+08:00"
+  },
+  {
+   "id": "cb7ca2e39207",
+   "title": "The bitter lesson for agent memory",
+   "link": "https://hatchery.build/blog/the-bitter-lesson-for-agent-memory",
+   "summary": "Hacker News 热度:555 分,175 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50779419",
+   "date": "2026-12-06T08:06+08:00",
+   "first_seen": "2026-12-07T09:05+08:00"
+  },
+  {
    "id": "a716674907dd",
-   "title": "Datasette Agent - an AI assistant for analyzing data in SQLite (Datasette Advent Day 4)",
+   "title": "Datasette Agent - an AI assistant for analyzing data in SQLite (Datasette Advent Day 5)",
    "link": "https://simonwillison.net/2026/Dec/5/datasette-agent/",
-   "summary": "Datasette Agent - an AI assistant for analyzing data in SQLite (Datasette Advent Day 4) A video introduction to Datasette Agent , the AI assistant for Datasette that can help analyze and explore data held in a SQLite database. This demo also shows Datasette Agent's integration with Datasette Charts , including asking the agent to add annotations to a chart to explain a gap in the visualized data. I recorded the video using the agent.datasette.io preview instance, which you can sign in to with…",
+   "summary": "Datasette Agent - an AI assistant for analyzing data in SQLite (Datasette Advent Day 5) A video introduction to Datasette Agent , the AI assistant for Datasette that can help analyze and explore data held in a SQLite database. This demo also shows Datasette Agent's integration with Datasette Charts , including asking the agent to add annotations to a chart to explain a gap in the visualized data. I recorded the video using the agent.datasette.io preview instance, which you can sign in to with…",
    "source": "Simon Willison",
    "topic": "AI 工具",
    "comments": null,
@@ -1158,6 +1235,17 @@
    "first_seen": "2026-12-02T08:55+08:00"
   },
   {
+   "id": "18e130668474",
+   "title": "I randomly started caring about coconut water",
+   "link": "https://natewooding.com/blog/how-i-randomly-started-caring-about-coconut-water.html",
+   "summary": "https://natewooding.com/coconut-water-data.html Comments URL: https://news.ycombinator.com/item?id=50716851 Points: 298 # Comments: 197",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50716851",
+   "date": "2026-12-02T00:14+08:00",
+   "first_seen": "2026-12-07T09:05+08:00"
+  },
+  {
    "id": "7000fbdd463b",
    "title": "Quoting Josh Dunsterville",
    "link": "https://simonwillison.net/2026/Dec/1/josh-dunsterville/",
@@ -1178,6 +1266,17 @@
    "comments": null,
    "date": "2026-12-02T00:01+08:00",
    "first_seen": "2026-12-04T08:54+08:00"
+  },
+  {
+   "id": "ae6078020893",
+   "title": "How Hot Are Mitochondria?",
+   "link": "https://matthewleighton.substack.com/p/how-hot-are-mitochondria",
+   "summary": "Hacker News 热度:299 分,113 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50716565",
+   "date": "2026-12-01T23:58+08:00",
+   "first_seen": "2026-12-07T09:05+08:00"
   },
   {
    "id": "5e8e8184e374",
@@ -5195,61 +5294,6 @@
    "first_seen": "2026-11-08T09:31+08:00"
   },
   {
-   "id": "149c43b066a2",
-   "title": "Speed Up Image Generation with FLUX 3 Image Klein on NVIDIA Blackwell GPUs",
-   "link": "https://developer.nvidia.com/blog/speed-up-image-generation-with-flux-3-image-klein-on-nvidia-blackwell-gpus/",
-   "summary": "When deploying diffusion models in design tools, image editors, and visual production workflows, developers must account for inference latency. Generating an...",
-   "source": "NVIDIA Technical Blog",
-   "topic": "图形渲染",
-   "comments": null,
-   "date": "2026-11-07T06:20+08:00",
-   "first_seen": "2026-11-07T08:57+08:00"
-  },
-  {
-   "id": "8876a6c596d2",
-   "title": "A Jev that can ask Opus for help gives Opus accuracy at 4x lower cost",
-   "link": "https://hightouch.com/blog/llm-judges-identity-resolution",
-   "summary": "Hacker News 热度:320 分,69 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50397429",
-   "date": "2026-11-07T03:48+08:00",
-   "first_seen": "2026-11-07T08:57+08:00"
-  },
-  {
-   "id": "f1d11ed1221f",
-   "title": "Accelerating Reinforcement Learning Weight Refit with the Reshard Collective",
-   "link": "https://developer.nvidia.com/blog/accelerating-reinforcement-learning-weight-refit-with-the-reshard-collective/",
-   "summary": "During reinforcement learning (RL) post-training, training trajectories are generated on the fly by running inference with the current policy model. For...",
-   "source": "NVIDIA Technical Blog",
-   "topic": "图形渲染",
-   "comments": null,
-   "date": "2026-11-07T02:03+08:00",
-   "first_seen": "2026-11-07T08:57+08:00"
-  },
-  {
-   "id": "f2423ccc4d86",
-   "title": "Quoting Nilay Patel",
-   "link": "https://simonwillison.net/2026/Nov/6/nilay-patel/",
-   "summary": "The products aren't good enough to sell people on the costs. You cannot tell people that you have to listen to the whine of a data center in their backyard for AI overviews and some of the most hilarious deep fake slop in history. It's not worth it. It just isn't worth it to anyone. And agents aren't real and they might not be being used the way that anyone wants them to yet. All these companies are spending more than they're making on these products. Refrigerators holding blood storage in…",
-   "source": "Simon Willison",
-   "topic": "AI 工具",
-   "comments": null,
-   "date": "2026-11-07T01:13+08:00",
-   "first_seen": "2026-11-07T08:57+08:00"
-  },
-  {
-   "id": "b3e27f0614cf",
-   "title": "Deus Ex",
-   "link": "https://www.filfre.net/2026/11/deus-ex/",
-   "summary": "Hacker News 热度:339 分,172 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50393758",
-   "date": "2026-11-06T23:44+08:00",
-   "first_seen": "2026-11-07T08:57+08:00"
-  },
-  {
    "id": "ee77fe036d92",
    "title": "Godot Showcase - Sovereign Tower",
    "link": "https://godotengine.org/article/godot-showcase-sovereign-tower/",
@@ -5258,50 +5302,6 @@
    "topic": "游戏开发",
    "comments": null,
    "date": "2026-11-06T22:00+08:00",
-   "first_seen": "2026-11-07T08:57+08:00"
-  },
-  {
-   "id": "d9e0f4b741a5",
-   "title": "ToyBlocks: A controlled world for robot learning and evaluation",
-   "link": "https://huggingface.co/blog/allenai/toyblocks",
-   "summary": "",
-   "source": "Hugging Face Blog",
-   "topic": "AI 工具",
-   "comments": null,
-   "date": "2026-11-06T22:00+08:00",
-   "first_seen": "2026-11-07T08:57+08:00"
-  },
-  {
-   "id": "a86f7d47556f",
-   "title": "Gemini Omni 1.2 Flash",
-   "link": "https://blog.google/innovation-and-ai/technology/developers-tools/introducing-gemini-omni-1-2-flash/",
-   "summary": "Hacker News 热度:292 分,218 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50392118",
-   "date": "2026-11-06T21:35+08:00",
-   "first_seen": "2026-11-07T08:57+08:00"
-  },
-  {
-   "id": "1bafea3414b9",
-   "title": "Tesla to wind down Cybertruck production",
-   "link": "https://www.nbcnews.com/tech/tech-news/tesla-wind-cybertruck-production-years-poor-sales-markets-rcna607817",
-   "summary": "Hacker News 热度:831 分,1674 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50391456",
-   "date": "2026-11-06T20:13+08:00",
-   "first_seen": "2026-11-07T08:57+08:00"
-  },
-  {
-   "id": "65fef1cf7d67",
-   "title": "US FAA says it will phase out floppy disks from air traffic control by 2028",
-   "link": "https://www.reuters.com/world/us/us-faa-says-it-will-phase-out-floppy-disks-air-traffic-control-by-2028-2026-11-05/",
-   "summary": "Hacker News 热度:275 分,219 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50388001",
-   "date": "2026-11-06T12:00+08:00",
    "first_seen": "2026-11-07T08:57+08:00"
   },
   {
@@ -5556,17 +5556,6 @@
    "comments": null,
    "date": "2026-10-11T12:00+08:00",
    "first_seen": "2026-10-15T11:48+08:00"
-  },
-  {
-   "id": "d07cac61a576",
-   "title": "Rebuilding My Unreal Engine C++ Course for UE5",
-   "link": "https://tomlooman.com/unreal-engine-cpp-course-rebuilt/",
-   "summary": "My Unreal Engine 5 C++ course has been rebuilt with 30+ hours of new lessons, updated gameplay systems, and a refined curriculum.",
-   "source": "Tom Looman(UE 性能与渲染)",
-   "topic": "图形渲染",
-   "comments": null,
-   "date": "2026-09-08T08:00+08:00",
-   "first_seen": "2026-10-12T11:59+08:00"
   }
  ]
 }
