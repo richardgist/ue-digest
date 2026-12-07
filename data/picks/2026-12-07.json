@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-07",
+  "items": [
+    {
+      "title": "GenSS：用法向初始化流匹配做生成式超采样，作者称 0.25 spp 下三项指标均高于对照（研究，非产品）",
+      "url": "https://gpuopen.com/learn/genss-generative-supersampling-research/",
+      "source": "AMD GPUOpen",
+      "published": "2026-12-04",
+      "category": "前沿",
+      "direction": "图形渲染",
+      "summary": "AMD Advanced Graphics Program 于 2026-12-04 在 GPUOpen 发文介绍 GenSS（Generative Supersampling），并写明这是 SIGGRAPH Asia 2026 Technical Communications 上的研究成果，不是任何 AMD 产品的一部分，也不描述或预告未来的 AMD 技术。方法建立在流匹配上，对 FLUX.2 [klein] 4B 做微调：生成不再从高斯噪声起步，而是把渲染器的世界空间法线缓冲编码进潜空间作为起点；再用轻量去噪后的路径追踪光照估计，以及反照率、粗糙度和深度等 G-buffer，来约束外观与光照。自适应采样上，先用 16 帧、每像素 1 个样本做预热，随后把整图平均降到 0.25 spp：由运动矢量找刚露出的表面、由粗糙度找随视角变化的光滑表面，被选中的像素各追一枪，其余沿用上一帧。作者在 Fuel Bar、Library、Church 上以同样的 0.25 spp 输入对照 NPPD 以及同骨架、同训练预算但从噪声起步的生成基线，报告 GenSS 的 PSNR / SSIM / LPIPS 分别为 30.8 / 0.921 / 0.057、30.6 / 0.925 / 0.051、25.2 / 0.787 / 0.156，三项均列第一。论文写输入输出为 512×512，推理用两步流；当前 PyTorch 实现未经优化也未量化，在一块 AMD Instinct MI350X 上大约 300 ms，并明确当前模型尚未达到实时帧率。博客还指出当前自适应采样是启发式的，阴影里仍可见残余闪烁；论文补充，法线在头发、植被等细小子像素几何上会失效。以上数字与耗时均为作者评测，本机未复核。论文与补充材料可从该博文下载。",
+      "why_useful": "若你在跟实时路径追踪的重建与生成式超采样，这篇把“用法向锚定几何、用稀疏光线引导光照”的做法、指标和尚未实时的限制写清楚了。",
+      "try_it": "先读 https://gpuopen.com/learn/genss-generative-supersampling-research/ 及文中的 PDF。这是研究原型，文中没有提供可直接接入游戏引擎的 SDK；约 300 ms 的耗时来自未优化的 PyTorch 实现和 MI350X，不能当成游戏机或消费级 GPU 上的实时数字。"
+    },
+    {
+      "title": "Godot Foundation：接收 W4 Games 捐赠的主机移植技术，计划向授权开发者免费提供（2027 年推出）",
+      "url": "https://godotengine.org/article/godot-foundation-receives-donation-of-console-porting-technology-from-w4-games/",
+      "source": "Godot Engine",
+      "published": "2026-12-04",
+      "category": "前沿",
+      "direction": "游戏开发",
+      "summary": "Godot Foundation 于 2026-12-04 发公告称，W4 Games 已把它的商业主机移植技术捐赠给基金会，包括完整技术的所有权、源代码、配套工具和基础设施。基金会写，这将使主机移植工具能向获得授权的开发者免费提供；它将在近期为 PlayStation 5 和 Xbox Series X|S 提供支持，并正在推进 Nintendo Switch。导出模板将由基金会接手维护和改进，源代码按 MIT 许可提供（受其他许可证约束的部分除外）；移植中间件的访问仅限于已获得相应主机厂商授权的开发者。作为原开发方，W4 Games 仍将是基金会推荐的企业服务合作伙伴，为需要额外协助的开发者提供工程支持、咨询和定制。公告写明项目目前处于过渡阶段，将在 2027 年某个时候推出，因此现在还不能下载或使用这套由基金会提供的移植工具。文中“数百万美元和五年工程投入、已帮助数十款 Godot 游戏登陆主机”是官方表述，本机无法核验。",
+      "why_useful": "若你打算把 Godot 项目做到主机，这是官方给出的免费移植路径和时间表，也标明了必须先有主机厂商授权、以及 2027 年才能落地。",
+      "try_it": "现在还不能用这套基金会提供的工具。若已持有相应主机授权，可按公告联系 Godot Foundation 了解后续安排；在 2027 年推出前不要按“已经免费可导出到主机”来排期。"
+    },
+    {
+      "title": "ArcGIS Maps SDK 2.5 for Unreal Engine：高斯溅射图层扩展到 Android 与 iOS，并加入溅射预算（厂商）",
+      "url": "https://www.esri.com/arcgis-blog/products/unreal-engine/announcements/announcing-arcgis-maps-sdk-2-5-for-unreal-engine",
+      "source": "Esri",
+      "published": "2026-12-02",
+      "category": "工具",
+      "direction": "图形渲染",
+      "summary": "Esri 于 2026-12-02 宣布 ArcGIS Maps SDK for Unreal Engine 2.5。高斯溅射图层从 2.4 的桌面端扩展到 Android 和 iOS，可通过 ArcGIS Online / Enterprise 的 web 图层，或打包成 3D Tiles 数据集/归档的本地内容来引用。官方称本版做了面向资源受限设备的移动端渲染优化，结果更平滑、块状伪影更少、溅射之间的分离也不那么明显，但文中没有给出帧时间或画质指标，属于厂商定性描述。可高效绘制的溅射数量随平台和设备而变；本版引入溅射预算，为移动端和桌面提供不同默认值，并可在 ArcGISGaussianSplatLayer 上用 SplatBudgetFactor 调整。2.4 已有的点云渲染与过滤能力进入 Unreal 编辑器的 ArcGIS Map Mode，可在设计时配置密度、大小、属性可视化以及 RGB / 拉伸 / 唯一值 / 分级渲染，并用过滤器按分类码和 LiDAR 回波显示或隐藏点。3D 点图层新增地表放置（绝对高程、相对地形、贴地并始终朝向相机）和海拔偏移，以及遮挡时隐藏或保持可见。矢量切片可在运行时开关样式图层可见性并加过滤表达式，但不支持改符号、颜色或标注。另外，显示感知的细节层次会按像素密度和屏幕缩放选择 LOD，官方称会自动生效、尤其有助于小尺寸高密度移动屏，同样没有给出量化数据。以上为厂商公告，本机未在该 SDK 上验证。",
+      "why_useful": "若你在 Unreal 里做实景三维或移动端高斯溅射，这版补上了 Android/iOS 支持和可调的溅射预算，也把点云配置收进了编辑器。",
+      "try_it": "到 Esri 开发者站点下载 ArcGIS Maps SDK for Unreal Engine 2.5，并对照官方 Release Notes。上目标设备前先用代表内容试 SplatBudgetFactor。文中对画质和加载性能的说法是厂商描述，本机未实测。"
+    },
+    {
+      "title": "Qwen Code v0.29.5：同一会话可共用 QuickJS 运行时的 JavaScript REPL，托管会话可选用无网络隔离 Shell",
+      "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.29.5",
+      "source": "GitHub (QwenLM/qwen-code)",
+      "published": "2026-12-06",
+      "category": "效率",
+      "direction": "AI 工具",
+      "summary": "Qwen Code v0.29.5 于 2026-12-06 发布，官方写没有已知的破坏性变更。新增会话作用域的 JavaScript REPL 工具模式，同一场直播会话里的多次调用共用一个 QuickJS 运行时。托管智能体会话可选用受限 Shell 配置（opt-in）：命令在只读镜像、私有临时存储且无网络的环境中隔离；Linux 主机上，被标为 trusted-shared-kernel 的 /verify-pr 轮次还可选用 bwrap 沙箱后端。Managed Agent 的扩展包可按服务器声明 MCP 信任，并由默认失败关闭的运营策略把关；MCP 定义新增可选的 description 和 discoveryTimeoutMs，非法值会被拒绝。扩展发布的子智能体可在 frontmatter 里声明 approvalMode，扩展发布的 Skill 工具白名单也可经控制面策略生效。大型会话记录改用多线程 Rust 修剪器和后台前缀哈希来加快索引，跨会话搜索也增加了 Rust 快路径。同版本还修了不少 Hosted Harness 可靠性问题，例如技能授权改在可写事务中执行、丢失的 202 回复会在下次推送时被接管，以及工作轮询停滞时停止续租。以上为官方发布说明，本机未升级验证。",
+      "why_useful": "若你已经在用 Qwen Code 的托管会话或需要在对话里反复跑一小段脚本，这版补上了可复用的 REPL 和可选的无网络隔离 Shell。",
+      "try_it": "查看 https://github.com/QwenLM/qwen-code/releases/tag/v0.29.5 后升级到 0.29.5。受限 Shell 和 bwrap 沙箱都是 opt-in，需按发布说明在托管会话或 /verify-pr 中打开。本机未升级。"
+    }
+  ]
+}
