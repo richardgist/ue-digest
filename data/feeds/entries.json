@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T09:30+08:00",
+ "updated": "2026-12-08T09:34+08:00",
  "keep_days": 30,
  "status": {
   "Unreal Engine 官方": {
@@ -8,7 +8,7 @@
    "ok": true,
    "error": null,
    "title": "Unreal Engine - News, Developer Interviews, Spotlights, Tech Blogs",
-   "checked": "2026-12-08T09:30+08:00",
+   "checked": "2026-12-08T09:34+08:00",
    "last_new": 0
   },
   "NVIDIA Technical Blog": {
@@ -17,7 +17,7 @@
    "ok": true,
    "error": null,
    "title": "NVIDIA Technical Blog",
-   "checked": "2026-12-08T09:30+08:00",
+   "checked": "2026-12-08T09:34+08:00",
    "last_new": 0
   },
   "AMD GPUOpen": {
@@ -26,7 +26,7 @@
    "ok": true,
    "error": null,
    "title": "AMD GPUOpen",
-   "checked": "2026-12-08T09:30+08:00",
+   "checked": "2026-12-08T09:34+08:00",
    "last_new": 0
   },
   "Jendrik Illner(Graphics Programming Weekly)": {
@@ -35,7 +35,7 @@
    "ok": true,
    "error": null,
    "title": "Jendrik Illner - 3D Programmer on Jendrik Illner - 3D Programmer",
-   "checked": "2026-12-08T09:30+08:00",
+   "checked": "2026-12-08T09:34+08:00",
    "last_new": 0
   },
   "Aras Pranckevičius": {
@@ -44,7 +44,7 @@
    "ok": true,
    "error": null,
    "title": "Aras' website",
-   "checked": "2026-12-08T09:30+08:00",
+   "checked": "2026-12-08T09:34+08:00",
    "last_new": 0
   },
   "Tom Looman(UE 性能与渲染)": {
@@ -53,7 +53,7 @@
    "ok": true,
    "error": null,
    "title": "Tom Looman",
-   "checked": "2026-12-08T09:30+08:00",
+   "checked": "2026-12-08T09:34+08:00",
    "last_new": 0
   },
   "Unity Blog": {
@@ -62,7 +62,7 @@
    "ok": true,
    "error": null,
    "title": "Unity Blog RSS Feed",
-   "checked": "2026-12-08T09:30+08:00",
+   "checked": "2026-12-08T09:34+08:00",
    "last_new": 0
   },
   "Game Developer": {
@@ -71,7 +71,7 @@
    "ok": false,
    "error": "HTTPError: HTTP Error 403: Forbidden",
    "title": "gamedeveloper",
-   "checked": "2026-12-08T09:30+08:00",
+   "checked": "2026-12-08T09:34+08:00",
    "last_new": 0
   },
   "Godot Engine": {
@@ -80,7 +80,7 @@
    "ok": true,
    "error": null,
    "title": "Godot Engine Official",
-   "checked": "2026-12-08T09:30+08:00",
+   "checked": "2026-12-08T09:34+08:00",
    "last_new": 0
   },
   "Simon Willison": {
@@ -89,17 +89,17 @@
    "ok": true,
    "error": null,
    "title": "Simon Willison's Weblog",
-   "checked": "2026-12-08T09:30+08:00",
-   "last_new": 2
+   "checked": "2026-12-08T09:34+08:00",
+   "last_new": 0
   },
   "Hacker News 首页(250 分以上)": {
    "url": "https://hnrss.org/frontpage?points=250",
    "topic": "AI 工具",
-   "ok": false,
-   "error": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1029)>",
+   "ok": true,
+   "error": null,
    "title": "Hacker News: Front Page",
-   "checked": "2026-12-08T09:30+08:00",
-   "last_new": 10
+   "checked": "2026-12-08T09:34+08:00",
+   "last_new": 0
   },
   "Hugging Face Blog": {
    "url": "https://huggingface.co/blog/feed.xml",
@@ -107,7 +107,7 @@
    "ok": true,
    "error": null,
    "title": "Hugging Face - Blog",
-   "checked": "2026-12-08T09:30+08:00",
+   "checked": "2026-12-08T09:34+08:00",
    "last_new": 0
   }
  },
@@ -160,7 +160,7 @@
    "id": "5cd4e5c904fc",
    "title": "Unprivileged users can hijack TCP ports on Linux kernels since 4.11",
    "link": "https://www.openwall.com/lists/oss-security/2026/12/07/3",
-   "summary": "https://agus.red/writeups/tcp-port-hijack/ Comments URL: https://news.ycombinator.com/item?id=50800677 Points: 340 # Comments: 70",
+   "summary": "https://agus.red/writeups/tcp-port-hijack/ Comments URL: https://news.ycombinator.com/item?id=50800677 Points: 364 # Comments: 77",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=50800677",
@@ -204,7 +204,7 @@
    "id": "8df5bc7d12e0",
    "title": "They are vibecoding in the field",
    "link": "https://fig.blue/posts/they-are-vibecoding-in-the-field/",
-   "summary": "Hacker News 热度:416 分,253 条评论",
+   "summary": "Hacker News 热度:441 分,260 条评论",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=50797510",
@@ -215,7 +215,7 @@
    "id": "90210fb9402f",
    "title": "Small acts of kindness matter more than you think (2023)",
    "link": "https://www.vox.com/even-better/23670005/small-acts-kindness-matter-liking-gap",
-   "summary": "Hacker News 热度:269 分,167 条评论",
+   "summary": "Hacker News 热度:279 分,176 条评论",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=50797321",
@@ -226,7 +226,7 @@
    "id": "ec3fac7524e2",
    "title": "P-256, Workhorse Elliptic Curve, Dies at 29",
    "link": "https://www.int08h.com/post/p-256-obituary/",
-   "summary": "Hacker News 热度:342 分,128 条评论",
+   "summary": "Hacker News 热度:373 分,134 条评论",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=50794739",
@@ -237,7 +237,7 @@
    "id": "001c902f68ee",
    "title": "Tesla and SpaceX end talks over merger",
    "link": "https://www.ft.com/content/28e30186-b30d-43b6-bb07-c03611ba39b2",
-   "summary": "https://apnews.com/article/tesla-spacex-elon-musk-merger-ma-... https://www.wsj.com/livecoverage/stock-market-today-dow-sp-5... Comments URL: https://news.ycombinator.com/item?id=50794287 Points: 302 # Comments: 503",
+   "summary": "https://apnews.com/article/tesla-spacex-elon-musk-merger-ma-... https://www.wsj.com/livecoverage/stock-market-today-dow-sp-5... Comments URL: https://news.ycombinator.com/item?id=50794287 Points: 312 # Comments: 513",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=50794287",
@@ -248,7 +248,7 @@
    "id": "f6298fd37ccd",
    "title": "Critical Vulnerability Chain in TeamViewer Clients",
    "link": "https://www.teamviewer.com/en/resources/trust-center/security-bulletins/tv-2026-1017/",
-   "summary": "Hacker News 热度:517 分,142 条评论",
+   "summary": "Hacker News 热度:521 分,143 条评论",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=50793983",
@@ -259,7 +259,7 @@
    "id": "dda1270029d7",
    "title": "No Internet, No Problem: LoRa for an Off-Grid Alpine Hut",
    "link": "https://www.jakobmaier.at/posts/off-grid-lora-in-the-alps/",
-   "summary": "Hacker News 热度:492 分,165 条评论",
+   "summary": "Hacker News 热度:502 分,166 条评论",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=50793627",
@@ -270,7 +270,7 @@
    "id": "f609c7c0c74d",
    "title": "So all software is free as in money now?",
    "link": "https://matduggan.com/so-all-software-is-free-as-in-money-now/",
-   "summary": "Hacker News 热度:485 分,401 条评论",
+   "summary": "Hacker News 热度:496 分,410 条评论",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=50792816",
