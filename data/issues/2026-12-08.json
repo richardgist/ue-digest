@@ -1,0 +1,91 @@
+{
+  "date": "2026-12-08",
+  "items": [
+    {
+      "title": "Last Week in Unreal（11/30–12/6）：雾前描边槽位、HLOD 无改不重建，以及移动端预览切换约 294s→64s",
+      "url": "https://speedrun.ci/en/blog/last-week-in-unreal-nov-30-dec-6-2026",
+      "source": "SpeedrunCI",
+      "published": "2026-12-07",
+      "ue_version": "ue6-main / 公开 5.9 分支（文中称 5.8 本周无提交，仍为 5.8.4）",
+      "summary": "SpeedrunCI 于 2026-12-07 发布的周报，覆盖 11/30–12/6 的提交。ue6-main 约 1731 条，公开 5.9 分支 11 条，5.8 本周无提交。渲染侧新增后处理材质位置 BL_SceneColorBeforeFog（4f42b5b4），在不透明基础通道、贴花与光照之后、雾与半透明之前绘制，作者称适合网格描边；在桌面 Forward、MSAA、MobileHDR=0 与 Scene Capture 上会跳过并打一次性警告，次日补丁（54ed4919）才允许在该位置读 Scene Color。RectLight 强度的 2 倍错误被修正（6c51b593），旧资源保留旧系数并有 Map Check 调整入口，但 Mass/Scene Graph 驱动灯与 RectLight-as-SpotLight 路径不在兼容范围内。遗留光追半透明被移除，加载时升到 Lumen 光追半透明（28025e7f）。Worth Tracking 里写到重型 World Partition 地图首次切到移动预览平台约 294s→约 64s（98d7ae9e），可用 r.SceneRecreate.KeepComponentsRegistered=0 关掉。给仍出 5.8.4 的团队，文中对照后认为可拣选：HLOD 输入未变时不再重建，且 Ignore Tiny Parts 不再用“比预期小约 100 倍”的尺寸阈值（25b45583，UMaterial::PostLoad 那一处需手改）；另有 Nanite spline 上 Masked 材质、Lumen GetIrradianceForLight 的 NaN，以及含 Android PSO cache writer 加固的 Vulkan 合集（会把 GVulkanAllowSplitBarriers 从 1 改成 0）。5.9 仍无新标签，最新仍是 Preview 2。",
+      "try_points": [
+        "跟 ue6-main：要做雾前描边时试 BL_SceneColorBeforeFog；若目标是 Forward / MSAA / MobileHDR=0 / Scene Capture，原文写了会跳过",
+        "同步后对比 RectLight：Mass/Scene Graph 驱动灯与 RectLight-as-SpotLight 路径不在兼容范围内，需要单独检查亮度",
+        "开放世界项目测 Preview Platform 切到移动端的耗时；若不想用新行为，设 r.SceneRecreate.KeepComponentsRegistered=0",
+        "出 5.8.4 且 HLOD 反复空跑重建时，对照 25b45583；拣选 Vulkan 合集时注意 GVulkanAllowSplitBarriers 默认被改成 0"
+      ],
+      "topics": [
+        "渲染",
+        "HLOD",
+        "移动端"
+      ]
+    },
+    {
+      "title": "Unreal Fest Tokyo 2026：《闪光的哈萨韦》约 100 km 实尺地形上的 Nanite / PCG 植被与渲染优化",
+      "url": "https://www.docswell.com/s/EpicGamesJapan/ZY83E3-UE_UFT2026_Hathaway",
+      "source": "Epic Games Japan / Docswell",
+      "published": "2026-12-02",
+      "ue_version": "UE 5.3.2",
+      "summary": "Unreal Fest Tokyo 2026 官方幻灯片（Docswell 标注 2026-12-02 发布），由万代南梦宫 Filmworks、IKIF+ 与 Gemdrops 介绍动画电影《机动战士高达 闪光的哈萨韦 基尔凯的魔女》战斗背景 3DBG 如何接到 UE。项目用 UE 5.3.2，明确不做引擎改造；裁切按镜头用 Persistent Level，并因“需要按镜头微调”放弃 World Partition。埃尔斯岩周边约 100 km 候选范围用 Houdini + PCG 做地形与植被：PCG 按 2 km 见方分块，只启动相机视野内的块并预先烘焙到镜头关卡，再按该块在视野中的占比固定选用高/低模 LOD（不做距离切换）。更远地平线用植被图驱动的“伪树”材质与真实网格交叉淡入。落地时写到：PCG 物体陷入或浮空多因 Fallback Mesh 与 Nanite 表面不一致，把地面 Nanite 的 Fallback Target 设为 Percent Triangles、Fallback Triangle Percent=100 后改善；树木中距自行淡出时打开 Preserve Area；带 Alpha 遮罩的叶纹理把 Mip Gen Settings 改成 NoMipmaps。渲染侧以 Movie Render Queue 为底，自写 Deferred Pass 按 Outliner 文件夹输出带 Alpha 的分层 PNG。",
+      "try_points": [
+        "大世界镜头植被不要一次铺满：按相机路径把 PCG 分成 2 km 块，只烘焙视野内的块到镜头关卡",
+        "按块在画面中的占比固定选高/低模，而不是再做一套距离 LOD 切换",
+        "PCG 陷地/浮空时先查地面 Nanite Fallback（Percent Triangles=100）；树木中距消失先试 Preserve Area，Alpha 叶纹理试 NoMipmaps",
+        "需要分层交付时，对照他们基于 UMoviePipelineDeferredPassBase 的自定义分层写法"
+      ],
+      "topics": [
+        "渲染"
+      ]
+    },
+    {
+      "title": "Unreal Fest Tokyo 2026：《少女与战车 最终章》第 5 话港湾篇——Nanite 约 56 FPS vs 9 FPS，以及 DLSS 鬼影取舍",
+      "url": "https://www.docswell.com/s/EpicGamesJapan/5JWJXV-UE_UFT2026_GirlsAndPanzer",
+      "source": "Epic Games Japan / Docswell",
+      "published": "2026-12-02",
+      "ue_version": "UE 5.3.2",
+      "summary": "同一批 Unreal Fest Tokyo 2026 幻灯片（Docswell 2026-12-02），Actas 与 MARZA 介绍《少女与战车 最终章》第 5 话港湾战场如何从自然物场景切到集装箱堆场等人工物，并把管线升到 UE 5.3.2。静止的集装箱群、门式起重机、转运起重机与道具开 Nanite：同一对照场景 Nanite ON 约 56.08 FPS / 17.83 ms，OFF 约 9.07 FPS / 110.22 ms，用来减轻 LOD 切换跳变并支撑海量集装箱。幻灯片写明当时限制：半透明不可用；Skeletal Mesh / Geometry Cache 不可用（并注明 Skeletal Mesh 从 5.5 起才支持）；UV 出错会烂面；Nanite 会抬高 GPU 占用；低模局部可能塌形。几乎全镜头开 DLSS 压集装箱与远景楼群摩尔纹，但部分镜头出现鬼影——他们优先灭摩尔纹，再用抬高 Temporal Sampling、改模型（尤其集装箱沟槽）甚至关掉 DLSS 后在 AE 里遮罩硬扛鬼影；远景再切回低模控制重量。渲染从 Movie Scene Capture 迁到 Movie Render Queue，并用后处理给背景加线稿与 Kuwahara 等滤镜。",
+      "try_points": [
+        "海量静止硬表面先对照开/关 Nanite 的帧时；他们的数字是约 56 FPS vs 约 9 FPS",
+        "半透明、Skeletal Mesh（5.3.2）不要指望 Nanite；先修 UV，并接受 GPU 占用上升",
+        "用 DLSS 压摩尔纹后若出现鬼影：先加 Temporal Sampling / 改几何，必要时关 DLSS 单独出一层再合成",
+        "Movie Scene Capture 若仍花屏，对照他们迁到 Movie Render Queue 的做法（幻灯片写该问题在 5.4 修掉）"
+      ],
+      "topics": [
+        "渲染"
+      ]
+    },
+    {
+      "title": "论坛：UEFN 44.00 起，Android 上大量 GPU Niagara 会把 GPU 时间顶到约 200 ms 并卡到约 2 FPS",
+      "url": "https://forums.unrealengine.com/t/android-frame-stalls-from-gpu-niagara-since-44-00/2878641",
+      "source": "Epic Developer Community Forums",
+      "published": "2026-12-07",
+      "ue_version": "UEFN / Fortnite 生态 44.00",
+      "summary": "2026-12-07 的 UEFN 缺陷报告：Steal a Brainrot 在 44.00 后，Android 玩家只要屏幕里出现放满角色的基地，帧率就掉到约 2 FPS；清掉角色立即恢复，PC 未见。作者在 Galaxy S26 Ultra 上用 Timing Insights 与 Spatial Profiler（Mobile）量到：GPU Time 中位约 10.3 ms，但最大值约 200,605 µs，最热点的 25 个单元几乎都钉在约 200.15–200.61 ms；卡顿帧呈约 225 / 420 / 625 ms 的量化台阶，游戏线程约 16 ms、渲染线程约 2 ms，其余是两边 EventWait 等 GPU。每个角色挂着以 GPUCompute Sim 为主的 Niagara（约 2–17 个 emitter）。复现步骤：空白 UEFN 工程、10–15 个 GPUCompute Sim emitter、约 30 个带该系统的 creative_prop。Epic 已开 FORT-1209574（Unconfirmed）；回复里有人说更老的 Galaxy S10e 上同一岛不卡，怀疑机型差异。",
+      "try_points": [
+        "Android 上若 44.00 后 GPU 时间突然钉在约 200 ms，先按帖子的 Spatial Profiler / Insights 看是不是同样的平台超时台阶",
+        "用帖内独立步骤缩小：10–15 个 GPUCompute Sim emitter × 约 30 个 prop，对比看向/看离该团",
+        "先试把同效果改成 CPU sim、降 emitter 数或换 Effect Type / Niagara 可扩展性，确认是不是总 GPU-sim 负载触发",
+        "跟票 FORT-1209574；若只在新机复现、旧机正常，把机型与驱动写进回复"
+      ],
+      "topics": [
+        "移动端"
+      ]
+    },
+    {
+      "title": "开发日志：HLOD 景观代理仍是 8 月挖方前的地面，列车探针误报“轨下无轨道”",
+      "url": "https://secondchancegame.com/devlog/2026-12-01-nine-lives",
+      "source": "Second Chance Devlog",
+      "published": "2026-12-01",
+      "ue_version": "UE 5.8",
+      "summary": "开放世界项目 Second Chance 的 2026-12-01 开发日志（标注 UE 5.8）。列车沿 139 个样条点、约 138,432 cm 的路线做落地探针时，有 5 段报“轨下或旁无轨道”，包含两个隧道口进近与 Bewsall 前的路段。每一次错误命中都是 WorldPartitionHLOD 景观代理：代理烘焙于 8 月 7 日，铁路线挖方在 8 月 28 日，远景替身地仍是挖方前的山丘——轨道位置没错，是过期 HLOD 在撒谎。作者把它归为陈旧问题而非铁路逻辑；修复尚未合入，计划重编这 5 段上的 HLOD 后再探针，且探针已改为打出每个坏段对应的代理 cell，方便定位。",
+      "try_points": [
+        "改完地形挖方/填方后，把受影响 World Partition cell 的 HLOD 代理重编进排期，不要默认旧代理仍准",
+        "路线或导航探针失败时，先看命中的是不是 WorldPartitionHLOD，再查代理烘焙日期是否早于最近一次地面编辑",
+        "给探针输出坏段对应的 HLOD cell id，便于只重编那几格而不是全图"
+      ],
+      "topics": [
+        "HLOD"
+      ]
+    }
+  ]
+}

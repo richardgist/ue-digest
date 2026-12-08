@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T09:31+08:00",
+ "updated": "2026-12-08T09:30+08:00",
  "keep_days": 30,
  "status": {
   "Unreal Engine 官方": {
@@ -8,7 +8,7 @@
    "ok": true,
    "error": null,
    "title": "Unreal Engine - News, Developer Interviews, Spotlights, Tech Blogs",
-   "checked": "2026-12-07T09:31+08:00",
+   "checked": "2026-12-08T09:30+08:00",
    "last_new": 0
   },
   "NVIDIA Technical Blog": {
@@ -17,7 +17,7 @@
    "ok": true,
    "error": null,
    "title": "NVIDIA Technical Blog",
-   "checked": "2026-12-07T09:31+08:00",
+   "checked": "2026-12-08T09:30+08:00",
    "last_new": 0
   },
   "AMD GPUOpen": {
@@ -26,7 +26,7 @@
    "ok": true,
    "error": null,
    "title": "AMD GPUOpen",
-   "checked": "2026-12-07T09:31+08:00",
+   "checked": "2026-12-08T09:30+08:00",
    "last_new": 0
   },
   "Jendrik Illner(Graphics Programming Weekly)": {
@@ -35,7 +35,7 @@
    "ok": true,
    "error": null,
    "title": "Jendrik Illner - 3D Programmer on Jendrik Illner - 3D Programmer",
-   "checked": "2026-12-07T09:31+08:00",
+   "checked": "2026-12-08T09:30+08:00",
    "last_new": 0
   },
   "Aras Pranckevičius": {
@@ -44,7 +44,7 @@
    "ok": true,
    "error": null,
    "title": "Aras' website",
-   "checked": "2026-12-07T09:31+08:00",
+   "checked": "2026-12-08T09:30+08:00",
    "last_new": 0
   },
   "Tom Looman(UE 性能与渲染)": {
@@ -53,7 +53,7 @@
    "ok": true,
    "error": null,
    "title": "Tom Looman",
-   "checked": "2026-12-07T09:31+08:00",
+   "checked": "2026-12-08T09:30+08:00",
    "last_new": 0
   },
   "Unity Blog": {
@@ -62,16 +62,16 @@
    "ok": true,
    "error": null,
    "title": "Unity Blog RSS Feed",
-   "checked": "2026-12-07T09:31+08:00",
+   "checked": "2026-12-08T09:30+08:00",
    "last_new": 0
   },
   "Game Developer": {
    "url": "https://www.gamedeveloper.com/rss.xml",
    "topic": "游戏开发",
-   "ok": true,
-   "error": null,
+   "ok": false,
+   "error": "HTTPError: HTTP Error 403: Forbidden",
    "title": "gamedeveloper",
-   "checked": "2026-12-07T09:31+08:00",
+   "checked": "2026-12-08T09:30+08:00",
    "last_new": 0
   },
   "Godot Engine": {
@@ -80,7 +80,7 @@
    "ok": true,
    "error": null,
    "title": "Godot Engine Official",
-   "checked": "2026-12-07T09:31+08:00",
+   "checked": "2026-12-08T09:30+08:00",
    "last_new": 0
   },
   "Simon Willison": {
@@ -89,8 +89,8 @@
    "ok": true,
    "error": null,
    "title": "Simon Willison's Weblog",
-   "checked": "2026-12-07T09:31+08:00",
-   "last_new": 0
+   "checked": "2026-12-08T09:30+08:00",
+   "last_new": 2
   },
   "Hacker News 首页(250 分以上)": {
    "url": "https://hnrss.org/frontpage?points=250",
@@ -98,8 +98,8 @@
    "ok": false,
    "error": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1029)>",
    "title": "Hacker News: Front Page",
-   "checked": "2026-12-07T09:31+08:00",
-   "last_new": 8
+   "checked": "2026-12-08T09:30+08:00",
+   "last_new": 10
   },
   "Hugging Face Blog": {
    "url": "https://huggingface.co/blog/feed.xml",
@@ -107,11 +107,220 @@
    "ok": true,
    "error": null,
    "title": "Hugging Face - Blog",
-   "checked": "2026-12-07T09:31+08:00",
+   "checked": "2026-12-08T09:30+08:00",
    "last_new": 0
   }
  },
  "entries": [
+  {
+   "id": "b30b2daea772",
+   "title": "Egor Missed His Wife, So He Built Her a Viking Game With Unity Spark",
+   "link": "https://unity.com/blog/egor-viking-game-unity-spark",
+   "summary": "Egor missed his wife on a long trip, so he used Unity Spark to build her a Viking game with her as the hero. Here is why he made it and how.",
+   "source": "Unity Blog",
+   "topic": "游戏开发",
+   "comments": null,
+   "date": "2026-12-08T08:00+08:00",
+   "first_seen": "2026-12-08T08:54+08:00"
+  },
+  {
+   "id": "c905dd1e288d",
+   "title": "2D vs 3D? What each choice means when you build video games with AI",
+   "link": "https://unity.com/blog/2d-vs-3d-games",
+   "summary": "Building your first game with AI? See how 2D or 3D changes what you describe, what you check, and which one you can finish.",
+   "source": "Unity Blog",
+   "topic": "游戏开发",
+   "comments": null,
+   "date": "2026-12-08T08:00+08:00",
+   "first_seen": "2026-12-08T08:54+08:00"
+  },
+  {
+   "id": "2f83d69b360b",
+   "title": "The LLM CLI tool with reasoning, OpenAI endpoints, and integration with Datasette (Datasette Advent Day 7)",
+   "link": "https://simonwillison.net/2026/Dec/7/llm/",
+   "summary": "The LLM CLI tool with reasoning, OpenAI endpoints, and integration with Datasette (Datasette Advent Day 7) I've expanded the scope of my advent calendar series to include other projects in the wider Datasette ecosystem, so today's video is about LLM . I demonstrate the two biggest features to land in LLM this year, both from LLM 0.32 in August . The first is reasoning support: LLM can now display reasoning tokens from models as grey text on standard error, and those get logged and made…",
+   "source": "Simon Willison",
+   "topic": "AI 工具",
+   "comments": null,
+   "date": "2026-12-08T07:57+08:00",
+   "first_seen": "2026-12-08T09:30+08:00"
+  },
+  {
+   "id": "1e0f6d22f6c1",
+   "title": "A web app for running live transcription through Cohere Transcribe 2",
+   "link": "https://simonwillison.net/2026/Dec/7/transcribe-2/",
+   "summary": "Cohere released their new Transcribe 2 family of speech-to-text models this morning - two models, one full-sized and one \"nano\" variant, both under the Apache 2.0 license. I had Claude Opus 5.5 help build a web app for exercising the models which upgrades them to handle live transcription. The new models score well on the Hugging Face OpenASR leaderboard . The full model is 4.32GB while the Nano model is just 933MB. Cohere are running a live demo here . I read about the new models on my phone…",
+   "source": "Simon Willison",
+   "topic": "AI 工具",
+   "comments": null,
+   "date": "2026-12-08T05:46+08:00",
+   "first_seen": "2026-12-08T08:54+08:00"
+  },
+  {
+   "id": "5cd4e5c904fc",
+   "title": "Unprivileged users can hijack TCP ports on Linux kernels since 4.11",
+   "link": "https://www.openwall.com/lists/oss-security/2026/12/07/3",
+   "summary": "https://agus.red/writeups/tcp-port-hijack/ Comments URL: https://news.ycombinator.com/item?id=50800677 Points: 340 # Comments: 70",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50800677",
+   "date": "2026-12-08T05:06+08:00",
+   "first_seen": "2026-12-08T08:54+08:00"
+  },
+  {
+   "id": "ef92033e5dd6",
+   "title": "Turning a frozen diffusion transformer into a high-fidelity, controllable renderer",
+   "link": "https://gpuopen.com/learn/dags-generative-rendering-research/",
+   "summary": "Read how DAGS, presented at SIGGRAPH Asia 2026, turns a frozen image diffusion model into a controllable renderer, steering geometry and appearance independently to produce stable, high-fidelity frames from noisy path-traced input.",
+   "source": "AMD GPUOpen",
+   "topic": "图形渲染",
+   "comments": null,
+   "date": "2026-12-08T05:00+08:00",
+   "first_seen": "2026-12-08T08:54+08:00"
+  },
+  {
+   "id": "ae614802dd9e",
+   "title": "Thank You HN: Six Years of Mathematics",
+   "link": "https://news.ycombinator.com/item?id=50798828",
+   "summary": "Six years ago, the HN comment https://news.ycombinator.com/item?id=22407624 inspired me to sign up for a mathematics module at the Open University, Milton Keynes, United Kingdom. I had a full-time job and had been away from formal education for 15 years. I took up the study of mathematics as a hobby, without any particular plans to complete a degree. One module led to another and earlier this year I completed my Master's in Mathematics with Distinction. I've written a blog post about my…",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50798828",
+   "date": "2026-12-08T02:46+08:00",
+   "first_seen": "2026-12-08T08:54+08:00"
+  },
+  {
+   "id": "6f382a405c52",
+   "title": "Ask HN: Is Learning a Waste of Time?",
+   "link": "https://news.ycombinator.com/item?id=50797973",
+   "summary": "I spent the last 3 years or so and ~3.1k hours building a time tracker that I always wished existed. I was proud of a small design for the timer I had put into the app, so I shared it on Reddit. Soon after, even though I had only really asked for feedback on the timer design, someone came into the thread and scoffed at the app taking me a few years to make, claiming they could \"clone it with AI\" in 25 minutes. They came back 5 minutes later with said clone, and although it was extremely broken…",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50797973",
+   "date": "2026-12-08T01:37+08:00",
+   "first_seen": "2026-12-08T08:54+08:00"
+  },
+  {
+   "id": "8df5bc7d12e0",
+   "title": "They are vibecoding in the field",
+   "link": "https://fig.blue/posts/they-are-vibecoding-in-the-field/",
+   "summary": "Hacker News 热度:416 分,253 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50797510",
+   "date": "2026-12-08T01:00+08:00",
+   "first_seen": "2026-12-08T08:54+08:00"
+  },
+  {
+   "id": "90210fb9402f",
+   "title": "Small acts of kindness matter more than you think (2023)",
+   "link": "https://www.vox.com/even-better/23670005/small-acts-kindness-matter-liking-gap",
+   "summary": "Hacker News 热度:269 分,167 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50797321",
+   "date": "2026-12-08T00:44+08:00",
+   "first_seen": "2026-12-08T08:54+08:00"
+  },
+  {
+   "id": "ec3fac7524e2",
+   "title": "P-256, Workhorse Elliptic Curve, Dies at 29",
+   "link": "https://www.int08h.com/post/p-256-obituary/",
+   "summary": "Hacker News 热度:342 分,128 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50794739",
+   "date": "2026-12-07T21:02+08:00",
+   "first_seen": "2026-12-08T08:54+08:00"
+  },
+  {
+   "id": "001c902f68ee",
+   "title": "Tesla and SpaceX end talks over merger",
+   "link": "https://www.ft.com/content/28e30186-b30d-43b6-bb07-c03611ba39b2",
+   "summary": "https://apnews.com/article/tesla-spacex-elon-musk-merger-ma-... https://www.wsj.com/livecoverage/stock-market-today-dow-sp-5... Comments URL: https://news.ycombinator.com/item?id=50794287 Points: 302 # Comments: 503",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50794287",
+   "date": "2026-12-07T20:12+08:00",
+   "first_seen": "2026-12-08T08:54+08:00"
+  },
+  {
+   "id": "f6298fd37ccd",
+   "title": "Critical Vulnerability Chain in TeamViewer Clients",
+   "link": "https://www.teamviewer.com/en/resources/trust-center/security-bulletins/tv-2026-1017/",
+   "summary": "Hacker News 热度:517 分,142 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50793983",
+   "date": "2026-12-07T19:35+08:00",
+   "first_seen": "2026-12-08T08:54+08:00"
+  },
+  {
+   "id": "dda1270029d7",
+   "title": "No Internet, No Problem: LoRa for an Off-Grid Alpine Hut",
+   "link": "https://www.jakobmaier.at/posts/off-grid-lora-in-the-alps/",
+   "summary": "Hacker News 热度:492 分,165 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50793627",
+   "date": "2026-12-07T18:46+08:00",
+   "first_seen": "2026-12-08T08:54+08:00"
+  },
+  {
+   "id": "f609c7c0c74d",
+   "title": "So all software is free as in money now?",
+   "link": "https://matduggan.com/so-all-software-is-free-as-in-money-now/",
+   "summary": "Hacker News 热度:485 分,401 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50792816",
+   "date": "2026-12-07T16:43+08:00",
+   "first_seen": "2026-12-08T08:54+08:00"
+  },
+  {
+   "id": "4f3dbe699f2d",
+   "title": "datasette-llm 0.3a0",
+   "link": "https://simonwillison.net/2026/Dec/7/datasette-llm-2/",
+   "summary": "Release: datasette-llm 0.3a0 Users with the new manage-llm-models permission can choose the default model for each purpose, and which models are allowed or blocked, at /-/llm . Settings in datasette.yaml take priority. Changes are stored in Datasette's internal database, and the page shows a history of who changed what. #14 Today's advent calendar video includes a demo of this feature at 4m26s . It looks like this: Tags: llm , datasette",
+   "source": "Simon Willison",
+   "topic": "AI 工具",
+   "comments": null,
+   "date": "2026-12-07T15:03+08:00",
+   "first_seen": "2026-12-08T09:30+08:00"
+  },
+  {
+   "id": "b2f6795ec137",
+   "title": "LLM UI Smells & How to Avoid Them",
+   "link": "https://simonwillison.net/2026/Dec/7/llm-ui-smells/",
+   "summary": "LLM UI Smells & How to Avoid Them Everyone is familiar with the tells of LLM-generated text - \"worth naming\", \"No X, no Y\", \"that's why X mattered\", etc . The more you lean into tools like Claude to help with UI design the more you start to notice the tells that show up in that context as well. Taylor Finley collected a bunch of these in this handy Gist. There are plenty that I've encountered in my own experiments : Monospace \"Eyebrows\" & Tactical Furniture - those weird little ALL CAPS…",
+   "source": "Simon Willison",
+   "topic": "AI 工具",
+   "comments": null,
+   "date": "2026-12-07T13:33+08:00",
+   "first_seen": "2026-12-08T08:54+08:00"
+  },
+  {
+   "id": "808cce0f7410",
+   "title": "Game audio for beginners: sound effects and music",
+   "link": "https://unity.com/blog/game-audio-for-beginners",
+   "summary": "New to making games? Learn how sound effects and music shape the way a game feels, and what to plan before you build with Unity Spark.",
+   "source": "Unity Blog",
+   "topic": "游戏开发",
+   "comments": null,
+   "date": "2026-12-07T08:00+08:00",
+   "first_seen": "2026-12-08T08:54+08:00"
+  },
+  {
+   "id": "d303a7da0158",
+   "title": "Harness Adapters for All, Now!",
+   "link": "https://huggingface.co/blog/harness-adapters-for-all",
+   "summary": "",
+   "source": "Hugging Face Blog",
+   "topic": "AI 工具",
+   "comments": null,
+   "date": "2026-12-07T08:00+08:00",
+   "first_seen": "2026-12-08T08:54+08:00"
+  },
   {
    "id": "7440ab4628ed",
    "title": "Datasette Apps - build custom HTML+JS apps against your data in Datasette (Datasette Advent Day 6)",
@@ -5193,105 +5402,6 @@
    "comments": "https://news.ycombinator.com/item?id=50410107",
    "date": "2026-11-08T11:11+08:00",
    "first_seen": "2026-11-09T09:34+08:00"
-  },
-  {
-   "id": "9270cee68a91",
-   "title": "datasette #3046: Don't serve link: rel=next HTTP headers to Firefox for HTML pages",
-   "link": "https://simonwillison.net/2026/Nov/7/link-rel-next/",
-   "summary": "datasette #3046: Don't serve link: rel=next HTTP headers to Firefox for HTML pages I was looking at the Firefox network panel today when I noticed that requests to a Datasette table page were triggering an HTTP prefetch to the next page of rows in that table. This was happening because Datasette pages serve an HTTP link header like this: link: ; rel=\"next\" This is bad. A tiny fraction of the visitors to one of those pages will click the \"next\" link, which means for everyone else their browser…",
-   "source": "Simon Willison",
-   "topic": "AI 工具",
-   "comments": null,
-   "date": "2026-11-08T07:57+08:00",
-   "first_seen": "2026-11-08T09:00+08:00"
-  },
-  {
-   "id": "95a76befb5a5",
-   "title": "Claude Code's \"Don't Ask Again\" exposes passwords in 1,122 public GitHub files",
-   "link": "https://apiiro.com/blog/coding-agents-leaking-secrets-github-dont-ask-again",
-   "summary": "Hacker News 热度:584 分,396 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50407882",
-   "date": "2026-11-08T04:45+08:00",
-   "first_seen": "2026-11-09T09:34+08:00"
-  },
-  {
-   "id": "502a00022f89",
-   "title": "Terry Pratchett's Study",
-   "link": "https://simonwillison.net/2026/Nov/7/hn-50407316/",
-   "summary": "My comment on Terry Pratchett's Study — Hacker News. Terry Pratchett once wrote about the concept of \"horizontal wealth\". Vertical wealth is where you spend money on rich people stuff - yachts and suchlike. Horizontal wealth is where you spend more money on the things you liked before you got rich: https://chibuikeani.blogspot.com/2017/02/the-price-of-happin... But horizontal wealth means not letting your increased income dictate your tastes. You like books and now you have money? Buy more…",
-   "source": "Simon Willison",
-   "topic": "AI 工具",
-   "comments": null,
-   "date": "2026-11-08T03:34+08:00",
-   "first_seen": "2026-11-10T08:57+08:00"
-  },
-  {
-   "id": "a95593abcc49",
-   "title": "What I run on my $10 USD OpenStick homelab",
-   "link": "https://blog.bosscher.ch/posts/openstick/",
-   "summary": "Hacker News 热度:329 分,81 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50406670",
-   "date": "2026-11-08T02:12+08:00",
-   "first_seen": "2026-11-08T09:31+08:00"
-  },
-  {
-   "id": "9862bd9f9fa7",
-   "title": "The end of Microsoft Research's AI Frontiers group",
-   "link": "https://hunch.net/?p=13764006",
-   "summary": "https://archive.is/AaY5O https://businessexaminer.ca/victoria-articles/item/microsoft... Comments URL: https://news.ycombinator.com/item?id=50406563 Points: 374 # Comments: 219",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50406563",
-   "date": "2026-11-08T02:02+08:00",
-   "first_seen": "2026-11-08T09:31+08:00"
-  },
-  {
-   "id": "a3a1a6a05fd5",
-   "title": "Apple’s grey list: Words and phrases your iPhone won’t help you spell",
-   "link": "https://www.theguardian.com/technology/2026/nov/06/struggling-to-spell-male-chauvinist-pig-apple-grey-list-means-your-iphone-wont-help-you",
-   "summary": "Hacker News 热度:350 分,235 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50406111",
-   "date": "2026-11-08T01:06+08:00",
-   "first_seen": "2026-11-08T09:31+08:00"
-  },
-  {
-   "id": "ef6c28a53de0",
-   "title": "Every Mac comes with an (undocumented) family member classifier",
-   "link": "https://8rank.ai/game/apple-intelligence-personal-knowledge-graph",
-   "summary": "Hacker News 热度:593 分,345 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50403097",
-   "date": "2026-11-07T17:46+08:00",
-   "first_seen": "2026-11-08T09:31+08:00"
-  },
-  {
-   "id": "c17270459583",
-   "title": "Need for Speed Underground 2 online in the browser",
-   "link": "https://nfsu2.xyz/",
-   "summary": "Hacker News 热度:810 分,225 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50403052",
-   "date": "2026-11-07T17:36+08:00",
-   "first_seen": "2026-11-08T09:31+08:00"
-  },
-  {
-   "id": "28d8f037ea4f",
-   "title": "Asahi Linux Progress Linux 7.3",
-   "link": "https://asahilinux.org/2026/11/progress-report-7-3/",
-   "summary": "Hacker News 热度:316 分,257 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50401867",
-   "date": "2026-11-07T13:20+08:00",
-   "first_seen": "2026-11-08T09:31+08:00"
   },
   {
    "id": "ee77fe036d92",
