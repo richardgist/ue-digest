@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T09:00+08:00",
+ "updated": "2026-12-09T09:28+08:00",
  "keep_days": 30,
  "status": {
   "Unreal Engine 官方": {
@@ -8,7 +8,7 @@
    "ok": true,
    "error": null,
    "title": "Unreal Engine - News, Developer Interviews, Spotlights, Tech Blogs",
-   "checked": "2026-12-09T09:00+08:00",
+   "checked": "2026-12-09T09:28+08:00",
    "last_new": 0
   },
   "NVIDIA Technical Blog": {
@@ -17,8 +17,8 @@
    "ok": true,
    "error": null,
    "title": "NVIDIA Technical Blog",
-   "checked": "2026-12-09T09:00+08:00",
-   "last_new": 4
+   "checked": "2026-12-09T09:28+08:00",
+   "last_new": 0
   },
   "AMD GPUOpen": {
    "url": "https://gpuopen.com/feed/",
@@ -26,7 +26,7 @@
    "ok": true,
    "error": null,
    "title": "AMD GPUOpen",
-   "checked": "2026-12-09T09:00+08:00",
+   "checked": "2026-12-09T09:28+08:00",
    "last_new": 0
   },
   "Jendrik Illner(Graphics Programming Weekly)": {
@@ -35,7 +35,7 @@
    "ok": true,
    "error": null,
    "title": "Jendrik Illner - 3D Programmer on Jendrik Illner - 3D Programmer",
-   "checked": "2026-12-09T09:00+08:00",
+   "checked": "2026-12-09T09:28+08:00",
    "last_new": 0
   },
   "Aras Pranckevičius": {
@@ -44,7 +44,7 @@
    "ok": true,
    "error": null,
    "title": "Aras' website",
-   "checked": "2026-12-09T09:00+08:00",
+   "checked": "2026-12-09T09:28+08:00",
    "last_new": 0
   },
   "Tom Looman(UE 性能与渲染)": {
@@ -53,7 +53,7 @@
    "ok": true,
    "error": null,
    "title": "Tom Looman",
-   "checked": "2026-12-09T09:00+08:00",
+   "checked": "2026-12-09T09:28+08:00",
    "last_new": 0
   },
   "Unity Blog": {
@@ -62,7 +62,7 @@
    "ok": true,
    "error": null,
    "title": "Unity Blog RSS Feed",
-   "checked": "2026-12-09T09:00+08:00",
+   "checked": "2026-12-09T09:28+08:00",
    "last_new": 0
   },
   "Game Developer": {
@@ -71,8 +71,8 @@
    "ok": true,
    "error": null,
    "title": "gamedeveloper",
-   "checked": "2026-12-09T09:00+08:00",
-   "last_new": 5
+   "checked": "2026-12-09T09:28+08:00",
+   "last_new": 0
   },
   "Godot Engine": {
    "url": "https://godotengine.org/rss.xml",
@@ -80,8 +80,8 @@
    "ok": true,
    "error": null,
    "title": "Godot Engine Official",
-   "checked": "2026-12-09T09:00+08:00",
-   "last_new": 1
+   "checked": "2026-12-09T09:28+08:00",
+   "last_new": 0
   },
   "Simon Willison": {
    "url": "https://simonwillison.net/atom/everything/",
@@ -89,8 +89,8 @@
    "ok": true,
    "error": null,
    "title": "Simon Willison's Weblog",
-   "checked": "2026-12-09T09:00+08:00",
-   "last_new": 2
+   "checked": "2026-12-09T09:28+08:00",
+   "last_new": 1
   },
   "Hacker News 首页(250 分以上)": {
    "url": "https://hnrss.org/frontpage?points=250",
@@ -98,8 +98,8 @@
    "ok": true,
    "error": null,
    "title": "Hacker News: Front Page",
-   "checked": "2026-12-09T09:00+08:00",
-   "last_new": 9
+   "checked": "2026-12-09T09:28+08:00",
+   "last_new": 0
   },
   "Hugging Face Blog": {
    "url": "https://huggingface.co/blog/feed.xml",
@@ -107,11 +107,22 @@
    "ok": true,
    "error": null,
    "title": "Hugging Face - Blog",
-   "checked": "2026-12-09T09:00+08:00",
-   "last_new": 2
+   "checked": "2026-12-09T09:28+08:00",
+   "last_new": 0
   }
  },
  "entries": [
+  {
+   "id": "ab2bf458b071",
+   "title": "The Datasette JSON API (Datasette Advent Day 8)",
+   "link": "https://simonwillison.net/2026/Dec/8/the-datasette-json-api/",
+   "summary": "The Datasette JSON API (Datasette Advent Day 8) A video introduction to the Datasette 1.0 alpha JSON API , for both reading and modifying data. Data modifications require API keys, so I demonstrate the new interface for creating an API key that can take action on your behalf using all or a subset of your account's permissions. Tags: json , youtube , datasette",
+   "source": "Simon Willison",
+   "topic": "AI 工具",
+   "comments": null,
+   "date": "2026-12-09T07:58+08:00",
+   "first_seen": "2026-12-09T09:28+08:00"
+  },
   {
    "id": "3fca866ae9e5",
    "title": "Earshot: speech to text that stays on your device",
@@ -138,7 +149,7 @@
    "id": "f156200b19f6",
    "title": "After the Lead Detonation in Iowa",
    "link": "https://www.science.org/content/blog-post/after-lead-detonation-iowa",
-   "summary": "Hacker News 热度:262 分,158 条评论",
+   "summary": "Hacker News 热度:282 分,170 条评论",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=50814491",
@@ -171,7 +182,7 @@
    "id": "f3a56506d042",
    "title": "Vega",
    "link": "https://www.nianticspatial.com/blog/vega",
-   "summary": "Hacker News 热度:255 分,68 条评论",
+   "summary": "Hacker News 热度:267 分,70 条评论",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=50813095",
@@ -226,7 +237,7 @@
    "id": "f5e1ecf579c2",
    "title": "Nano Banana 3",
    "link": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
-   "summary": "Hacker News 热度:804 分,397 条评论",
+   "summary": "Hacker News 热度:825 分,407 条评论",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=50810966",
@@ -248,7 +259,7 @@
    "id": "53c681398378",
    "title": "State of AI, 2026",
    "link": "https://openrouter.ai/state-of-ai/2026",
-   "summary": "Hacker News 热度:286 分,108 条评论",
+   "summary": "Hacker News 热度:297 分,112 条评论",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=50810899",
@@ -259,7 +270,7 @@
    "id": "8c8b4e787070",
    "title": "The EU is sneaking Chat Control through the backdoor",
    "link": "https://www.thomasfazi.com/p/the-eu-is-sneaking-mass-surveillance",
-   "summary": "Hacker News 热度:631 分,269 条评论",
+   "summary": "Hacker News 热度:646 分,273 条评论",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=50810882",
@@ -303,7 +314,7 @@
    "id": "8c11e351e5f5",
    "title": "On Donald Knuth’s lecture “Claude and The Art of Computer Programming”",
    "link": "https://www.lesswrong.com/posts/g4fRpj6S9joAhSkWk/donald-knuth-near-the-end",
-   "summary": "Hacker News 热度:628 分,467 条评论",
+   "summary": "Hacker News 热度:648 分,471 条评论",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=50809071",
@@ -325,7 +336,7 @@
    "id": "26209917037b",
    "title": "Security Update Regarding HashiCorp CI Systems",
    "link": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844",
-   "summary": "Hacker News 热度:747 分,327 条评论",
+   "summary": "Hacker News 热度:750 分,327 条评论",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=50807594",
