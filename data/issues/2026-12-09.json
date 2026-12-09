@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-09",
+  "items": [
+    {
+      "title": "开发日志：六组联排住宅切到 Nanite 后，商店街 GPU 不变，出生街道 GPU 却从约 19.5 ms 涨到约 134.9 ms",
+      "url": "https://secondchancegame.com/devlog/2026-12-07-faster-allegedly",
+      "source": "Second Chance Devlog",
+      "published": "2026-12-07",
+      "ue_version": "UE 5.8",
+      "summary": "开放世界项目 Second Chance 2026-12-07 的开发日志，主题是性能排查，大部分结论是“省不下来”。作者把六组联排住宅（terrace）网格的玻璃拆成单独网格（每块约 120 三角），砖墙主体改为 Nanite（日志写约 12,900 三角一个主体），再用脚本把 542 个玻璃 actor 放回镇上。八个测试窗口的自动评级都是“OK”，但数据不一样：商店场景在 Epic 画质下每帧少了约 52 万个图元、少 74 个 Draw Call，GPU 时间仍是 16 ms；玩家出生的 Radworth Road 在 Epic 画质下从 10.8 FPS 掉到 7.2 FPS，GPU 时间从 19.5 ms 涨到 134.9 ms，测试模式那组也从 14.1 ms 涨到 118.2 ms。原因尚未找到：该街道改动前后显存都在 8 GB 中的 7.5–7.6 GB，作者只是怀疑显存溢出，当天也没有回退这次改动。同一天其他排查：把巴士、出租车每帧执行的滑行逻辑从蓝图移植到 C++，按帧数据平均值算是 -0.29 ms（中位数看似好 6 ms，作者判断是噪声）；另一次 GPU 约 127 ms 的报告在复测的 11 个窗口里没有重现，基线 GPU 16.0 ms、游戏线程 58 ms（瓶颈在游戏线程），逐项关掉可疑项后，只有关 Virtual Shadow Maps 让 GPU 变化超过 2.5 ms（省 13.6 ms）。远处橡树替身那组 A/B 因测试的开关在实际运行的版本里不存在，被判为无效测试。",
+      "try_points": [
+        "把建筑改成 Nanite 后不要只看自动评级或单一场景：至少在出生点/最重的街道和普通场景各测一组 GPU 时间，这篇日志里两处结论正好相反",
+        "Nanite 改动后某条街 GPU 暴涨、显存接近上限时，优先排查显存溢出/流送，而不是只看图元数和 Draw Call 是否下降",
+        "A/B 性能对比要确认开关确实存在于被测版本，并把预热窗口剔掉；日志里远景橡树那组好看的数字就是这样被判无效的",
+        "蓝图改 C++ 这类改动，用帧数据平均值复核“中位数变好”的结论，避免把噪声当收益"
+      ],
+      "topics": [
+        "渲染"
+      ]
+    },
+    {
+      "title": "社区引擎补丁：UE 5.6.1 Linux Vulkan 在并行渲染下，二级命令缓冲执行后 viewport/scissor 状态失效导致黑屏，补 15 行后校验错误 4→0",
+      "url": "https://forums.unrealengine.com/t/vulkanrhi-errors/2879305",
+      "source": "Epic Developer Community Forums（补丁在 GitHub）",
+      "published": "2026-12-08",
+      "ue_version": "UE 5.6.1（CL 44394996，仅 Linux Vulkan 验证）",
+      "summary": "2026-12-08 的论坛帖：作者在 UE 5.6.1、原生 Linux Vulkan、AMD RX 9070 XT、City Sample Big City 上，开启并行渲染时遇到渲染损坏、黑屏，以及编辑器视口在某些角度不响应旋转。根因分析：vkCmdExecuteCommands 执行二级命令缓冲后，主命令缓冲里已记录的动态/绑定图形状态按 Vulkan 规则变为未定义，但 UE 5.6.1 的 RHIEndParallelRenderPass() 仍把父命令缓冲缓存的 pipeline、viewport、scissor、stencil-reference 标志当作有效，后续 pass 若请求相同值就跳过 vkCmdSetViewport / vkCmdSetScissor。Khronos 校验报 VUID-vkCmdDrawIndexed-None-07831（viewport）和 -07832（scissor）。补丁改两个文件共 15 行：执行非空二级命令缓冲后清掉这几个缓存标志、置 bNeedsDynamicStateSet，并新增 InvalidateVertexStreams() 把顶点流标脏，让下一次绘制重新记录；不关并行渲染、不关 async compute、不加同步等待。作者在 8 个固定机位、关闭 FSR、使用原生 TSR 的条件下验证：目标校验错误从 4 条降到 0，黑屏和旋转异常消失。补丁、带文件哈希校验的安装脚本和校验分析脚本放在 GitHub 仓库 LucipurrsDad/fsr4-unreal-linux 的 EnginePatches 目录；作者写明其他 5.6.x、5.7、5.8 和 Windows Vulkan 均未验证，已整理上游报告草稿。",
+      "try_points": [
+        "Linux Vulkan + 并行渲染下出现黑屏、视角相关的画面错乱时，用 -vulkanvalidation=2 加 Khronos 校验层，查是否有 07831/07832 且指向 vkCmdExecuteCommands",
+        "需要修时看 GitHub 仓库 EnginePatches/UE-5.6.1-Vulkan-secondary-state：先跑 apply_vulkan_secondary_state.py --check（只读，会核对 Build.version 和文件哈希），再 --apply 并只重编 VulkanRHI 模块",
+        "用仓库里的 validation/analyze_run.py 对同一机位路径的原始版与打补丁版日志和截图做对比，确认目标 VUID 归零",
+        "作者只验证了 5.6.1 Linux；5.7/5.8 或 Windows Vulkan 要先比对 VulkanContext.cpp 对应代码段再移植"
+      ],
+      "topics": [
+        "渲染"
+      ]
+    },
+    {
+      "title": "开源引擎补丁集 ForwardLevelUp：给 UE 5.8 Mobile Forward 补上 MSAA 宽解析、多种 AO、SSR、VSM 与探针 GI，并给出各项 GPU 耗时",
+      "url": "https://github.com/Vaei/ForwardLevelUp",
+      "source": "GitHub（Vaei/ForwardLevelUp）",
+      "published": "2026-12-02（最近一次提交）",
+      "ue_version": "UE 5.8（需源码构建引擎）",
+      "summary": "社区补丁集，面向 UE 5.8 的 Mobile Forward 渲染路径（PC 上用 bPreferFeatureLevelES31，或移动平台），所有功能默认关闭。共 22 个按顺序应用的引擎补丁，覆盖：更宽的 MSAA 解析、阴影/AO 在 MSAA 边缘的光晕修正、前向路径的 SSAO 与距离场 AO、胶囊体接触阴影、可动物体接触阴影、建筑尺度的高度场 AO 与反弹光、基础通道里的贴花、MSAA 下的 SSR 及带速度的反射、不依赖 Nanite 的 Virtual Shadow Maps 与 PCSS 软阴影、太阳的屏幕空间阴影、相机周围的探针 GI 等。项目站点给出编辑器内城市场景、1901×1269、4x MSAA 的 GPU 耗时：宽解析 0.014 ms，SSAO 0.07 ms，距离场 AO 约 0.25 ms，建筑遮蔽 0.18 ms，单角色接触阴影 0.026 ms，建筑反弹光 0.02 ms；另有 VSM（页面标记与阴影深度）约 0.28 ms、探针 GI 约 0.24 ms，这两项标注为 1280×720 测试关卡。提交记录：11-25/11-26 加入移动端 VSM、探针 GI、PCSS 和屏幕空间阴影，12-02 的最近一次提交是重做补丁 15–21 以适配 1–14 并加修复补丁。限制：需要源码引擎；5.8 默认是 Mobile Deferred，而 Mobile Deferred 不能用 MSAA，需设 r.Mobile.ShadingPath=0；VSM 在 Windows 需要 DX12，README 写明 Android 上 VSM 不可用；逐样本深度淡出仅 PC。",
+      "try_points": [
+        "用 Mobile Forward 且想要 MSAA 抗锯齿的项目：在引擎分支上按 1–22 顺序 git apply，基础配置 r.Mobile.ShadingPath=0、r.Mobile.AntiAliasing=3、r.MSAACount=4，再按需逐项打开 AO/SSR/探针 GI",
+        "按站点的耗时表排优先级：宽解析 0.014 ms、SSAO 0.07 ms 便宜，距离场 AO 约 0.25 ms、VSM 约 0.28 ms 较贵；注意这些是编辑器/测试关卡数据，真机要自己测",
+        "Android 目标不要指望这套 VSM：README 明确 Android 上 VSM 不可用，Windows 也要 DX12",
+        "Masked 植被/栅栏可勾 Use Alpha To Coverage，让镂空边缘也吃到 MSAA；镜面闪烁可试材质的 Normal Curvature To Roughness（这两项不需要补丁）"
+      ],
+      "topics": [
+        "移动端",
+        "渲染"
+      ]
+    }
+  ]
+}

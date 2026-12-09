@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T09:34+08:00",
+ "updated": "2026-12-09T09:00+08:00",
  "keep_days": 30,
  "status": {
   "Unreal Engine 官方": {
@@ -8,7 +8,7 @@
    "ok": true,
    "error": null,
    "title": "Unreal Engine - News, Developer Interviews, Spotlights, Tech Blogs",
-   "checked": "2026-12-08T09:34+08:00",
+   "checked": "2026-12-09T09:00+08:00",
    "last_new": 0
   },
   "NVIDIA Technical Blog": {
@@ -17,8 +17,8 @@
    "ok": true,
    "error": null,
    "title": "NVIDIA Technical Blog",
-   "checked": "2026-12-08T09:34+08:00",
-   "last_new": 0
+   "checked": "2026-12-09T09:00+08:00",
+   "last_new": 4
   },
   "AMD GPUOpen": {
    "url": "https://gpuopen.com/feed/",
@@ -26,7 +26,7 @@
    "ok": true,
    "error": null,
    "title": "AMD GPUOpen",
-   "checked": "2026-12-08T09:34+08:00",
+   "checked": "2026-12-09T09:00+08:00",
    "last_new": 0
   },
   "Jendrik Illner(Graphics Programming Weekly)": {
@@ -35,7 +35,7 @@
    "ok": true,
    "error": null,
    "title": "Jendrik Illner - 3D Programmer on Jendrik Illner - 3D Programmer",
-   "checked": "2026-12-08T09:34+08:00",
+   "checked": "2026-12-09T09:00+08:00",
    "last_new": 0
   },
   "Aras Pranckevičius": {
@@ -44,7 +44,7 @@
    "ok": true,
    "error": null,
    "title": "Aras' website",
-   "checked": "2026-12-08T09:34+08:00",
+   "checked": "2026-12-09T09:00+08:00",
    "last_new": 0
   },
   "Tom Looman(UE 性能与渲染)": {
@@ -53,7 +53,7 @@
    "ok": true,
    "error": null,
    "title": "Tom Looman",
-   "checked": "2026-12-08T09:34+08:00",
+   "checked": "2026-12-09T09:00+08:00",
    "last_new": 0
   },
   "Unity Blog": {
@@ -62,17 +62,17 @@
    "ok": true,
    "error": null,
    "title": "Unity Blog RSS Feed",
-   "checked": "2026-12-08T09:34+08:00",
+   "checked": "2026-12-09T09:00+08:00",
    "last_new": 0
   },
   "Game Developer": {
    "url": "https://www.gamedeveloper.com/rss.xml",
    "topic": "游戏开发",
-   "ok": false,
-   "error": "HTTPError: HTTP Error 403: Forbidden",
+   "ok": true,
+   "error": null,
    "title": "gamedeveloper",
-   "checked": "2026-12-08T09:34+08:00",
-   "last_new": 0
+   "checked": "2026-12-09T09:00+08:00",
+   "last_new": 5
   },
   "Godot Engine": {
    "url": "https://godotengine.org/rss.xml",
@@ -80,8 +80,8 @@
    "ok": true,
    "error": null,
    "title": "Godot Engine Official",
-   "checked": "2026-12-08T09:34+08:00",
-   "last_new": 0
+   "checked": "2026-12-09T09:00+08:00",
+   "last_new": 1
   },
   "Simon Willison": {
    "url": "https://simonwillison.net/atom/everything/",
@@ -89,8 +89,8 @@
    "ok": true,
    "error": null,
    "title": "Simon Willison's Weblog",
-   "checked": "2026-12-08T09:34+08:00",
-   "last_new": 0
+   "checked": "2026-12-09T09:00+08:00",
+   "last_new": 2
   },
   "Hacker News 首页(250 分以上)": {
    "url": "https://hnrss.org/frontpage?points=250",
@@ -98,8 +98,8 @@
    "ok": true,
    "error": null,
    "title": "Hacker News: Front Page",
-   "checked": "2026-12-08T09:34+08:00",
-   "last_new": 0
+   "checked": "2026-12-09T09:00+08:00",
+   "last_new": 9
   },
   "Hugging Face Blog": {
    "url": "https://huggingface.co/blog/feed.xml",
@@ -107,14 +107,256 @@
    "ok": true,
    "error": null,
    "title": "Hugging Face - Blog",
-   "checked": "2026-12-08T09:34+08:00",
-   "last_new": 0
+   "checked": "2026-12-09T09:00+08:00",
+   "last_new": 2
   }
  },
  "entries": [
   {
+   "id": "3fca866ae9e5",
+   "title": "Earshot: speech to text that stays on your device",
+   "link": "https://simonwillison.net/2026/Dec/8/earshot/",
+   "summary": "Earshot: speech to text that stays on your device I wrote about Cohere Transcript 2 Nano yesterday, and how I was able to get it working for real time transcription on my Mac. That model is still 933MB though, so too big to comfortably run in WebAssembly in a browser... ... or so I thought. Robert Wittams used Opus 5.5 to help port the model to ONNX and quantiz it to 4 bits, reducing it in size to ~290 MB. They he got it working in a browser - here's the Hugging Face Spaces demo , which loaded…",
+   "source": "Simon Willison",
+   "topic": "AI 工具",
+   "comments": null,
+   "date": "2026-12-09T06:38+08:00",
+   "first_seen": "2026-12-09T09:00+08:00"
+  },
+  {
+   "id": "6a8986e552c1",
+   "title": "Biddy Blas rides high in Grand Theft Auto VI-heavy BAFTA nominations",
+   "link": "https://www.gamedeveloper.com/business/biddy-blas-rides-high-in-grand-theft-auto-vi-heavy-bafta-nominations",
+   "summary": "\"Skrib doon,\" indeed.",
+   "source": "Game Developer",
+   "topic": "游戏开发",
+   "comments": null,
+   "date": "2026-12-09T05:42+08:00",
+   "first_seen": "2026-12-09T09:00+08:00"
+  },
+  {
+   "id": "f156200b19f6",
+   "title": "After the Lead Detonation in Iowa",
+   "link": "https://www.science.org/content/blog-post/after-lead-detonation-iowa",
+   "summary": "Hacker News 热度:262 分,158 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50814491",
+   "date": "2026-12-09T04:58+08:00",
+   "first_seen": "2026-12-09T09:00+08:00"
+  },
+  {
+   "id": "7b67e495f780",
+   "title": "SPECTER3: Embeddings for scientific search and patent retrieval",
+   "link": "https://huggingface.co/blog/allenai/specter3",
+   "summary": "",
+   "source": "Hugging Face Blog",
+   "topic": "AI 工具",
+   "comments": null,
+   "date": "2026-12-09T04:06+08:00",
+   "first_seen": "2026-12-09T09:00+08:00"
+  },
+  {
+   "id": "98d5db431889",
+   "title": "Camouflaj rises from the ashes after near-shutdown at Meta",
+   "link": "https://www.gamedeveloper.com/extended-reality/camouflaj-rises-from-the-ashes-after-near-shutdown-at-meta",
+   "summary": "'I just felt like we had unfinished business.'",
+   "source": "Game Developer",
+   "topic": "游戏开发",
+   "comments": null,
+   "date": "2026-12-09T03:25+08:00",
+   "first_seen": "2026-12-09T09:00+08:00"
+  },
+  {
+   "id": "f3a56506d042",
+   "title": "Vega",
+   "link": "https://www.nianticspatial.com/blog/vega",
+   "summary": "Hacker News 热度:255 分,68 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50813095",
+   "date": "2026-12-09T03:19+08:00",
+   "first_seen": "2026-12-09T09:00+08:00"
+  },
+  {
+   "id": "ea67659c7bb3",
+   "title": "Quoting Anthropic",
+   "link": "https://simonwillison.net/2026/Dec/8/anthropic/",
+   "summary": "Starting today, our Usage Policy will prohibit using Claude to develop novel or improved methods to break widely used cryptography, or to solve the mathematical problems its security relies on. — Anthropic , Updates to our Usage Policy and cyber safeguards for cryptanalysis Tags: anthropic , claude , ai , llms , ai-ethics , generative-ai , ai-security-research , cryptography",
+   "source": "Simon Willison",
+   "topic": "AI 工具",
+   "comments": null,
+   "date": "2026-12-09T03:17+08:00",
+   "first_seen": "2026-12-09T09:00+08:00"
+  },
+  {
+   "id": "d2cc151746ae",
+   "title": "Ubisoft developers sneak anti-AI message into new Rayman title",
+   "link": "https://www.gamedeveloper.com/pc/ubisoft-developers-sneak-anti-ai-message-into-new-rayman-title",
+   "summary": "Rayman Legends: Retold features a hidden code to activate some lines of text that protest the use of AI in games over human developers.",
+   "source": "Game Developer",
+   "topic": "游戏开发",
+   "comments": null,
+   "date": "2026-12-09T03:16+08:00",
+   "first_seen": "2026-12-09T09:00+08:00"
+  },
+  {
+   "id": "a03cbfe89f32",
+   "title": "Evaluating GPU Node Health in AI Factories with NVIDIA Health Validation",
+   "link": "https://developer.nvidia.com/blog/evaluating-gpu-node-health-in-ai-factories-with-nvidia-health-validation/",
+   "summary": "Before assigning a workload to a GPU node or returning a repaired node to service, it’s essential to evaluate the node’s health. A single unhealthy node can...",
+   "source": "NVIDIA Technical Blog",
+   "topic": "图形渲染",
+   "comments": null,
+   "date": "2026-12-09T02:23+08:00",
+   "first_seen": "2026-12-09T09:00+08:00"
+  },
+  {
+   "id": "e30240e8278b",
+   "title": "Reduce Reference Bias and Improve Splice Junction Detection with NVIDIA Parabricks and DeepSAP",
+   "link": "https://developer.nvidia.com/blog/reduce-reference-bias-and-improve-splice-junction-detection-with-nvidia-parabricks-and-deepsap/",
+   "summary": "Precision medicine is grounded in understanding how unique genetic signatures can change in individuals. These changes can occur throughout the central dogma....",
+   "source": "NVIDIA Technical Blog",
+   "topic": "图形渲染",
+   "comments": null,
+   "date": "2026-12-09T01:24+08:00",
+   "first_seen": "2026-12-09T09:00+08:00"
+  },
+  {
+   "id": "f5e1ecf579c2",
+   "title": "Nano Banana 3",
+   "link": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
+   "summary": "Hacker News 热度:804 分,397 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50810966",
+   "date": "2026-12-09T01:03+08:00",
+   "first_seen": "2026-12-09T09:00+08:00"
+  },
+  {
+   "id": "ba09df76d3c5",
+   "title": "Run Global Kilometer-Scale Weather Simulations with 50x More Energy Efficiency",
+   "link": "https://developer.nvidia.com/blog/run-global-kilometer-scale-weather-simulations-with-50x-more-energy-efficiency/",
+   "summary": "Thunderstorms, squall lines, and the eyewalls of tropical cyclones are a few kilometers across, yet they produce much of the world’s extreme rain. They also...",
+   "source": "NVIDIA Technical Blog",
+   "topic": "图形渲染",
+   "comments": null,
+   "date": "2026-12-09T01:00+08:00",
+   "first_seen": "2026-12-09T09:00+08:00"
+  },
+  {
+   "id": "53c681398378",
+   "title": "State of AI, 2026",
+   "link": "https://openrouter.ai/state-of-ai/2026",
+   "summary": "Hacker News 热度:286 分,108 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50810899",
+   "date": "2026-12-09T01:00+08:00",
+   "first_seen": "2026-12-09T09:00+08:00"
+  },
+  {
+   "id": "8c8b4e787070",
+   "title": "The EU is sneaking Chat Control through the backdoor",
+   "link": "https://www.thomasfazi.com/p/the-eu-is-sneaking-mass-surveillance",
+   "summary": "Hacker News 热度:631 分,269 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50810882",
+   "date": "2026-12-09T00:59+08:00",
+   "first_seen": "2026-12-09T09:00+08:00"
+  },
+  {
+   "id": "80d0d3ea99be",
+   "title": "Blizzard vet Rob Pardo's studio announces shutdown eleven days after game launch",
+   "link": "https://www.gamedeveloper.com/pc/blizzard-vet-rob-pardo-s-studio-announces-shutdown-eleven-days-after-game-launch",
+   "summary": "Bonfire Studios has shut down after its debut game failed to make a splash, ending a 10-year run that started when Pardo left Blizzard to found the company.",
+   "source": "Game Developer",
+   "topic": "游戏开发",
+   "comments": null,
+   "date": "2026-12-09T00:23+08:00",
+   "first_seen": "2026-12-09T09:00+08:00"
+  },
+  {
+   "id": "1d808f29a1a6",
+   "title": "Scale Coding Agents with Amazon Ergo on NVIDIA Vera Rubin and NVIDIA Blackwell",
+   "link": "https://developer.nvidia.com/blog/scale-coding-agents-with-amazon-ergo-on-nvidia-vera-rubin-and-nvidia-blackwell/",
+   "summary": "Long-running coding tasks require an agent to work across source files, consult documentation, and repeatedly edit and test its changes. Serving many of these...",
+   "source": "NVIDIA Technical Blog",
+   "topic": "图形渲染",
+   "comments": null,
+   "date": "2026-12-08T23:33+08:00",
+   "first_seen": "2026-12-09T09:00+08:00"
+  },
+  {
+   "id": "cfcc02c6176b",
+   "title": "How Unreal Engine helped this narrative designer build a strong portfolio piece",
+   "link": "https://www.gamedeveloper.com/programming/how-unreal-engine-helped-this-narrative-designer-build-a-strong-portfolio-piece",
+   "summary": "A case study in how game writers can expand their Unreal Engine skillset.",
+   "source": "Game Developer",
+   "topic": "游戏开发",
+   "comments": null,
+   "date": "2026-12-08T23:00+08:00",
+   "first_seen": "2026-12-09T09:00+08:00"
+  },
+  {
+   "id": "8c11e351e5f5",
+   "title": "On Donald Knuth’s lecture “Claude and The Art of Computer Programming”",
+   "link": "https://www.lesswrong.com/posts/g4fRpj6S9joAhSkWk/donald-knuth-near-the-end",
+   "summary": "Hacker News 热度:628 分,467 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50809071",
+   "date": "2026-12-08T22:48+08:00",
+   "first_seen": "2026-12-09T09:00+08:00"
+  },
+  {
+   "id": "7bc75827adfb",
+   "title": "Ask HN: I'm burned out",
+   "link": "https://news.ycombinator.com/item?id=50808749",
+   "summary": "I don't think I'm alone, or at least I don't want to think that I am, when I say that I'm equally excited about all the things that AI, agentic coding, and frontier models are allowing us to do. Yet at the same time, I don't think I've been this burnt out in my entire career. It feels that I can't keep up. There is too much to do, too much changing, too many ideas that I want to explore and work out. Attention feels so incredibly dispersed, and at the same time, it feels that my ability to…",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50808749",
+   "date": "2026-12-08T22:25+08:00",
+   "first_seen": "2026-12-09T09:00+08:00"
+  },
+  {
+   "id": "26209917037b",
+   "title": "Security Update Regarding HashiCorp CI Systems",
+   "link": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844",
+   "summary": "Hacker News 热度:747 分,327 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50807594",
+   "date": "2026-12-08T20:57+08:00",
+   "first_seen": "2026-12-09T09:00+08:00"
+  },
+  {
+   "id": "5f46b06562ff",
+   "title": "Release candidate: Godot 4.8 RC 3",
+   "link": "https://godotengine.org/article/release-candidate-godot-4-8-rc-3/",
+   "summary": "All critical regressions resolved; the end is in sight!",
+   "source": "Godot Engine",
+   "topic": "游戏开发",
+   "comments": null,
+   "date": "2026-12-08T20:00+08:00",
+   "first_seen": "2026-12-09T09:00+08:00"
+  },
+  {
+   "id": "59ff650b81a3",
+   "title": "Tell HN: Ten years ago I asked HN for help",
+   "link": "https://news.ycombinator.com/item?id=50805617",
+   "summary": "2016: https://news.ycombinator.com/item?id=13134183 2018: https://news.ycombinator.com/item?id=17745688 10 years ago today, I posted on here because I didn't know what else to do. I graduated with a software engineering degree 3 months earlier and was back living with my parents. At first I mostly applied to jobs in fields where I wanted to work, and within a couple of months I was applying to anything that would take me. I had a few offers early on, maintenance jobs in Java and PHP paying…",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50805617",
+   "date": "2026-12-08T16:17+08:00",
+   "first_seen": "2026-12-09T09:00+08:00"
+  },
+  {
    "id": "b30b2daea772",
-   "title": "Egor Missed His Wife, So He Built Her a Viking Game With Unity Spark",
+   "title": "Egor missed his wife, so he built her a Viking game with Unity Spark",
    "link": "https://unity.com/blog/egor-viking-game-unity-spark",
    "summary": "Egor missed his wife on a long trip, so he used Unity Spark to build her a Viking game with her as the hero. Here is why he made it and how.",
    "source": "Unity Blog",
@@ -133,6 +375,17 @@
    "comments": null,
    "date": "2026-12-08T08:00+08:00",
    "first_seen": "2026-12-08T08:54+08:00"
+  },
+  {
+   "id": "0f5b27ca56df",
+   "title": "Post-quantum SSH on the Hub",
+   "link": "https://huggingface.co/blog/ssh-post-quantum",
+   "summary": "",
+   "source": "Hugging Face Blog",
+   "topic": "AI 工具",
+   "comments": null,
+   "date": "2026-12-08T08:00+08:00",
+   "first_seen": "2026-12-09T09:00+08:00"
   },
   {
    "id": "2f83d69b360b",
@@ -5316,72 +5569,6 @@
    "first_seen": "2026-11-10T08:57+08:00"
   },
   {
-   "id": "95ce0787146c",
-   "title": "parse_number() as a SQLite extension: C vs Rust",
-   "link": "https://simonwillison.net/2026/Nov/8/sqlite-parse-number-c-vs-rust/",
-   "summary": "Research: parse_number() as a SQLite extension: C vs Rust I was out walking the dog when I got curious about how easy/difficult it would be to write a SQLite C extension that adds a parse_number() function for turning strings like -$1,234.56 or '12.5%' into numeric values that could be summed and sorted. I fired up regular Claude chat (Opus 5.5) and prompted : I'm thinking about a SQLite custom function 'parse_number(value)' that strips ',', '$', '£' and '%', handles a leading '-', and returns…",
-   "source": "Simon Willison",
-   "topic": "AI 工具",
-   "comments": null,
-   "date": "2026-11-09T06:26+08:00",
-   "first_seen": "2026-11-09T09:34+08:00"
-  },
-  {
-   "id": "f7c8abc547a1",
-   "title": "Nvidia CEO Jensen Huang's letter to staff about affair",
-   "link": "https://www.axios.com/2026/11/08/nvidia-ceo-jensen-huang-affair-email-to-company",
-   "summary": "Hacker News 热度:330 分,332 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50418016",
-   "date": "2026-11-09T06:20+08:00",
-   "first_seen": "2026-11-09T09:34+08:00"
-  },
-  {
-   "id": "3e599bd76126",
-   "title": "Nvidia Board of Directors Is Investigating Jensen Huang",
-   "link": "https://nvidianews.nvidia.com/news/statement-from-nvidia-board-of-directors",
-   "summary": "Hacker News 热度:377 分,291 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50416801",
-   "date": "2026-11-09T04:26+08:00",
-   "first_seen": "2026-11-09T09:34+08:00"
-  },
-  {
-   "id": "98a50a037dfe",
-   "title": "Goldman Sachs is pulling Claude Code from its bankers and traders",
-   "link": "https://www.thestateofai.com/news/goldman-sachs-claude-code-traders-bankers",
-   "summary": "Hacker News 热度:589 分,355 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50415628",
-   "date": "2026-11-09T02:16+08:00",
-   "first_seen": "2026-11-09T09:34+08:00"
-  },
-  {
-   "id": "df66397688e3",
-   "title": "Writing as a thinking tool",
-   "link": "http://muratbuffalo.blogspot.com/2026/11/writing-as-thinking-tool.html",
-   "summary": "Hacker News 热度:277 分,80 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50412067",
-   "date": "2026-11-08T18:41+08:00",
-   "first_seen": "2026-11-09T09:34+08:00"
-  },
-  {
-   "id": "7b0caeadc3d9",
-   "title": "Llama-modchip: 284B DeepSeek on 64GB RAM, no GPU",
-   "link": "https://github.com/synchopate/llama-modchip",
-   "summary": "Hacker News 热度:362 分,152 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50411961",
-   "date": "2026-11-08T18:22+08:00",
-   "first_seen": "2026-11-09T09:34+08:00"
-  },
-  {
    "id": "e364527b286d",
    "title": "Graphics Programming weekly - Issue 462 - November 8th, 2026",
    "link": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-462/",
@@ -5391,17 +5578,6 @@
    "comments": null,
    "date": "2026-11-08T12:00+08:00",
    "first_seen": "2026-11-14T09:00+08:00"
-  },
-  {
-   "id": "51524ff18223",
-   "title": "Goodbye Claude, hello Pi",
-   "link": "https://caleb.software/posts/claude-to-pi.html",
-   "summary": "Hacker News 热度:698 分,429 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50410107",
-   "date": "2026-11-08T11:11+08:00",
-   "first_seen": "2026-11-09T09:34+08:00"
   },
   {
    "id": "ee77fe036d92",
