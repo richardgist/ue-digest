@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-10",
+  "items": [
+    {
+      "title": "Epic 复盘 UE 5.9 网页端开发：排序键漏写 return 让所有平台 mesh pass 不按着色器排序，修好后每帧管线切换 227→149；遮挡剔除“晚弹出”两种修法对比",
+      "url": "https://www.unrealengine.com/news/how-we-shipped-unreal-engine-5-9-for-the-web-with-an-agent-swarm",
+      "source": "Unreal Engine 官方博客",
+      "published": "2026-12-09",
+      "ue_version": "UE 5.9（MegaJam Preview，网页目标）",
+      "summary": "Epic APEX 总监 Zack Neyland 2026-12-09 发文，复盘 11 月初一周内把网页（WebAssembly + WebGPU，含 iPhone/Android 浏览器）做成 UE 5.9 目标平台的过程，主体是人和智能体协作的经验，其中有几处渲染相关的实测。① 网页端的 draw 统计暴露出一个排序键函数漏写 return：所有平台的每个 mesh pass 此前都没有按着色器排序，修复后每帧管线切换从 227 降到 149。② 网页着色器编译有 87% 的时间记在 “in Tint” 下，但 Tint 翻译一个模块只要 15–21 ms；原因是后台 worker 每次启动都新建控制台窗口且串行执行，加一个进程标志后冷编译从 2,770 s 降到 112 s（24.7 倍），输出不变。③ 约 9% 的跨主机着色器键不一致，追到近 900 个任务是 C++ 实参求值顺序不同（一个编译器从右到左，另一个从左到右），把实参提前求值即可。④ 预览发布几天后，高级渲染工程师排查“相机转动时重新进入视野的物体会被继续剔除一段时间、晚弹出”的问题：智能体测试里原生 5.9 只有约三分之一的这类物体在回到视野的第一帧被画出；智能体的修法是记录每个视图最近的相机视锥历史，工程师的修法只有几行——上一帧遮挡剔除跳过的物体不视为被遮挡，也不读取这个空档之前的查询。两者都能让这些物体在第一帧全部画出；在前向渲染器下转动相机时，工程师的修法让最慢 5% 帧增加 6.6%，智能体的修法增加 25.2%。⑤ 移动端：iPhone 在 60 fps 下约 10 分钟进入 “Serious” 发热状态，30 和 45 fps 下保持 “Nominal”，于是 iOS 默认锁 30 fps；iOS 26.5 Safari 上世界渲染成黑色，根因是旧版 Safari 对只读深度附件的深度测试全部失败。另有着色器格式改动让桌面档 Lumen 出现逐帧噪点，以及一个 render bundle 改动在 iPhone 上严重破坏 Lyra、桌面却正常。",
+      "try_points": [
+        "如果项目里改过排序键/绘制排序相关代码，用每帧 pipeline 切换次数做前后对比：文中漏写 return 让 mesh pass 不按着色器排序，修复后 227→149",
+        "遇到“相机转动时重新进入视野的物体晚弹出”，可对照工程师的几行规则（上一帧被剔除循环跳过的物体不算被遮挡，且不读空档之前的查询）与“视锥历史”方案，分别测最慢 5% 帧的增量（文中前向渲染器下为 6.6% vs 25.2%）",
+        "网页/iOS Safari 上画面全黑时，排查只读深度附件上的深度测试：文中旧版 Safari 对它的深度测试全部失败",
+        "iOS 网页端按发热状态定帧率上限：文中 60 fps 约 10 分钟到 Serious，30/45 fps 保持 Nominal",
+        "着色器编译异常慢时，别只看着色器编译器本身：文中 87% 时间记在 Tint 下，实际是后台 worker 反复创建控制台窗口"
+      ],
+      "topics": [
+        "渲染",
+        "移动端"
+      ]
+    },
+    {
+      "title": "论坛：LOD 抖动过渡在 Movie Render Queue 出片时有一帧把下一级 LOD 以 100% 画出来，作者定位到 DitheredTransitionStencil.usf 里 0.001 的阈值；另一个帖子反映过渡期间两级 LOD 的阴影同时存在",
+      "url": "https://forums.unrealengine.com/t/lod-fade-makes-snap-worse-by-producing-a-frame-of-visual-artefact/2879253",
+      "source": "Epic Developer Community Forums（Rendering）",
+      "published": "2026-12-08（作者 12-09 补充定位）",
+      "ue_version": "原文未标注",
+      "summary": "2026-12-08 的论坛帖：作者用 Movie Render Queue 渲染演示素材时发现，从 LOD 过渡到 LOD+1 的过程中，恰好有一帧引擎把 LOD+1 以 100% 强度画出来，随后回到约 13% 再逐渐增加，本该掩盖跳变的淡入淡出反而制造了一次明显跳变。12-09 作者补充自己找到的原因：DitheredTransitionStencil.usf 里只有在 abs(DitheredTransitionFactor) > 0.001 时才根据抖动值写模板遮罩值；作者的解读是过渡系数小于 0.001 时会走一个临时的“跳过淡出”路径，把 LOD+1 完整画出来。作者另开一帖（https://forums.unrealengine.com/t/lod-fade-doesnt-fade-shadow/2879285 ）反映：LOD 网格可以淡出，但过渡期间两级 LOD 的阴影同时绘制，淡出结束时其中一级的阴影在一帧内消失，没有让阴影也淡出的选项。两个帖子目前都没有 Epic 官方回复或修复说明。",
+      "try_points": [
+        "用 MRQ 出片、且场景里有非 Nanite 的 LOD 抖动过渡时，逐帧检查 LOD 切换点前后，看是否有单帧把下一级 LOD 完整显示出来",
+        "排查时对照引擎着色器 DitheredTransitionStencil.usf 中 abs(DitheredTransitionFactor) > 0.001 这一判断，这是作者指出的位置",
+        "过渡期间阴影异常时，对比两级 LOD 的阴影是否同时绘制；帖子里回复者建议可考虑对过渡中的 LOD 关闭投影，或启用 Nanite（这是社区建议，未经官方确认）"
+      ],
+      "topics": [
+        "渲染"
+      ]
+    }
+  ]
+}
