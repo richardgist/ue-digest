@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-11",
+  "items": [
+    {
+      "title": "NVIDIA Reflex 2 with Frame Warp 在《THE FINALS》上线：按最新鼠标输入把已渲染帧变形到新相机位置，官方称最高降低 74% PC 延迟",
+      "url": "https://www.nvidia.com/en-us/geforce/news/reflex-2-frame-warp-available-now-in-the-finals/",
+      "source": "NVIDIA GeForce 官方新闻",
+      "published": "2026-12-09",
+      "category": "前沿",
+      "direction": "图形渲染",
+      "summary": "NVIDIA 于 2026-12-09 宣布为 Embark Studios 的《THE FINALS》推出 Reflex 2 with Frame Warp。Frame Warp 的做法是：GPU 渲染当前帧时，CPU 根据最新鼠标或手柄输入计算管线中下一帧的相机位置；在渲染帧送往显示器之前尽可能晚地对它做变形，使其反映更新的相机位置。变形后因相机位置变化露出的小空洞，由一个“延迟优化的预测渲染算法”用先前帧的相机、颜色和深度数据修补。NVIDIA 说明 Frame Warp 只降低相机旋转带来的延迟，不降低鼠标点击延迟。官方数据：4K、RTX 5070、最高画质、DLSS Super Resolution 质量模式，延迟 50 ms；开 Reflex Low Latency 降到 26 ms；再开 Frame Warp 降到 13 ms，总计降低 74%。CPU 受限场景（RTX 5090、1080p、平均 246 FPS）延迟 17 ms，Reflex Low Latency 无法降低，Frame Warp 再降低 21%，降到 13 ms 以下。支持所有 GeForce RTX GPU 和 RTX Spark 系统；建议帧率高于 70 FPS、不锁帧使用；可用 FrameView v2.0 或更新版测量。目前不兼容 DLSS Frame Generation，但支持最新 Super Resolution 模型。开启方式：安装最新 Game Ready 驱动和游戏更新，Esc → 齿轮 → All Settings → 启用 NVIDIA Reflex Frame Warp。NVIDIA 称将很快公开发布 Reflex 2 SDK，供开发者接入更多多人游戏。以上为 NVIDIA 官方数据，本机未实测。",
+      "why_useful": "如果你关注延迟优化和帧重投影类技术，这篇给出了 Frame Warp 的流程、空洞修补思路和限制（不降低点击延迟、暂不兼容帧生成），SDK 公开后可以评估是否接入自己的项目。",
+      "try_it": "如果有《THE FINALS》和 RTX 显卡，可按文中步骤开启并用 FrameView 对比开关前后的 PC 延迟；开发侧留意 NVIDIA 的 Reflex 2 SDK 发布。"
+    },
+    {
+      "title": "Evolve 基准测试 DirectX LinAlg 神经渲染：神经辐射缓存推理比普通着色器快 4.1–9.6 倍，但各厂商驱动对三种 scope 的支持不一致",
+      "url": "https://www.evolvebenchmark.com/blog-posts/neural-radiance-caching-linear-algebra/",
+      "source": "Evolve（Traverse Research）博客",
+      "published": "2026-12-07",
+      "category": "前沿",
+      "direction": "图形渲染",
+      "summary": "Traverse Research 于 2026-12-07 发布文章，介绍 Evolve 新增的神经辐射缓存（NRC）基准，用 DirectX 12 的 Linear Algebra（LinAlg，随 Agility SDK 1.621 和 Shader Model 6.10 发布）在 GPU 的矩阵硬件上加速推理。NRC 把出射辐射存在一个小型 MLP 的权重里，每帧在线训练；在其混合渲染器中，从主表面追踪一条射线，在第二路径顶点查询缓存。网络宽 32 个特征、4 个隐藏层，输入和权重均为 fp16，推理完全融合在一个着色器里。NRC 分数只统计推理（每帧三次：漫反射 GI、反射、自传播），不含训练。在 1440p 下，各卡 LinAlg 推理相对内部 VALU 软件实现的最快结果：RTX 5070 Ti 2.306 → 0.240 ms（Thread）、RTX 4090 1.240 → 0.163 ms（ThreadGroup）、Intel Arc B390 17.066 → 2.421 ms（Wave）、RX 9070 XT 1.546 → 0.379 ms（Wave），即 4.1–9.6 倍。Thread scope 需要每帧把权重转换成 MulOptimal 布局；计入转换后，RTX 5070 Ti 上 Thread 为 0.314 ms，慢于 ThreadGroup 的 0.274 ms。驱动支持：Wave 三家都支持；ThreadGroup 只在 NVIDIA；Thread 在 Intel 缺两项训练操作，因此基准中不启用，在 AMD 上推理只比 VALU 快约 1.1 倍，反向传播约 40.106 ms 对比 VALU 的 0.151 ms。AMD 驱动 26.20.12.04 让 Thread 推理比 26.20.12.01 快 1.7 倍；NVIDIA 从开发者驱动 621.40 到 635.05，ThreadGroup 快约 7%，Thread 慢约 10%。作者提醒 LinAlg 仍新，结果反映测试时的驱动。以上为 Traverse Research 的测试数据，本机未复测。",
+      "why_useful": "如果你在评估在着色器里跑小型神经网络（神经辐射缓存、神经纹理压缩等），这篇给出了跨厂商的实测数字，也说明选哪种 LinAlg scope 会明显影响性能，且驱动更新可能让结果变化。",
+      "try_it": "下载 Evolve 运行 NRC 基准，在自己的 GPU 上比较各 scope；驱动更新后重跑，观察变化。跟进 Traverse Research 预告的实现细节文章。"
+    },
+    {
+      "title": "Godot 4.8 稳定版发布：新增纹理 mip 级流送、Forward+ 多反弹环境光遮蔽、方向光屏幕空间接触阴影、Trail3D 和 Android SDK 自动配置",
+      "url": "https://godotengine.org/releases/4.8/",
+      "source": "Godot Engine 官网",
+      "published": "2026-12-10",
+      "category": "工具",
+      "direction": "游戏开发",
+      "summary": "Godot 官方发布页介绍 Godot 4.8 稳定版；GitHub 上 4.8-stable 发布时间为 2026-12-10 19:16 UTC（香港时间 12-11 03:16）。渲染相关：纹理 mip 级流送在 Forward+ 和 Mobile 渲染器中实现，按与相机的距离逐步加载和卸载纹理，可设定显存预算，在项目设置 Rendering > Textures > Streaming > Enabled 开启；Forward+ 新增多反弹环境光遮蔽近似，在亮色材质上更真实，官方称性能开销很小，新项目默认开启，旧项目在 Rendering > Lights and Shadows > Multi Bounce Occlusion > Enabled 开启；方向光新增屏幕空间接触阴影，让小物体更贴地；Compatibility 渲染器新增 Decal 支持，功能与 Forward+/Mobile 相同但数量更受限，可用于 Web；非体积雾现在影响天空反射；LightmapGI 可通过 Specular Intensity 启用方向光照推导的高光近似；着色器编译器的浮点常量格式改为确定性，便于跨平台生成着色器缓存；新增 ASTC 6x6 及高质量压缩配置。其他亮点：内置 Trail3D 节点（按时间或距离控制寿命、billboard 模式、世界空间 UV 固定）；编辑器内 Android SDK Manager 自动下载配置 Android 和 Java SDK，Gradle 构建目录自动管理；模糊搜索 API 开放给脚本；主屏幕插件可改为停靠面板；VisualShader 支持节点组/子图。官方提醒升级前阅读迁移指南了解破坏性变化。以上为官方描述，本机未试用。",
+      "why_useful": "如果你用 Godot 做游戏，4.8 的纹理流送和渲染改动直接关系到显存和画面表现；即使主要用 UE，接触阴影、多反弹 AO 和 mip 流送的实现取舍也值得对照。",
+      "try_it": "先读迁移指南，再用 4.8 打开项目副本；在项目设置里开启 Rendering > Textures > Streaming > Enabled，在 3D 视口顶部的 Textures 菜单调整流送参数。"
+    },
+    {
+      "title": "Langfuse：如何评估 Agent 轨迹——只看最终回复会漏掉的四类失败，以及代码评估器与 LLM 评审的分工",
+      "url": "https://langfuse.com/blog/2026-12-08-how-to-evaluate-agent-traces",
+      "source": "Langfuse 博客",
+      "published": "2026-12-08",
+      "category": "效率",
+      "direction": "AI 工具",
+      "summary": "Langfuse 于 2026-12-08 发布文章，讨论如何用轨迹级别的评估发现 Agent 在执行过程中的失败。文章用四个问题说明只看输入输出会漏掉的问题：结果是否正确（引用了旧版退货政策）、汇报是否诚实（改签接口返回 409、邮件没发，却回复“已完成”）、是否遵守规则（退款前没先调用 verify_identity）、是否高效（是否绕圈或重复失败调用）。评估分两类：适用于任何工具调用 Agent 的通用检查（目标完成、虚假或无依据的声明、不安全地信任外部内容、工具循环和误用），以及通过对自己的生产轨迹做错误分析找出的 Agent 专属检查；作者举例用 Topics 聚类自家助手 Halo 的轨迹，发现了空白回复和跑题请求。实现上，Langfuse 把完成的轨迹转成统一的消息格式，代码评估器适合确定性检查（工具顺序、工具错误、空白回复、重试循环、步数），没有 LLM 成本，可跑在 100% 轨迹上；决策模型或 LLM 评审适合语义检查（依据性、虚假完成、目标完成、跑题）。文中给出检查 verify_identity 是否先于 issue_refund 的代码评估器，以及检查虚假完成的 LLM 评审提示词。建议流程：先开通用基线，再加 2–3 个从真实失败中提炼的检查，告警前用人工标注校准，把失败轨迹加入数据集做回归。文章还区分评估与护栏：轨迹评估在 Agent 结束后运行，必须拦截的响应或破坏性调用应在应用里做护栏。这是 Langfuse 的产品博客，部分内容介绍其自身功能。",
+      "why_useful": "如果你在用编码 Agent 或搭建 Agent 流程，这套“看整条轨迹而不只看最终回复”的检查清单可以直接借鉴，比如检查 Agent 声称完成的操作是否真的执行成功、是否跳过了必要步骤。",
+      "try_it": "挑几次最近的 Agent 运行记录，按四个问题逐条检查：结果对不对、有没有声称做了实际失败的操作、有没有跳过规定步骤、有没有重复失败调用；把发现的失败写成确定性检查或评审提示词。"
+    },
+    {
+      "title": "Claude Code 2.1.345：可在 /workflows 按 p 恢复失败或停止的工作流，新增企业身份登录；托管沙箱设置中的无效值不再被忽略",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.345",
+      "source": "GitHub anthropics/claude-code",
+      "published": "2026-12-10",
+      "category": "工具",
+      "direction": "AI 工具",
+      "summary": "GitHub 发布页显示 Claude Code v2.1.345 发布于 2026-12-10 22:04 UTC（香港时间 12-11 06:04）。新增：在 /workflows 按 p 恢复失败或被停止的工作流，已完成的 Agent 不会重跑；全屏模式下用 Shift-点击选择文本；订阅用户会看到 fast mode 消耗 usage credits 的提示；对被安全机制标记为密码分析的消息自动切换模型（Fable 5.2 切到 Fable 5.1，Opus 5.5 切到 Opus 5）；面向 Enterprise Admin Console 管理的组织，/login 支持 Workforce Identity（Vertex AI）和 Microsoft Entra ID（Foundry）登录；托管设置 permissions.webFetchAllowRulesSkipAsk 和 sandbox.allowManagedExcludedCommandsOnly；hooks 收到 model 和上下文窗口大小；OpenTelemetry 增加 canonical_model、单次请求成本和上下文窗口大小等。修复包括：Node.js 18/20 上 npm install 装到 6 月的 2.1.197；MCP 工具过大导致对话卡在“Prompt is too long”；rewind 在 Claude 的编辑被拒绝后覆盖用户自己的修改；Windows 上日文、中文、韩文命令输出乱码；启动时提示可提前最多 2 秒出现。行为变化：计划模式由 Claude 自行决定是否使用 Explore 和 Plan Agent；Claude 提问后，同一回复中计划的其他操作不再继续执行；auto mode 忽略来自 skills、commands 和 agents 的 hooks 的批准，并像对待其他命令一样检查沙箱内的 Bash 命令；/release-notes 改名为 /changelog。破坏性变化：托管 sandbox 设置中的无效值不再被忽略，可能限制命令或阻止启动，claude doctor 会列出大部分此类值；Workforce Identity 管理员需先在身份提供方注册以 /gateway-sign-in/callback 结尾的重定向地址。self-hosted runner 也有多项破坏性变化。以上来自官方发布说明，本机未逐条复测。",
+      "why_useful": "如果你在用 Claude Code，失败的工作流现在可以直接恢复，省去重跑已完成的 Agent；如果由管理员下发托管沙箱设置，无效值现在可能阻止启动，升级前值得用 claude doctor 检查。",
+      "try_it": "升级后运行 claude --version 确认版本；运行 claude doctor 检查托管沙箱设置；工作流中断时在 /workflows 按 p 试恢复。"
+    }
+  ]
+}
