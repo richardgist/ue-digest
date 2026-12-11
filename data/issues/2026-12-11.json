@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-11",
+  "items": [
+    {
+      "title": "UE 5.9 正式版发布说明（渲染/移动端）：CSM 级联阴影深度可隔帧复用，Nanite VRS 导出提速约 5–20%，VSM 投影可降分辨率或走异步计算，移动端若干修复",
+      "url": "https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-5-9-release-notes",
+      "source": "Epic Games Documentation",
+      "published": "2026-12-10（UE 5.9 正式版发布日）",
+      "ue_version": "UE 5.9",
+      "summary": "UE 5.9 于 2026-12-10（UTC）正式发布。发布说明里，Preview 阶段已收录过的 Nanite 剔除改进、AVBOIT、Lumen World Cache、方向光 VSM 的 Stochastic PCSS、移动端 Deferred 单 Pass 光照等不再重复；以下是往期没有展开的渲染/移动端条目。① 传统级联阴影贴图（CSM）新增可选的阴影深度复用：开启 r.Shadow.CSMShadowDepthReuse 后，每级联每 N 帧（r.Shadow.CSMShadowDepthReuse.Interval）才重绘一次阴影深度，其余帧复用上一结果，与已有的 CSM 缓存/滚动相互独立；远影级联可用 r.Shadow.CSMShadowDepthReuse.FarInterval 单独设间隔（默认 -1，沿用 Interval）；r.Shadow.CSMShadowDepthReuse.SeparateDynamic 配合 DynamicCascadeMask 可把指定级联拆成静态/动态两次深度 Pass，让可动物体按 DynamicInterval 更新。官方 Directional Lights 文档说明各层级联会错开更新、不会在同一帧一起重绘，适用于用 Shadow Maps 而非 VSM 的项目（如移动端或低端硬件），代价是阴影更新变慢，默认关闭且 Details 面板和项目设置里没有开关，只能用控制台变量。② Nanite：为 VRS 做的 compute-shading 导出改用 write compaction，说明书写“通常约 5–20%，取决于内容和平台”；动态分辨率下 Nanite 硬件光栅使用更紧的 scissor 矩形；修复着色 bin 超过 2^14 时的 Nanite 材质渲染。③ VSM：新增 r.Shadow.Virtual.ProjectionResolutionScale（默认 1.0，范围 0.1–1），以较低分辨率做 VSM 投影再按深度感知上采样，不作用于 one-pass 投影、毛发、tiled 投影和可视化；新增 r.Shadow.Virtual.AsyncProjection（默认 0），把 VSM 投影放到异步计算队列。④ 高斯溅射：把球谐阶数（0–3）作为排列编译进着色着色器，官方称高斯溅射 GPU 时间中位数约降 11%。⑤ 移动端：移动端自动曝光直方图累加优化，共享内存从 32 KB 降到 256 字节；修复开启深度预 Pass 时移动端的 PSO 预缓存，并去掉速度目标的 UAV 标志以启用无损压缩；修复移动端经 uniform buffer 访问 GPUScene 数据时 primitive 的 WorldToLocal 变换和包围盒错误；修复 GLES 着色器 discard 指令生成方式导致的 Adreno GPU 崩溃；新增可关闭虚拟纹理反馈 GPU 压缩的 r.VT.FeedbackCompaction。⑥ Android：PowerVR GPU 上关闭自定义 CPU 分配器以修复 Vulkan 崩溃；修改 Android SPIR-V 管线，修复 Mali-G68 MP5（Galaxy A54）上的崩溃。⑦ Lumen：移除实验性 GPU 驱动的 Lumen Scene 更新路径（r.LumenScene.GPUDrivenUpdate），理由是 GPU 回读延迟问题一直没解决。发布说明的 World Building 部分没有 HLOD 相关条目。",
+      "try_points": [
+        "移动端或低端平台仍用 CSM 的项目，可在 5.9 项目副本上开 r.Shadow.CSMShadowDepthReuse，逐步调 Interval 与 FarInterval，用 stat GPU 的 ShadowDepths 对比；注意默认关闭，且只能通过控制台变量设置",
+        "场景里有大量会动的投影物体时，试 SeparateDynamic + DynamicCascadeMask，让动态阴影按更短的 DynamicInterval 更新，同时静态阴影继续复用",
+        "用 VSM 的项目可试 r.Shadow.Virtual.ProjectionResolutionScale 降到 1 以下，对比投影耗时与阴影边缘质量；或试 r.Shadow.Virtual.AsyncProjection 看是否能与其他 Pass 重叠",
+        "移动端开启深度预 Pass 的项目，升级 5.9 后复查 PSO 预缓存是否正常；Adreno 上 GLES 崩溃、PowerVR Vulkan 崩溃、Galaxy A54（Mali-G68 MP5）崩溃可对照本次修复",
+        "曾试过 r.LumenScene.GPUDrivenUpdate 的项目注意：5.9 已移除该实验路径，官方指向 Lumen World Cache",
+        "用了高斯溅射的项目可对比 5.9 的溅射 GPU 时间（官方称中位数约降 11%）"
+      ],
+      "topics": [
+        "渲染",
+        "移动端"
+      ]
+    },
+    {
+      "title": "开发日志：UE 5.8 体积云阴影在晴天 Epic 画质下耗时 77.3 ms，降低阴影贴图分辨率无效，关闭阴影贴图后降到 2.3 ms",
+      "url": "https://secondchancegame.com/devlog/2026-12-09-lights-left-on",
+      "source": "Second Chance 开发日志",
+      "published": "2026-12-09",
+      "ue_version": "UE 5.8",
+      "summary": "独立开发日志 2026-12-09 记录了一次体积云阴影开销异常。测试环境为 RTX 5060 8 GB，Epic 画质、1600×900、DLSS 66.7%。云阴影 Pass 在雪天耗时 2.7 ms，晴天却要 77.3 ms，帧率只有 8.7 fps。把阴影贴图最大分辨率降到 512 基本没变化（76.6 ms）；关闭阴影贴图后降到 2.3 ms，帧率 12.8 fps（日志表格如此记录）；1024 分辨率再加大流送池反而升到 214.8 ms，并超出显存预算。日志称测试过的设置里，没有一个在晴天既低于 5 ms 又不超显存预算，原因尚未定位。同一篇还记录：8 个天气 Niagara 系统每次启动都会重新编译，重新保存后 emitter script 的 Change ID 仍显示过期。",
+      "try_points": [
+        "用了体积云的项目，分别在不同天气/云量下用 ProfileGPU 或 stat GPU 看体积云阴影 Pass 的耗时，不要只测一种天气",
+        "云阴影异常贵时，按日志的对照法逐项测试：降低 r.VolumetricCloud.ShadowMap.MaxResolution、关闭云阴影贴图、调整流送池，并同时看显存占用",
+        "日志里加大流送池后耗时反而升到 214.8 ms，排查时可把流送池大小也作为变量记录"
+      ],
+      "topics": [
+        "渲染"
+      ]
+    },
+    {
+      "title": "Unreal Fest Chicago 2026：Fortnite 把着色器数量削减 68% 的系统性做法（演讲录像 12-09 上线 EDC）",
+      "url": "https://dev.epicgames.com/community/learning/tutorials/p4YLG/unreal-engine-systemic-shader-reduction-how-we-cut-fortnite-s-shaders-by-68-unreal-fest-chicago-2026",
+      "source": "Epic Developer Community（Unreal Fest Chicago 2026）",
+      "published": "2026-12-09（EDC 页面日期；演讲为 Unreal Fest Chicago 2026）",
+      "ue_version": "UE 5.8（EDC 页面标注）",
+      "summary": "Epic 引擎团队与 Fortnite 技术美术团队合作，把 Fortnite 的着色器数量减少 68%。官方简介说明本场会讲着色器和材质膨胀的主要来源及其成因、UE 5.8 中用于减少项目着色器占用的引擎优化、Fortnite 的材质架构、排列组合为何不断增长，以及清理工作背后的原则，目标是让观众带走减少材质与着色器排列的实用策略。页面本身只有简介，具体数字与做法需要看录像。",
+      "try_points": [
+        "材质和外观内容量大的项目，可先统计着色器数量与字节码体积作为基线，再对照演讲里列出的膨胀来源逐项排查",
+        "检查父材质上的用法标记（usage flag）和静态开关：父材质上的标记会作用到所有子实例，容易造成排列成倍增长",
+        "对照 UE 5.8 的引擎侧着色器削减优化，评估升级后项目的着色器占用变化"
+      ],
+      "topics": [
+        "渲染",
+        "移动端"
+      ]
+    }
+  ]
+}
