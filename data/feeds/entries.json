@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T09:01+08:00",
+ "updated": "2026-12-12T09:27+08:00",
  "keep_days": 30,
  "status": {
   "Unreal Engine 官方": {
@@ -8,7 +8,7 @@
    "ok": true,
    "error": null,
    "title": "Unreal Engine - News, Developer Interviews, Spotlights, Tech Blogs",
-   "checked": "2026-12-12T09:01+08:00",
+   "checked": "2026-12-12T09:27+08:00",
    "last_new": 0
   },
   "NVIDIA Technical Blog": {
@@ -17,8 +17,8 @@
    "ok": true,
    "error": null,
    "title": "NVIDIA Technical Blog",
-   "checked": "2026-12-12T09:01+08:00",
-   "last_new": 1
+   "checked": "2026-12-12T09:27+08:00",
+   "last_new": 0
   },
   "AMD GPUOpen": {
    "url": "https://gpuopen.com/feed/",
@@ -26,8 +26,8 @@
    "ok": true,
    "error": null,
    "title": "AMD GPUOpen",
-   "checked": "2026-12-12T09:01+08:00",
-   "last_new": 1
+   "checked": "2026-12-12T09:27+08:00",
+   "last_new": 0
   },
   "Jendrik Illner(Graphics Programming Weekly)": {
    "url": "https://www.jendrikillner.com/index.xml",
@@ -35,7 +35,7 @@
    "ok": true,
    "error": null,
    "title": "Jendrik Illner - 3D Programmer on Jendrik Illner - 3D Programmer",
-   "checked": "2026-12-12T09:01+08:00",
+   "checked": "2026-12-12T09:27+08:00",
    "last_new": 0
   },
   "Aras Pranckevičius": {
@@ -44,7 +44,7 @@
    "ok": true,
    "error": null,
    "title": "Aras' website",
-   "checked": "2026-12-12T09:01+08:00",
+   "checked": "2026-12-12T09:27+08:00",
    "last_new": 0
   },
   "Tom Looman(UE 性能与渲染)": {
@@ -53,7 +53,7 @@
    "ok": true,
    "error": null,
    "title": "Tom Looman",
-   "checked": "2026-12-12T09:01+08:00",
+   "checked": "2026-12-12T09:27+08:00",
    "last_new": 0
   },
   "Unity Blog": {
@@ -62,8 +62,8 @@
    "ok": true,
    "error": null,
    "title": "Unity Blog RSS Feed",
-   "checked": "2026-12-12T09:01+08:00",
-   "last_new": 2
+   "checked": "2026-12-12T09:27+08:00",
+   "last_new": 0
   },
   "Game Developer": {
    "url": "https://www.gamedeveloper.com/rss.xml",
@@ -71,7 +71,7 @@
    "ok": false,
    "error": "HTTPError: HTTP Error 403: Forbidden",
    "title": "gamedeveloper",
-   "checked": "2026-12-12T09:01+08:00",
+   "checked": "2026-12-12T09:27+08:00",
    "last_new": 0
   },
   "Godot Engine": {
@@ -80,8 +80,8 @@
    "ok": true,
    "error": null,
    "title": "Godot Engine Official",
-   "checked": "2026-12-12T09:01+08:00",
-   "last_new": 1
+   "checked": "2026-12-12T09:27+08:00",
+   "last_new": 0
   },
   "Simon Willison": {
    "url": "https://simonwillison.net/atom/everything/",
@@ -89,8 +89,8 @@
    "ok": true,
    "error": null,
    "title": "Simon Willison's Weblog",
-   "checked": "2026-12-12T09:01+08:00",
-   "last_new": 4
+   "checked": "2026-12-12T09:27+08:00",
+   "last_new": 0
   },
   "Hacker News 首页(250 分以上)": {
    "url": "https://hnrss.org/frontpage?points=250",
@@ -98,8 +98,8 @@
    "ok": true,
    "error": null,
    "title": "Hacker News: Front Page",
-   "checked": "2026-12-12T09:01+08:00",
-   "last_new": 9
+   "checked": "2026-12-12T09:27+08:00",
+   "last_new": 0
   },
   "Hugging Face Blog": {
    "url": "https://huggingface.co/blog/feed.xml",
@@ -107,8 +107,8 @@
    "ok": true,
    "error": null,
    "title": "Hugging Face - Blog",
-   "checked": "2026-12-12T09:01+08:00",
-   "last_new": 2
+   "checked": "2026-12-12T09:27+08:00",
+   "last_new": 0
   }
  },
  "entries": [
@@ -171,7 +171,7 @@
    "id": "0b9ff5882d06",
    "title": "IBM banning communications about HashiCorp incident",
    "link": "https://twitter.com/GergelyOrosz/status/2131474363119800642",
-   "summary": "Hacker News 热度:288 分,77 条评论",
+   "summary": "Hacker News 热度:293 分,78 条评论",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=50858627",
@@ -182,7 +182,7 @@
    "id": "794fe3a92423",
    "title": "GPT-6.3 Astra",
    "link": "https://openai.com/index/introducing-gpt-6-3-astra/",
-   "summary": "https://x.com/ArtificialAnlys/status/2131467792155312418 Comments URL: https://news.ycombinator.com/item?id=50857431 Points: 1063 # Comments: 598",
+   "summary": "https://x.com/ArtificialAnlys/status/2131467792155312418 Comments URL: https://news.ycombinator.com/item?id=50857431 Points: 1083 # Comments: 609",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=50857431",
@@ -193,7 +193,7 @@
    "id": "54ffe6816486",
    "title": "Jank is being renamed to ClojureNative",
    "link": "https://jank-lang.org/blog/2026-12-11-clojurenative/",
-   "summary": "Hacker News 热度:277 分,53 条评论",
+   "summary": "Hacker News 热度:278 分,54 条评论",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=50857365",
@@ -204,7 +204,7 @@
    "id": "f33655436f4f",
    "title": "MSNightmare, researcher who disclosed 14 Windows zero days, reportedly dead",
    "link": "https://blog.projectnightcrawler.dev/posts/2026-12-10-yes-he-is-indeed-gone-and-it-is-difficult-to-process/",
-   "summary": "https://x.com/0x0SojalSec/status/2131363096803586440 https://x.com/frenlick/status/2131201312100688370 https://cybernews.com/security/nightmare-eclipse-abdelhamid-... Comments URL: https://news.ycombinator.com/item?id=50856761 Points: 466 # Comments: 244",
+   "summary": "https://x.com/0x0SojalSec/status/2131363096803586440 https://x.com/frenlick/status/2131201312100688370 https://cybernews.com/security/nightmare-eclipse-abdelhamid-... Comments URL: https://news.ycombinator.com/item?id=50856761 Points: 472 # Comments: 252",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=50856761",
@@ -215,7 +215,7 @@
    "id": "a941e818da40",
    "title": "Claude suspected I was removing DRM from Kindle books I own and shut itself down",
    "link": "https://twitter.com/jcenters/status/2131159012800626885",
-   "summary": "Hacker News 热度:323 分,242 条评论",
+   "summary": "Hacker News 热度:332 分,244 条评论",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=50855390",
@@ -226,7 +226,7 @@
    "id": "a18593d75e85",
    "title": "A Statement from Cryptography Researchers",
    "link": "https://cryptography-letter.ai",
-   "summary": "Hacker News 热度:337 分,88 条评论",
+   "summary": "Hacker News 热度:343 分,89 条评论",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=50852427",
@@ -237,7 +237,7 @@
    "id": "a90c386a9ae2",
    "title": "Dario Amodei wants to destroy open LLMs through the TRACE Act?",
    "link": "https://impidev.substack.com/p/anthropic-ceo-dario-amodei-wants",
-   "summary": "See also: US govt and frontier AI labs plotting to kill off open-weight AI models? https://news.ycombinator.com/item?id=50847856 Comments URL: https://news.ycombinator.com/item?id=50852005 Points: 1790 # Comments: 881",
+   "summary": "See also: US govt and frontier AI labs plotting to kill off open-weight AI models? https://news.ycombinator.com/item?id=50847856 Comments URL: https://news.ycombinator.com/item?id=50852005 Points: 1799 # Comments: 884",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=50852005",
@@ -248,7 +248,7 @@
    "id": "e11251256435",
    "title": "OpenFace – A permanent archive for open-source AI models",
    "link": "https://openface.co/",
-   "summary": "Hacker News 热度:858 分,176 条评论",
+   "summary": "Hacker News 热度:865 分,177 条评论",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=50850418",
@@ -270,7 +270,7 @@
    "id": "6ef3bcdea79b",
    "title": "Compromising Global Passport, Visa and Immigration Systems",
    "link": "https://eaton-works.com/2026/12/10/god-mode-at-the-border/",
-   "summary": "Hacker News 热度:470 分,162 条评论",
+   "summary": "Hacker News 热度:473 分,163 条评论",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=50850084",
