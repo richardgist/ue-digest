@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T09:34+08:00",
+ "updated": "2026-12-12T09:01+08:00",
  "keep_days": 30,
  "status": {
   "Unreal Engine 官方": {
@@ -8,7 +8,7 @@
    "ok": true,
    "error": null,
    "title": "Unreal Engine - News, Developer Interviews, Spotlights, Tech Blogs",
-   "checked": "2026-12-11T09:34+08:00",
+   "checked": "2026-12-12T09:01+08:00",
    "last_new": 0
   },
   "NVIDIA Technical Blog": {
@@ -17,8 +17,8 @@
    "ok": true,
    "error": null,
    "title": "NVIDIA Technical Blog",
-   "checked": "2026-12-11T09:34+08:00",
-   "last_new": 2
+   "checked": "2026-12-12T09:01+08:00",
+   "last_new": 1
   },
   "AMD GPUOpen": {
    "url": "https://gpuopen.com/feed/",
@@ -26,8 +26,8 @@
    "ok": true,
    "error": null,
    "title": "AMD GPUOpen",
-   "checked": "2026-12-11T09:34+08:00",
-   "last_new": 0
+   "checked": "2026-12-12T09:01+08:00",
+   "last_new": 1
   },
   "Jendrik Illner(Graphics Programming Weekly)": {
    "url": "https://www.jendrikillner.com/index.xml",
@@ -35,7 +35,7 @@
    "ok": true,
    "error": null,
    "title": "Jendrik Illner - 3D Programmer on Jendrik Illner - 3D Programmer",
-   "checked": "2026-12-11T09:34+08:00",
+   "checked": "2026-12-12T09:01+08:00",
    "last_new": 0
   },
   "Aras Pranckevičius": {
@@ -44,7 +44,7 @@
    "ok": true,
    "error": null,
    "title": "Aras' website",
-   "checked": "2026-12-11T09:34+08:00",
+   "checked": "2026-12-12T09:01+08:00",
    "last_new": 0
   },
   "Tom Looman(UE 性能与渲染)": {
@@ -53,7 +53,7 @@
    "ok": true,
    "error": null,
    "title": "Tom Looman",
-   "checked": "2026-12-11T09:34+08:00",
+   "checked": "2026-12-12T09:01+08:00",
    "last_new": 0
   },
   "Unity Blog": {
@@ -62,8 +62,8 @@
    "ok": true,
    "error": null,
    "title": "Unity Blog RSS Feed",
-   "checked": "2026-12-11T09:34+08:00",
-   "last_new": 0
+   "checked": "2026-12-12T09:01+08:00",
+   "last_new": 2
   },
   "Game Developer": {
    "url": "https://www.gamedeveloper.com/rss.xml",
@@ -71,7 +71,7 @@
    "ok": false,
    "error": "HTTPError: HTTP Error 403: Forbidden",
    "title": "gamedeveloper",
-   "checked": "2026-12-11T09:34+08:00",
+   "checked": "2026-12-12T09:01+08:00",
    "last_new": 0
   },
   "Godot Engine": {
@@ -80,8 +80,8 @@
    "ok": true,
    "error": null,
    "title": "Godot Engine Official",
-   "checked": "2026-12-11T09:34+08:00",
-   "last_new": 0
+   "checked": "2026-12-12T09:01+08:00",
+   "last_new": 1
   },
   "Simon Willison": {
    "url": "https://simonwillison.net/atom/everything/",
@@ -89,8 +89,8 @@
    "ok": true,
    "error": null,
    "title": "Simon Willison's Weblog",
-   "checked": "2026-12-11T09:34+08:00",
-   "last_new": 0
+   "checked": "2026-12-12T09:01+08:00",
+   "last_new": 4
   },
   "Hacker News 首页(250 分以上)": {
    "url": "https://hnrss.org/frontpage?points=250",
@@ -98,8 +98,8 @@
    "ok": true,
    "error": null,
    "title": "Hacker News: Front Page",
-   "checked": "2026-12-11T09:34+08:00",
-   "last_new": 2
+   "checked": "2026-12-12T09:01+08:00",
+   "last_new": 9
   },
   "Hugging Face Blog": {
    "url": "https://huggingface.co/blog/feed.xml",
@@ -107,11 +107,220 @@
    "ok": true,
    "error": null,
    "title": "Hugging Face - Blog",
-   "checked": "2026-12-11T09:34+08:00",
-   "last_new": 0
+   "checked": "2026-12-12T09:01+08:00",
+   "last_new": 2
   }
  },
  "entries": [
+  {
+   "id": "930ef5c23465",
+   "title": "Adding GraphQL support to Datasette, and assembling queries with Datasette Agent (Advent Day 11)",
+   "link": "https://simonwillison.net/2026/Dec/11/adding-graphql-support-to-datasette/",
+   "summary": "Adding GraphQL support to Datasette, and assembling queries with Datasette Agent (Advent Day 11) The datasette-graphql plugin adds a GraphQL endpoint to Datasette, so you can run GraphQL queries against your data in SQLite. The latest release of that plugin adds support for Datasette Agent , so you can get AI assistance constructing your GraphQL queries. This video demonstrates datasette-graphql and Datasette Agent in action, including a moment where the new GPT-6.3 Astra comes up with a…",
+   "source": "Simon Willison",
+   "topic": "AI 工具",
+   "comments": null,
+   "date": "2026-12-12T07:52+08:00",
+   "first_seen": "2026-12-12T09:01+08:00"
+  },
+  {
+   "id": "76694f91af0e",
+   "title": "Serve More Shoppers at Once: Scale Your Retail AI Assistant with NVIDIA Nemotron",
+   "link": "https://developer.nvidia.com/blog/serve-more-shoppers-at-once-scale-your-retail-ai-assistant-with-nvidia-nemotron/",
+   "summary": "Third-party AI agents have opened a new channel for retailers to reach shoppers. But because those agents sit between the retailer and the shopper, a...",
+   "source": "NVIDIA Technical Blog",
+   "topic": "图形渲染",
+   "comments": null,
+   "date": "2026-12-12T06:35+08:00",
+   "first_seen": "2026-12-12T09:01+08:00"
+  },
+  {
+   "id": "4dd93c1a72d5",
+   "title": "GPT-6.3 Astra",
+   "link": "https://simonwillison.net/2026/Dec/11/gpt-63-astra/",
+   "summary": "GPT-6.3 Astra Presumably OpenAI's last flagship model of 2026? It looks like it's a really good one. OpenAI's self-reported benchmarks are strong: On Terminal-Bench 4.1, GPT‑6.3 Astra scores higher than both Gemini 4 Neon and Claude Fable 5.2, at one-tenth of Fable’s cost per task. Artificial Analysis still rate Fable 5.2 Max a point ahead of GPT 6. Astra Max , but with this note about the cost: GPT-6.3 Astra's 2-point gain over GPT-6.2 Astra costs only ~4k extra output tokens per task. Claude…",
+   "source": "Simon Willison",
+   "topic": "AI 工具",
+   "comments": null,
+   "date": "2026-12-12T06:30+08:00",
+   "first_seen": "2026-12-12T09:01+08:00"
+  },
+  {
+   "id": "d1bfb638937e",
+   "title": "Godot Wild Jam #100 🎉",
+   "link": "https://godotengine.org/article/godot-wild-jam-100/",
+   "summary": "For the 100th edition of Godot Wild Jam, the creator of the jam, Kati Baker, gives us insights into the history and the jam itself.",
+   "source": "Godot Engine",
+   "topic": "游戏开发",
+   "comments": null,
+   "date": "2026-12-12T06:00+08:00",
+   "first_seen": "2026-12-12T09:01+08:00"
+  },
+  {
+   "id": "e59a506393da",
+   "title": "datasette-graphql 3.2a0",
+   "link": "https://simonwillison.net/2026/Dec/11/datasette-graphql/",
+   "summary": "Release: datasette-graphql 3.2a0 Optional integration with Datasette Agent . If you install datasette-graphql alongside Datasette Agent, the agent gains tools to help compose and test GraphQL queries. #110 Demonstrated in my latest advent video . Tags: datasette , graphql",
+   "source": "Simon Willison",
+   "topic": "AI 工具",
+   "comments": null,
+   "date": "2026-12-12T05:16+08:00",
+   "first_seen": "2026-12-12T09:01+08:00"
+  },
+  {
+   "id": "0b9ff5882d06",
+   "title": "IBM banning communications about HashiCorp incident",
+   "link": "https://twitter.com/GergelyOrosz/status/2131474363119800642",
+   "summary": "Hacker News 热度:288 分,77 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50858627",
+   "date": "2026-12-12T04:17+08:00",
+   "first_seen": "2026-12-12T09:01+08:00"
+  },
+  {
+   "id": "794fe3a92423",
+   "title": "GPT-6.3 Astra",
+   "link": "https://openai.com/index/introducing-gpt-6-3-astra/",
+   "summary": "https://x.com/ArtificialAnlys/status/2131467792155312418 Comments URL: https://news.ycombinator.com/item?id=50857431 Points: 1063 # Comments: 598",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50857431",
+   "date": "2026-12-12T02:57+08:00",
+   "first_seen": "2026-12-12T09:01+08:00"
+  },
+  {
+   "id": "54ffe6816486",
+   "title": "Jank is being renamed to ClojureNative",
+   "link": "https://jank-lang.org/blog/2026-12-11-clojurenative/",
+   "summary": "Hacker News 热度:277 分,53 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50857365",
+   "date": "2026-12-12T02:53+08:00",
+   "first_seen": "2026-12-12T09:01+08:00"
+  },
+  {
+   "id": "f33655436f4f",
+   "title": "MSNightmare, researcher who disclosed 14 Windows zero days, reportedly dead",
+   "link": "https://blog.projectnightcrawler.dev/posts/2026-12-10-yes-he-is-indeed-gone-and-it-is-difficult-to-process/",
+   "summary": "https://x.com/0x0SojalSec/status/2131363096803586440 https://x.com/frenlick/status/2131201312100688370 https://cybernews.com/security/nightmare-eclipse-abdelhamid-... Comments URL: https://news.ycombinator.com/item?id=50856761 Points: 466 # Comments: 244",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50856761",
+   "date": "2026-12-12T02:09+08:00",
+   "first_seen": "2026-12-12T09:01+08:00"
+  },
+  {
+   "id": "a941e818da40",
+   "title": "Claude suspected I was removing DRM from Kindle books I own and shut itself down",
+   "link": "https://twitter.com/jcenters/status/2131159012800626885",
+   "summary": "Hacker News 热度:323 分,242 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50855390",
+   "date": "2026-12-12T00:36+08:00",
+   "first_seen": "2026-12-12T09:01+08:00"
+  },
+  {
+   "id": "a18593d75e85",
+   "title": "A Statement from Cryptography Researchers",
+   "link": "https://cryptography-letter.ai",
+   "summary": "Hacker News 热度:337 分,88 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50852427",
+   "date": "2026-12-11T21:13+08:00",
+   "first_seen": "2026-12-12T09:01+08:00"
+  },
+  {
+   "id": "a90c386a9ae2",
+   "title": "Dario Amodei wants to destroy open LLMs through the TRACE Act?",
+   "link": "https://impidev.substack.com/p/anthropic-ceo-dario-amodei-wants",
+   "summary": "See also: US govt and frontier AI labs plotting to kill off open-weight AI models? https://news.ycombinator.com/item?id=50847856 Comments URL: https://news.ycombinator.com/item?id=50852005 Points: 1790 # Comments: 881",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50852005",
+   "date": "2026-12-11T20:28+08:00",
+   "first_seen": "2026-12-12T09:01+08:00"
+  },
+  {
+   "id": "e11251256435",
+   "title": "OpenFace – A permanent archive for open-source AI models",
+   "link": "https://openface.co/",
+   "summary": "Hacker News 热度:858 分,176 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50850418",
+   "date": "2026-12-11T16:57+08:00",
+   "first_seen": "2026-12-12T09:01+08:00"
+  },
+  {
+   "id": "003f81f98531",
+   "title": "Unpatched critical vulnerabilities in orjson",
+   "link": "https://simonwillison.net/2026/Dec/11/unpatched-critical-vulnerabilities-in-orjson/",
+   "summary": "Unpatched critical vulnerabilities in orjson Trail of Bits found critical vulnerabilities in the orjson Python/C JSON parsing library, and were unable to get the maintainer to release a patched version. If you use it to handle JSON from untrusted sources (a very common use case for that library) you should act now. Removing it entirely or switching to the new meteorjson fork are two good options. You should also check that none of the software or libraries you use depend on orjson . According…",
+   "source": "Simon Willison",
+   "topic": "AI 工具",
+   "comments": null,
+   "date": "2026-12-11T16:30+08:00",
+   "first_seen": "2026-12-12T09:01+08:00"
+  },
+  {
+   "id": "6ef3bcdea79b",
+   "title": "Compromising Global Passport, Visa and Immigration Systems",
+   "link": "https://eaton-works.com/2026/12/10/god-mode-at-the-border/",
+   "summary": "Hacker News 热度:470 分,162 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50850084",
+   "date": "2026-12-11T16:17+08:00",
+   "first_seen": "2026-12-12T09:01+08:00"
+  },
+  {
+   "id": "b2864731708d",
+   "title": "Automate 3D data prep with AI agents and pipelines: Four workflows from Unity experts",
+   "link": "https://unity.com/blog/automate-3d-data-prep-ai-agents-and-pipelines",
+   "summary": "Four AI-agent workflows to automate 3D data preparation with Unity Asset Transformer, Asset Manager, and Pipeline Automation. No specialist required.",
+   "source": "Unity Blog",
+   "topic": "游戏开发",
+   "comments": null,
+   "date": "2026-12-11T08:00+08:00",
+   "first_seen": "2026-12-12T09:01+08:00"
+  },
+  {
+   "id": "5b8da427ab78",
+   "title": "How Vespertales uses custom flood fill lighting in Unity",
+   "link": "https://unity.com/blog/vespertales-flood-fill-light",
+   "summary": "Nebli Games Studios on developing a custom flood fill lighting system for Vespertales, bringing dynamic lighting and soft shadows to a procedural world.",
+   "source": "Unity Blog",
+   "topic": "游戏开发",
+   "comments": null,
+   "date": "2026-12-11T08:00+08:00",
+   "first_seen": "2026-12-12T09:01+08:00"
+  },
+  {
+   "id": "a25edb290ed8",
+   "title": "Swarms, Solos, Messageboards, and Artifactory: When does it help to let a swarm talk?",
+   "link": "https://huggingface.co/blog/training-swarms-part-2",
+   "summary": "",
+   "source": "Hugging Face Blog",
+   "topic": "AI 工具",
+   "comments": null,
+   "date": "2026-12-11T08:00+08:00",
+   "first_seen": "2026-12-12T09:01+08:00"
+  },
+  {
+   "id": "457ba31e597e",
+   "title": "Petabyte-scale streaming copy from Amazon S3 to Hugging Face Buckets",
+   "link": "https://huggingface.co/blog/hf-s3ream",
+   "summary": "",
+   "source": "Hugging Face Blog",
+   "topic": "AI 工具",
+   "comments": null,
+   "date": "2026-12-11T08:00+08:00",
+   "first_seen": "2026-12-12T09:01+08:00"
+  },
   {
    "id": "a70dbe50e618",
    "title": "sqlite-utils migrations, for repeatably applying schema changes to a SQLite database (Advent Day 10)",
@@ -265,6 +474,17 @@
    "comments": null,
    "date": "2026-12-11T01:00+08:00",
    "first_seen": "2026-12-11T09:34+08:00"
+  },
+  {
+   "id": "b1eb9f086fc6",
+   "title": "Anisotropic filtering for neural texture compression",
+   "link": "https://gpuopen.com/learn/af-ntc-anisotropic-filtering-research/",
+   "summary": "Read how AF-NTC, presented at SIGGRAPH Asia 2026, brings anisotropic filtering to neural texture compression, using the size, shape and direction of each pixel's footprint to return one filtered, noise-free value per decode.",
+   "source": "AMD GPUOpen",
+   "topic": "图形渲染",
+   "comments": null,
+   "date": "2026-12-11T01:00+08:00",
+   "first_seen": "2026-12-12T09:01+08:00"
   },
   {
    "id": "fe2571e89e73",
@@ -1467,7 +1687,7 @@
   },
   {
    "id": "e037979c64b2",
-   "title": "Godot Foundation Receives donation of console porting technology from W4 Games",
+   "title": "Godot Foundation receives donation of console porting technology from W4 Games",
    "link": "https://godotengine.org/article/godot-foundation-receives-donation-of-console-porting-technology-from-w4-games/",
    "summary": "This major contribution will allow the Godot Foundation to make console porting tools available free of charge to authorized developers.",
    "source": "Godot Engine",
@@ -5404,204 +5624,6 @@
    "first_seen": "2026-11-16T09:36+08:00"
   },
   {
-   "id": "851bd8cda7a9",
-   "title": "The Definitive Fine-Tuning Guide for 3D Generation Models",
-   "link": "https://huggingface.co/blog/3d-lora-finetuning",
-   "summary": "",
-   "source": "Hugging Face Blog",
-   "topic": "AI 工具",
-   "comments": null,
-   "date": "2026-11-12T08:00+08:00",
-   "first_seen": "2026-11-13T08:57+08:00"
-  },
-  {
-   "id": "e06de559bc5d",
-   "title": "Rules, states, and win conditions in video games: a guide",
-   "link": "https://unity.com/blog/video-game-rules-states-win-conditions",
-   "summary": "Learn how rules, game states, and win and lose conditions work in video games, with simple examples and a five-step method to define yours before you build.",
-   "source": "Unity Blog",
-   "topic": "游戏开发",
-   "comments": null,
-   "date": "2026-11-12T08:00+08:00",
-   "first_seen": "2026-11-14T09:00+08:00"
-  },
-  {
-   "id": "a8a654f8ee1d",
-   "title": "Nvidia is preparing to oust Jensen Huang",
-   "link": "https://www.wsj.com/business/nvidia-is-preparing-to-oust-nvidia-ceo-jensen-huang-30f421ad",
-   "summary": "Hacker News 热度:484 分,706 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50459703",
-   "date": "2026-11-12T06:31+08:00",
-   "first_seen": "2026-11-12T09:32+08:00"
-  },
-  {
-   "id": "0a56c359d125",
-   "title": "Gemini Decisions API",
-   "link": "https://simonwillison.net/2026/Nov/11/gemini-decisions-api/",
-   "summary": "Gemini Decisions API Google join Jev and OpenAI in the decision model category with \"Gemini Decision 1\". This new model API is almost identical to Jev: it supports the same three types of questions (yes/no, choice, and rubric-scoring) and even reuses Jev's term \"Noul\" for a yes/no question. It's priced the same as the GPT-6 Luna decision model: 10 cents per million input tokens, and output is free. Jev remains the cheapest of the three, at 4.2 cents per million. Jev is text (and JSON) only…",
-   "source": "Simon Willison",
-   "topic": "AI 工具",
-   "comments": null,
-   "date": "2026-11-12T06:03+08:00",
-   "first_seen": "2026-11-12T09:00+08:00"
-  },
-  {
-   "id": "52badfaf3d7a",
-   "title": "United Airlines bans AI agents from booking flights on behalf of travelers",
-   "link": "https://www.cbsnews.com/news/united-airlines-bans-ai-agents-booking-flights/",
-   "summary": "Hacker News 热度:353 分,337 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50458900",
-   "date": "2026-11-12T05:24+08:00",
-   "first_seen": "2026-11-12T09:32+08:00"
-  },
-  {
-   "id": "f7f8a9140a1b",
-   "title": "aws-emulator",
-   "link": "https://simonwillison.net/2026/Nov/11/aws-emulator/",
-   "summary": "aws-emulator Finally, an official emulator from AWS to run tests against a local clone of their many different services without having to provision a paid API key to do so. It's written in Rust by a huge swarm of agents - 29,684 commits in the first three weeks of the project. Swaminathan (Swami) Sivasubramanian wrote about how it came to be in a guest post on Werner Vogels' blog. It currently requires Docker to run on macOS or Windows. I'm hoping they fix that in the future - it would be great…",
-   "source": "Simon Willison",
-   "topic": "AI 工具",
-   "comments": null,
-   "date": "2026-11-12T05:18+08:00",
-   "first_seen": "2026-11-12T09:00+08:00"
-  },
-  {
-   "id": "050acf83d84c",
-   "title": "Browse tools.simonwillison.net by tag",
-   "link": "https://simonwillison.net/2026/Nov/11/tools-tags/",
-   "summary": "Browse tools.simonwillison.net by tag I've been wanting a better way to browse my collection of vibe-coded tools (244 and counting) for a while. I had a few Fable 5.2 credits left over before my weekly reset so I set it to work using tree-sitter to analyze the code for JavaScript APIs, libraries, and web API hosts used by each tool. The homepage now features tag clouds for browsing by each of those categories of tag: Tags: javascript , tools , ai , generative-ai , llms , claude , vibe-coding",
-   "source": "Simon Willison",
-   "topic": "AI 工具",
-   "comments": null,
-   "date": "2026-11-12T02:42+08:00",
-   "first_seen": "2026-11-12T09:00+08:00"
-  },
-  {
-   "id": "4b7190847ad2",
-   "title": "Gemini Decisions API",
-   "link": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-decisions-api/",
-   "summary": "Hacker News 热度:263 分,81 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50456791",
-   "date": "2026-11-12T02:32+08:00",
-   "first_seen": "2026-11-12T09:32+08:00"
-  },
-  {
-   "id": "bae9f030740f",
-   "title": "AWS emulator",
-   "link": "https://github.com/aws/aws-emulator",
-   "summary": "https://www.aboutamazon.com/news/aws/how-autonomous-ai-agent... https://www.allthingsdistributed.com/2026/11/aws-emulator-an... Comments URL: https://news.ycombinator.com/item?id=50456631 Points: 658 # Comments: 215",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50456631",
-   "date": "2026-11-12T02:21+08:00",
-   "first_seen": "2026-11-12T09:32+08:00"
-  },
-  {
-   "id": "0b0def5b519c",
-   "title": "llm 0.37.2",
-   "link": "https://simonwillison.net/2026/Nov/11/llm/",
-   "summary": "Release: llm 0.37.2 Fixes a security issue reported by Daniel de Araujo in GHSA-v9h7-jj4g-f862 and GHSA-r639-rr7r-x72w . LLM has a mechanism called extra-openai-models.yaml - now managed by the new-in-0.37 llm openai endpoint add command - for using LLM with OpenAI-compatible API endpoints from other providers. Daniel reported two ways this could accidentally send your configured OpenAI API key to one of those providers: if the key named by api_key_name had never been stored, or if a responses…",
-   "source": "Simon Willison",
-   "topic": "AI 工具",
-   "comments": null,
-   "date": "2026-11-12T01:19+08:00",
-   "first_seen": "2026-11-12T09:00+08:00"
-  },
-  {
-   "id": "23bfea80a528",
-   "title": "Validating GPU Platforms with Runtime AI Inventory via the NVIDIA DSX AI Factory",
-   "link": "https://developer.nvidia.com/blog/validating-gpu-platforms-with-runtime-ai-inventory-via-the-nvidia-dsx-ai-factory/",
-   "summary": "As teams deploy and scale AI workloads using NVIDIA Dynamo, Kubeflow, or Slurm, tracking what actually runs requires visibility beyond the platform...",
-   "source": "NVIDIA Technical Blog",
-   "topic": "图形渲染",
-   "comments": null,
-   "date": "2026-11-12T01:00+08:00",
-   "first_seen": "2026-11-12T09:00+08:00"
-  },
-  {
-   "id": "24372cb02d16",
-   "title": "A false smoke alarm almost drowned Jane Street's only NYC datacenter",
-   "link": "https://michael.bacarella.com/2026/11/10/false-smoke-alarm-jane-street-datacenter/",
-   "summary": "Hacker News 热度:407 分,204 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50455394",
-   "date": "2026-11-12T00:38+08:00",
-   "first_seen": "2026-11-12T09:32+08:00"
-  },
-  {
-   "id": "e548c69024db",
-   "title": "Anthropic's IPO roadshow video",
-   "link": "https://simonwillison.net/2026/Nov/11/anthropic-ipo-roadshow/",
-   "summary": "Anthropic's IPO roadshow video Anthropic kicked off their IPO roadshow yesterday, and their roadshow video has some previously unreleased information about how their business works. The section on \"Approach to compute\" with co-founder Tom Brown is particularly interesting, describing how Anthropic train and serve Claude across AWS Trainium, Google TPUs, NVIDIA GPUs, and AMD GPUs. I'm not sure why there's no official video transcript, but here's one that I extracted using MacWhisper. Highlights…",
-   "source": "Simon Willison",
-   "topic": "AI 工具",
-   "comments": null,
-   "date": "2026-11-11T23:11+08:00",
-   "first_seen": "2026-11-12T09:00+08:00"
-  },
-  {
-   "id": "9e5ec930757e",
-   "title": "Hyper-Realistic Sand with WebGL2",
-   "link": "https://av.github.io/safe-sand/",
-   "summary": "Hacker News 热度:307 分,64 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50453288",
-   "date": "2026-11-11T21:39+08:00",
-   "first_seen": "2026-11-12T09:32+08:00"
-  },
-  {
-   "id": "22b2364bb772",
-   "title": "My AI agents found an unmapped Maya site?",
-   "link": "https://pietromiotti.com/latest/maya-site",
-   "summary": "Hacker News 热度:923 分,336 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50452455",
-   "date": "2026-11-11T20:05+08:00",
-   "first_seen": "2026-11-12T09:32+08:00"
-  },
-  {
-   "id": "e883da58ba7e",
-   "title": "Using voltage glitching to unleash the A100 in my mining card",
-   "link": "https://blog.kate.land/posts/using-voltage-glitching-to-unlock-the-a100/",
-   "summary": "Hacker News 热度:262 分,107 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50451903",
-   "date": "2026-11-11T18:48+08:00",
-   "first_seen": "2026-11-12T09:32+08:00"
-  },
-  {
-   "id": "cdb442124a07",
-   "title": "Tim Peters has died",
-   "link": "https://discuss.python.org/t/in-memoriam-tim-peters-1952-2026/110028",
-   "summary": "https://www.reddit.com/r/Python/s/2Cm5dBcvQw Comments URL: https://news.ycombinator.com/item?id=50450488 Points: 856 # Comments: 94",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50450488",
-   "date": "2026-11-11T15:03+08:00",
-   "first_seen": "2026-11-12T09:32+08:00"
-  },
-  {
-   "id": "09936140454c",
-   "title": "BotPsy: On-Device Personal Assistant with a Sub-Billion-Parameter Agentic Language Model",
-   "link": "https://huggingface.co/blog/qvac/botpsy",
-   "summary": "",
-   "source": "Hugging Face Blog",
-   "topic": "AI 工具",
-   "comments": null,
-   "date": "2026-11-11T13:01+08:00",
-   "first_seen": "2026-11-12T09:00+08:00"
-  },
-  {
    "id": "232af69d6692",
    "title": "JetBrains Renews its Platinum Sponsorship of the Godot Foundation",
    "link": "https://godotengine.org/article/partners_jetbrains_sponsorship_renewal_2027/",
@@ -5886,17 +5908,6 @@
    "comments": null,
    "date": "2026-10-14T08:00+08:00",
    "first_seen": "2026-10-15T08:53+08:00"
-  },
-  {
-   "id": "62d28bd2bbfb",
-   "title": "Fuse Games uses UE5 to make a fast and authentic Star Wars ™ racing game",
-   "link": "https://www.unrealengine.com/developer-interviews/fuse-games-uses-ue5-to-make-a-fast-and-authentic-star-wars-racing-game",
-   "summary": "Star Wars: Galactic Racer™ blends high-speed racing with a roguelite twist. Discover how Fuse Games used Unreal Engine 5’s Lumen, Nanite, and World Partition to create striking visuals that do justice to the game’s innovative gameplay and worldbuilding.",
-   "source": "Unreal Engine 官方",
-   "topic": "图形渲染",
-   "comments": null,
-   "date": "2026-10-13T08:00+08:00",
-   "first_seen": "2026-10-14T07:45+08:00"
   }
  ]
 }
