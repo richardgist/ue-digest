@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T08:58+08:00",
+ "updated": "2026-12-13T09:29+08:00",
  "keep_days": 30,
  "status": {
   "Unreal Engine 官方": {
@@ -8,7 +8,7 @@
    "ok": true,
    "error": null,
    "title": "Unreal Engine - News, Developer Interviews, Spotlights, Tech Blogs",
-   "checked": "2026-12-13T08:58+08:00",
+   "checked": "2026-12-13T09:29+08:00",
    "last_new": 0
   },
   "NVIDIA Technical Blog": {
@@ -17,7 +17,7 @@
    "ok": true,
    "error": null,
    "title": "NVIDIA Technical Blog",
-   "checked": "2026-12-13T08:58+08:00",
+   "checked": "2026-12-13T09:29+08:00",
    "last_new": 0
   },
   "AMD GPUOpen": {
@@ -26,7 +26,7 @@
    "ok": true,
    "error": null,
    "title": "AMD GPUOpen",
-   "checked": "2026-12-13T08:58+08:00",
+   "checked": "2026-12-13T09:29+08:00",
    "last_new": 0
   },
   "Jendrik Illner(Graphics Programming Weekly)": {
@@ -35,7 +35,7 @@
    "ok": true,
    "error": null,
    "title": "Jendrik Illner - 3D Programmer on Jendrik Illner - 3D Programmer",
-   "checked": "2026-12-13T08:58+08:00",
+   "checked": "2026-12-13T09:29+08:00",
    "last_new": 0
   },
   "Aras Pranckevičius": {
@@ -44,7 +44,7 @@
    "ok": true,
    "error": null,
    "title": "Aras' website",
-   "checked": "2026-12-13T08:58+08:00",
+   "checked": "2026-12-13T09:29+08:00",
    "last_new": 0
   },
   "Tom Looman(UE 性能与渲染)": {
@@ -53,7 +53,7 @@
    "ok": true,
    "error": null,
    "title": "Tom Looman",
-   "checked": "2026-12-13T08:58+08:00",
+   "checked": "2026-12-13T09:29+08:00",
    "last_new": 0
   },
   "Unity Blog": {
@@ -62,7 +62,7 @@
    "ok": true,
    "error": null,
    "title": "Unity Blog RSS Feed",
-   "checked": "2026-12-13T08:58+08:00",
+   "checked": "2026-12-13T09:29+08:00",
    "last_new": 0
   },
   "Game Developer": {
@@ -71,7 +71,7 @@
    "ok": false,
    "error": "HTTPError: HTTP Error 403: Forbidden",
    "title": "gamedeveloper",
-   "checked": "2026-12-13T08:58+08:00",
+   "checked": "2026-12-13T09:29+08:00",
    "last_new": 0
   },
   "Godot Engine": {
@@ -80,7 +80,7 @@
    "ok": true,
    "error": null,
    "title": "Godot Engine Official",
-   "checked": "2026-12-13T08:58+08:00",
+   "checked": "2026-12-13T09:29+08:00",
    "last_new": 0
   },
   "Simon Willison": {
@@ -89,7 +89,7 @@
    "ok": true,
    "error": null,
    "title": "Simon Willison's Weblog",
-   "checked": "2026-12-13T08:58+08:00",
+   "checked": "2026-12-13T09:29+08:00",
    "last_new": 0
   },
   "Hacker News 首页(250 分以上)": {
@@ -98,8 +98,8 @@
    "ok": true,
    "error": null,
    "title": "Hacker News: Front Page",
-   "checked": "2026-12-13T08:58+08:00",
-   "last_new": 0
+   "checked": "2026-12-13T09:29+08:00",
+   "last_new": 1
   },
   "Hugging Face Blog": {
    "url": "https://huggingface.co/blog/feed.xml",
@@ -107,7 +107,7 @@
    "ok": true,
    "error": null,
    "title": "Hugging Face - Blog",
-   "checked": "2026-12-13T08:58+08:00",
+   "checked": "2026-12-13T09:29+08:00",
    "last_new": 0
   }
  },
@@ -135,10 +135,21 @@
    "first_seen": "2026-12-13T08:52+08:00"
   },
   {
+   "id": "324e2183afe6",
+   "title": "I found re-used images in Alzheimer's papers",
+   "link": "https://science.caseyhandmer.com/alzheimers/",
+   "summary": "Hacker News 热度:266 分,121 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50870018",
+   "date": "2026-12-13T05:44+08:00",
+   "first_seen": "2026-12-13T09:29+08:00"
+  },
+  {
    "id": "bef0816ed3de",
    "title": "The abc conjecture [pdf]",
    "link": "https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/paper.pdf",
-   "summary": "Hacker News 热度:467 分,457 条评论",
+   "summary": "Hacker News 热度:474 分,460 条评论",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=50867875",
@@ -149,7 +160,7 @@
    "id": "05e4e8acac6a",
    "title": "MediaTek AP driver: WPA2/WPA3 auth bypass, SAE key recovery, pre-auth DoS, more",
    "link": "https://www.openwall.com/lists/oss-security/2026/12/12/5",
-   "summary": "Hacker News 热度:266 分,68 条评论",
+   "summary": "Hacker News 热度:270 分,70 条评论",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=50867581",
@@ -160,7 +171,7 @@
    "id": "4b0a6447407d",
    "title": "TableTop-Beamer: Atmospheric projection mapping for tabletop board games",
    "link": "https://github.com/McFredward/TableTop-Beamer",
-   "summary": "Hacker News 热度:257 分,54 条评论",
+   "summary": "Hacker News 热度:267 分,57 条评论",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=50867196",
@@ -171,7 +182,7 @@
    "id": "5302010eead7",
    "title": "How Diplomats See the World",
    "link": "https://asteriskmag.com/issues/15/how-diplomats-see-the-world",
-   "summary": "Hacker News 热度:636 分,165 条评论",
+   "summary": "Hacker News 热度:643 分,169 条评论",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=50861500",
@@ -292,7 +303,7 @@
    "id": "2263441b4115",
    "title": "Stop the STOP CSAM Act",
    "link": "https://blog.cryptographyengineering.com/2026/12/11/stop-the-stop-csam-act/",
-   "summary": "Hacker News 热度:888 分,277 条评论",
+   "summary": "Hacker News 热度:900 分,279 条评论",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=50854703",

@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-13",
+  "items": [
+    {
+      "title": "Intel 开源 TSNC 1.0：把一整套 PBR 贴图编码成潜变量 + 小 MLP，官方示例中比未压缩小约 9.6–18 倍，可用 D3D12 LinAlg 硬件加速解码（厂商数据）",
+      "url": "https://github.com/intel/tsnc",
+      "source": "Intel（GitHub intel/tsnc，MIT）",
+      "published": "2026-12-03（GitHub v1.0.0 发布时间；仓库首次提交为 2026-12-09）",
+      "category": "工具",
+      "direction": "图形渲染",
+      "summary": "Intel 在 GitHub 以 MIT 许可开源 Texture Set Neural Compression（TSNC）SDK 1.0。思路：传统块压缩把 base color、法线、粗糙度、金属度、AO 等每张 PBR 贴图分开压；TSNC 用机器学习利用同一材质各张贴图之间的相关性，把整套贴图编码成紧凑的潜变量表示和一个小的多层感知机（MLP），运行时由应用求值重建所需通道。潜变量面以 BC1 格式训练和存储，因此能沿用现有硬件的纹理采样和过滤。Intel 产品页给出一个由三张 4096×4096 贴图组成的材质示例（在 Core Ultra 9 285K CPU 上压缩）：未压缩 192.0 MB；BC7+BC5+BC1 为 40.0 MB（4.8 倍）；TSNC “High” 预设 20.0 MB（9.6 倍）；“Low” 预设 10.63 MB（18.06 倍）。SDK 包含 GUI 编辑器（交互压缩、实时预览）、命令行工具 tsnc_encoder / tsnc_decoder / tsnc_dump，以及 C/C++ 压缩、解压 API 和可在着色器里直接解码的 HLSL 解压库。系统要求：任意支持 D3D12、Shader Model 6.2 的设备即可运行；有矩阵乘法单元的 GPU 可通过 D3D12 LinAlg API 硬件加速解码，也有 FMA 回退路径；LinAlg 路径需要 DirectX 12 Agility SDK 1.621 和 SM 6.10，Intel 称已在 NVIDIA RTX 4000/5000 系和 AMD RX 9000 系上验证，可能需要厂商驱动支持。仓库 README 列出的已知问题：在 AMD GPU 上训练时目前会出现贴图集质量下降。从源码构建要求 Windows、VS 2022、CMake 4.0+ 和支持 SM 6.10 的驱动。以上压缩比为 Intel 公布的单个示例数据，本机未复现；也没有看到运行时解码开销数据。",
+      "why_useful": "和昨天收录的 AMD AF-NTC 研究一样属于神经纹理压缩，但 TSNC 是可直接下载的开源 SDK，并且潜变量走 BC1、解码可走 LinAlg，适合评估 PBR 材质在存储、流送和显存上的节省空间。",
+      "try_it": "git clone https://github.com/intel/tsnc && cd tsnc && git submodule update --init --recursive && cmake -B _build && cmake --build _build --config Release --parallel；或先用 TSNC Editor 对一套自己的 PBR 贴图做压缩和预览。"
+    },
+    {
+      "title": "ACL 2.2 发布：默认改为丢弃绝对值最大的四元数分量，6,558 段游戏动画上最大误差从 3.98 cm 降到 0.29 cm、体积缩小 8.4%，但修正了 additive1 旋转乘法顺序等兼容性变化",
+      "url": "https://nfrechette.github.io/2026/12/12/acl_v2.2.0/",
+      "source": "Nicholas Frechette 博客（Animation Compression Library）",
+      "published": "2026-12-12",
+      "category": "工具",
+      "direction": "游戏开发",
+      "summary": "动画压缩库 ACL 作者 Nicholas Frechette 于 2026-12-12 发布 v2.2.0。作者给出的对比（默认设置，误差阈值 0.01 cm、3 cm 外壳距离，每根骨骼每个采样都测）：6,558 段游戏动画（含 3D 缩放）上，压缩体积 181.25 MB → 166.10 MB（−8.4%），压缩时间 22 分 41 秒 → 10 分 58 秒（快 2.1 倍），最大误差 3.9834 cm → 0.2861 cm，低于 0.01 cm 的采样占比 99.52% → 99.99%；2,534 段动捕数据体积 +1.4%，最大误差 0.0495 → 0.0100 cm；Matinee 打斗场景体积 −3.6%。在另一套 8,000 多段的生产数据上，体积 −8.2%、压缩时间 +10.8%，但最大误差从 68.9 cm 升到 85,625 cm：作者解释超过 0.10 cm 的 16 段都有极端的原始位移（2,650 万 cm 到 7,400 亿 cm），float32 精度失效；最大误差超过 0.02 cm 的片段数从 5,223 降到 22。主要改动：新的默认旋转格式改为丢弃片段内绝对值最大的四元数分量，用 2 bit 索引记录；旧的默认解压设置不再支持 quatf_drop_w_variable，解压旧片段需覆写 is_rotation_format_supported。误差度量改为按运行时实际使用的变换类型（vqf、vqsf、vqvf、vqmf、matrix3x4f 等）精确计算。加法和网格空间支持重构，并修正了 additive1 旋转乘法顺序以匹配 Unreal Engine。新的比特率优化算法。解压速度：47 段测量片段上 decompress_pose 中位耗时 x64 −1.8%、M1 Max −3.4%、iPad Pro 10.5 −20.2%、Pixel 9 +2.0%；新增 WebAssembly SIMD128 路径。压缩数据版本升为 v02_02_00，仍可解压 ACL 2.0/2.1 的片段；qvv 类型改名为 vqv，旧名称和旧误差度量已弃用，将在 2.3 移除。以上为作者自测数据，本机未复现。",
+      "why_useful": "ACL 被不少引擎和项目用于骨骼动画压缩；这次同时带来体积和精度改善以及 API/格式兼容性变化（旧旋转格式、类型改名、additive1 顺序），升级前值得对照迁移指南检查。",
+      "try_it": "查看 https://github.com/nfrechette/acl/releases/tag/v2.2.0 和 CHANGELOG，按文中提到的 migration guide 检查自定义解压设置和解压旧片段的路径。"
+    },
+    {
+      "title": "Defold 1.14.2：Windows 默认改用 DirectX 12、Linux 默认 Vulkan，新增分层骨骼动画、多线程 2D 物理、归档清单分包和 HDR 贴图；Bob 的 build 不再生成归档",
+      "url": "https://defold.com/2026/12/10/Defold-1-14-2/",
+      "source": "Defold 官方博客",
+      "published": "2026-12-10",
+      "category": "工具",
+      "direction": "游戏开发",
+      "summary": "Defold Foundation 于 2026-12-10 发布 Defold 1.14.2。图形后端：Windows 构建默认改用 DirectX 12，Linux 默认用 Vulkan，Linux 默认引擎在 Vulkan 启动失败时会尝试 OpenGL；需要指定后端可在 App Manifest 的图形设置里选择。其他新功能：Label 和 GUI 文本节点新增 Arc Radius、Arc Angle 属性，可沿圆弧排字，Lua 中还可沿 3D Bézier 曲线排字；分层骨骼动画，用 model.animation_layer() 定义层并传给 model.play_anim()，可调权重混合，例如腿部跑步、上半身瞄准；Box2D worker count 设置可用额外 CPU 核心做 2D 物理模拟和接触处理，默认 0，官方提醒小场景可能因线程协调反而更慢；新增 archive manifest，可把后续关卡分成命名包，在编辑器预览每个包及其依赖，由游戏代码决定何时下载和挂载；支持把 Radiance .hdr 图像用作模型贴图；模型顶点数据改为构建期为 GPU 准备，几何相同的模型即使材质不同也能共享缓冲；iOS 支持 ProMotion，可在支持的 iPhone/iPad 上超过 60 Hz、最高 120 Hz。需要注意的升级点：用 Bob 构建归档时要用 build bundle，因为 Bob 现在在 build 阶段只编译资源、在 bundle 阶段才写归档；使用原生 b2d Lua 绑定定义关节的项目，Box2D 3.2.0 改为为两个物体指定局部坐标系，并移除了 mouse joint。修复包括：运行时矢量字体显示几百个不同字形后部分字符变成破损竖条（中日韩文字尤其明显）、循环 go.animate() 动画的 CPU 和内存开销降低、HTML5 新版本上线后旧缓存导致的解压错误等。",
+      "why_useful": "默认图形后端、Bob 构建流程和 Box2D 关节接口都有变化，Defold 项目升级前需要逐项检查 CI 脚本和物理代码；分层动画、分包下载和 iOS 高刷则是可直接利用的新能力。",
+      "try_it": "升级后先检查 App Manifest 的后端设置和 CI 中的 Bob 命令（改为 java -jar bob.jar build bundle），再跑一遍用到 b2d 关节的场景。"
+    },
+    {
+      "title": "OpenAI 文档：GPT-6.3 Astra 的 Persistent reasoning（持久模式）在 Responses API 以 beta 提供，可让模型在最长 24 小时的期限内反复尝试并验证；不能与固定 reasoning effort 同时设置",
+      "url": "https://developers.openai.com/api/docs/guides/persistent-reasoning",
+      "source": "OpenAI API 文档",
+      "published": "原文未标注",
+      "category": "效率",
+      "direction": "AI 工具",
+      "summary": "OpenAI API 文档介绍 Persistent mode：它让 GPT-6.3 Astra 在单个任务上比通常情况（即使是 max 推理强度）工作更久，允许模型质疑自己的假设，并利用每次尝试学到的东西改进下一次。文档称 Astra 可为代码迁移、游戏开发等复杂任务或监控长时间运行的作业工作最多 24 小时。Persistent reasoning 在 Responses API 中处于 beta，接口可能变化。用法：创建响应时设置 reasoning.experimental.persistent.deadline 为 \"24h\"（目前唯一支持的值），加入托管的 clock 工具，并且不设置 reasoning effort；示例使用 background: true。固定推理强度和持久推理不能在同一请求中同时使用：高推理强度鼓励模型在一次任务上花更多推理 token，持久推理则让模型在截止期限前跨多次尝试分配时间，修复并验证。文档认为它特别适合模型能自行评估进展的任务，例如打磨设计、解决排程冲突、按各项约束测试方案。文档页未标注发布日期。第三方媒体 The Decoder（2026-12-12）报道，Codex 中的 Persistent Mode 默认关闭，可在 ChatGPT 桌面应用设置中开启，或用 /persistent、/goal 启用，并称 OpenAI 提示部分任务可能消耗明显更多 token；这部分来自二手报道，未在该 API 文档页核实。",
+      "why_useful": "如果你用 Codex 或 API 跑迁移、批量修改这类多步骤长任务，这是官方对持久模式入口和限制的说明，便于判断什么时候值得用、以及 beta 接口的调用方式。",
+      "try_it": "在后台 Responses 请求中用 model gpt-6.3-astra，设置 reasoning.experimental.persistent.deadline 为 \"24h\" 并加入 {\"type\": \"clock\"} 工具，不设置 effort；先用小任务观察 token 消耗。"
+    },
+    {
+      "title": "GitHub Copilot 公开预览 decision models：SDK 的 decisions.ask 一次可对共享上下文提最多 32 个是非/选择/评分问题并返回各答案概率，CLI 可用 copilot -p --decision 调用",
+      "url": "https://blog.github.com/changelog/2026-12-12-decision-models-in-github-copilot-cli-and-sdk/",
+      "source": "GitHub Changelog",
+      "published": "2026-12-12",
+      "category": "工具",
+      "direction": "AI 工具",
+      "summary": "GitHub 于 2026-12-12 宣布，decision models 以公开预览形式在 Copilot SDK 和所有客户端中可程序化使用。背景：Agent 和自动化流程常常需要快速的分类或路由判断（例如判断一个 issue 是否需要升级处理、选择工具或工作流、给输出打分），又不想为此花掉一整轮对话。Decision models 在一次推理中回答结构化的是非、多选和评分问题，并给出每个答案的概率。用法：Copilot SDK 通过 decisions.ask RPC，一次请求可在共享上下文上提最多 32 个结构化问题，并可用 models.list 查看可用的 decision models（包括 gpt-6-luna-decisions 和 microsoft-decision-1-1）；任何 Copilot 客户端或工作流都可以通过 copilot -p 加 --decision 选项（布尔或多选）无界面调用，以管道传入的标准输入作为共享上下文，返回简洁文本或 JSONL，便于脚本、技能和工作流使用。可用范围：所有 GitHub Copilot 套餐的公开预览，仅限程序化和无界面使用，不会出现在交互式模型选择器中。GitHub 未给出延迟、准确率或计费数据。",
+      "why_useful": "给自动化脚本和 Agent 流程提供了一个专门做分类、路由和打分的轻量调用方式，返回概率便于设阈值；适合替代那些只为做一个判断而发起的完整对话。",
+      "try_it": "例如把一段 issue 文本通过标准输入传给 copilot -p --decision 做是非判断，输出 JSONL 后按概率阈值决定是否升级处理；具体参数以 Copilot SDK 文档为准。"
+    }
+  ]
+}
