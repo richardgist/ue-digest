@@ -1,0 +1,76 @@
+{
+  "date": "2026-12-13",
+  "items": [
+    {
+      "title": "Unreal Fest Chicago 2026：Epic 讲如何让项目从第一天就跑在 60 FPS——DefaultEditorSettings.ini 默认 High、60 FPS 设备配置与二级上采样，HLOD 构建勾选 Use Render LOD Meshes 避免内存耗尽（演讲录像 12-09 上线 EDC）",
+      "url": "https://dev.epicgames.com/community/learning/tutorials/mXm61/unreal-engine-how-to-start-your-project-at-60-fps-and-keep-it-there-unreal-fest-chicago-2026",
+      "source": "Epic 开发者社区（Unreal Fest Chicago 2026 演讲）",
+      "published": "2026-12-09（EDC 页面日期；演讲为 Unreal Fest Chicago 2026）",
+      "ue_version": "原文未标注（演讲以 UE 5.8 为例）",
+      "summary": "Epic 开发者关系团队首席技术美术 Matt Oztalay 的演讲，录像 12-09 上线 EDC，面向在新一代主机上以高画质跑 60 FPS 的项目。起步阶段：新建 C++ 项目后的第一个提交里加入 Config/DefaultEditorSettings.ini，把各可扩展性组设为 2（High），让每个开发者打开编辑器时默认看到 60 FPS 档的画质；并加入 DefaultDeviceProfiles.ini 的 60 FPS 设备配置。分辨率方面引用《巫师 4》UE5 技术演示的经验：把依赖分辨率的特性放在约 800–1080 的较低主分辨率上渲染，用 TSR 先放大到 1440（r.SecondaryScreenPercentage.GameViewport = 75，用于从 4K 降到 1440 这一级），再空间放大到最终的 4K 输出，UI 按全分辨率绘制；演讲称 TSR 最多放大 2 倍，低于约 1080 开始放大可能出现画质损失。示例数值：固定分辨率平台 r.ScreenPercentage 设在约 900p；动态分辨率帧时间预算 16 ms，最小/最大屏幕百分比 55–75。引擎不会自动选用 60 FPS 设备配置，需要设备配置选择器插件、平台 Engine.ini 示例或 Lyra 的 ULyraSettingsLocal 这类逻辑来选择。项目设置方面：把 UMG 属性绑定规则设为 Prevent（绑定每帧执行、很慢）；物理默认形状复杂度设为 Use Simple Collision As Complex，因为 Nanite 回退网格若没设 LOD 数，复杂碰撞可能落在两百万三角面的网格上；编辑器启动地图设为空。HLOD 部分：用硬件光追 Lumen 远场、想让 Lumen 场景超出默认流送距离时需要 HLOD；演讲者会用 Approximated Mesh 方法，并勾选 Use Render LOD Meshes，让 HLOD 构建使用回退网格（例如两百万三角面的 Megascans 岩石，其 LOD8 回退约 10 个三角面），这样构建 HLOD 时电脑不会耗尽内存；还会考虑项目专用 HLOD 层、自定义 HLOD 类和构建类，并在每晚 PCG 构建之后由多台构建机跑 HLOD 构建。其他：异步流送每帧预算默认 5 ms，在 16 ms 帧预算里占比很大，可以用控制台变量调低；过大的 Packed Level Actor 可能跨越多个流送格子而始终保持加载；建议用分区、分层生成的纯 GPU 实例替代 Landscape Grass Type。r.GTSyncType 的建议是 PC 用默认 0、移动端用 1、新一代主机用 2。",
+      "try_points": [
+        "在项目 Config 里加入 DefaultEditorSettings.ini，把各可扩展性组设为 2，让团队默认在 High 档下查看性能",
+        "为 4K 输出设设备配置：r.SecondaryScreenPercentage.GameViewport = 75，动态分辨率最小/最大屏幕百分比 55–75、帧时间预算 16 ms，对比帧时间和画质",
+        "HLOD 构建内存过高时，在 Approximated Mesh 设置里勾选 Use Render LOD Meshes，让构建使用低面数回退网格",
+        "检查每帧流送预算（演讲称默认 5 ms）和跨多个流送格子的大型 Packed Level Actor 是否始终加载",
+        "检查 Nanite 网格的回退 LOD 数，避免复杂碰撞落在高面数回退网格上"
+      ],
+      "topics": [
+        "渲染",
+        "HLOD"
+      ]
+    },
+    {
+      "title": "Unreal Fest Chicago 2026：Epic 用 Insights / PIX 剖析 Corsair Cove——约 2,100 个 Nanite 光栅 bin、4,000 个着色 bin，约 58,382 个物理体让 actor 初始化耗时 22 秒，约 2,800 个 Widget Component 在 tick（演讲录像 12-09 上线 EDC）",
+      "url": "https://dev.epicgames.com/community/learning/tutorials/VLx20/unreal-engine-profiling-with-pirates-performance-plundered-from-a-real-game-unreal-fest-chicago-2026",
+      "source": "Epic 开发者社区（Unreal Fest Chicago 2026 演讲）",
+      "published": "2026-12-09（EDC 页面日期；演讲为 Unreal Fest Chicago 2026）",
+      "ue_version": "UE 5.7（EDC 页面标注）",
+      "summary": "Epic 技术开发者关系团队 Ari Arnbjörnsson 与 Matt Oztalay 用 Limbic Entertainment 的海盗题材游戏 Corsair Cove 的开发版做现场剖析，录像 12-09 上线 EDC。CPU 部分：启动参数沿用此前演讲，另加 -corelimit=14，让 64 核 Threadripper 的表现更接近新一代主机和普通 PC（演讲称 Steam 硬件调查中一半消费者 CPU 为 6 核或更少）；开启 counters 追踪通道，可在 Insights 里看到系统/进程内存、图元组件数、绘制数、UObject 数（演讲者称在 5.8 加入）和 Chaos 物理体数量；stats 通道转发引擎统计，借此发现该游戏导航占用约 100 MB。加载：从启动到新存档约 23 秒，其中约 12 秒在刷新（flush）资产；主菜单地图拉取 8,300 个包、约 2.5 GB、耗时 5 秒，原因是主菜单经全局数据资产 DA_UI_Globals 引用了大量内容；主菜单共加载 11,000 个包，进游戏又加载 16,000 个包，其中 9,000 个被加载了两次——切图时 GC 卸载了旧地图，而这些资产没有被其他引用保住。从主菜单到后期存档共 43 秒，其中 22 秒花在初始化 actor 上，约 10.55 秒是创建物理对象，counters 显示每帧约 58,382 个物理体；Chaos Visual Debugger 显示植物、叶片等几乎所有物体都开着物理，演讲者建议写一个命令遍历静态网格去掉物理，称这 22 秒基本会消失。运行中 GC 每分钟销毁约 4 万个对象，分摊到两秒多里仍每帧占约 2 ms。GPU 部分：用 r.RHISetGPUCaptureOptions 1 配合 -attachPIX，借助 5.6 起的 GPU Profiler 2 在 Insights 里看单个 draw 的耗时；主要问题是 Nanite bin 数量、Landscape 基础 pass 和非 Nanite 阴影。Insights 里约 2,100 个光栅 bin、4,000 个着色 bin，演讲者希望约 50 个光栅 bin、约 1,000 个着色 bin，并称每个着色 bin 在 GPU 上至少约 3 微秒；HZB 与基础 pass 之间的 GPU 空档经排查部分来自 attachPIX 带来的 RHI 线程额外开销，但着色 bin 过多本身仍需处理；这些着色 bin 主要来自人群使用的大量动态材质实例。非 Nanite 阴影里有只有两个实例却相距很远、包围盒很大的 ISM，建议能用 Nanite 的就用 Nanite。UI：建筑按钮相关的 Widget Component 约 2,800 个在 tick，启动时初始化这些 Widget Component 用了 3.6 秒；演讲建议 Widget Component 默认的自动 tick 模式可以打开，并减少以 Canvas Panel 为根的控件。",
+      "try_points": [
+        "在高核心数工作站上剖析时加 -corelimit=14，让结果更接近目标主机或普通 PC",
+        "开启 counters 追踪通道，在 Insights 里看 UObject 数、绘制数、Chaos 物理体数和内存计数",
+        "加载慢时用 loadtime 通道和 Insights 的 Asset Loading 页，看每个加载请求拉取的包数和耗时，并对比主菜单与进游戏两次加载是否有重复加载的包；用 obj refs 查引用链",
+        "用 Nanite 可视化或 Insights 统计光栅 bin 与着色 bin 数量，对照演讲期望的约 50 / 约 1,000",
+        "用 Chaos Visual Debugger 检查不需要物理的静态网格（植物、装饰物）是否仍开着碰撞",
+        "排查大量 Widget Component 的 tick，并检查其 tick 模式设置"
+      ],
+      "topics": [
+        "渲染"
+      ]
+    },
+    {
+      "title": "论坛：Masked2Nanite——免费 MIT 许可的 Blender 脚本，按透明贴图的 alpha 轮廓裁掉植被卡片上的透明区域，再导入 Nanite",
+      "url": "https://forums.unrealengine.com/t/masked2nanite-free-blender-script-cut-alpha-masked-cards-down-to-their-silhouette/2880919",
+      "source": "Epic Developer Community Forums（源码在 GitHub hardway777/Masked2nanite）",
+      "published": "2026-12-12",
+      "ue_version": "原文未标注",
+      "summary": "论坛用户 hardway 2026-12-12 发布的免费 Blender 脚本（MIT 许可，单个 .py 文件，无依赖），用于在植被卡片导入 Nanite 之前，让几何形状贴合贴图轮廓。作者指出，草、灌木卡片通常是贴了照片的矩形，相当一部分面片位于完全透明的区域，但仍会被提交和光栅化，被遮罩掉的像素即使不显示也会产生 overdraw。做法：读取贴图 alpha 通道，按阈值用 marching squares 追踪亚像素轮廓，依次做 Chaikin 平滑、Douglas-Peucker 简化，再按固定的世界空间步长（cm）重采样；按法线夹角把网格分成若干平面岛，每个岛单独裁剪，沿折痕弯折的卡片也能保留；贴图和 UV 矩形相同的卡片只追踪一次并复用；新三角面继承所属岛的材质，UV 沿追踪出的轮廓设置；脚本在后台运行，带进度条和取消按钮，结束时报告每个物体的岛数和面数。用法：粘贴到 Blender 文本编辑器运行（Blender 4.0 以上，作者在 5.2 上测试），选中卡片后在 N 面板的 Masked2Nanite 中调整参数：Alpha Threshold（默认 0.33，调低会保留更淡的边缘像素）、Step (cm)、Simplify (cm)、Smoothing、Plane Angle。作者列出的限制：需要 UV 和 RGBA 贴图（或指定一张图作为遮罩来源）；比 Plane Angle 更陡的几何会被跳过，报告会说明原因；轮廓内部用类似扇形的三角填充；原始四边面会删除，需要备份或撤销。作者同日追加了一次修复，解决交叉叶片轮廓之间出现黑色填充三角的问题。帖子和仓库都没有给出裁剪前后的面数或帧时间对比。",
+      "try_points": [
+        "先备份植被卡片，再用 Masked2Nanite 按 alpha 轮廓裁剪，导入 UE 开启 Nanite 前后分别记录三角面数、Masked overdraw 视图和 GPU 帧时间（原帖没有给出这些数据，需要自己测）",
+        "调整 Alpha Threshold（默认 0.33）、Step 和 Simplify（cm）控制轮廓精细度与新增面数的平衡",
+        "有弯折卡片时调整 Plane Angle，确认报告里没有被跳过的岛",
+        "使用包含交叉叶片轮廓修复的最新版本"
+      ],
+      "topics": [
+        "渲染"
+      ]
+    },
+    {
+      "title": "论坛：Fortnite 44.00.1 在 iPad Pro M5 上切换建造/编辑与战斗模式时卡顿约 0.3–0.7 秒，系统日志中 9 分钟记录约 310 万条“setPurgeableState not supported”",
+      "url": "https://forums.unrealengine.com/t/ios-frame-stalls-when-switching-build-edit-and-combat-on-ipad-pro-m5-setpurgeablestate-not-supported-log-spam-44-00-1/2881058",
+      "source": "Epic Developer Community Forums",
+      "published": "2026-12-12",
+      "ue_version": "原文未标注（Fortnite 44.00.1）",
+      "summary": "2026-12-12 的 iOS/iPadOS 问题报告，测试设备为 iPad Pro 11 英寸（M5，12 GB），iPadOS 27.2.1，Fortnite 44.00.1 App Store 版。作者称在建造/编辑模式与战斗模式之间切换时会出现约 0.3–0.7 秒的卡顿，偶尔 2–3 秒，即使站着不动、周围没有东西也会发生；Creative 和 Battle Royale 都能复现，并称已持续多个版本。通过 USB 采集的 iPadOS 系统日志显示，FortniteClient-IOS-Shipping 在 9 分钟内记录了约 310 万条“(IOGPU) setPurgeableState not supported for resource”，中位数每秒 8,300 条、峰值每秒 38,000 条；卡顿与这条消息的爆发随后进程静默相对应，例如 16:18:07.9 在 100 ms 内出现 13,000 条，之后游戏 0.69 秒没有活动。作者推测是对不支持该操作的资源（可能是堆分配的 Metal 资源）调用了 setPurgeableState，也许发生在建造/编辑与战斗资源切换时，失败的调用及其日志拖慢了渲染线程；作者表示已排除发热降频（发热等级为 0，首次卡顿后才升到 10）、内存压力（没有 memorystatus 或 jetsam 事件）和后台应用。附加说明提到 2026-12-11 iPadOS 还报告该游戏在 204 秒内向存储写入 1.07 GB，并认为可能与 44.00 起 Android 上的卡顿报告有关。截至查看时没有回复。",
+      "try_points": [
+        "在 iOS/iPadOS 真机上遇到模式切换或资源切换时的短时卡顿，可用 USB 采集系统日志（log collect），检索 setPurgeableState 等 IOGPU 消息，并对照帧时间尖峰的时间点",
+        "排查时可同时确认发热等级、memorystatus/jetsam 事件和后台应用，区分卡顿来源",
+        "结合 Metal Performance HUD 或 Show FPS 的帧时间曲线记录卡顿时长"
+      ],
+      "topics": [
+        "移动端"
+      ]
+    }
+  ]
+}
