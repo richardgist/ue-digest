@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-14",
+  "items": [
+    {
+      "title": "MetaHuman 5.9：MetaHuman Animator 全流程可由 AI agent 或 Python 驱动，单目无标记动捕加入倾斜校正并改用 SMPL-FN 骨骼",
+      "url": "https://forums.unrealengine.com/t/metahuman-5-9-released/2880278",
+      "source": "Epic 开发者社区论坛（MetaHuman 官方公告）",
+      "published": "2026-12-10",
+      "category": "前沿",
+      "direction": "图形渲染",
+      "summary": "Epic 在论坛宣布随 UE 5.9 发布的 MetaHuman 5.9 更新。MetaHuman Animator 的每个阶段现在都能由 AI agent 或 Python 脚本运行，而不只是在编辑器里手工操作：包括素材导入、从视频/深度/音频处理表演、标定和导出动画；公告举例可以让 agent“把今天拍摄的每一条都处理到这个 MetaHuman 上”，或把整条流水线写成脚本批量运行，同一套工具对 AI 助手、MCP 客户端和 Python 开放。Markerless Motion Capture 插件可从单台相机视频生成全身动画，5.9 中更准确：新增倾斜校正模型修正相机俯仰和翻滚，即使背景没有纹理也能让表演者站直；表演者骨骼改用 SMPL-FN，公告称更贴近捕捉到的动作、手指关节对齐更好、重定向到 MetaHuman 和其他角色更干净，并可直接在 UEFN 角色骨骼上预览动作而无需自定义重定向。此外，用户和 AI agent 可以通过 Python 在编辑器里实时协作编辑 MetaHuman Collections 和 Instances，提交前能看到对方的修改；MetaHuman for Maya 的 Expression Editor 有若干改进（更快的关节匹配模型、只对选中表情做关节匹配、导出时可配置剪枝阈值、面板可停靠和调整大小）。以上为 Epic 官方说法，本站未实测精度提升幅度，公告也没有给出量化数据。",
+      "why_useful": "如果项目用 MetaHuman Animator 处理表演素材，5.9 起可以把导入、处理、标定、导出交给脚本或 MCP agent 批量跑，减少手工清理；单目动捕的倾斜校正和 SMPL-FN 骨骼也值得在自己的素材上对比。",
+      "try_it": "升级到 UE 5.9 后，先看公告链接的完整发布说明，再用同一段单目视频分别在旧版本和 5.9 跑 Markerless Motion Capture，比较身体倾斜和手指的差异。"
+    },
+    {
+      "title": "Hell Maiden：用 Unity Timeline 自定义 EnemyTrack 和生成片段编排每关 12 分钟的流程，替代难以维护的 ScriptableObject 配置，方便每周平衡调整",
+      "url": "https://unity.com/blog/hell-maiden-unity-timeline-level-design",
+      "source": "Unity Blog（AstralShift 客座文章）",
+      "published": "2026-12-09",
+      "category": "效率",
+      "direction": "游戏开发",
+      "summary": "葡萄牙工作室 AstralShift 介绍其 roguelite《Hell Maiden》如何使用 Unity Timeline。每一关 12 分钟的流程（不含结尾 Boss 战）——敌人波次、Poet Quests、中场 Boss、陷阱、对话——都排在 Timeline 轨道上，策划可以在编辑器里拖动、拉伸和静音。团队最初用一个包含各类 spawner 的 ScriptableObject 组织整个流程，文章称很快变得难以管理，于是改为自定义 EnemyTrack，在上面放置 EnemySpawnerClip；每个片段记录某一波生成的敌人数量、敌人 prefab 和变体（随流程推进引入不同配色）。之后又增加了其他片段类型，例如从屏幕中央分批生成敌人，而默认行为是敌人从屏幕外进入。可读性方面：轨道和片段按类型着色（EnemyTrack 及默认片段为红色），并修改 ClipEditor，让片段的 displayName 显示生成数量，同时取用 prefab 的主 sprite。Timeline 内容只在导出的游戏版本中解析，游玩时不需要运行该工具。团队表示经常每周调整，拉伸、移动 spawner 或静音整条轨道来排除某些元素做测试都很方便。文章没有给出节省时间的具体数字。",
+      "why_useful": "关卡或波次流程如果靠数据表或 ScriptableObject 维护、难以一眼看出节奏，这是一个直接复用引擎内置时间轴做可视化编排的做法，也适用于 UE Sequencer 等同类工具的思路。",
+      "try_it": "在 Unity 中新建自定义 TrackAsset 和 PlayableAsset 片段，把波次参数放进片段，编辑器里排布后在构建版本中解析 Timeline 资产生成实际 spawner。"
+    },
+    {
+      "title": "GitHub Copilot 公开预览程序化工具调用：模型写一段 JavaScript 经 run_program 串联、循环和过滤多次工具调用，只把最终结果交回模型（默认关闭）",
+      "url": "https://blog.github.com/changelog/2026-12-10-programmatic-tool-calling-in-github-copilot/",
+      "source": "GitHub Changelog",
+      "published": "2026-12-10",
+      "category": "效率",
+      "direction": "AI 工具",
+      "summary": "GitHub 宣布在 Copilot CLI、Copilot app、Visual Studio Code 和 Copilot SDK 中以公开预览形式提供可选择开启的程序化工具调用（programmatic tool calling）。做法是：不再每次工具调用后都回到模型，而是让模型写一段简短的 JavaScript 程序，由 Copilot 通过 run_program 工具运行，用来串联有依赖的调用、遍历条目、过滤较大的输出，并只返回最终结果。GitHub 称减少模型往返可以让多步任务更快、减少上下文窗口里的噪声，并在可预测的流程上降低 token 消耗（未给出具体数字，本站未验证）。程序在 Copilot 运行时内置的受限 JavaScript 环境中本地运行，不能直接访问文件系统、网络，也不能在 Copilot 现有工具之外运行 shell；每个程序及其发起的每次工具调用仍会经过正常的权限确认、hooks 和沙箱设置。公开预览期间默认关闭，开启方式：Copilot CLI v1.0.123+ 运行 /settings programmaticToolCalling on 后重启；Copilot app v1.7.0+ 在 Settings → Experimental 中开启（对新会话生效）；VS Code v1.150.0+ 启用 chat.copilot.programmaticToolCalling.enabled；Copilot SDK v2.0.11+ 在会话选项中设置 tools.programmaticToolCalling.enabled 为 true。所有 Copilot 方案可用；Business 和 Enterprise 遵循组织现有的 Copilot 策略。",
+      "why_useful": "对需要反复调用工具、再筛选大段输出的 agent 流程（例如批量检查资源或日志），把中间步骤放进一段程序里执行，可以减少往返和上下文占用；思路与近期其他编码 agent 的效率改进类似，可对比效果。",
+      "try_it": "若使用 Copilot CLI 1.0.123 以上版本：运行 /settings programmaticToolCalling on，重启后让它完成一个需要多次工具调用并过滤结果的任务，观察调用次数和输出长度。"
+    },
+    {
+      "title": "shot-scraper video：用 YAML 分镜描述网页操作并录成 WebM，可显示光标和点击圈、录制期间启动本地服务器，并可用 --mp4 转 MP4",
+      "url": "https://simonwillison.net/2026/Dec/13/shot-scraper-video/",
+      "source": "Simon Willison 博客（链接文章，详情见 shot-scraper 文档）",
+      "published": "2026-12-13",
+      "category": "工具",
+      "direction": "AI 工具",
+      "summary": "Simon Willison 在 2026-12-13 的链接文章中介绍 shot-scraper 的 video 命令，称它用于帮助 agent 制作展示其工作成果的视频。该命令用 YAML 描述录制网页视频期间要执行的一系列操作，格式设计得便于 agent 在阅读 shot-scraper video --help 后编写。链接指向的 shot-scraper 文档说明：shot-scraper video 根据 YAML 分镜录制 WebM；分镜由多个 scene 组成，每个 scene 可以打开页面、等待内容、执行操作并在步骤间暂停。顶层可设置 output、起始 url（http/https、裸域名或本地 HTML 文件）、viewport（默认 1280×720）、cursor（显示光标点和点击圈，可配置颜色和大小）、录制前运行的 sh/python、录制期间运行的 server 命令，以及 wait、wait_for、javascript 等。--mp4 会用 ffmpeg 另外转出 MP4；若未安装 ffmpeg，WebM 仍会生成，但命令以非零状态退出并报错。文章本身很短，以上细节来自其链接的官方文档；本站未实际运行该命令。",
+      "why_useful": "做网页版工具、WebGL/Three.js 演示或编辑器插件的 Web 界面时，可以让编码 agent 写一份 YAML 分镜，自动录制可复现的演示视频，而不用手动录屏。",
+      "try_it": "安装 shot-scraper 后，按文档示例写 storyboard.yml（设置 url、cursor: true 和若干 scene），运行 shot-scraper video storyboard.yml --mp4。"
+    },
+    {
+      "title": "Qwen Code 0.30.0：Hooks 可单独持久禁用并支持会话级熔断，本地子会话可用 worktree 隔离，qwen serve 按子进程分片会话，单工作区并发会话上限默认从 32 提到 128",
+      "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.30.0",
+      "source": "QwenLM/qwen-code GitHub Releases",
+      "published": "2026-12-13（GitHub 发布时间为 18:52 UTC，即香港时间 12-14 02:52）",
+      "category": "工具",
+      "direction": "AI 工具",
+      "summary": "Qwen Code 发布 v0.30.0，发布说明称没有已知的破坏性变更。要点：Hooks 新增可持久保存的单个 hook 禁用、带恢复的会话级熔断，以及通过状态界面进行的只读健康诊断；本地子会话可以使用 isolation: \"worktree\"，在基于父会话已提交 HEAD 的独立 Git 检出中编辑，启动失败时会清理；qwen serve 把活跃会话分片到多个 ACP 子进程，默认每个子进程 8 个会话，可用 --max-sessions-per-child 配置；守护进程每个工作区的默认并发活跃会话上限从 32 提高到 128，显式参数和设置仍可覆盖；Web Shell 跨会话搜索改为一次流式守护进程请求并显示进度，最多支持 256 个工作区，遇到过期运行时会直接失败而不返回结果；长时间运行的本地守护进程每天在后台做存储整理，并按 LRU 淘汰空闲会话；Web Shell 侧栏重命名增加按需生成 AI 标题的按钮，只填入草稿供确认，不覆盖已有标题。其余多为 Web Shell 和 Managed Agent 的界面、遥测改动。",
+      "why_useful": "如果你用 Qwen Code 或它的守护进程/Web Shell 并行跑多个会话，worktree 隔离的子会话和 hook 熔断能减少并行修改互相干扰、异常 hook 反复触发的问题。",
+      "try_it": "升级后查看 qwen 版本；在需要并行改代码的任务里让子会话使用 isolation: \"worktree\"，并在 hooks 配置或状态界面检查单个 hook 的禁用与健康状态。"
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T09:09+08:00",
+ "updated": "2026-12-14T09:31+08:00",
  "keep_days": 30,
  "status": {
   "Unreal Engine 官方": {
@@ -8,7 +8,7 @@
    "ok": true,
    "error": null,
    "title": "Unreal Engine - News, Developer Interviews, Spotlights, Tech Blogs",
-   "checked": "2026-12-14T09:09+08:00",
+   "checked": "2026-12-14T09:31+08:00",
    "last_new": 0
   },
   "NVIDIA Technical Blog": {
@@ -17,7 +17,7 @@
    "ok": true,
    "error": null,
    "title": "NVIDIA Technical Blog",
-   "checked": "2026-12-14T09:09+08:00",
+   "checked": "2026-12-14T09:31+08:00",
    "last_new": 0
   },
   "AMD GPUOpen": {
@@ -26,7 +26,7 @@
    "ok": true,
    "error": null,
    "title": "AMD GPUOpen",
-   "checked": "2026-12-14T09:09+08:00",
+   "checked": "2026-12-14T09:31+08:00",
    "last_new": 0
   },
   "Jendrik Illner(Graphics Programming Weekly)": {
@@ -35,7 +35,7 @@
    "ok": true,
    "error": null,
    "title": "Jendrik Illner - 3D Programmer on Jendrik Illner - 3D Programmer",
-   "checked": "2026-12-14T09:09+08:00",
+   "checked": "2026-12-14T09:31+08:00",
    "last_new": 0
   },
   "Aras Pranckevičius": {
@@ -44,7 +44,7 @@
    "ok": true,
    "error": null,
    "title": "Aras' website",
-   "checked": "2026-12-14T09:09+08:00",
+   "checked": "2026-12-14T09:31+08:00",
    "last_new": 0
   },
   "Tom Looman(UE 性能与渲染)": {
@@ -53,7 +53,7 @@
    "ok": true,
    "error": null,
    "title": "Tom Looman",
-   "checked": "2026-12-14T09:09+08:00",
+   "checked": "2026-12-14T09:31+08:00",
    "last_new": 0
   },
   "Unity Blog": {
@@ -62,7 +62,7 @@
    "ok": true,
    "error": null,
    "title": "Unity Blog RSS Feed",
-   "checked": "2026-12-14T09:09+08:00",
+   "checked": "2026-12-14T09:31+08:00",
    "last_new": 0
   },
   "Game Developer": {
@@ -71,7 +71,7 @@
    "ok": false,
    "error": "HTTPError: HTTP Error 403: Forbidden",
    "title": "gamedeveloper",
-   "checked": "2026-12-14T09:09+08:00",
+   "checked": "2026-12-14T09:31+08:00",
    "last_new": 0
   },
   "Godot Engine": {
@@ -80,7 +80,7 @@
    "ok": true,
    "error": null,
    "title": "Godot Engine Official",
-   "checked": "2026-12-14T09:09+08:00",
+   "checked": "2026-12-14T09:31+08:00",
    "last_new": 0
   },
   "Simon Willison": {
@@ -89,8 +89,8 @@
    "ok": true,
    "error": null,
    "title": "Simon Willison's Weblog",
-   "checked": "2026-12-14T09:09+08:00",
-   "last_new": 2
+   "checked": "2026-12-14T09:31+08:00",
+   "last_new": 0
   },
   "Hacker News 首页(250 分以上)": {
    "url": "https://hnrss.org/frontpage?points=250",
@@ -98,8 +98,8 @@
    "ok": true,
    "error": null,
    "title": "Hacker News: Front Page",
-   "checked": "2026-12-14T09:09+08:00",
-   "last_new": 7
+   "checked": "2026-12-14T09:31+08:00",
+   "last_new": 0
   },
   "Hugging Face Blog": {
    "url": "https://huggingface.co/blog/feed.xml",
@@ -107,7 +107,7 @@
    "ok": true,
    "error": null,
    "title": "Hugging Face - Blog",
-   "checked": "2026-12-14T09:09+08:00",
+   "checked": "2026-12-14T09:31+08:00",
    "last_new": 0
   }
  },
@@ -138,7 +138,7 @@
    "id": "9759d9cc14de",
    "title": "Linux for M4 Macs with Vulkan 1.4; M5 Launch Imminent; Gravity Linux Release",
    "link": "https://gravitylinux.org/blog/m4-release/",
-   "summary": "Hacker News 热度:328 分,147 条评论",
+   "summary": "Hacker News 热度:356 分,160 条评论",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=50880229",
@@ -149,7 +149,7 @@
    "id": "0da6440a8242",
    "title": "AI is writing the equivalent of the public internet every 15 days",
    "link": "https://www.sid.ai/research/llm-output-vs-human-text",
-   "summary": "Hacker News 热度:323 分,227 条评论",
+   "summary": "Hacker News 热度:337 分,228 条评论",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=50879862",
@@ -160,7 +160,7 @@
    "id": "ea2500f0fc18",
    "title": "First steps on a new server",
    "link": "https://david.alvarezrosa.com/posts/first-steps-on-a-new-server/",
-   "summary": "Hacker News 热度:385 分,188 条评论",
+   "summary": "Hacker News 热度:399 分,193 条评论",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=50876802",
@@ -168,10 +168,21 @@
    "first_seen": "2026-12-14T09:09+08:00"
   },
   {
+   "id": "eb0e287cef60",
+   "title": "Deterministic BitTorrent Infohashes for Open-Weight Models",
+   "link": "https://github.com/pirateface/pirateface_cli/blob/main/docs/PACKING_SPEC.md",
+   "summary": "Hacker News 热度:251 分,40 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50876782",
+   "date": "2026-12-13T22:26+08:00",
+   "first_seen": "2026-12-14T09:29+08:00"
+  },
+  {
    "id": "8139c708b0c7",
    "title": "I turned my hometown into a 144 km² open world by talking to an old Echo Dot",
    "link": "https://quesma.com/blog/i-talked-my-hometown-into-a-3d-game-with-an-old-echo-dot/",
-   "summary": "Hacker News 热度:291 分,144 条评论",
+   "summary": "Hacker News 热度:296 分,145 条评论",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=50876644",
@@ -179,10 +190,21 @@
    "first_seen": "2026-12-14T09:09+08:00"
   },
   {
+   "id": "3d8757c5ec21",
+   "title": "Engineered fabric cools skin by up to 12°C in extreme heat",
+   "link": "https://www.kaust.edu.sa/en/news/engineered-fabric-cools-skin-by-up-to-12-degrees-celsius-in-extreme-heat",
+   "summary": "Hacker News 热度:254 分,116 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50875205",
+   "date": "2026-12-13T19:30+08:00",
+   "first_seen": "2026-12-14T09:29+08:00"
+  },
+  {
    "id": "247e78a3ed24",
    "title": "Disappearing White Christmas",
    "link": "https://www.adriankrebs.ch/blog/white-christmas/",
-   "summary": "Hacker News 热度:385 分,213 条评论",
+   "summary": "Hacker News 热度:389 分,216 条评论",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=50874752",
@@ -193,7 +215,7 @@
    "id": "96c1fa766805",
    "title": "Ask HN: What are you optimistic about?",
    "link": "https://news.ycombinator.com/item?id=50872798",
-   "summary": "I’m trying to do a Brockman/edge.org (https://www.edge.org/annual-questions) style annual question series on HN. Link to the question on edge.org (https://www.edge.org/annual-question/what-are-you-optimistic-about) Comments URL: https://news.ycombinator.com/item?id=50872798 Points: 593 # Comments: 1154",
+   "summary": "I’m trying to do a Brockman/edge.org (https://www.edge.org/annual-questions) style annual question series on HN. Link to the question on edge.org (https://www.edge.org/annual-question/what-are-you-optimistic-about) Comments URL: https://news.ycombinator.com/item?id=50872798 Points: 603 # Comments: 1170",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=50872798",
@@ -237,7 +259,7 @@
    "id": "7516742295f0",
    "title": "AI agent cracks HDMI's HDCP 2.x encryption with keys from 303 monitors",
    "link": "https://mlq.ai/news/ai-agent-cracks-hdcp-2x-hdmi-encryption-using-private-keys-from-303-monitor-models/",
-   "summary": "Hacker News 热度:390 分,127 条评论",
+   "summary": "Hacker News 热度:409 分,137 条评论",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=50869724",
