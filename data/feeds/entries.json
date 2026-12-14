@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T09:29+08:00",
+ "updated": "2026-12-14T09:09+08:00",
  "keep_days": 30,
  "status": {
   "Unreal Engine 官方": {
@@ -8,7 +8,7 @@
    "ok": true,
    "error": null,
    "title": "Unreal Engine - News, Developer Interviews, Spotlights, Tech Blogs",
-   "checked": "2026-12-13T09:29+08:00",
+   "checked": "2026-12-14T09:09+08:00",
    "last_new": 0
   },
   "NVIDIA Technical Blog": {
@@ -17,7 +17,7 @@
    "ok": true,
    "error": null,
    "title": "NVIDIA Technical Blog",
-   "checked": "2026-12-13T09:29+08:00",
+   "checked": "2026-12-14T09:09+08:00",
    "last_new": 0
   },
   "AMD GPUOpen": {
@@ -26,7 +26,7 @@
    "ok": true,
    "error": null,
    "title": "AMD GPUOpen",
-   "checked": "2026-12-13T09:29+08:00",
+   "checked": "2026-12-14T09:09+08:00",
    "last_new": 0
   },
   "Jendrik Illner(Graphics Programming Weekly)": {
@@ -35,7 +35,7 @@
    "ok": true,
    "error": null,
    "title": "Jendrik Illner - 3D Programmer on Jendrik Illner - 3D Programmer",
-   "checked": "2026-12-13T09:29+08:00",
+   "checked": "2026-12-14T09:09+08:00",
    "last_new": 0
   },
   "Aras Pranckevičius": {
@@ -44,7 +44,7 @@
    "ok": true,
    "error": null,
    "title": "Aras' website",
-   "checked": "2026-12-13T09:29+08:00",
+   "checked": "2026-12-14T09:09+08:00",
    "last_new": 0
   },
   "Tom Looman(UE 性能与渲染)": {
@@ -53,7 +53,7 @@
    "ok": true,
    "error": null,
    "title": "Tom Looman",
-   "checked": "2026-12-13T09:29+08:00",
+   "checked": "2026-12-14T09:09+08:00",
    "last_new": 0
   },
   "Unity Blog": {
@@ -62,7 +62,7 @@
    "ok": true,
    "error": null,
    "title": "Unity Blog RSS Feed",
-   "checked": "2026-12-13T09:29+08:00",
+   "checked": "2026-12-14T09:09+08:00",
    "last_new": 0
   },
   "Game Developer": {
@@ -71,7 +71,7 @@
    "ok": false,
    "error": "HTTPError: HTTP Error 403: Forbidden",
    "title": "gamedeveloper",
-   "checked": "2026-12-13T09:29+08:00",
+   "checked": "2026-12-14T09:09+08:00",
    "last_new": 0
   },
   "Godot Engine": {
@@ -80,7 +80,7 @@
    "ok": true,
    "error": null,
    "title": "Godot Engine Official",
-   "checked": "2026-12-13T09:29+08:00",
+   "checked": "2026-12-14T09:09+08:00",
    "last_new": 0
   },
   "Simon Willison": {
@@ -89,8 +89,8 @@
    "ok": true,
    "error": null,
    "title": "Simon Willison's Weblog",
-   "checked": "2026-12-13T09:29+08:00",
-   "last_new": 0
+   "checked": "2026-12-14T09:09+08:00",
+   "last_new": 2
   },
   "Hacker News 首页(250 分以上)": {
    "url": "https://hnrss.org/frontpage?points=250",
@@ -98,8 +98,8 @@
    "ok": true,
    "error": null,
    "title": "Hacker News: Front Page",
-   "checked": "2026-12-13T09:29+08:00",
-   "last_new": 1
+   "checked": "2026-12-14T09:09+08:00",
+   "last_new": 7
   },
   "Hugging Face Blog": {
    "url": "https://huggingface.co/blog/feed.xml",
@@ -107,11 +107,99 @@
    "ok": true,
    "error": null,
    "title": "Hugging Face - Blog",
-   "checked": "2026-12-13T09:29+08:00",
+   "checked": "2026-12-14T09:09+08:00",
    "last_new": 0
   }
  },
  "entries": [
+  {
+   "id": "0afd619ba750",
+   "title": "shot-scraper video, to help agents make videos of their work (Datasette Advent Day 13)",
+   "link": "https://simonwillison.net/2026/Dec/13/shot-scraper-video/",
+   "summary": "shot-scraper video, to help agents make videos of their work (Datasette Advent Day 13) Earlier this year I added the shot-scraper video command to my shot-scraper CLI tool for taking screenshots and interacting with web pages from the terminal. shot-scraper video uses a YAML format to describe a sequence of actions to be taken against a website while recording a video. The format is designed to be easy for agents to write, after first reading the shot-scraper video --help output to learn the…",
+   "source": "Simon Willison",
+   "topic": "AI 工具",
+   "comments": null,
+   "date": "2026-12-14T07:45+08:00",
+   "first_seen": "2026-12-14T09:09+08:00"
+  },
+  {
+   "id": "b74696659abc",
+   "title": "GPT-6.3 Astra is a beast at video creation and 3D modeling",
+   "link": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/",
+   "summary": "It's only been generally available for about 48 hours, but it's quickly becoming apparent that one of the most impressive capabilities of OpenAI's new GPT-6.3 Astra is its talent for 2D and 3D animation and modeling. I'll share some of my own experiments and dig into how it achieved these results. 2D animated AI mega-slop Matthew Berman shared his result for the prompt \"Make the most AI-slop video you possibly can\". I couldn't resist trying that exact prompt myself. I ran it using the ChatGPT…",
+   "source": "Simon Willison",
+   "topic": "AI 工具",
+   "comments": null,
+   "date": "2026-12-14T06:16+08:00",
+   "first_seen": "2026-12-14T09:09+08:00"
+  },
+  {
+   "id": "9759d9cc14de",
+   "title": "Linux for M4 Macs with Vulkan 1.4; M5 Launch Imminent; Gravity Linux Release",
+   "link": "https://gravitylinux.org/blog/m4-release/",
+   "summary": "Hacker News 热度:328 分,147 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50880229",
+   "date": "2026-12-14T03:39+08:00",
+   "first_seen": "2026-12-14T09:09+08:00"
+  },
+  {
+   "id": "0da6440a8242",
+   "title": "AI is writing the equivalent of the public internet every 15 days",
+   "link": "https://www.sid.ai/research/llm-output-vs-human-text",
+   "summary": "Hacker News 热度:323 分,227 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50879862",
+   "date": "2026-12-14T03:06+08:00",
+   "first_seen": "2026-12-14T09:09+08:00"
+  },
+  {
+   "id": "ea2500f0fc18",
+   "title": "First steps on a new server",
+   "link": "https://david.alvarezrosa.com/posts/first-steps-on-a-new-server/",
+   "summary": "Hacker News 热度:385 分,188 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50876802",
+   "date": "2026-12-13T22:28+08:00",
+   "first_seen": "2026-12-14T09:09+08:00"
+  },
+  {
+   "id": "8139c708b0c7",
+   "title": "I turned my hometown into a 144 km² open world by talking to an old Echo Dot",
+   "link": "https://quesma.com/blog/i-talked-my-hometown-into-a-3d-game-with-an-old-echo-dot/",
+   "summary": "Hacker News 热度:291 分,144 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50876644",
+   "date": "2026-12-13T22:14+08:00",
+   "first_seen": "2026-12-14T09:09+08:00"
+  },
+  {
+   "id": "247e78a3ed24",
+   "title": "Disappearing White Christmas",
+   "link": "https://www.adriankrebs.ch/blog/white-christmas/",
+   "summary": "Hacker News 热度:385 分,213 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50874752",
+   "date": "2026-12-13T18:33+08:00",
+   "first_seen": "2026-12-14T09:09+08:00"
+  },
+  {
+   "id": "96c1fa766805",
+   "title": "Ask HN: What are you optimistic about?",
+   "link": "https://news.ycombinator.com/item?id=50872798",
+   "summary": "I’m trying to do a Brockman/edge.org (https://www.edge.org/annual-questions) style annual question series on HN. Link to the question on edge.org (https://www.edge.org/annual-question/what-are-you-optimistic-about) Comments URL: https://news.ycombinator.com/item?id=50872798 Points: 593 # Comments: 1154",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50872798",
+   "date": "2026-12-13T12:16+08:00",
+   "first_seen": "2026-12-14T09:09+08:00"
+  },
   {
    "id": "5259b483950e",
    "title": "Sign in with Bluesky for Datasette, plus an introduction to Datasette permissions (Advent Day 12)",
@@ -138,12 +226,23 @@
    "id": "324e2183afe6",
    "title": "I found re-used images in Alzheimer's papers",
    "link": "https://science.caseyhandmer.com/alzheimers/",
-   "summary": "Hacker News 热度:266 分,121 条评论",
+   "summary": "Hacker News 热度:719 分,318 条评论",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=50870018",
    "date": "2026-12-13T05:44+08:00",
    "first_seen": "2026-12-13T09:29+08:00"
+  },
+  {
+   "id": "7516742295f0",
+   "title": "AI agent cracks HDMI's HDCP 2.x encryption with keys from 303 monitors",
+   "link": "https://mlq.ai/news/ai-agent-cracks-hdcp-2x-hdmi-encryption-using-private-keys-from-303-monitor-models/",
+   "summary": "Hacker News 热度:390 分,127 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50869724",
+   "date": "2026-12-13T05:18+08:00",
+   "first_seen": "2026-12-14T09:09+08:00"
   },
   {
    "id": "bef0816ed3de",
@@ -5404,171 +5503,6 @@
    "first_seen": "2026-11-15T08:57+08:00"
   },
   {
-   "id": "083a708bd10b",
-   "title": "datasette-cluster-map 0.19",
-   "link": "https://simonwillison.net/2026/Nov/13/datasette-cluster-map/",
-   "summary": "Release: datasette-cluster-map 0.19 One of the oldest Datasette plugins, and still one of my favorites. It now works with Datasette 1.0a42, and depends on the new datasette-leaflet to ensure OpenStreetMap tiles are requested with a referrer header. Here's a map of power plants owned by California's PG&E , also demonstrating Datasette's recently redesigned facets : Tags: datasette , geospatial , openstreetmap",
-   "source": "Simon Willison",
-   "topic": "AI 工具",
-   "comments": null,
-   "date": "2026-11-14T07:02+08:00",
-   "first_seen": "2026-11-14T09:00+08:00"
-  },
-  {
-   "id": "c5241673e40c",
-   "title": "datasette-leaflet 0.3",
-   "link": "https://simonwillison.net/2026/Nov/13/datasette-leaflet/",
-   "summary": "Release: datasette-leaflet 0.3 OpenStreetMap have a very reasonable policy that hits to their hosted tile server should send a referrer header . Datasette table pages used the Referrer-Policy: no-referrer HTTP header, causing plugins that loaded tiles from OpenStreetMap to violate that policy. datasette-leaflet is the plugin that loads a bundled Leaflet so other Datasette plugins can depend on it. It now sets the referrer policy on the tile requests themselves to strict-origin-when-cross-origin…",
-   "source": "Simon Willison",
-   "topic": "AI 工具",
-   "comments": null,
-   "date": "2026-11-14T06:30+08:00",
-   "first_seen": "2026-11-14T09:00+08:00"
-  },
-  {
-   "id": "ef347a738ef8",
-   "title": "Faster Scientific Simulations with New FP64 Algorithms in NVIDIA cuBLAS",
-   "link": "https://developer.nvidia.com/blog/faster-scientific-simulations-with-new-fp64-algorithms-in-nvidia-cublas/",
-   "summary": "Many scientific simulations, from molecular chemistry to materials science, spend the majority of their execution time computing high-precision dense general...",
-   "source": "NVIDIA Technical Blog",
-   "topic": "图形渲染",
-   "comments": null,
-   "date": "2026-11-14T06:13+08:00",
-   "first_seen": "2026-11-14T09:00+08:00"
-  },
-  {
-   "id": "fedd4a5b7cb0",
-   "title": "Run GPU-Powered Black Hole Interferometry with NVIDIA cuPhoton",
-   "link": "https://developer.nvidia.com/blog/run-gpu-powered-black-hole-interferometry-with-nvidia-cuphoton/",
-   "summary": "Imaging black holes is challenging because they are distant and appear tiny in the sky—for example, M87*’s observed ring spans just 42 microarcseconds. The...",
-   "source": "NVIDIA Technical Blog",
-   "topic": "图形渲染",
-   "comments": null,
-   "date": "2026-11-14T05:17+08:00",
-   "first_seen": "2026-11-14T09:00+08:00"
-  },
-  {
-   "id": "50d8c7579c71",
-   "title": "FAA issues national ground stop",
-   "link": "https://www.nbcnews.com/news/us-news/faa-orders-nationwide-ground-stop-departing-flights-reasons-safety-rcna609247",
-   "summary": "https://www.fly.faa.gov/adv/adv_otherdis?adv_date=11132026&a... https://www.nytimes.com/live/2026/11/13/us/ground-stop-natio... Comments URL: https://news.ycombinator.com/item?id=50489641 Points: 1284 # Comments: 772",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50489641",
-   "date": "2026-11-14T05:05+08:00",
-   "first_seen": "2026-11-14T09:33+08:00"
-  },
-  {
-   "id": "d0efad792377",
-   "title": "Run Native DLA Inference in Python on NVIDIA Jetson AGX Orin Using cuDLA",
-   "link": "https://developer.nvidia.com/blog/run-native-dla-inference-in-python-on-nvidia-jetson-agx-orin-using-cudla/",
-   "summary": "AI applications at the edge often need to run multiple neural networks within limited compute and power budgets. NVIDIA Deep Learning Accelerator (DLA)...",
-   "source": "NVIDIA Technical Blog",
-   "topic": "图形渲染",
-   "comments": null,
-   "date": "2026-11-14T02:57+08:00",
-   "first_seen": "2026-11-14T09:00+08:00"
-  },
-  {
-   "id": "bcbb8499693b",
-   "title": "$11.4M in Nvidia hardware vanishes during shipment from CA to TX",
-   "link": "https://www.freightwaves.com/news/11-4-million-in-nvidia-hardware-vanishes-during-shipment-from-california-to-texas",
-   "summary": "Hacker News 热度:282 分,160 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50487864",
-   "date": "2026-11-14T02:40+08:00",
-   "first_seen": "2026-11-14T09:33+08:00"
-  },
-  {
-   "id": "b851127b09cf",
-   "title": "It Takes 16 Clicks for a Student to Open a PowerPoint on an iPad",
-   "link": "https://www.reddit.com/r/Teachers/comments/1xuup7a/technology_sucks_it_literally_takes_16_clicks_for/",
-   "summary": "Hacker News 热度:277 分,140 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50487522",
-   "date": "2026-11-14T02:18+08:00",
-   "first_seen": "2026-11-14T09:33+08:00"
-  },
-  {
-   "id": "e956ed049388",
-   "title": "Build a Robot Pick-and-Place Simulation with SimReady Assets",
-   "link": "https://huggingface.co/blog/nvidia/simready-assets-robot-pick-and-place",
-   "summary": "",
-   "source": "Hugging Face Blog",
-   "topic": "AI 工具",
-   "comments": null,
-   "date": "2026-11-14T02:00+08:00",
-   "first_seen": "2026-11-14T09:00+08:00"
-  },
-  {
-   "id": "fca2b3d26517",
-   "title": "AI unlocks Gödel's notebooks, said to contain hundreds of proved theorems",
-   "link": "https://www.theguardian.com/science/2026/nov/13/kurt-godel-notebooks-ai-helps-unlock-hidden-discoveries-man-who-transformed-maths",
-   "summary": "Hacker News 热度:323 分,91 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50486748",
-   "date": "2026-11-14T01:30+08:00",
-   "first_seen": "2026-11-14T09:33+08:00"
-  },
-  {
-   "id": "89f29999c796",
-   "title": "XYBench: Helping with the problem behind the question",
-   "link": "https://huggingface.co/blog/allenai/xybench",
-   "summary": "",
-   "source": "Hugging Face Blog",
-   "topic": "AI 工具",
-   "comments": null,
-   "date": "2026-11-14T01:02+08:00",
-   "first_seen": "2026-11-14T09:00+08:00"
-  },
-  {
-   "id": "56f1f1f5ae2b",
-   "title": "When One GPU Isn’t Enough: Serving GLM-5.3 Across Two NVIDIA DGX Stations with vLLM",
-   "link": "https://developer.nvidia.com/blog/when-one-gpu-isnt-enough-serving-glm-5-3-across-two-nvidia-dgx-stations-with-vllm/",
-   "summary": "Running a frontier-scale model locally means keeping all its weights in GPU memory; the largest models no longer fit on one machine. Two NVIDIA DGX Stations...",
-   "source": "NVIDIA Technical Blog",
-   "topic": "图形渲染",
-   "comments": null,
-   "date": "2026-11-14T01:00+08:00",
-   "first_seen": "2026-11-14T09:00+08:00"
-  },
-  {
-   "id": "7224e4ca5094",
-   "title": "Adapt Human Motion for Robots with NVIDIA SOMA Retargeter",
-   "link": "https://developer.nvidia.com/blog/adapt-human-motion-for-robots-with-nvidia-soma-retargeter/",
-   "summary": "Human motion offers roboticists a great starting point for teaching humanoid robots how to move. A human demonstration captures the coordination and timing...",
-   "source": "NVIDIA Technical Blog",
-   "topic": "图形渲染",
-   "comments": null,
-   "date": "2026-11-14T01:00+08:00",
-   "first_seen": "2026-11-14T09:00+08:00"
-  },
-  {
-   "id": "1c1521c176fd",
-   "title": "llama.cpp v1.0.0 : A stronger foundation for the local AI ecosystem",
-   "link": "https://huggingface.co/blog/ggml-org/llama-cpp-v1",
-   "summary": "",
-   "source": "Hugging Face Blog",
-   "topic": "AI 工具",
-   "comments": null,
-   "date": "2026-11-13T22:05+08:00",
-   "first_seen": "2026-11-14T09:00+08:00"
-  },
-  {
-   "id": "01c0f13ac57b",
-   "title": "Doomsday: Friday, 13 November, A.D. 2026 (1960)",
-   "link": "https://www.science.org/doi/10.1126/science.132.3436.1291",
-   "summary": "Hacker News 热度:447 分,307 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50482379",
-   "date": "2026-11-13T20:10+08:00",
-   "first_seen": "2026-11-14T09:33+08:00"
-  },
-  {
    "id": "232af69d6692",
    "title": "JetBrains Renews its Platinum Sponsorship of the Godot Foundation",
    "link": "https://godotengine.org/article/partners_jetbrains_sponsorship_renewal_2027/",
@@ -5830,17 +5764,6 @@
    "topic": "游戏开发",
    "comments": null,
    "date": "2026-10-15T20:00+08:00",
-   "first_seen": "2026-10-16T09:01+08:00"
-  },
-  {
-   "id": "4e25e9a8ba87",
-   "title": "SILENT HILL: Townfall delivers haunting psychological horror at its very best with UE5",
-   "link": "https://www.unrealengine.com/developer-interviews/silent-hill-townfall-delivers-haunting-psychological-horror-at-its-very-best-with-ue5",
-   "summary": "Discover how UE5 tools including Lumen, Nanite, and MetaHuman helped Screen Burn Interactive craft complex, beautifully rendered scenes and compelling characters for chilling, slow-burn survival horror SILENT HILL: Townfall .",
-   "source": "Unreal Engine 官方",
-   "topic": "图形渲染",
-   "comments": null,
-   "date": "2026-10-15T08:00+08:00",
    "first_seen": "2026-10-16T09:01+08:00"
   }
  ]
