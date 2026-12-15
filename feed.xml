@@ -2,7 +2,7 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
 <title>UE 日报阅读站</title><link>https://richardgist.github.io/ue-digest/</link>
 <description>每日筛选 Unreal Engine 渲染 / HLOD / 移动端优化资料</description><language>zh-CN</language>
-<lastBuildDate>Tue, 15 Dec 2026 09:06:34 +0800</lastBuildDate>
+<lastBuildDate>Tue, 15 Dec 2026 09:36:18 +0800</lastBuildDate>
 <atom:link href="https://richardgist.github.io/ue-digest/feed.xml" rel="self" type="application/rss+xml"/>
 <item><title>第 2026-12-15 期(7 条)</title><link>https://richardgist.github.io/ue-digest/issues/2026-12-15.html</link><guid isPermaLink="true">https://richardgist.github.io/ue-digest/issues/2026-12-15.html</guid><pubDate>Tue, 15 Dec 2026 08:42:00 +0800</pubDate><description>&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://speedrun.ci/en/blog/last-week-in-unreal-dec-7-13-2026&quot;&gt;Last Week in Unreal（12/7–12/13）：合并/简化 HLOD 不再把远离原点、带旋转或非均匀缩放的网格烘成纯黑；Lumen GI 质量改进；DF 阴影时间棋盘格约省 20%&lt;/a&gt;(SpeedrunCI 博客（Last Week in Unreal） · 原文分析的是 ue6-main 与 ue5-main；5.8 分支本周无提交，5.9.0 为 12 月 10 日发布)&lt;br&gt;【解决什么问题】
 远景 HLOD 里，远离世界原点、又带旋转或非均匀缩放的网格，在合并/简化烘焙时会变成纯黑代理；Lumen-Medium 室内偏亮、室内漏天光、切镜后遮挡解除瑕疵；距离场阴影 pass 偏贵。同一周可挑选到 5.9.0 / 5.8.4 的修复里，还有「阴影质量从 0 调高后阴影丢失」。

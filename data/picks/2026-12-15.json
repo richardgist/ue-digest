@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-15",
+  "items": [
+    {
+      "title": "DevCol：UE5 用 BeginDrawCanvasToRenderTarget 往渲染目标画几百个小图块要 3–5 ms，把 Kismet 的即时 FCanvas 换成延迟模式（CDM_DeferDrawing）后降到约 0.15 ms（以镜头水滴/血滴效果为例）",
+      "url": "https://devcol.net/blog/2026-12-13-pseudo-lens-droplets-render-target-post-process-canvas",
+      "source": "DevCol 博客（In Goo Lee / in9）",
+      "published": "2026-12-13（页面标注工作完成于 2026-11-12，更新于 2026-12-11）",
+      "category": "效率",
+      "direction": "图形渲染",
+      "summary": "【解决什么问题】\n作者给动作游戏做镜头上的雨滴/血滴效果：水滴在 CPU 上模拟，每帧画进一张 960x540 RGBA16f 渲染目标当高度图，再由后处理材质算出折射和模糊。第一版用 UKismetRenderingLibrary::BeginDrawCanvasToRenderTarget 加每个水滴一个 FCanvasTileItem 来画，在开场关卡平均多花 3.3–4.6 ms，95 分位最高到 28 ms。\n\n【应用场景】\n镜头水滴、血迹、屏幕污渍这类后处理特效；任何用 BeginDrawCanvasToRenderTarget（C++ 或蓝图）每帧往渲染目标画大量小图块、小图标的 UI/调试绘制。\n\n【技术要点】\n原因：Kismet 库创建的是即时模式 FCanvas，每个 DrawItem 都单独跑一个渲染 pass，几百个小图块就变成几百个 pass。修法：保留 Kismet 的 Begin/End 调用，中间把 Canvas->Canvas 换成同一渲染目标上的延迟模式 FCanvas（FCanvas::CDM_DeferDrawing），相同贴图、相同混合模式的图块合成一批。EndDrawCanvasToRenderTarget 仍会 flush、删除并 resolve，所以不用自己写渲染命令；作者提到在游戏代码里用 ENQUEUE_RENDER_COMMAND 和贴图拷贝，在编辑器构建里要额外加 RenderCore、RHI 依赖才能链接。\n效果（1080p High，关卡视角平均）：延迟画布下镜头开启比关闭多 +0.11 到 +0.17 ms（portal 视角 -0.04，作者称在约 ±0.3 ms 的噪声内），即时画布版本为 15.97–19.52 ms；CSV 里 GPU 后处理时间增加 0.04–0.07 ms。\n效果本身：水滴写红通道、血滴写绿通道，用叠加的高度穹顶，重叠水滴自然合并；后处理在 tonemapping 之后运行，沿坡度采样场景 5 次，只在有水的地方模糊；没有水滴时相机管理器不把材质加进视图，干燥镜头不多一个 pass。最多 320 个水滴。\n\n【怎么工作的】\n即时模式画布是“画一个就提交一个”，每提交一次就是一次渲染目标绑定和绘制；延迟模式先把绘制命令攒起来，到 End 时按贴图和混合模式排序合并，再一次性提交，于是几百个 pass 变成一个批次。水滴的外观则是：CPU 状态机维护每滴的附着、流下、留下痕迹、变干，画成高度图；材质用四个邻居像素求高度场坡度，坡度越大 UV 偏移越多，看起来就像透过水珠的折射。\n\n数据来自作者在 RTX 5060 Laptop 上用编辑器二进制跑 -game 的测量，不是打包版本；本站未复现。",
+      "why_useful": "这是一个改动很小、收益很大的优化：只要项目里有“往渲染目标画很多小东西”的代码，查一下它走的是不是即时画布，就可能省下几毫秒。",
+      "try_it": "在 Insights 或 stat gpu 里看相关 pass 数量；如果是 BeginDrawCanvasToRenderTarget 画的，按原文代码片段在 Begin 之后替换为 CDM_DeferDrawing 的 FCanvas，再对比开关效果前后的帧时。"
+    },
+    {
+      "title": "Shopify 工程博客：浏览器多人滑板游戏压到 20 MB 以内，用 WebGPU 计算着色器实现按需渲染并缓存阴影图块的虚拟阴影贴图，官方称桌面 0.1 ms、移动端 1 ms",
+      "url": "https://shopify.engineering/bfcm-skate-game",
+      "source": "Shopify Engineering 博客",
+      "published": "2026-12-02",
+      "category": "前沿",
+      "direction": "游戏开发",
+      "summary": "【解决什么问题】\n在浏览器里做 3D 游戏，要同时控制下载体积、Draw Call、显存和手机上每帧的开销。Shopify 的 BFCM 2026 多人滑板游戏要求体积小于 20 MB 并支持手机，而卡通风格需要硬阴影：烘焙阴影要么贴图巨大要么模糊，级联阴影贴图（CSM）在手机上又太贵。\n\n【应用场景】\nThree.js / WebGPU 网页游戏的体积和性能优化；需要清晰硬阴影、又要在移动端跑的卡通渲染；网页端多人同步。\n\n【技术要点】\n技术栈：three.js + React Three Fiber v10 alpha，使用 three.js 的 WebGPU 渲染器；物理用 Rapier，碰撞体是胶囊。官方称可在浏览器以 4K 120fps 运行，体积不到 20 MB，开发三个月，3D 资源全部手工制作。\n体积与 Draw Call：用一个“超级着色器”加程序化图案（棋盘格、木纹、混凝土等）减少贴图，可叠加颗粒和斑点，在 Blender 自定义插件里制作；很多表面没有 UV，用三平面映射。少量贴图用 KTX2 压缩，避免 PNG 加载时阻塞渲染线程，并降低显存。关卡迭代 300 多个版本，不到 50 万三角面，基本是一个合并后的大网格，没有 LOD。角色的头、上衣、下装、鞋在运行时合并成一个蒙皮网格（约 0.15 ms）。\n阴影：自研虚拟阴影贴图，世界被划分成巨大虚拟网格上的小图块；WebGPU 计算着色器检查相机看到的内容，只按需渲染新出现的图块，并缓存在 GPU 上。官方称桌面 0.1 ms、移动端 1 ms。\n其他：卡通着色加带粗细和不规则抖动的描边 pass，远处墨线淡出；SMAA 抗锯齿；场景里的数据广告牌共用一个着色器，不用 render texture；WebGPU 支持 HDR；玩家位置通过 WebTransport API 发给中继服务器。\n\n【怎么工作的】\n卡通场景大部分材质不用贴图，而是在着色器里按世界坐标算出图案，所以下载量小。阴影方面，不每帧重画整张阴影图，而是把光源视角的阴影空间切成小格，只在某个图块第一次被看到或内容变化时才渲染它，之后直接复用缓存；判断哪些图块需要更新的工作交给 GPU 计算着色器，CPU 不用逐个处理。\n\n注：性能数字和“4K 120fps”是 Shopify 官方说法，未注明测试设备，本站未实测；本文是厂商工程博客。发布日期 12-02，略早于 12-10。",
+      "why_useful": "这是一个完整的 WebGPU 网页游戏优化案例，从贴图、Draw Call 到阴影都有具体取舍，对做 Three.js 网页游戏、尤其要兼顾手机的项目可以直接对照。",
+      "try_it": "对照自己的 Three.js 项目：检查是否还在用 PNG 贴图（换成 KTX2）、是否有大量只用颜色/图案区分的材质（可合并成程序化着色器）；阴影部分可先评估静态场景下缓存阴影贴图的收益。"
+    },
+    {
+      "title": "Quesma：没做过游戏的作者几乎全程用语音，通过旧 Echo Dot 指挥 Codex，三周做出基于 Three.js 的 144 km² 家乡开放世界网页游戏，并让模型连续数小时自动试玩",
+      "url": "https://quesma.com/blog/i-talked-my-hometown-into-a-3d-game-with-an-old-echo-dot/",
+      "source": "Quesma 博客（Bartosz Kotrys）",
+      "published": "2026-12-10",
+      "category": "效率",
+      "direction": "游戏开发",
+      "summary": "【解决什么问题】\n一个几乎不玩游戏、从没做过游戏或 3D 模型的人，想把波兰边境小镇 Kudowa-Zdrój 做成可以逛的虚拟地图；后来扩展成能步行、骑车、开车的开放世界网页游戏。难点是大量反复的建模、找资料、试玩和修 bug，作者希望不用一直坐在屏幕前。\n\n【应用场景】\n用 AI 编码代理做 Three.js 网页 3D 场景/游戏；把语音助手接到编码代理上远程派活；让代理在浏览器里自动试玩、回归检查。\n\n【技术要点】\n语音链路：对旧 Echo Dot 说“Alexa, open Jarvis”，自定义 Alexa skill 经 Cloudflare Tunnel 把带 Amazon 签名的请求发到作者的 Mac Studio；OpenClaw 负责对话循环，用 Markdown 文件保存项目状态和决定，具体实现交给 Codex（文中写 OpenClaw 使用 Codex 订阅、GPT-6.2 Sol Fast 模式）；回复用 VoxCPM2 在本地合成语音。Jarvis 另有一个通过 Playwright MCP 控制的 Chrome。\n游戏制作：从 OpenStreetMap 取道路、建筑和公园路径；用 Python 拼接波兰—捷克边境两侧的数据，波兰一侧县里的资料带有激光雷达扫描；Blender 导出模型，Three.js 随玩家移动加载。作者在游戏里边走边提需求，例如让模型去公共采购门户找新建健身步道的图纸。\n自动试玩：作者口述检查项后，让模型在 Chrome 里试玩，切换地点数百次测试各种出行方式；一次连续试玩 4 小时 40 分钟，另一次花 7 小时 51 分钟重做 26 栋建筑。\n成本：作者称 Codex Pro 一个月不到 100 美元，业余时间约三周；11 月 19 日到 12 月 3 日的用量导出中，370 个线程共处理 75.4 亿 token，其中 74.1 亿是缓存输入，按标准 API 价格估算约 2,791 美元；作者提到用过多次额度重置，并称 OpenAI 计量 bug 给了折扣 token。第一周约 1,000 人玩过。\n\n【怎么工作的】\n语音只是入口：Echo 把话转成请求送到 Mac 上的代理，代理像项目经理一样记录决定，再把具体任务分给 Codex 会话去改代码、跑 Blender 和查资料；试玩时代理通过浏览器自动化操作页面、截图观察，发现问题再改，形成“改—玩—再改”的循环。Three.js 负责在浏览器里按需加载模型并渲染。\n\n注：以上为作者自述，游戏画质、性能和模型产出质量本站未验证；文中提到本地媒体报道但未逐一核实。",
+      "why_useful": "给想用 AI 做网页 3D 游戏的人一个真实流程参考：数据从 OSM 和公开资料来，Blender 出模型，Three.js 加载；同时展示了让代理自己在浏览器里长时间试玩来发现问题的做法。",
+      "try_it": "可以借鉴“代理自动试玩”：给编码代理接上浏览器自动化，列出检查清单（角色能否上楼梯、NPC 是否卡住、贴图是否缺失），让它在本地 Three.js 页面里逐项跑并记录问题。"
+    },
+    {
+      "title": "gamedev-toolkit 0.8.0：Blender 脚本按引擎命名规则生成碰撞网格（UE/Unity 的 UBX_/UCX_，Godot 的 -convcolonly），并新增 Unity 序列化字段改名丢值检查",
+      "url": "https://github.com/flxnsee/gamedev-toolkit/releases/tag/v0.8.0",
+      "source": "GitHub（flxnsee/gamedev-toolkit 发布页）",
+      "published": "2026-12-11（GitHub 发布时间为 18:22 UTC，即香港时间 12-11 02:22）",
+      "category": "工具",
+      "direction": "游戏开发",
+      "summary": "【解决什么问题】\n模型导入引擎后要有碰撞体：手工在 Blender 里做碰撞网格并按各引擎的命名规则命名容易出错；另外 Unity 里把序列化字段改名而没加 [FormerlySerializedAs]，场景和预制体里保存的值会悄悄变回默认值。\n\n【应用场景】\nBlender 到 UE / Unity / Godot 的资产流程，批量给道具生成碰撞；Unity 项目重构或合并后排查丢配置；配合 AI 编码代理使用（该仓库定位为给 AI 编码代理用的游戏开发技能和检查工具）。\n\n【技术要点】\nblender 0.2.0 的 make_colliders.py：碰撞体按引擎命名，UE 和 Unity 用 UBX_<名字>_00（盒）和 UCX_<名字>_00（凸包），Godot 用“<名字>-convcolonly”。三种形状：box（一个轴对齐盒，扁平盒会加厚）、convex（一个凸包，默认最多 64 个顶点，最多 128，低于 PhysX 的 255 多边形上限）、parts（每个松散部件或顶点组一个凸包，用于凹形道具）。碰撞体基于求值后的网格生成，作为子物体挂在原网格下且无偏移，以线框显示、渲染时隐藏，不改原网格；对 FBX 导入器会改写的网格名给出警告；已有碰撞体的网格默认跳过，除非加 --replace。JSON 报告列出每个凸包的顶点和三角面数以及是否为凸。Unity 另附 CollisionImportPostprocessor.cs，导入时把 UBX_/UCX_ 子物体转成 BoxCollider 或凸 MeshCollider。\nunity 0.5.0：unity_csharp_lint.py 读取项目的文本场景、预制体和 .asset，发现其中保存的字段名在脚本里已不存在时，报 renamed-serialized-field（警告）并指出相关资产和可能的新字段名；找不到可能的新名字时报 stale-serialized-field（提示）。会考虑继承字段、partial 类、[field: SerializeField] 自动属性、已有的 FormerlySerializedAs 和场景中的预制体覆盖；基类来自包的脚本、重复 GUID 和二进制资产会跳过。\n\n【怎么工作的】\n各引擎的导入器靠名字识别碰撞体：名字以 UBX_/UCX_ 开头的网格会被当作盒/凸包碰撞，而不是渲染网格。脚本用 Blender 后台模式运行，从原网格算出包围盒或凸包，按目标引擎命名后挂到原网格下，导出 FBX/glTF 时一起带过去。Unity 检查则是把资产文件里记录的字段名和脚本当前声明的字段名对照，对不上就说明保存的值已经没人读取。\n\n注：本站只核对了发布说明，没有实际运行脚本；仓库页面显示 0 star，属于小众项目。",
+      "why_useful": "碰撞体命名和 Unity 改字段丢值都是容易漏、查起来费时的小问题；这个工具把它们变成可在命令行和 CI 里重复执行的检查。",
+      "try_it": "blender -b model.blend --python make_colliders.py -- --engine unreal --shape convex --save；Godot 凹形道具可用 --engine godot --shape parts。"
+    },
+    {
+      "title": "Babylon.js 9.40.0：WebGPU 渲染特效的 WGSL 编译错误改为通过 onError 上报，新增可选的拖拽后延迟 pointer-up 拾取，glTF 导出支持 OpenPBR 高光权重贴图",
+      "url": "https://github.com/BabylonJS/Babylon.js/releases/tag/9.40.0",
+      "source": "GitHub（BabylonJS/Babylon.js 发布页）",
+      "published": "2026-12-15（GitHub 发布时间为 17:03 UTC，即香港时间 12-15 01:03）",
+      "category": "工具",
+      "direction": "游戏开发",
+      "summary": "【解决什么问题】\n用 Babylon.js 做网页游戏时，WebGPU 下自定义渲染特效的 WGSL 着色器编译失败不容易被程序捕获；另外有些交互里拖拽和点击共用 pointer-up，拾取时机需要区分。本版还修正了若干渲染和导出问题。\n\n【应用场景】\nBabylon.js 网页/WebGPU 项目的着色器调试；拖拽与点击混合的交互；导出 glTF/OpenPBR 材质；高斯泼溅、XR、Havok 物理项目。\n\n【技术要点】\n新功能：可选的拖拽后延迟 pointer-up 拾取（opt-in lazy pointer-up picking after drags）。\n修复与改进：WebGPU 下渲染特效的 WGSL 编译错误通过 onError 上报；着色器文件加载失败也走特效的错误路径；glTF 导出把线性 PBR 反射率贴图按 sRGB 编码，并把 OpenPBR 高光权重贴图导出到 KHR_materials_specular；为 Native 和 DDS 立方体贴图注册 BaseTexture.sphericalPolynomial；修复 SphericalPolynomial.scaleInPlace 和 addAmbient 因缓存的球谐过期而不生效；高斯泼溅在首次渲染后等待渲染目标相机的第一次排序；XR 图层在不含它的渲染状态生效后再销毁；Mesh 与 InstancedMesh 在可选功能和克隆时保持隐藏类稳定；非独立的 ShadowDepthWrapper 在绑定前先构建材质 UBO 布局；贴图 URL 查询串里带点时也能找到加载器；Havok 只在碰撞真正结束时通知结束观察者，并随刚体一起丢弃；Playground 新版加入文档分享和 Babylon 智能提示，Playground 运行器放到独立源，Playground 与 Inspector v2 修复空白屏崩溃并加入移动端自适应布局。\n\n【怎么工作的】\nWebGPU 编译 WGSL 是异步的，之前渲染特效的编译错误如果没有统一出口，调用方很难知道着色器为什么不出画面；改为经 onError 上报后，项目可以集中捕获并显示或记录。glTF 导出的两项改动是让贴图的颜色空间和 OpenPBR 参数按 glTF 规范写对，避免在别的查看器里亮度和高光不一致。\n\n注：发布说明只有条目列表，没有给出延迟拾取的具体开关名和用法，本站未查源码确认；也未实际升级测试。",
+      "why_useful": "如果你的网页项目用 Babylon.js + WebGPU，WGSL 编译错误能走 onError 有助于定位黑屏；glTF 导出修正对需要把资产交给其他工具的流程有用。升级前建议看完整变更列表。",
+      "try_it": "升级到 9.40.0 后，在 WebGPU 引擎上给相关特效挂 onError 回调，故意写错一段 WGSL，确认错误能被捕获。"
+    }
+  ]
+}
