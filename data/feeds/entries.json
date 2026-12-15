@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T09:31+08:00",
+ "updated": "2026-12-15T08:58+08:00",
  "keep_days": 30,
  "status": {
   "Unreal Engine 官方": {
@@ -8,7 +8,7 @@
    "ok": true,
    "error": null,
    "title": "Unreal Engine - News, Developer Interviews, Spotlights, Tech Blogs",
-   "checked": "2026-12-14T09:31+08:00",
+   "checked": "2026-12-15T08:58+08:00",
    "last_new": 0
   },
   "NVIDIA Technical Blog": {
@@ -17,8 +17,8 @@
    "ok": true,
    "error": null,
    "title": "NVIDIA Technical Blog",
-   "checked": "2026-12-14T09:31+08:00",
-   "last_new": 0
+   "checked": "2026-12-15T08:58+08:00",
+   "last_new": 2
   },
   "AMD GPUOpen": {
    "url": "https://gpuopen.com/feed/",
@@ -26,7 +26,7 @@
    "ok": true,
    "error": null,
    "title": "AMD GPUOpen",
-   "checked": "2026-12-14T09:31+08:00",
+   "checked": "2026-12-15T08:58+08:00",
    "last_new": 0
   },
   "Jendrik Illner(Graphics Programming Weekly)": {
@@ -35,7 +35,7 @@
    "ok": true,
    "error": null,
    "title": "Jendrik Illner - 3D Programmer on Jendrik Illner - 3D Programmer",
-   "checked": "2026-12-14T09:31+08:00",
+   "checked": "2026-12-15T08:58+08:00",
    "last_new": 0
   },
   "Aras Pranckevičius": {
@@ -44,7 +44,7 @@
    "ok": true,
    "error": null,
    "title": "Aras' website",
-   "checked": "2026-12-14T09:31+08:00",
+   "checked": "2026-12-15T08:58+08:00",
    "last_new": 0
   },
   "Tom Looman(UE 性能与渲染)": {
@@ -53,7 +53,7 @@
    "ok": true,
    "error": null,
    "title": "Tom Looman",
-   "checked": "2026-12-14T09:31+08:00",
+   "checked": "2026-12-15T08:58+08:00",
    "last_new": 0
   },
   "Unity Blog": {
@@ -62,17 +62,17 @@
    "ok": true,
    "error": null,
    "title": "Unity Blog RSS Feed",
-   "checked": "2026-12-14T09:31+08:00",
-   "last_new": 0
+   "checked": "2026-12-15T08:58+08:00",
+   "last_new": 3
   },
   "Game Developer": {
    "url": "https://www.gamedeveloper.com/rss.xml",
    "topic": "游戏开发",
-   "ok": false,
-   "error": "HTTPError: HTTP Error 403: Forbidden",
+   "ok": true,
+   "error": null,
    "title": "gamedeveloper",
-   "checked": "2026-12-14T09:31+08:00",
-   "last_new": 0
+   "checked": "2026-12-15T08:58+08:00",
+   "last_new": 9
   },
   "Godot Engine": {
    "url": "https://godotengine.org/rss.xml",
@@ -80,7 +80,7 @@
    "ok": true,
    "error": null,
    "title": "Godot Engine Official",
-   "checked": "2026-12-14T09:31+08:00",
+   "checked": "2026-12-15T08:58+08:00",
    "last_new": 0
   },
   "Simon Willison": {
@@ -89,8 +89,8 @@
    "ok": true,
    "error": null,
    "title": "Simon Willison's Weblog",
-   "checked": "2026-12-14T09:31+08:00",
-   "last_new": 0
+   "checked": "2026-12-15T08:58+08:00",
+   "last_new": 3
   },
   "Hacker News 首页(250 分以上)": {
    "url": "https://hnrss.org/frontpage?points=250",
@@ -98,8 +98,8 @@
    "ok": true,
    "error": null,
    "title": "Hacker News: Front Page",
-   "checked": "2026-12-14T09:31+08:00",
-   "last_new": 0
+   "checked": "2026-12-15T08:58+08:00",
+   "last_new": 9
   },
   "Hugging Face Blog": {
    "url": "https://huggingface.co/blog/feed.xml",
@@ -107,11 +107,220 @@
    "ok": true,
    "error": null,
    "title": "Hugging Face - Blog",
-   "checked": "2026-12-14T09:31+08:00",
-   "last_new": 0
+   "checked": "2026-12-15T08:58+08:00",
+   "last_new": 1
   }
  },
  "entries": [
+  {
+   "id": "8760b6212d8f",
+   "title": "Refactoring tables in Datasette with \"extract columns\" (Datasette Advent Day 14)",
+   "link": "https://simonwillison.net/2026/Dec/14/refactoring-tables/",
+   "summary": "Refactoring tables in Datasette with \"extract columns\" (Datasette Advent Day 14) Today's demo is a feature that I just landed but have not yet released in an alpha - \"extract columns\" ( PR here ), which adds a UI to Datasette for refactoring a denormalized table by extracting one or several columns into a separate foreign key relationship table. I'm evolving Datasette to add more features for cleaning data. This one is a UI over the sqlite-utils extract mechanism, which is becoming a bit of a…",
+   "source": "Simon Willison",
+   "topic": "AI 工具",
+   "comments": null,
+   "date": "2026-12-15T07:52+08:00",
+   "first_seen": "2026-12-15T08:58+08:00"
+  },
+  {
+   "id": "b945c37c5d95",
+   "title": "Quoting Sarah Drasner",
+   "link": "https://simonwillison.net/2026/Dec/14/sarah-drasner/",
+   "summary": "AI has changed things : it absorbs a lot of the toolchain and FFI/binding friction that kept teams away from targeting WASM, while creating a massive new need for fast, portable sandboxes. [...] You don't need a Google-sized platform team to care anymore. If you're building plugin systems, edge compute, multi-client shared logic, or sandboxes for agent-generated code, the math on WASM has changed. Worth a fresh look if you wrote it off a couple years ago. — Sarah Drasner , Recalculating How We…",
+   "source": "Simon Willison",
+   "topic": "AI 工具",
+   "comments": null,
+   "date": "2026-12-15T07:01+08:00",
+   "first_seen": "2026-12-15T08:58+08:00"
+  },
+  {
+   "id": "b90fa98909da",
+   "title": "sqlite-utils 4.4",
+   "link": "https://simonwillison.net/2026/Dec/14/sqlite-utils/",
+   "summary": "Release: sqlite-utils 4.4 table.transform() and table.extract() now accept a before_swap= callback. You can use this to inspect or modify the replacement table after the rows have been copied but before it takes the place of the original. ( #1064 ) That feature was suggested by GPT-6.3 Astra to help resolve an edge case in the implementation of column extraction for Datasette . Tags: sqlite-utils , annotated-release-notes",
+   "source": "Simon Willison",
+   "topic": "AI 工具",
+   "comments": null,
+   "date": "2026-12-15T06:41+08:00",
+   "first_seen": "2026-12-15T08:58+08:00"
+  },
+  {
+   "id": "07e79fe8159a",
+   "title": "Programmatic Inference: Compiling Requests into Self-Verifying Programs",
+   "link": "https://huggingface.co/blog/ibm-research/programmatic-inference",
+   "summary": "",
+   "source": "Hugging Face Blog",
+   "topic": "AI 工具",
+   "comments": null,
+   "date": "2026-12-15T05:49+08:00",
+   "first_seen": "2026-12-15T08:58+08:00"
+  },
+  {
+   "id": "65e7b41be407",
+   "title": "Skydive",
+   "link": "https://openai.com/index/meet-skydive/",
+   "summary": "Hacker News 热度:975 分,925 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50895017",
+   "date": "2026-12-15T03:02+08:00",
+   "first_seen": "2026-12-15T08:58+08:00"
+  },
+  {
+   "id": "ef9c394f93da",
+   "title": "Permission received from Arm to keep running this site",
+   "link": "https://arm.jonpalmisc.com/?date=20261214",
+   "summary": "Hacker News 热度:665 分,78 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50894458",
+   "date": "2026-12-15T02:28+08:00",
+   "first_seen": "2026-12-15T08:58+08:00"
+  },
+  {
+   "id": "826863dd77d8",
+   "title": "No home",
+   "link": "https://ethanmarcotte.com/wrote/no-home/",
+   "summary": "Hacker News 热度:292 分,117 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50894248",
+   "date": "2026-12-15T02:15+08:00",
+   "first_seen": "2026-12-15T08:58+08:00"
+  },
+  {
+   "id": "2949f964c2d0",
+   "title": "Gemini Agent",
+   "link": "https://gemini.google/overview/agent/",
+   "summary": "Hacker News 热度:386 分,204 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50893169",
+   "date": "2026-12-15T01:12+08:00",
+   "first_seen": "2026-12-15T08:58+08:00"
+  },
+  {
+   "id": "39ada2f11b78",
+   "title": "NVIDIA TensorRT LLM Delivers Fastest MLPerf v6.1 RL Training on NVIDIA Vera Rubin",
+   "link": "https://developer.nvidia.com/blog/nvidia-tensorrt-llm-delivers-fastest-mlperf-v6-1-rl-training-on-nvidia-vera-rubin/",
+   "summary": "In MLPerf Training v6.1, submissions using NVIDIA TensorRT LLM as the rollout engine achieved the fastest times to train on NVIDIA Vera Rubin at 56, 64, and...",
+   "source": "NVIDIA Technical Blog",
+   "topic": "图形渲染",
+   "comments": null,
+   "date": "2026-12-15T01:00+08:00",
+   "first_seen": "2026-12-15T08:58+08:00"
+  },
+  {
+   "id": "e027f6c84ca3",
+   "title": "Discover Reusable MIP Algorithms with Coding Agents and NVIDIA cuOpt",
+   "link": "https://developer.nvidia.com/blog/discover-reusable-mip-algorithms-with-coding-agents-and-nvidia-cuopt/",
+   "summary": "Finding a better way to solve a mixed-integer programming (MIP) problem can involve testing different formulations, tuning solver parameters, and developing...",
+   "source": "NVIDIA Technical Blog",
+   "topic": "图形渲染",
+   "comments": null,
+   "date": "2026-12-15T01:00+08:00",
+   "first_seen": "2026-12-15T08:58+08:00"
+  },
+  {
+   "id": "b4382d654ae7",
+   "title": "Power Rangers: Battle for the Grid developer nWay is shutting down",
+   "link": "https://www.gamedeveloper.com/business/power-rangers-battle-for-the-grid-developer-nway-shutting-down",
+   "summary": "Shortly after announcing it is delisting its two Power Rangers titles, nWay has revealed that it is closing down completely.",
+   "source": "Game Developer",
+   "topic": "游戏开发",
+   "comments": null,
+   "date": "2026-12-15T00:31+08:00",
+   "first_seen": "2026-12-15T08:58+08:00"
+  },
+  {
+   "id": "6a1447dd8c90",
+   "title": "Service Degradation on Microsoft 365",
+   "link": "https://status.cloud.microsoft/#2026-12-14",
+   "summary": "Hacker News 热度:253 分,106 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50891222",
+   "date": "2026-12-14T23:21+08:00",
+   "first_seen": "2026-12-15T08:58+08:00"
+  },
+  {
+   "id": "6bced8e6a383",
+   "title": "Nintendo appears to update eShop guidelines to ban low-effort copycat games",
+   "link": "https://www.gamedeveloper.com/console/nintendo-appears-to-update-eshop-guidelines-to-bar-extremely-low-effort-games",
+   "summary": "Nintendo is cracking down on low-quality games that suffer from 'an apparent lack of sufficient review and quality control.'",
+   "source": "Game Developer",
+   "topic": "游戏开发",
+   "comments": null,
+   "date": "2026-12-14T22:57+08:00",
+   "first_seen": "2026-12-15T08:58+08:00"
+  },
+  {
+   "id": "9038985ec299",
+   "title": "Ask HN: How do you deal with AI anxiety?",
+   "link": "https://news.ycombinator.com/item?id=50890747",
+   "summary": "The last couple of years have been exhausting for me as I've been split between trying to convince myself that a big part of the AI hype is partly manufactured (a lot of astroturfing, lying by omission etc), since the investments are too big to fail and there's a lot of incentive to farm interactions online with it, and feeling like there's an actual massive job apocalypse coming soon as models become much and much better. It feels awful since I feel like there's nothing I can do about it…",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50890747",
+   "date": "2026-12-14T22:50+08:00",
+   "first_seen": "2026-12-15T08:58+08:00"
+  },
+  {
+   "id": "ce131e5b3928",
+   "title": "HashiCorp HCP Terraform is still down after the weekend",
+   "link": "https://status.hashicorp.com",
+   "summary": "Hacker News 热度:544 分,329 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50889233",
+   "date": "2026-12-14T20:58+08:00",
+   "first_seen": "2026-12-15T08:58+08:00"
+  },
+  {
+   "id": "da92d44b0bdb",
+   "title": "DeepSeek-v4.1-Flash-1214",
+   "link": "https://api-docs.deepseek.com/zh-cn/updates/",
+   "summary": "Hacker News 热度:1841 分,795 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50889013",
+   "date": "2026-12-14T20:40+08:00",
+   "first_seen": "2026-12-15T08:58+08:00"
+  },
+  {
+   "id": "bc9e2a51c934",
+   "title": "Google Antigravity CLI: 287 GB written in ~3.5h for a 25 MB background task log",
+   "link": "https://github.com/google-antigravity/antigravity-cli/issues/1641",
+   "summary": "Hacker News 热度:484 分,203 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50888073",
+   "date": "2026-12-14T18:40+08:00",
+   "first_seen": "2026-12-15T08:58+08:00"
+  },
+  {
+   "id": "2a7c7e7d0eb2",
+   "title": "Stefanie put her Italian-American family in a video game with Unity Spark",
+   "link": "https://unity.com/blog/stefanie-family-game-unity-spark",
+   "summary": "Stefanie used Unity Spark to turn her loud Italian-American family, Sunday sauce and all, into a game her cousins can play and add to.",
+   "source": "Unity Blog",
+   "topic": "游戏开发",
+   "comments": null,
+   "date": "2026-12-14T08:00+08:00",
+   "first_seen": "2026-12-15T08:58+08:00"
+  },
+  {
+   "id": "dd549c3cb9b7",
+   "title": "Find your video game idea in 10 questions",
+   "link": "https://unity.com/blog/game-idea-generator",
+   "summary": "Stuck on what to make? This game idea generator is a set of 10 questions that turns a blank page into a one-sentence game idea you can build in Unity Spark.",
+   "source": "Unity Blog",
+   "topic": "游戏开发",
+   "comments": null,
+   "date": "2026-12-14T08:00+08:00",
+   "first_seen": "2026-12-15T08:58+08:00"
+  },
   {
    "id": "0afd619ba750",
    "title": "shot-scraper video, to help agents make videos of their work (Datasette Advent Day 13)",
@@ -377,6 +586,17 @@
    "first_seen": "2026-12-12T09:01+08:00"
   },
   {
+   "id": "6cfee7530b4b",
+   "title": "Multiple devs call for free Palestine at Game Awards, bucking years-long trend",
+   "link": "https://www.gamedeveloper.com/business/multiple-devs-call-for-free-palestine-at-game-awards-bucking-years-long-trend",
+   "summary": "Xbox has also responded to a call to action by Big Walk co-designer Jake Strasser for players to boycott the platform as part of the 'boycott, divest, sanction' (BDS) movement.",
+   "source": "Game Developer",
+   "topic": "游戏开发",
+   "comments": null,
+   "date": "2026-12-12T04:01+08:00",
+   "first_seen": "2026-12-15T08:58+08:00"
+  },
+  {
    "id": "794fe3a92423",
    "title": "GPT-6.3 Astra",
    "link": "https://openai.com/index/introducing-gpt-6-3-astra/",
@@ -410,6 +630,17 @@
    "first_seen": "2026-12-12T09:01+08:00"
   },
   {
+   "id": "201c3f359219",
+   "title": "Grand Theft Auto VI dominates the 2026 Game Awards",
+   "link": "https://www.gamedeveloper.com/console/untitled",
+   "summary": "Rockstar's latest title walked away as the winner in almost every category it was nominated in, leaving the rest of the industry to fight over scraps.",
+   "source": "Game Developer",
+   "topic": "游戏开发",
+   "comments": null,
+   "date": "2026-12-12T00:52+08:00",
+   "first_seen": "2026-12-15T08:58+08:00"
+  },
+  {
    "id": "a941e818da40",
    "title": "Claude suspected I was removing DRM from Kindle books I own and shut itself down",
    "link": "https://twitter.com/jcenters/status/2131159012800626885",
@@ -430,6 +661,17 @@
    "comments": "https://news.ycombinator.com/item?id=50854703",
    "date": "2026-12-11T23:49+08:00",
    "first_seen": "2026-12-13T08:52+08:00"
+  },
+  {
+   "id": "920924dd1c2c",
+   "title": "End-of-year reflections on 2026, ft. Mark DeLoura",
+   "link": "https://www.gamedeveloper.com/business/end-of-year-reflections-on-2026-ft-mark-deloura",
+   "summary": "Let's look back at 2026.",
+   "source": "Game Developer",
+   "topic": "游戏开发",
+   "comments": null,
+   "date": "2026-12-11T23:30+08:00",
+   "first_seen": "2026-12-15T08:58+08:00"
   },
   {
    "id": "a18593d75e85",
@@ -575,6 +817,17 @@
    "first_seen": "2026-12-11T08:57+08:00"
   },
   {
+   "id": "2aa036112915",
+   "title": "The ESA calls for a US video game tax credit",
+   "link": "https://www.gamedeveloper.com/business/the-esa-seeks-a-u-s-video-game-tax-credit",
+   "summary": "The ESA has published an open letter extolling the virtues of video games in a bid to convince Congress to consider a game industry tax credit alongside a proposed one for Hollywood.",
+   "source": "Game Developer",
+   "topic": "游戏开发",
+   "comments": null,
+   "date": "2026-12-11T04:03+08:00",
+   "first_seen": "2026-12-15T08:58+08:00"
+  },
+  {
    "id": "1c675aa1b9a0",
    "title": "Attention really is all you need",
    "link": "https://nickalexander.org/attention-really-is-all-you-need.html",
@@ -694,6 +947,17 @@
    "comments": null,
    "date": "2026-12-11T01:00+08:00",
    "first_seen": "2026-12-12T09:01+08:00"
+  },
+  {
+   "id": "09c7a397566e",
+   "title": "Tencent injects Ubisoft with a near-$500 million shot in the arm",
+   "link": "https://www.gamedeveloper.com/business/tencent-infuses-ubisoft-with-nearly-500-million",
+   "summary": "The additional investment from the massive Chinese tech conglomerate keeps Ubisoft afloat during its restructuring.",
+   "source": "Game Developer",
+   "topic": "游戏开发",
+   "comments": null,
+   "date": "2026-12-11T00:07+08:00",
+   "first_seen": "2026-12-15T08:58+08:00"
   },
   {
    "id": "fe2571e89e73",
@@ -894,6 +1158,17 @@
    "first_seen": "2026-12-10T09:35+08:00"
   },
   {
+   "id": "0076a2a4ab61",
+   "title": "Report: Saudi Private Investment Fund seeks to merge Electronic Arts with Savvy Games Group",
+   "link": "https://www.gamedeveloper.com/business/report-saudi-private-investment-fund-seeks-to-merge-electronic-arts-with-savvy-games-group",
+   "summary": "The new deal would reportedly merge both companies under one banner under familiar leadership.",
+   "source": "Game Developer",
+   "topic": "游戏开发",
+   "comments": null,
+   "date": "2026-12-10T02:41+08:00",
+   "first_seen": "2026-12-15T08:58+08:00"
+  },
+  {
    "id": "77196d33a8ee",
    "title": "Solve NCCL Communication Issues Faster with Runtime Diagnostics",
    "link": "https://developer.nvidia.com/blog/solve-nccl-communication-issues-faster-with-runtime-diagnostics/",
@@ -925,6 +1200,17 @@
    "comments": null,
    "date": "2026-12-10T01:00+08:00",
    "first_seen": "2026-12-10T09:35+08:00"
+  },
+  {
+   "id": "396877648cd3",
+   "title": "Obituary: LucasArts veteran Hal Barwood has passed away at 86",
+   "link": "https://www.gamedeveloper.com/design/obituary-lucasarts-veteran-hal-barwood-has-passed-away-at-86",
+   "summary": "A legendary filmmaker that took his wealth of knowledge to make enduring video game classics at LucasArts and as a consultant, Barwood has passed away.",
+   "source": "Game Developer",
+   "topic": "游戏开发",
+   "comments": null,
+   "date": "2026-12-09T23:29+08:00",
+   "first_seen": "2026-12-15T08:58+08:00"
   },
   {
    "id": "6e0654a1f93e",
@@ -1508,6 +1794,17 @@
    "comments": null,
    "date": "2026-12-07T08:00+08:00",
    "first_seen": "2026-12-08T08:54+08:00"
+  },
+  {
+   "id": "dd0ae1f1401f",
+   "title": "Starting your first game? It’s time to jump into game physics",
+   "link": "https://unity.com/blog/game-physics-for-beginners",
+   "summary": "New to game physics? Learn how gravity, friction, bounce, mass, and collisions shape how your game feels, and why they're design choices, not math.",
+   "source": "Unity Blog",
+   "topic": "游戏开发",
+   "comments": null,
+   "date": "2026-12-07T08:00+08:00",
+   "first_seen": "2026-12-15T08:58+08:00"
   },
   {
    "id": "7440ab4628ed",
@@ -5448,83 +5745,6 @@
    "first_seen": "2026-11-16T09:00+08:00"
   },
   {
-   "id": "b11740ea7618",
-   "title": "datasette-llm 0.1a11",
-   "link": "https://simonwillison.net/2026/Nov/14/datasette-llm/",
-   "summary": "Release: datasette-llm 0.1a11 datasette-llm is the intermediate plugin for Datasette that supports configuring LLMs for use with other Datasette plugins. This release adds support for OpenAI-compatible endpoints, so you can configure Datasette to use an LLM hosted anywhere that talks the OpenAI pseudo-standard web protocol. This means that if you're running local models with LM Studio or Ollama or llama.cpp (which just hit v1.0.0 ) you can run Datasette via uvx like this: wget…",
-   "source": "Simon Willison",
-   "topic": "AI 工具",
-   "comments": null,
-   "date": "2026-11-15T07:59+08:00",
-   "first_seen": "2026-11-15T08:57+08:00"
-  },
-  {
-   "id": "262b49880bf5",
-   "title": "SpaceX catches the Starship to end Flight 15",
-   "link": "https://www.spacex.com/launches/starship-flight-15",
-   "summary": "https://x.com/SpaceX/status/2121316300702056595 https://youtu.be/jHlpfNSpBmw?t=3233 Comments URL: https://news.ycombinator.com/item?id=50500963 Points: 658 # Comments: 451",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50500963",
-   "date": "2026-11-15T05:22+08:00",
-   "first_seen": "2026-11-15T08:57+08:00"
-  },
-  {
-   "id": "53fe36f5b9b9",
-   "title": "Lovable apps expose passport details and more than 200K private messages",
-   "link": "https://www.crissyfield.de/research/lovable-en/",
-   "summary": "Hacker News 热度:630 分,263 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50499017",
-   "date": "2026-11-15T01:43+08:00",
-   "first_seen": "2026-11-15T08:57+08:00"
-  },
-  {
-   "id": "078e930eea0b",
-   "title": "datasette-vega 0.7",
-   "link": "https://simonwillison.net/2026/Nov/14/datasette-vega/",
-   "summary": "Release: datasette-vega 0.7 A new release of Datasette's longest untouched plugin, for rendering charts (using Vega-Lite ) against data in a table or custom query. The last release was in July 2018! I finally bumped it for compatibility with the latest Datasette alphas, plus some cosmetic tweaks to make it work better with Datasette Lite . (Datasette Lite just gained the ability to run JavaScript plugins like this! I'll write more about that soon.) Since it works with Datasette Lite, the live…",
-   "source": "Simon Willison",
-   "topic": "AI 工具",
-   "comments": null,
-   "date": "2026-11-15T01:09+08:00",
-   "first_seen": "2026-11-15T08:57+08:00"
-  },
-  {
-   "id": "dcd39242759b",
-   "title": "Italy fines Meta $887M over Android users' data access",
-   "link": "https://www.reuters.com/world/italy-fines-meta-887-million-over-android-users-data-access-2026-11-14/",
-   "summary": "Hacker News 热度:329 分,219 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50497009",
-   "date": "2026-11-14T21:48+08:00",
-   "first_seen": "2026-11-15T08:57+08:00"
-  },
-  {
-   "id": "87ac7d5553b1",
-   "title": "KDE: The documentary [video]",
-   "link": "https://tube.kockatoo.org/w/fFinNHfanLT7aBEb2B8y4c",
-   "summary": "Hacker News 热度:380 分,82 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50496976",
-   "date": "2026-11-14T21:43+08:00",
-   "first_seen": "2026-11-15T08:57+08:00"
-  },
-  {
-   "id": "2e58456e0e27",
-   "title": "Tech companies are trying to shift the concept of privacy again",
-   "link": "https://www.eff.org/deeplinks/2026/11/tech-companies-are-trying-shift-entire-concept-privacy-again",
-   "summary": "Hacker News 热度:460 分,174 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50496602",
-   "date": "2026-11-14T20:45+08:00",
-   "first_seen": "2026-11-15T08:57+08:00"
-  },
-  {
    "id": "232af69d6692",
    "title": "JetBrains Renews its Platinum Sponsorship of the Godot Foundation",
    "link": "https://godotengine.org/article/partners_jetbrains_sponsorship_renewal_2027/",
@@ -5765,28 +5985,6 @@
    "comments": null,
    "date": "2026-10-18T12:00+08:00",
    "first_seen": "2026-10-23T08:03+08:00"
-  },
-  {
-   "id": "95139692e8c9",
-   "title": "Check out the top Fortnite islands from the UEFN Student Bootcamp",
-   "link": "https://www.unrealengine.com/learning/check-out-the-top-fortnite-islands-from-the-uefn-student-bootcamp",
-   "summary": "The UEFN Student Bootcamp has wrapped! Watch this sizzle reel of some of the best Fortnite islands created during this intensive three-week course, which was completed by over 300 students.",
-   "source": "Unreal Engine 官方",
-   "topic": "图形渲染",
-   "comments": null,
-   "date": "2026-10-16T08:00+08:00",
-   "first_seen": "2026-10-17T08:13+08:00"
-  },
-  {
-   "id": "21dbe13f7991",
-   "title": "Dev snapshot: Godot 4.8 beta 1",
-   "link": "https://godotengine.org/article/dev-snapshot-godot-4-8-beta-1/",
-   "summary": "Godot 4.8 enters beta!",
-   "source": "Godot Engine",
-   "topic": "游戏开发",
-   "comments": null,
-   "date": "2026-10-15T20:00+08:00",
-   "first_seen": "2026-10-16T09:01+08:00"
   }
  ]
 }

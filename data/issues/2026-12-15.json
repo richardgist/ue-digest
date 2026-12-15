@@ -1,0 +1,92 @@
+{
+  "date": "2026-12-15",
+  "items": [
+    {
+      "title": "Last Week in Unreal（12/7–12/13）：合并/简化 HLOD 把远离原点、带旋转或非均匀缩放的网格烘成纯黑的问题已修复；Lumen GI 质量改进；DF 阴影时间棋盘格约省 20%",
+      "url": "https://speedrun.ci/en/blog/last-week-in-unreal-dec-7-13-2026",
+      "source": "SpeedrunCI 博客（Last Week in Unreal）",
+      "published": "2026-12-14",
+      "ue_version": "原文分析的是 ue6-main 与 ue5-main 分支；5.8 分支本周无提交，5.9.0 为 12 月 10 日发布",
+      "summary": "SpeedrunCI 12 月 14 日发布的每周引擎提交分析。HLOD 方面：提交 1deff50f 称“远离世界原点、带旋转或非均匀缩放的网格，在合并和简化 HLOD 中不再烘成纯黑”。渲染方面：Lumen GI 做了一轮质量改进，且同样落到了 ue5-main。新增的 Screen Probe Gather HistoryFix 用于掩盖遮挡解除时的瑕疵，提交称目前只在 Epic 档 GI 开启，主机 1080p 下静态相机多花 0.166 ms、切镜时多花 0.480 ms；辐射度缓存过滤减少了探针过滤瑕疵，原文称此前 Lumen-Medium 的室内偏亮，并修复了室内漏天光；天光归一化后，无阴影天光在 Lumen 与非 Lumen 下亮度一致；CompositeTraces 从 70 µs 降到 54 µs。另有距离场阴影时间棋盘格（r.DFShadowTemporalCheckerboard，默认 0，提交称在 Switch 上启用），原文称 DF 阴影 pass 约便宜 20%、肉眼看不出差别；RVT 采样的手动三线性分带约省 23%；移动端 GPUScene 增加逐实例 ViewIndex，原文称点光源阴影需要它；Android 修复了热状态回调里的 UI 线程 ANR 和 Swappy 销毁时的竞态。可挑选到 5.9.0 和 5.8.4 的修复中，有一项是提高阴影质量后阴影丢失：即使阴影质量为 0 也构建阴影深度命令，这样在关闭阴影时创建或重建的图元在质量调高后仍能投影。",
+      "try_points": [
+        "如果远景 HLOD 里出现纯黑的代理，检查这些网格是否离世界原点很远、并且带旋转或非均匀缩放；对照提交 1deff50f 看所用引擎版本是否已包含修复",
+        "跟进 ue5-main 或自编译引擎时，对比 Lumen-Medium 室内和天光区域的亮度是否变暗、更接近参考；检查 ini 里是否还写着已删除的 r.Lumen.IrradianceFieldGather.OcclusionProbeResolution 等 cvar",
+        "Switch 或使用距离场阴影的项目可以评估 r.DFShadowTemporalCheckerboard（默认关闭）",
+        "游戏里有阴影质量选项、调高后出现阴影丢失时，查看提交 fc00734d（原文称适用于 5.9.0 和 5.8.4）"
+      ],
+      "topics": [
+        "HLOD",
+        "渲染",
+        "移动端"
+      ]
+    },
+    {
+      "title": "X / GitHub：Hyperbond Studio 开源 UE 5.9 低端 Android 分支——6 个骨骼角色在 2021 年入门机上 53–60 FPS，APK 106.25 MiB；另有把 UE 嵌入原生 App 的 UEAL",
+      "url": "https://github.com/call-me-sensei-app/unreal-engine/blob/low-spec-android-2021/docs/LOW_SPEC_ANDROID_BENCHMARKS.md",
+      "source": "GitHub（call-me-sensei-app/unreal-engine，第三方分支）；发布信息来自 @juminoz 的 X 帖子",
+      "published": "2026-12-13（X 发布帖）；UEAL 帖 2026-12-14",
+      "ue_version": "UE 5.9（分支基于 5.9.0-release）",
+      "summary": "第三方团队 Hyperbond Studio 维护的 UE 5.9 分支，与 Epic 无关，受 UE EULA 约束。基准文档给出 BrowserStack 真机数据：测试场景 LowSpecBench 有 6 个带动画的骨骼角色（1 个 LOD0 主角和 5 个 NPC）、31 个广场道具和实时单级联 CSM 阴影，使用 Forward GLES 3.2、Lean HDR 加 TonemapSubpass，MCSF=0.75，渲染分辨率约 1144×536，每台设备跑 35 秒。Huawei Nova 11 SE（Adreno 610）平均 53.1 FPS（18.96 ms），进程内存 316 MB；Samsung Galaxy M32（Mali-G57 MC3）平均 59.6 FPS（16.80 ms），425 MB；Moto G71 5G（Adreno 619）平均 59.9 FPS（16.69 ms），320 MB；三台都没有崩溃或 ANR。Shipping arm64 APK 共 106.25 MiB，其中 libUnreal.so 70.02 MiB；加 -distribution 做 R8 收缩后约 93 MiB，应用商店下载约 50–60 MB。做法包括：在 Target.cs 里调用 ApplyTrimProfile(\"AndroidLowSpec2021\")，裁掉 90 多个默认插件，单一 GLES 构建中移除 VulkanRHI，去掉 8.6 MB 的 .eh_frame 展开表；用 Forward 加 Lean HDR 代替 5.9 默认的 Mobile Deferred；把 MallocBinned3 的 Android 池元数据从 1024 MB 减到 512 MB，并让 Trim() 真正把缓存页还给系统；阻止 VolumetricCloudComponent 把 32.7 MB 永不流送的 3D 云贴图带进 Android 包；纹理用 ASTC 8×8 加 RDO。分支还修复了一个上游 5.9 问题：普通手机上开启 r.Mobile.TonemapSubpass=1 时，第 1 帧渲染线程 SIGSEGV，原因是 FMobileMultiViewVertexShaderVS 的编译条件只看 VR 的多视图开关。文档没有给出官方原版 UE 5.9 在同样设备上的对照数据。12 月 14 日同一作者又发布 UEAL（Unreal-as-a-Library）：加 -BuildAsLibrary 可输出 Android .aar（约 43–47 MB）或 iOS xcframework，把 UE 视口嵌进原生或 Expo/React Native 应用；作者称 Moto G71 上 60 FPS、Expo Release APK 96 MB。",
+      "try_points": [
+        "对照 docs/LOW_SPEC_ANDROID_BENCHMARKS.md，检查自己的 Android 包是否带进了用不到的插件和 VolumetricCloud 的云贴图",
+        "低端机项目可以评估 Forward 加 Lean HDR 加 TonemapSubpass；如果在 5.9 普通手机上开 TonemapSubpass 后第 1 帧崩溃，对照文档第 3 节的着色器编译条件修复",
+        "角色和场景主材质可试 FloatPrecisionMode = MFPM_Half_WithShaderParameters；面部 morph 放到单独的头部组件；移动端用轻量骨骼链代替 Chaos Cloth",
+        "注意这是第三方分支，迁移前先确认 EULA 和后续跟进官方版本的成本；文档只给了分支自身的数据，最好在自己的设备和场景上与官方 5.9 做对照"
+      ],
+      "topics": [
+        "移动端"
+      ]
+    },
+    {
+      "title": "技术博客：Scalability High 会把 r.ScreenPercentage 悄悄设成 87——按输出分辨率高度设定 100% / 66.67% 默认值，并用高于 Scalability 的优先级防止画质预设覆盖",
+      "url": "https://devcol.net/blog/2026-12-13-pseudo-screen-percentage-by-output-resolution-scalability",
+      "source": "DevCol 开发博客（PSEUDO 项目）",
+      "published": "2026-12-13",
+      "ue_version": "原文未标注（只写 UE5）",
+      "summary": "独立开发者 In Goo Lee 发现，性能测试脚本每次先执行 Scalability 2（High），而 High 档的 sg.ResolutionQuality=87 会把 r.ScreenPercentage 设为 87，所以此前记录的“1080p”帧时间其实都是 87% 渲染的结果。全新安装、没有任何设置时也不是原生分辨率：引擎默认的“按显示器分辨率”模式在 1080p 下给 75%。在开场关卡最重的视角，87% 测得 16.04 ms，原生 100% 为 18.28 ms，正好是 60 FPS 预算（16.67 ms）达标与不达标的差别。作者改为按游戏视口高度选默认值：高度不超过 1200 用 100%、限 60 帧；1201–2159 用 66.67%（TSR Quality）、限 60 帧；2160 及以上用 66.67%、限 30 帧。1440p 下 75% 测得 18.55 ms，66.67% 在最重视角超预算 0.58 ms；4K 下 50% 为 20.74 ms，66.67% 为 28.52 ms。实现上，在 UGameUserSettings 子类的 ApplyNonResolutionSettings 里用 ECVF_SetByGameSetting 设置 r.ScreenPercentage，优先级高于 Scalability；非编辑器下把 sg.ResolutionQuality 强制为 0；编辑器里不改动；玩家自己选的分辨率比例优先。测试机为 RTX 5060 Laptop GPU，-game、High 档：4K 所有视角都在 30 FPS 以内（最差 28.91 ms）；1440p 66.67% 六个视角中五个达到 60 FPS；原生 1080p 有三个视角不达标，最多超出 1.61 ms。",
+      "try_points": [
+        "用 -game 启动后在控制台输入 r.ScreenPercentage，如果显示 LastSetBy: Scalability，说明性能数据是在画质预设决定的渲染比例下测的",
+        "想固定渲染比例时，在 UGameUserSettings 子类里用 ECVF_SetByGameSetting 设置 r.ScreenPercentage，并把 sg.ResolutionQuality 置 0，避免预设覆盖",
+        "按视口高度而不是宽度划分档位，避免超宽屏和 16:10 屏幕被误判；每次视口创建或改变大小时重新计算",
+        "笔记本无法输出 4K 时，可用 -ForceRes 配合 3840x2160 窗口测试 4K 档"
+      ],
+      "topics": [
+        "渲染"
+      ]
+    },
+    {
+      "title": "论坛：Nanite 体素簇对带 World Position Offset 的材质写出错误速度，远处摆动植被在 TSR 下拖影、Lumen 光照游动（附着色器修改建议）",
+      "url": "https://forums.unrealengine.com/t/nanite-voxel-clusters-write-incorrect-velocity-for-world-position-offset-materials-causing-tsr-ghosting-and-lumen-swimming/2882090",
+      "source": "Epic Developer Community Forums",
+      "published": "2026-12-14",
+      "ue_version": "UE 5.8（作者标注的受影响版本），Windows",
+      "summary": "作者 Michael.Edwards 分析：Nanite 体素光栅化会忽略 World Position Offset（WPO），ReconstructVoxel 把当前帧和上一帧位置设成同一个由深度重建的点；但着色阶段（NaniteVertexFactory.ush 里的 FetchNaniteMaterialPixelParameters_Inner）只要设置了 NANITE_CULLING_FLAG_ENABLE_WPO 仍会计算 WPO。结果上一帧位置变成“位置 + 上一帧 WPO”，体素像素写出的速度大约是上一帧 WPO 的负值，远处以体素渲染的摆动植被得到一个固定的错误运动矢量，TSR 和 Lumen 按它重投影，于是出现拖影和光照游动。复现方法：在 DefaultEngine.ini 的 [ConsoleVariables] 下设 r.Nanite.AllowVoxels=1 并重启编辑器，抗锯齿设为 TSR，导入植被类静态网格并启用 Nanite，Shape Preservation 设为 Voxelize，材质用 WPO 摆动（例如 sin(Time) * (100, 0, 0)），拉远相机直到以体素渲染（可用 r.Nanite.Visualize Voxels 确认），再执行 vis SceneVelocity 对比体素实例和三角形实例。观察到三角形簇的速度颜色随摆动改变方向，体素簇则是一种固定不变的速度颜色；去掉材质里的 WPO 后体素速度为零；用 FXAA 时不会出现，因为 FXAA 不按速度重投影。作者建议的修改是在 WPO 标志检查之后加一行 bEvaluateWPO &= !Cluster.bVoxel;。截至查看时没有回复。",
+      "try_points": [
+        "远景植被在 TSR 下拖影、或 Lumen 光照游动时，用 r.Nanite.Visualize Voxels 确认这些植被是否已进入体素距离，再用 vis SceneVelocity 看体素部分是否是固定颜色",
+        "临时去掉植被材质的 WPO，或把抗锯齿换成 FXAA，看问题是否消失，用来确认是不是这个原因",
+        "使用源码版引擎的项目可以评估作者给出的一行修改 bEvaluateWPO &= !Cluster.bVoxel;（这是报告者的建议，尚无 Epic 确认）",
+        "也可以评估让远处植被停止 WPO 摆动，例如设置 World Position Offset Disable Distance"
+      ],
+      "topics": [
+        "渲染"
+      ]
+    },
+    {
+      "title": "论坛：HairStrandsPack.ush 中 ByteAddressBuffer 读取未按 4 字节对齐导致 GPU 挂起，把掩码改成 0xFFFFFFFC 可修复；Epic 确认是 bug，但可能不会在 5.9 热修复",
+      "url": "https://forums.unrealengine.com/t/gpu-hang-in-hairstrandspack-ush/2881960",
+      "source": "Epic Developer Community Forums",
+      "published": "2026-12-14",
+      "ue_version": "原文未标注",
+      "summary": "用户 Benjamin.Maison 分享了一次发生在 HairStrandsPack.ush 的 GPU 挂起，原因是内存访问未对齐：ByteAddressBuffer 的 Load 必须按 4 字节对齐，否则是未定义行为；而 AddressInBytes 由 InPointIndex 乘以 2 得到，只能保证 2 字节对齐。紧接着那行 AlignedAddessInBytes = AddressInBytes & 0xFFFFFFFE 只清掉最低位，而最低位本来就是 0，基本不起作用；作者推测原本想写的是 & 0xFFFFFFFC。Epic 的 Charles 回复确认这是真实 bug，并推测在 PC 上驱动多数时候会过滤掉错误地址。报告者称把掩码改成 0xFFFFFFFCu 后问题消失。Charles 还表示这个文件被很多文件包含，修改会导致大范围着色器失效，所以可能无法在 5.9 里修补，会再看能做什么。原文没有给出引擎版本、平台和性能数据。",
+      "try_points": [
+        "使用毛发（Groom / Hair Strands）的项目如果遇到 GPU 挂起，检查调用栈或 GPU 崩溃信息是否指向 HairStrandsPack.ush",
+        "使用源码版引擎的项目可以按帖子把该处掩码从 0xFFFFFFFE 改为 0xFFFFFFFC，再在出问题的设备和驱动上复测",
+        "注意修改这个文件会触发大范围着色器重新编译，建议安排在合适的构建节点",
+        "关注后续版本是否合入官方修复"
+      ],
+      "topics": [
+        "渲染"
+      ]
+    }
+  ]
+}
