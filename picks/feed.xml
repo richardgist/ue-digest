@@ -2,7 +2,7 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
 <title>每日精选</title><link>https://richardgist.github.io/ue-digest/picks/</link>
 <description>每天一批有用的输入:效率方法、好用的工具、前沿信息(科技 / AI / 游戏开发 / 图形 / 编程)</description><language>zh-CN</language>
-<lastBuildDate>Tue, 15 Dec 2026 09:36:18 +0800</lastBuildDate>
+<lastBuildDate>Wed, 16 Dec 2026 09:05:06 +0800</lastBuildDate>
 <atom:link href="https://richardgist.github.io/ue-digest/picks/feed.xml" rel="self" type="application/rss+xml"/>
 <item><title>每日精选 2026-12-15(5 条)</title><link>https://richardgist.github.io/ue-digest/picks/2026-12-15.html</link><guid isPermaLink="true">https://richardgist.github.io/ue-digest/picks/2026-12-15.html</guid><pubDate>Tue, 15 Dec 2026 09:00:00 +0800</pubDate><description>&lt;ul&gt;&lt;li&gt;[效率] &lt;a href=&quot;https://devcol.net/blog/2026-12-13-pseudo-lens-droplets-render-target-post-process-canvas&quot;&gt;DevCol：UE5 用 BeginDrawCanvasToRenderTarget 往渲染目标画几百个小图块要 3–5 ms，把 Kismet 的即时 FCanvas 换成延迟模式（CDM_DeferDrawing）后降到约 0.15 ms（以镜头水滴/血滴效果为例）&lt;/a&gt;(DevCol 博客（In Goo Lee / in9）)&lt;br&gt;【解决什么问题】
 作者给动作游戏做镜头上的雨滴/血滴效果：水滴在 CPU 上模拟，每帧画进一张 960x540 RGBA16f 渲染目标当高度图，再由后处理材质算出折射和模糊。第一版用 UKismetRenderingLibrary::BeginDrawCanvasToRenderTarget 加每个水滴一个 FCanvasTileItem 来画，在开场关卡平均多花 3.3–4.6 ms，95 分位最高到 28 ms。

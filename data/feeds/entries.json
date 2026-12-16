@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T09:36+08:00",
+ "updated": "2026-12-16T09:04+08:00",
  "keep_days": 30,
  "status": {
   "Unreal Engine 官方": {
@@ -8,7 +8,7 @@
    "ok": true,
    "error": null,
    "title": "Unreal Engine - News, Developer Interviews, Spotlights, Tech Blogs",
-   "checked": "2026-12-15T09:36+08:00",
+   "checked": "2026-12-16T09:04+08:00",
    "last_new": 0
   },
   "NVIDIA Technical Blog": {
@@ -17,7 +17,7 @@
    "ok": true,
    "error": null,
    "title": "NVIDIA Technical Blog",
-   "checked": "2026-12-15T09:36+08:00",
+   "checked": "2026-12-16T09:04+08:00",
    "last_new": 0
   },
   "AMD GPUOpen": {
@@ -26,7 +26,7 @@
    "ok": true,
    "error": null,
    "title": "AMD GPUOpen",
-   "checked": "2026-12-15T09:36+08:00",
+   "checked": "2026-12-16T09:04+08:00",
    "last_new": 0
   },
   "Jendrik Illner(Graphics Programming Weekly)": {
@@ -35,7 +35,7 @@
    "ok": true,
    "error": null,
    "title": "Jendrik Illner - 3D Programmer on Jendrik Illner - 3D Programmer",
-   "checked": "2026-12-15T09:36+08:00",
+   "checked": "2026-12-16T09:04+08:00",
    "last_new": 0
   },
   "Aras Pranckevičius": {
@@ -44,7 +44,7 @@
    "ok": true,
    "error": null,
    "title": "Aras' website",
-   "checked": "2026-12-15T09:36+08:00",
+   "checked": "2026-12-16T09:04+08:00",
    "last_new": 0
   },
   "Tom Looman(UE 性能与渲染)": {
@@ -53,7 +53,7 @@
    "ok": true,
    "error": null,
    "title": "Tom Looman",
-   "checked": "2026-12-15T09:36+08:00",
+   "checked": "2026-12-16T09:04+08:00",
    "last_new": 0
   },
   "Unity Blog": {
@@ -62,7 +62,7 @@
    "ok": true,
    "error": null,
    "title": "Unity Blog RSS Feed",
-   "checked": "2026-12-15T09:36+08:00",
+   "checked": "2026-12-16T09:04+08:00",
    "last_new": 0
   },
   "Game Developer": {
@@ -71,7 +71,7 @@
    "ok": true,
    "error": null,
    "title": "gamedeveloper",
-   "checked": "2026-12-15T09:36+08:00",
+   "checked": "2026-12-16T09:04+08:00",
    "last_new": 0
   },
   "Godot Engine": {
@@ -80,7 +80,7 @@
    "ok": true,
    "error": null,
    "title": "Godot Engine Official",
-   "checked": "2026-12-15T09:36+08:00",
+   "checked": "2026-12-16T09:04+08:00",
    "last_new": 0
   },
   "Simon Willison": {
@@ -89,7 +89,7 @@
    "ok": true,
    "error": null,
    "title": "Simon Willison's Weblog",
-   "checked": "2026-12-15T09:36+08:00",
+   "checked": "2026-12-16T09:04+08:00",
    "last_new": 0
   },
   "Hacker News 首页(250 分以上)": {
@@ -98,7 +98,7 @@
    "ok": true,
    "error": null,
    "title": "Hacker News: Front Page",
-   "checked": "2026-12-15T09:36+08:00",
+   "checked": "2026-12-16T09:04+08:00",
    "last_new": 0
   },
   "Hugging Face Blog": {
@@ -107,11 +107,297 @@
    "ok": true,
    "error": null,
    "title": "Hugging Face - Blog",
-   "checked": "2026-12-15T09:36+08:00",
+   "checked": "2026-12-16T09:04+08:00",
    "last_new": 0
   }
  },
  "entries": [
+  {
+   "id": "711642271df0",
+   "title": "Our new XR e-book is here: Build XR with Unity: Android XR XREAL AURA",
+   "link": "https://unity.com/blog/our-new-xr-e-book-is-here-build-xr-with-unity:-android-xr-xreal-aura",
+   "summary": "Download the free Build XR with Unity: XREAL AURA e-book. Learn eye and hand tracking, foveated rendering, and AI-assisted workflows for Android XR glasses.",
+   "source": "Unity Blog",
+   "topic": "游戏开发",
+   "comments": null,
+   "date": "2026-12-16T08:00+08:00",
+   "first_seen": "2026-12-16T08:59+08:00"
+  },
+  {
+   "id": "bfde586bf975",
+   "title": "Using Fly Sprites as a sandboxed code execution environment for Datasette Agent (Advent Day 15)",
+   "link": "https://simonwillison.net/2026/Dec/15/fly-sprites-datasette-agent/",
+   "summary": "Using Fly Sprites as a sandboxed code execution environment for Datasette Agent (Advent Day 15) Fly.io released Sprites 2.0 today - the upgraded version of their Sprites sandboxing product, which I first wrote about back in January . I've been looking for ways to add sandboxed code execution to Datasette Agent , to support things like importing arbitrary data and running data cleanup operations that can't be expressed using just SQL queries. Today's video is a demo of the brand new…",
+   "source": "Simon Willison",
+   "topic": "AI 工具",
+   "comments": null,
+   "date": "2026-12-16T07:54+08:00",
+   "first_seen": "2026-12-16T08:59+08:00"
+  },
+  {
+   "id": "4f2ee2d47790",
+   "title": "datasette-agent-sandbox-sprites 0.1a0",
+   "link": "https://simonwillison.net/2026/Dec/15/datasette-agent-sandbox-sprites/",
+   "summary": "Release: datasette-agent-sandbox-sprites 0.1a0 A new plugin for Datasette Agent that lets your agent sessions execute code in a sandbox powered by Fly's new Sprites 2.0 . See today's video demo for details. Tags: datasette-agent , datasette , fly , sandboxing",
+   "source": "Simon Willison",
+   "topic": "AI 工具",
+   "comments": null,
+   "date": "2026-12-16T06:58+08:00",
+   "first_seen": "2026-12-16T08:59+08:00"
+  },
+  {
+   "id": "13a2d2080031",
+   "title": "datasette-agent-sandbox 0.1a0",
+   "link": "https://simonwillison.net/2026/Dec/15/datasette-agent-sandbox/",
+   "summary": "Release: datasette-agent-sandbox 0.1a0 An underlying abstraction that currently powers just datasette-agent-sandbox-sprites . Tags: datasette-agent , sandboxing , datasette",
+   "source": "Simon Willison",
+   "topic": "AI 工具",
+   "comments": null,
+   "date": "2026-12-16T06:50+08:00",
+   "first_seen": "2026-12-16T08:59+08:00"
+  },
+  {
+   "id": "5736536224bf",
+   "title": "datasette-secrets 0.3a1",
+   "link": "https://simonwillison.net/2026/Dec/15/datasette-secrets/",
+   "summary": "Release: datasette-secrets 0.3a1 This plugin allows you to manage secrets (API keys and suchlike) directly in the Datasette instance, storing them as encrypted values in your internal.db database. The new release fixes one minor bug and upgrades the UI. Tags: datasette",
+   "source": "Simon Willison",
+   "topic": "AI 工具",
+   "comments": null,
+   "date": "2026-12-16T06:27+08:00",
+   "first_seen": "2026-12-16T08:59+08:00"
+  },
+  {
+   "id": "962b073d81f6",
+   "title": "CVS's Mandatory Prescription App Trains AI/sells ads based on your health info",
+   "link": "https://www.health100.com/phr_privacy_policy",
+   "summary": "Hacker News 热度:311 分,96 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50910525",
+   "date": "2026-12-16T04:48+08:00",
+   "first_seen": "2026-12-16T08:59+08:00"
+  },
+  {
+   "id": "65f25d1abbaf",
+   "title": "OpenPilot 1.0",
+   "link": "https://blog.comma.ai/openpilot1.0/",
+   "summary": "Hacker News 热度:554 分,207 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50909348",
+   "date": "2026-12-16T03:14+08:00",
+   "first_seen": "2026-12-16T08:59+08:00"
+  },
+  {
+   "id": "d732b9d39f11",
+   "title": "'If you’re a minority or a woman, they've got chainsaws out' Saros lead actor says harassment may halt his work in games",
+   "link": "https://www.gamedeveloper.com/console/saros-actor-rahul-kohli-suggests-he-may-never-act-in-video-games-again-if-you-re-a-minority-or-a-woman-they-ve-got-chainsaws-out-",
+   "summary": "Actor Rahul Kohli states that the community response to his casting in Housemarque's latest title has made him reconsider acting in video games.",
+   "source": "Game Developer",
+   "topic": "游戏开发",
+   "comments": null,
+   "date": "2026-12-16T03:10+08:00",
+   "first_seen": "2026-12-16T08:59+08:00"
+  },
+  {
+   "id": "c2e408a47542",
+   "title": "Obituary: Game accessibility advocate Thomas Westin passes away",
+   "link": "https://www.gamedeveloper.com/design/obituary-game-accessibility-advocate-thomas-westin-passes-away",
+   "summary": "Westin, a co-founder of the IGDA's Game Accessibility Special Interest Group, was a notable champion for accessibility in the game industry.",
+   "source": "Game Developer",
+   "topic": "游戏开发",
+   "comments": null,
+   "date": "2026-12-16T02:28+08:00",
+   "first_seen": "2026-12-16T08:59+08:00"
+  },
+  {
+   "id": "269b34547ba3",
+   "title": "What’s New for Game Developers: DirectX Shader Model 6.10 and RTX Mega Geometry",
+   "link": "https://developer.nvidia.com/blog/whats-new-for-game-developers-directx-shader-model-6-10-and-rtx-mega-geometry/",
+   "summary": "This roundup covers three updates for game developers working with neural rendering and detailed environments. Microsoft’s DirectX Agility SDK 1.621 makes...",
+   "source": "NVIDIA Technical Blog",
+   "topic": "图形渲染",
+   "comments": null,
+   "date": "2026-12-16T02:00+08:00",
+   "first_seen": "2026-12-16T08:59+08:00"
+  },
+  {
+   "id": "c00f797f756f",
+   "title": "AMD FSR Upscaling plugin for Unity",
+   "link": "https://gpuopen.com/learn/unity-fsr/",
+   "summary": "Bring ML-based AMD FSR™ Upscaling 4.1.2 to Unity® 2022 LTS projects using HDRP or URP with our open-source plugin. Get the source code, the integration steps and the hardware requirements in the AMD FSR Upscaling plugin for Unity guide.",
+   "source": "AMD GPUOpen",
+   "topic": "图形渲染",
+   "comments": null,
+   "date": "2026-12-16T02:00+08:00",
+   "first_seen": "2026-12-16T08:59+08:00"
+  },
+  {
+   "id": "35773b462ed8",
+   "title": "NVIDIA Kumo-Labs Tabular Language Prediction Model Brings Tabular In-Context Learning to LLMs",
+   "link": "https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model",
+   "summary": "",
+   "source": "Hugging Face Blog",
+   "topic": "AI 工具",
+   "comments": null,
+   "date": "2026-12-16T02:00+08:00",
+   "first_seen": "2026-12-16T08:59+08:00"
+  },
+  {
+   "id": "b445d90e3020",
+   "title": "007 First Light reaches over 5 million copies sold",
+   "link": "https://www.gamedeveloper.com/business/007-first-light-reaches-over-5-million-copies-sold",
+   "summary": "IO Interactive's James Bond title hits a major milestone before the end of the year.",
+   "source": "Game Developer",
+   "topic": "游戏开发",
+   "comments": null,
+   "date": "2026-12-16T00:31+08:00",
+   "first_seen": "2026-12-16T08:59+08:00"
+  },
+  {
+   "id": "2ee25d97a6c1",
+   "title": "Researcher releases iOS zero-day after no response from Apple",
+   "link": "https://github.com/lostfnm/hotd0g",
+   "summary": "Hacker News 热度:1739 分,883 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50906571",
+   "date": "2026-12-16T00:03+08:00",
+   "first_seen": "2026-12-16T08:59+08:00"
+  },
+  {
+   "id": "76d1f68e33b0",
+   "title": "NVIDIA Nemotron 3.5 Decision Brings Fast, Accurate Decisions to AI Agents",
+   "link": "https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/",
+   "summary": "Every step an AI agent takes comes with small judgment calls. Which tool should this step use? Is this action safe to run? Is this retrieved passage actually...",
+   "source": "NVIDIA Technical Blog",
+   "topic": "图形渲染",
+   "comments": null,
+   "date": "2026-12-16T00:00+08:00",
+   "first_seen": "2026-12-16T08:59+08:00"
+  },
+  {
+   "id": "379b1fa4d874",
+   "title": "Ask HN: How do I stop getting dumber",
+   "link": "https://simonwillison.net/2026/Dec/15/hn-50906511/",
+   "summary": "My comment on Ask HN: How do I stop getting dumber — Hacker News. Stay curious. One of the most impactful pieces of programming advice I ever picked up was from Brad Fitzpatrick, who built LiveJournal (and memcached and much more). In an interview in the \"Coders at Work\" book he said (paraphrasing) that he kept on finding that learning new, lower layers of the stack paid off. At LiveJournal understanding how data was arranged on spinning hard drive platters helped him figure out new ways to…",
+   "source": "Simon Willison",
+   "topic": "AI 工具",
+   "comments": null,
+   "date": "2026-12-15T23:58+08:00",
+   "first_seen": "2026-12-16T08:59+08:00"
+  },
+  {
+   "id": "26f40c66d8e3",
+   "title": "Ash drives a real robot arm from an 8 GB Jetson, with skills learned in simulation",
+   "link": "https://huggingface.co/blog/MultiverseComputingCAI/ash-on-a-real-robot-arm",
+   "summary": "",
+   "source": "Hugging Face Blog",
+   "topic": "AI 工具",
+   "comments": null,
+   "date": "2026-12-15T23:47+08:00",
+   "first_seen": "2026-12-16T08:59+08:00"
+  },
+  {
+   "id": "cbf4e37a6277",
+   "title": "Building Robust and Domain-Adapted Tabular Foundation Models",
+   "link": "https://huggingface.co/blog/ibm-research/rad-tfm",
+   "summary": "",
+   "source": "Hugging Face Blog",
+   "topic": "AI 工具",
+   "comments": null,
+   "date": "2026-12-15T23:13+08:00",
+   "first_seen": "2026-12-16T08:59+08:00"
+  },
+  {
+   "id": "2205a523a321",
+   "title": "Opinion: Why it's hard to estimate Grand Theft Auto VI's budget",
+   "link": "https://www.gamedeveloper.com/business/opinion-why-it-s-hard-to-estimate-the-budget-of-grand-theft-auto-vi",
+   "summary": "What can we learn even though Rockstar's financial reports cloak many of Grand Theft Auto VI's actual development costs, and what info is hidden in plain sight?",
+   "source": "Game Developer",
+   "topic": "游戏开发",
+   "comments": null,
+   "date": "2026-12-15T23:11+08:00",
+   "first_seen": "2026-12-16T08:59+08:00"
+  },
+  {
+   "id": "071efacee70b",
+   "title": "Go Contributions in the LLM Era",
+   "link": "https://go.dev/blog/llm-era",
+   "summary": "Hacker News 热度:316 分,103 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50905666",
+   "date": "2026-12-15T22:53+08:00",
+   "first_seen": "2026-12-16T08:59+08:00"
+  },
+  {
+   "id": "51056dcfcf54",
+   "title": "Principles of Loop Engineering",
+   "link": "https://jonathannen.com/principles-of-loop-engineering/",
+   "summary": "Hacker News 热度:516 分,333 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50903585",
+   "date": "2026-12-15T19:35+08:00",
+   "first_seen": "2026-12-16T08:59+08:00"
+  },
+  {
+   "id": "75cc3a907ab9",
+   "title": "Learn face rigging in Unreal Engine with the Face Rig Workshop",
+   "link": "https://www.unrealengine.com/learning/learn-face-rigging-in-unreal-engine-with-the-face-rig-workshop",
+   "summary": "Our Face Rig Workshop is now free on the Epic Developer Community. Watch all five days of training and download the project files to build your own facial rig in Unreal Engine.",
+   "source": "Unreal Engine 官方",
+   "topic": "图形渲染",
+   "comments": null,
+   "date": "2026-12-15T08:00+08:00",
+   "first_seen": "2026-12-16T08:59+08:00"
+  },
+  {
+   "id": "7510e7a83923",
+   "title": "Inside the Unity Spark internal game jam: 5 winners, 5 very different games",
+   "link": "https://unity.com/blog/unity-spark-internal-game-jam-2026",
+   "summary": "Five Unity employees won an internal game jam with Unity Spark, Unity's AI game creation tool. See the five games they built and what drove each idea.",
+   "source": "Unity Blog",
+   "topic": "游戏开发",
+   "comments": null,
+   "date": "2026-12-15T08:00+08:00",
+   "first_seen": "2026-12-16T08:59+08:00"
+  },
+  {
+   "id": "db2c7a491b95",
+   "title": "2026's brightest stars: Spotlight on our best Industry customer stories",
+   "link": "https://unity.com/blog/best-of-2026-industry-customer-stories",
+   "summary": "See how BMW, Mercedes-Benz, Lockheed Martin, and TIER IV are shaping automotive, physical AI, defense, and data in our best of 2026 customer stories.",
+   "source": "Unity Blog",
+   "topic": "游戏开发",
+   "comments": null,
+   "date": "2026-12-15T08:00+08:00",
+   "first_seen": "2026-12-16T08:59+08:00"
+  },
+  {
+   "id": "966a65caada7",
+   "title": "Introducing Diffusers.js: local image, video and music generation in your browser",
+   "link": "https://huggingface.co/blog/diffusersjs",
+   "summary": "",
+   "source": "Hugging Face Blog",
+   "topic": "AI 工具",
+   "comments": null,
+   "date": "2026-12-15T08:00+08:00",
+   "first_seen": "2026-12-16T08:59+08:00"
+  },
+  {
+   "id": "b5d5131c77c5",
+   "title": "Phonon gets smaller: open-sourcing three Text-to-Speech models from 12 MB to 22 MB",
+   "link": "https://huggingface.co/blog/phonon-small",
+   "summary": "",
+   "source": "Hugging Face Blog",
+   "topic": "AI 工具",
+   "comments": null,
+   "date": "2026-12-15T08:00+08:00",
+   "first_seen": "2026-12-16T08:59+08:00"
+  },
   {
    "id": "8760b6212d8f",
    "title": "Refactoring tables in Datasette with \"extract columns\" (Datasette Advent Day 14)",
@@ -5613,17 +5899,6 @@
    "first_seen": "2026-11-17T08:51+08:00"
   },
   {
-   "id": "6b6e5ab81c25",
-   "title": "“Follow the fun”: a crowdfunding Q&A with Catino Town",
-   "link": "https://unity.com/blog/funding-unity-game-catino-town",
-   "summary": "Catino World creator Alex Tino shares how they planned a crowdfunding campaign for Catino Town, a made with Unity game – and raised $25,000 in under 12 hours.",
-   "source": "Unity Blog",
-   "topic": "游戏开发",
-   "comments": null,
-   "date": "2026-11-16T08:00+08:00",
-   "first_seen": "2026-11-13T08:57+08:00"
-  },
-  {
    "id": "351fd34381cd",
    "title": "Say cheese! Recreating an iconic 2D art style with UE5 in Bluey’s Happy Snaps",
    "link": "https://www.unrealengine.com/developer-interviews/say-cheese-recreating-an-iconic-2d-art-style-with-ue5-in-blueys-happy-snaps",
@@ -5635,105 +5910,6 @@
    "first_seen": "2026-11-17T08:51+08:00"
   },
   {
-   "id": "ac2621c1ce46",
-   "title": "Hugging Face and OpenRouter join forces to make open-weight models easy to run",
-   "link": "https://huggingface.co/blog/openrouter",
-   "summary": "",
-   "source": "Hugging Face Blog",
-   "topic": "AI 工具",
-   "comments": null,
-   "date": "2026-11-16T08:00+08:00",
-   "first_seen": "2026-11-17T08:51+08:00"
-  },
-  {
-   "id": "e7c685acdaca",
-   "title": "Synty Studios Joins Unity, Bringing Artist-Made Assets to Unity Spark",
-   "link": "https://unity.com/blog/synty-studios-acquisition",
-   "summary": "Unity has acquired Synty Studios, maker of the POLYGON 3D asset packs. Synty’s library is coming to Unity Spark, and existing packs and licenses stay the same.",
-   "source": "Unity Blog",
-   "topic": "游戏开发",
-   "comments": null,
-   "date": "2026-11-16T08:00+08:00",
-   "first_seen": "2026-11-17T09:26+08:00"
-  },
-  {
-   "id": "25a0b8d90b54",
-   "title": "datasette-maplibre 0.1a0",
-   "link": "https://simonwillison.net/2026/Nov/15/datasette-maplibre/",
-   "summary": "Release: datasette-maplibre 0.1a0 The first new Datasette geospatial plugin in quite a while! This one combines the excellent MapLibre GL library with OpenFreeMap , the free vector map server operated by Zsolt Ero (you should sponsor Zsolt on GitHub .) I built most of this with a single prompt to Claude Fable 5.2: Look at datasette-cluster-map and datasette-leaflet-geojson plugins, then look at ~/dev/tools/openfreemap-demo.html - then build a brand new Datasette plugin that uses maplibreGL and…",
-   "source": "Simon Willison",
-   "topic": "AI 工具",
-   "comments": null,
-   "date": "2026-11-16T07:58+08:00",
-   "first_seen": "2026-11-16T09:36+08:00"
-  },
-  {
-   "id": "f23e41eb762b",
-   "title": "datasette 1.0a43",
-   "link": "https://simonwillison.net/2026/Nov/15/datasette/",
-   "summary": "Release: datasette 1.0a43 I've been leaning hard into Claude Fable 5.2 to help knock things off the 1.0 milestone , which is now 53% complete. The biggest 1.0 item in this release is streaming support for output renderers - the built-in TSV and CSV export mechanisms now use this as well, and plugins can register themselves as capable of streaming every row in a table in one go via the new Response.stream() method. There are a couple of security fixes, one of which I deemed deserving of a GitHub…",
-   "source": "Simon Willison",
-   "topic": "AI 工具",
-   "comments": null,
-   "date": "2026-11-16T07:20+08:00",
-   "first_seen": "2026-11-16T09:00+08:00"
-  },
-  {
-   "id": "a6b9cea6a093",
-   "title": "datasette 0.65.6",
-   "link": "https://simonwillison.net/2026/Nov/15/datasette-2/",
-   "summary": "Release: datasette 0.65.6 I backported a minor security fix from 1.0a43: Fixed a security issue where a database registered using add_database(db, name=..., route=...) with a route that differs from its name could be downloaded from / .db by actors who were denied access to it. [...] Tags: security , datasette",
-   "source": "Simon Willison",
-   "topic": "AI 工具",
-   "comments": null,
-   "date": "2026-11-16T07:18+08:00",
-   "first_seen": "2026-11-16T09:00+08:00"
-  },
-  {
-   "id": "dd3123b6d250",
-   "title": "Microsoft 365 outage leads to chlorine gas poisoning of 15 hotel guests",
-   "link": "https://www1.wdr.de/nrw/rheinland/rhein-erft-kreis/technischer-defekt-chlor-phantasialand-100.html",
-   "summary": "Hacker News 热度:391 分,182 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50509411",
-   "date": "2026-11-16T02:36+08:00",
-   "first_seen": "2026-11-16T09:36+08:00"
-  },
-  {
-   "id": "60acde86d78c",
-   "title": "All AI-generated code should be Open Source",
-   "link": "https://jakub.jankiewicz.org/blog/ai-code-open-source/",
-   "summary": "Hacker News 热度:1081 分,591 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50507303",
-   "date": "2026-11-15T22:46+08:00",
-   "first_seen": "2026-11-16T09:36+08:00"
-  },
-  {
-   "id": "395d8c001216",
-   "title": "The MacBook Pro's OLED PWM problem",
-   "link": "https://macanorak.com/the-macbook-pros-oled-pwm-problem-when-a-better-display-becomes-worse-to-use/",
-   "summary": "Hacker News 热度:420 分,233 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50506719",
-   "date": "2026-11-15T21:15+08:00",
-   "first_seen": "2026-11-16T09:36+08:00"
-  },
-  {
-   "id": "528e4dcb5728",
-   "title": "datasette-apps 0.4a0",
-   "link": "https://simonwillison.net/2026/Nov/15/datasette-apps/",
-   "summary": "Release: datasette-apps 0.4a0 Datasette Apps are sandboxed HTML and JavaScript applications that live inside Datasette - think Claude Artifacts, but these ones can run SQL queries against your data. 0.4a0 adds support for linking: you can link to an app with #fragments in the URL and the app can see and use those, plus supported URL schemes are reported back to Datasette Agent so it can help write apps that link to each other. This means you can have e.g. an app that shows details about a…",
-   "source": "Simon Willison",
-   "topic": "AI 工具",
-   "comments": null,
-   "date": "2026-11-15T12:02+08:00",
-   "first_seen": "2026-11-16T09:00+08:00"
-  },
-  {
    "id": "bff5e15dacde",
    "title": "Graphics Programming weekly - Issue 463 - November 15th, 2026",
    "link": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-463/",
@@ -5743,17 +5919,6 @@
    "comments": null,
    "date": "2026-11-15T12:00+08:00",
    "first_seen": "2026-11-19T09:00+08:00"
-  },
-  {
-   "id": "1f50d05a0f39",
-   "title": "datasette-agent 0.6a0",
-   "link": "https://simonwillison.net/2026/Nov/15/datasette-agent/",
-   "summary": "Release: datasette-agent 0.6a0 Accumulated small fixes for Datasette Agent, my agent plugin for Datasette that lets you ask questions about your data. Most notably, it now adds an agent prompt directly to the Datasette homepage, with support for hash-mentions of tables and queries: Tags: datasette-agent , llm , datasette , llms , ai , generative-ai",
-   "source": "Simon Willison",
-   "topic": "AI 工具",
-   "comments": null,
-   "date": "2026-11-15T11:49+08:00",
-   "first_seen": "2026-11-16T09:00+08:00"
   },
   {
    "id": "232af69d6692",
