@@ -2,7 +2,7 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
 <title>UE 日报阅读站</title><link>https://richardgist.github.io/ue-digest/</link>
 <description>每日筛选 Unreal Engine 渲染 / HLOD / 移动端优化资料</description><language>zh-CN</language>
-<lastBuildDate>Wed, 16 Dec 2026 09:05:06 +0800</lastBuildDate>
+<lastBuildDate>Wed, 16 Dec 2026 09:35:25 +0800</lastBuildDate>
 <atom:link href="https://richardgist.github.io/ue-digest/feed.xml" rel="self" type="application/rss+xml"/>
 <item><title>第 2026-12-16 期(5 条)</title><link>https://richardgist.github.io/ue-digest/issues/2026-12-16.html</link><guid isPermaLink="true">https://richardgist.github.io/ue-digest/issues/2026-12-16.html</guid><pubDate>Wed, 16 Dec 2026 08:42:00 +0800</pubDate><description>&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://forums.unrealengine.com/t/nanite-immediate-dicing-reads-unwritten-wave-lanes-on-64-lane-d3d12-devices-nanitedice-ush-lane-mask-ignores-distributeworks-threadgroup-size-clamp-terrain-holes-64x64-top-left-box-100-ms-sw-rasterize-tessellated/2882589&quot;&gt;论坛：UE 5.8 在 64 线程一组的旧 AMD GPU（Polaris、Vega 及 Vega 核显）上，Nanite 曲面细分把远处地形画出三角孔洞和左上角 64×64 碎块，「SW Rasterize (Tessellated)」要 125–205 ms；一行掩码修改后降到约 3.7 ms&lt;/a&gt;(Epic 开发者社区论坛（Bug Reports，作者 baardie） · UE 5.8（启动器版，着色器文件与 5.8.2-release 相同）；作者补丁仓库称在 5.8.2 和 5.8.4 启动器版上测试)&lt;br&gt;【解决什么问题】
 用了 Nanite 曲面细分和位移的地形（作者是带位移的雪地地形），在部分较老的 AMD GPU 上，远处地形出现天空色的三角形孔洞，屏幕左上角还出现一个正好 64×64 渲染像素的方块，里面是从像素 (0,0) 向外扇开的细条。同时这个光栅化阶段慢得离谱：ProfileGPU 里主通道「SW Rasterize (Tessellated)」为 125 ms（Low 画质、ScreenPercentage 50）和 153 ms，VSM 主通道里同一项为 205 ms。关掉 r.Nanite.Tessellation 能消除全部问题，但等于放弃曲面细分；把 r.Nanite.DicingRate 调到 8 孔洞更大、速度稍快，也不是修复。
