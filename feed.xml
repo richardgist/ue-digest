@@ -2,7 +2,7 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
 <title>UE 日报阅读站</title><link>https://richardgist.github.io/ue-digest/</link>
 <description>每日筛选 Unreal Engine 渲染 / HLOD / 移动端优化资料</description><language>zh-CN</language>
-<lastBuildDate>Thu, 17 Dec 2026 09:10:40 +0800</lastBuildDate>
+<lastBuildDate>Thu, 17 Dec 2026 09:32:51 +0800</lastBuildDate>
 <atom:link href="https://richardgist.github.io/ue-digest/feed.xml" rel="self" type="application/rss+xml"/>
 <item><title>第 2026-12-17 期(5 条)</title><link>https://richardgist.github.io/ue-digest/issues/2026-12-17.html</link><guid isPermaLink="true">https://richardgist.github.io/ue-digest/issues/2026-12-17.html</guid><pubDate>Thu, 17 Dec 2026 08:42:00 +0800</pubDate><description>&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://devcol.net/blog/2026-12-17-pseudo-portal-destination-preview-scene-capture-on-demand&quot;&gt;技术博客：UE5 传送门里显示目的地画面——用 Scene Capture 2D 渲染到 256×256 渲染目标，每 0.25 s 且只在 30 m 内、圆盘可见时才捕获；0.25 s 间隔下开销落在测量噪声内，0.1 s 时平均多约 0.3–0.5 ms&lt;/a&gt;(DevCol 技术博客（In Goo Lee） · 原文标题写 UE5，未标具体版本号)&lt;br&gt;【解决什么问题】
 想让传送门中间不再是一片黑，而是能看到传送后会到达的地方，就需要在目的地再放一台相机把场景渲染一遍。Scene Capture 默认“每帧捕获”，不管有没有人看都把场景多渲染一次，代价接近再跑一遍渲染。11-24 期讲过的论坛帖里，作者把 Scene Capture 2D 当远程摄像头后帧率掉到约 1/2–1/3。作者这次要的画面本来就允许模糊、像热浪一样晃动，所以可以把第二个视角做得非常便宜。
