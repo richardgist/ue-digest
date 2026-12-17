@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T09:35+08:00",
+ "updated": "2026-12-17T09:10+08:00",
  "keep_days": 30,
  "status": {
   "Unreal Engine 官方": {
@@ -8,7 +8,7 @@
    "ok": true,
    "error": null,
    "title": "Unreal Engine - News, Developer Interviews, Spotlights, Tech Blogs",
-   "checked": "2026-12-16T09:35+08:00",
+   "checked": "2026-12-17T09:10+08:00",
    "last_new": 0
   },
   "NVIDIA Technical Blog": {
@@ -17,8 +17,8 @@
    "ok": true,
    "error": null,
    "title": "NVIDIA Technical Blog",
-   "checked": "2026-12-16T09:35+08:00",
-   "last_new": 0
+   "checked": "2026-12-17T09:10+08:00",
+   "last_new": 3
   },
   "AMD GPUOpen": {
    "url": "https://gpuopen.com/feed/",
@@ -26,7 +26,7 @@
    "ok": true,
    "error": null,
    "title": "AMD GPUOpen",
-   "checked": "2026-12-16T09:35+08:00",
+   "checked": "2026-12-17T09:10+08:00",
    "last_new": 0
   },
   "Jendrik Illner(Graphics Programming Weekly)": {
@@ -35,7 +35,7 @@
    "ok": true,
    "error": null,
    "title": "Jendrik Illner - 3D Programmer on Jendrik Illner - 3D Programmer",
-   "checked": "2026-12-16T09:35+08:00",
+   "checked": "2026-12-17T09:10+08:00",
    "last_new": 0
   },
   "Aras Pranckevičius": {
@@ -44,7 +44,7 @@
    "ok": true,
    "error": null,
    "title": "Aras' website",
-   "checked": "2026-12-16T09:35+08:00",
+   "checked": "2026-12-17T09:10+08:00",
    "last_new": 0
   },
   "Tom Looman(UE 性能与渲染)": {
@@ -53,7 +53,7 @@
    "ok": true,
    "error": null,
    "title": "Tom Looman",
-   "checked": "2026-12-16T09:35+08:00",
+   "checked": "2026-12-17T09:10+08:00",
    "last_new": 0
   },
   "Unity Blog": {
@@ -62,8 +62,8 @@
    "ok": true,
    "error": null,
    "title": "Unity Blog RSS Feed",
-   "checked": "2026-12-16T09:35+08:00",
-   "last_new": 0
+   "checked": "2026-12-17T09:10+08:00",
+   "last_new": 1
   },
   "Game Developer": {
    "url": "https://www.gamedeveloper.com/rss.xml",
@@ -71,8 +71,8 @@
    "ok": true,
    "error": null,
    "title": "gamedeveloper",
-   "checked": "2026-12-16T09:35+08:00",
-   "last_new": 0
+   "checked": "2026-12-17T09:10+08:00",
+   "last_new": 5
   },
   "Godot Engine": {
    "url": "https://godotengine.org/rss.xml",
@@ -80,7 +80,7 @@
    "ok": true,
    "error": null,
    "title": "Godot Engine Official",
-   "checked": "2026-12-16T09:35+08:00",
+   "checked": "2026-12-17T09:10+08:00",
    "last_new": 0
   },
   "Simon Willison": {
@@ -89,16 +89,16 @@
    "ok": true,
    "error": null,
    "title": "Simon Willison's Weblog",
-   "checked": "2026-12-16T09:35+08:00",
-   "last_new": 0
+   "checked": "2026-12-17T09:10+08:00",
+   "last_new": 4
   },
   "Hacker News 首页(250 分以上)": {
    "url": "https://hnrss.org/frontpage?points=250",
    "topic": "AI 工具",
-   "ok": true,
-   "error": null,
+   "ok": false,
+   "error": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1029)>",
    "title": "Hacker News: Front Page",
-   "checked": "2026-12-16T09:35+08:00",
+   "checked": "2026-12-17T09:10+08:00",
    "last_new": 0
   },
   "Hugging Face Blog": {
@@ -107,11 +107,165 @@
    "ok": true,
    "error": null,
    "title": "Hugging Face - Blog",
-   "checked": "2026-12-16T09:35+08:00",
-   "last_new": 0
+   "checked": "2026-12-17T09:10+08:00",
+   "last_new": 2
   }
  },
  "entries": [
+  {
+   "id": "77b383548c55",
+   "title": "How to design a recognizable character for your video game",
+   "link": "https://unity.com/blog/design-recognizable-video-game-characters",
+   "summary": "Learn the basics of recognizable game character design: silhouette, shape, color, proportion, and movement, plus how to make a ready-made character your own.",
+   "source": "Unity Blog",
+   "topic": "游戏开发",
+   "comments": null,
+   "date": "2026-12-17T08:00+08:00",
+   "first_seen": "2026-12-17T09:10+08:00"
+  },
+  {
+   "id": "88f4e90bab67",
+   "title": "datasette-enrichments 0.7a0",
+   "link": "https://simonwillison.net/2026/Dec/16/datasette-enrichments/",
+   "summary": "Release: datasette-enrichments 0.7a0 Datasette Enrichments provides a platform for enriching tables in Datasette - by performing actions that work against every row in a table or filtered table, such as geocoding. This new release of the base plugin upgrades enrichments for Datasette's new design, in particular by moving the enrichments interface into a modal dialog similar to how insert/update and alter table work in Datasette core. Enrichments also now integrate with Datasette Agent . You can…",
+   "source": "Simon Willison",
+   "topic": "AI 工具",
+   "comments": null,
+   "date": "2026-12-17T06:37+08:00",
+   "first_seen": "2026-12-17T09:10+08:00"
+  },
+  {
+   "id": "502a3cc04170",
+   "title": "xkcd 3338: Internet Friends",
+   "link": "https://simonwillison.net/2026/Dec/16/xkcd-3338-internet-friends/",
+   "summary": "xkcd 3338: Internet Friends Today's xkcd is beautiful, and worth spending some time with (it's a long one). Via Lobste.rs Tags: internet-history , xkcd , ai , generative-ai , llms",
+   "source": "Simon Willison",
+   "topic": "AI 工具",
+   "comments": null,
+   "date": "2026-12-17T06:17+08:00",
+   "first_seen": "2026-12-17T09:10+08:00"
+  },
+  {
+   "id": "89efbd1dbe62",
+   "title": "Panic lowers price of Playdate to $199",
+   "link": "https://www.gamedeveloper.com/console/panic-lowers-price-of-playdate-to-199",
+   "summary": "A video game console getting cheaper in 2026 is a rare sight indeed.",
+   "source": "Game Developer",
+   "topic": "游戏开发",
+   "comments": null,
+   "date": "2026-12-17T05:15+08:00",
+   "first_seen": "2026-12-17T09:10+08:00"
+  },
+  {
+   "id": "b78160eb4b60",
+   "title": "Report: Don't Nod's Lost Records: Bloom and Rage is being adapted for TV",
+   "link": "https://www.gamedeveloper.com/business/report-don-t-nod-s-lost-records-gets-a-tv-series-adaptation",
+   "summary": "Lost Records: Bloom & Rage is another of Don't Nod's narrative titles getting adapted for television.",
+   "source": "Game Developer",
+   "topic": "游戏开发",
+   "comments": null,
+   "date": "2026-12-17T04:10+08:00",
+   "first_seen": "2026-12-17T09:10+08:00"
+  },
+  {
+   "id": "fda4d18320fd",
+   "title": "Report: The Game Awards asked for cash to keep leaked Star Wars remake trailer in broadcast",
+   "link": "https://www.gamedeveloper.com/pc/report-after-leak-a-star-wars-remake-trailer-nearly-got-bumped-from-the-game-awards",
+   "summary": "Star Wars: Knights of the Old Republic was supposed to be first revealed at The Game Awards, but a leak almost bumped it from the show, and the publisher had to argue to put it back.",
+   "source": "Game Developer",
+   "topic": "游戏开发",
+   "comments": null,
+   "date": "2026-12-17T03:01+08:00",
+   "first_seen": "2026-12-17T09:10+08:00"
+  },
+  {
+   "id": "fc0558a7e823",
+   "title": "1047 Games shares candid postmortem of Splitgate, Empulse struggles",
+   "link": "https://www.gamedeveloper.com/business/splitgate-developers-1047-games-reveal-they-are-still-around-in-postmortem-assessment",
+   "summary": "Thought to be closed after layoffs and the failure of Empulse, 1047 Games is still around and sharing details about its struggles.",
+   "source": "Game Developer",
+   "topic": "游戏开发",
+   "comments": null,
+   "date": "2026-12-17T02:15+08:00",
+   "first_seen": "2026-12-17T09:10+08:00"
+  },
+  {
+   "id": "0b7c6496ecf8",
+   "title": "Savvy Games Group and Electronic Arts officially merge, with Andrew Wilson as CEO",
+   "link": "https://www.gamedeveloper.com/business/saudi-arabia-s-public-investment-fund-officially-merges-savvy-games-group-with-electronic-arts",
+   "summary": "EA CEO Andrew Wilson will be in charge of the merged company, now called Savvy Entertainment.",
+   "source": "Game Developer",
+   "topic": "游戏开发",
+   "comments": null,
+   "date": "2026-12-17T01:09+08:00",
+   "first_seen": "2026-12-17T09:10+08:00"
+  },
+  {
+   "id": "7f6856ca2108",
+   "title": "Streaming Market Data at Scale with NVIDIA Holoscan Finance",
+   "link": "https://developer.nvidia.com/blog/streaming-market-data-at-scale-with-nvidia-holoscan-finance/",
+   "summary": "Market data arrives continuously, but rolling analytics need a consistent history of observations. If a calculation falls behind, processing every queued window...",
+   "source": "NVIDIA Technical Blog",
+   "topic": "图形渲染",
+   "comments": null,
+   "date": "2026-12-17T01:00+08:00",
+   "first_seen": "2026-12-17T09:10+08:00"
+  },
+  {
+   "id": "4b6fd9785ad7",
+   "title": "Making Agentic Artifact Distribution More Secure with Verifiable, OCI-Packaged Skills",
+   "link": "https://developer.nvidia.com/blog/making-agentic-artifact-distribution-more-secure-with-verifiable-oci-packaged-skills/",
+   "summary": "Every skill or plugin you install changes what your coding agent reads and runs, and it can include executable scripts. Before a team approves one, it needs to...",
+   "source": "NVIDIA Technical Blog",
+   "topic": "图形渲染",
+   "comments": null,
+   "date": "2026-12-17T01:00+08:00",
+   "first_seen": "2026-12-17T09:10+08:00"
+  },
+  {
+   "id": "efe7e2971316",
+   "title": "California Brown Pelican",
+   "link": "https://simonwillison.net/2026/Dec/16/sighting-420517649/",
+   "summary": "California Brown Pelican, in Pillar Point Harbor, CA, US It's bad news that we still have these glorious pelicans on our local beaches at this time of year. Ocean conditions mean food is scarce, and these birds should have returned to the south end of their range for breeding season. International Bird Rescue wrote about this in A Tough Winter for Brown Pelicans Amid an Already Difficult Year for Seabirds . They have a large number of pelican patients right now, and would appreciate your…",
+   "source": "Simon Willison",
+   "topic": "AI 工具",
+   "comments": null,
+   "date": "2026-12-17T00:35+08:00",
+   "first_seen": "2026-12-17T09:10+08:00"
+  },
+  {
+   "id": "f9a3ee266b36",
+   "title": "Build Your Next AI Project Using Open Models on NVIDIA Jetson",
+   "link": "https://developer.nvidia.com/blog/build-your-next-ai-project-using-open-models-on-nvidia-jetson/",
+   "summary": "Turn a camera into an assistant that understands your workspace, give a robot a conversational interface, or build a video monitor that detects events and...",
+   "source": "NVIDIA Technical Blog",
+   "topic": "图形渲染",
+   "comments": null,
+   "date": "2026-12-17T00:00+08:00",
+   "first_seen": "2026-12-17T09:10+08:00"
+  },
+  {
+   "id": "8fca7656449d",
+   "title": "Hugging Face Memo Series",
+   "link": "https://huggingface.co/blog/huggingface/hugging-face-memo-series-security",
+   "summary": "",
+   "source": "Hugging Face Blog",
+   "topic": "AI 工具",
+   "comments": null,
+   "date": "2026-12-16T20:20+08:00",
+   "first_seen": "2026-12-17T09:10+08:00"
+  },
+  {
+   "id": "e142be278b83",
+   "title": "datasette 1.0a49",
+   "link": "https://simonwillison.net/2026/Dec/16/datasette/",
+   "summary": "Release: datasette 1.0a49 I covered the biggest feature in this release in this advent video a couple of days ago: column extraction, allowing you to select one or more columns in a table and extract them out to another table, referenced by a foreign key. The release also features a new API explorer - try that out here - as well as an improved system for tracking and then debugging permission checks. Datasette tracks the 200 most recent permission checks that were performed, so users with the…",
+   "source": "Simon Willison",
+   "topic": "AI 工具",
+   "comments": null,
+   "date": "2026-12-16T13:30+08:00",
+   "first_seen": "2026-12-17T09:10+08:00"
+  },
   {
    "id": "711642271df0",
    "title": "Our new XR e-book is here: Build XR with Unity: Android XR XREAL AURA",
@@ -122,6 +276,17 @@
    "comments": null,
    "date": "2026-12-16T08:00+08:00",
    "first_seen": "2026-12-16T08:59+08:00"
+  },
+  {
+   "id": "f8c3f6817197",
+   "title": "tokenizers v1.0.0: Faster. Correct. Everywhere.",
+   "link": "https://huggingface.co/blog/tokenizers-v1-release",
+   "summary": "",
+   "source": "Hugging Face Blog",
+   "topic": "AI 工具",
+   "comments": null,
+   "date": "2026-12-16T08:00+08:00",
+   "first_seen": "2026-12-17T09:10+08:00"
   },
   {
    "id": "bfde586bf975",
@@ -5723,17 +5888,6 @@
    "first_seen": "2026-11-18T09:35+08:00"
   },
   {
-   "id": "1712f92b27bb",
-   "title": "The Unity CLI 1.0 is here!",
-   "link": "https://unity.com/the-unity-cli-1.0-is-here",
-   "summary": "Unity CLI 1.0 is out of beta. Connect Claude Code, Codex, Grok Build or Antigravity to your Unity project, and automate builds and tests from the terminal.",
-   "source": "Unity Blog",
-   "topic": "游戏开发",
-   "comments": null,
-   "date": "2026-11-17T08:00+08:00",
-   "first_seen": "2026-11-17T08:51+08:00"
-  },
-  {
    "id": "64178ec2669d",
    "title": "Expanding Anyma’s Coachella performance into broadcast AR with Unreal Engine",
    "link": "https://www.unrealengine.com/spotlights/expanding-anymas-coachella-performance-into-broadcast-ar-with-unreal-engine",
@@ -5745,50 +5899,6 @@
    "first_seen": "2026-11-18T09:35+08:00"
   },
   {
-   "id": "b495effea050",
-   "title": "Unite Tokyo 2026 Keynote recap: Built for the speed of your ideas",
-   "link": "https://unity.com/blog/unite-tokyo-2026-keynote-recap",
-   "summary": "Catch every highlight from the Unite Tokyo 2026 Keynote: Unity 7, ECS for All, Unity CLI, Synty Studios joining Unity, and the new Unity Fellowship.",
-   "source": "Unity Blog",
-   "topic": "游戏开发",
-   "comments": null,
-   "date": "2026-11-17T08:00+08:00",
-   "first_seen": "2026-11-18T09:35+08:00"
-  },
-  {
-   "id": "ef40a30c6219",
-   "title": "llm 0.37.3",
-   "link": "https://simonwillison.net/2026/Nov/16/llm/",
-   "summary": "Release: llm 0.37.3 A bug fix release for LLM , mainly to cover a problem with the most recent Homebrew package of the software. Homebrew now ships the latest SQLite, 3.54.1 , which includes a fix that broke LLM's logging code . Short version: in SQLite 3.54.0 the following SQL: select json_object('a', (select json_array(1))) Returns this: {\"a\":[1]} But in 3.54.1 the same query returns this: {\"a\":\"[1]\"} According to D. Richard Hipp : That was a bug fix. Per the documentation, (SELECT…",
-   "source": "Simon Willison",
-   "topic": "AI 工具",
-   "comments": null,
-   "date": "2026-11-17T07:57+08:00",
-   "first_seen": "2026-11-17T08:51+08:00"
-  },
-  {
-   "id": "60a00a0e6de4",
-   "title": "Accelerate Molecular Dynamics Simulations with Accurate, Flexible Primitives Using NVIDIA cuPotential",
-   "link": "https://developer.nvidia.com/blog/accelerate-molecular-dynamics-simulations-with-accurate-flexible-primitives-using-nvidia-cupotential/",
-   "summary": "Molecular dynamics (MD) is an indispensable tool across physics, chemistry, biology, and materials science. Owing to its arithmetic structure, particularly the...",
-   "source": "NVIDIA Technical Blog",
-   "topic": "图形渲染",
-   "comments": null,
-   "date": "2026-11-17T06:30+08:00",
-   "first_seen": "2026-11-17T08:51+08:00"
-  },
-  {
-   "id": "a8f60276c6e2",
-   "title": "BugMeNot has closed",
-   "link": "https://www.bugmenot.com/",
-   "summary": "Hacker News 热度:299 分,156 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50523601",
-   "date": "2026-11-17T05:32+08:00",
-   "first_seen": "2026-11-17T08:51+08:00"
-  },
-  {
    "id": "e035851da707",
    "title": "AMD FSR UE plugin updated with FSR Upscaling 4.1.2",
    "link": "https://gpuopen.com/learn/amd-fsr-ue-plugin-412/",
@@ -5797,105 +5907,6 @@
    "topic": "图形渲染",
    "comments": null,
    "date": "2026-11-17T05:00+08:00",
-   "first_seen": "2026-11-17T08:51+08:00"
-  },
-  {
-   "id": "c1680f86a1e7",
-   "title": "Carnegie Mellon is putting computer science courses on YouTube for free",
-   "link": "https://www.cs.cmu.edu/learn/",
-   "summary": "Hacker News 热度:654 分,108 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50522980",
-   "date": "2026-11-17T04:43+08:00",
-   "first_seen": "2026-11-17T08:51+08:00"
-  },
-  {
-   "id": "e8f1354f1132",
-   "title": "Technical issue at JPMorgan Chase triggers online banking delays for US banks",
-   "link": "https://apnews.com/article/bank-outage-chase-wells-fargo-truist-50fee2693c22f597fa6ca51a97ef2cda",
-   "summary": "Hacker News 热度:707 分,588 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50521045",
-   "date": "2026-11-17T02:31+08:00",
-   "first_seen": "2026-11-17T08:51+08:00"
-  },
-  {
-   "id": "d63c6c33256d",
-   "title": "Jiff 1.0: A datetime library for Rust",
-   "link": "https://burntsushi.net/jiff/",
-   "summary": "Hacker News 热度:305 分,73 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50519744",
-   "date": "2026-11-17T00:53+08:00",
-   "first_seen": "2026-11-17T08:51+08:00"
-  },
-  {
-   "id": "b6d604c670fe",
-   "title": "Frame – 31.5\" color ePaper display",
-   "link": "https://trmnl.com/blog/introducing-frame",
-   "summary": "Hacker News 热度:288 分,204 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50519354",
-   "date": "2026-11-17T00:23+08:00",
-   "first_seen": "2026-11-17T08:51+08:00"
-  },
-  {
-   "id": "2ae83a398e27",
-   "title": "Garage Door Spam",
-   "link": "https://blog.harrison.page/garage-door-spam/",
-   "summary": "Hacker News 热度:737 分,310 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50519231",
-   "date": "2026-11-17T00:13+08:00",
-   "first_seen": "2026-11-20T08:58+08:00"
-  },
-  {
-   "id": "70806650bbdf",
-   "title": "NVIDIA Vera Rubin NVL72 Leads Agentic Inference Performance on MLPerf Endpoints v1.0",
-   "link": "https://developer.nvidia.com/blog/nvidia-vera-rubin-nvl72-leads-agentic-inference-performance-on-mlperf-endpoints-v1-0/",
-   "summary": "Agentic workloads are demanding more from inference systems. AI agents carry growing conversation histories across turns and generate a mix of reasoning, tool...",
-   "source": "NVIDIA Technical Blog",
-   "topic": "图形渲染",
-   "comments": null,
-   "date": "2026-11-17T00:00+08:00",
-   "first_seen": "2026-11-17T08:51+08:00"
-  },
-  {
-   "id": "6e31f2f5f7ba",
-   "title": "NVIDIA Vera Rubin NVL72 Achieves up to 2x Blackwell Ultra Performance in MLPerf Training v6.1",
-   "link": "https://developer.nvidia.com/blog/nvidia-vera-rubin-nvl72-achieves-up-to-2x-blackwell-ultra-performance-in-mlperf-training-v6-1/",
-   "summary": "As AI agents tackle increasingly complex workflows, reducing time-to-train is critical for rapidly iterating on both models and the agents they power. MLPerf...",
-   "source": "NVIDIA Technical Blog",
-   "topic": "图形渲染",
-   "comments": null,
-   "date": "2026-11-17T00:00+08:00",
-   "first_seen": "2026-11-17T08:51+08:00"
-  },
-  {
-   "id": "4d9c4ad6c110",
-   "title": "Many of Amazon’s Black Friday and Cyber Monday “deals” offered no savings",
-   "link": "http://groundworkcollaborative.org/news/amazons-decoy-deals-groundwork-investigation-reveals-nearly-1-in-3-black-friday-and-cyber-monday-deals-advertised-by-amazon-offered-no-savings-to-shoppers-nearly-1-in-10-w/",
-   "summary": "Hacker News 热度:833 分,505 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50517488",
-   "date": "2026-11-16T21:39+08:00",
-   "first_seen": "2026-11-17T08:51+08:00"
-  },
-  {
-   "id": "cc8a0f64727a",
-   "title": "The Secret ThinkPad Powerbutton Code to Bring Dead Laptops Back to Life (2007)",
-   "link": "https://masnick.com/posts/the-secret-thinkpad-powerbutton-code-to-bring-dead-laptops-back-to-life/",
-   "summary": "Hacker News 热度:297 分,115 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50516473",
-   "date": "2026-11-16T19:39+08:00",
    "first_seen": "2026-11-17T08:51+08:00"
   },
   {
