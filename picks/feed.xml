@@ -2,7 +2,7 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
 <title>每日精选</title><link>https://richardgist.github.io/ue-digest/picks/</link>
 <description>每天一批有用的输入:效率方法、好用的工具、前沿信息(科技 / AI / 游戏开发 / 图形 / 编程)</description><language>zh-CN</language>
-<lastBuildDate>Thu, 17 Dec 2026 09:32:51 +0800</lastBuildDate>
+<lastBuildDate>Fri, 18 Dec 2026 09:02:09 +0800</lastBuildDate>
 <atom:link href="https://richardgist.github.io/ue-digest/picks/feed.xml" rel="self" type="application/rss+xml"/>
 <item><title>每日精选 2026-12-17(5 条)</title><link>https://richardgist.github.io/ue-digest/picks/2026-12-17.html</link><guid isPermaLink="true">https://richardgist.github.io/ue-digest/picks/2026-12-17.html</guid><pubDate>Thu, 17 Dec 2026 09:00:00 +0800</pubDate><description>&lt;ul&gt;&lt;li&gt;[效率] &lt;a href=&quot;https://tympanus.net/codrops/2026/12/16/3d-chess-game-threejs-webgpu/&quot;&gt;Codrops：前端作者和 Claude Code 一天做出 Three.js + WebGPU 3D 国际象棋 Little Kingdom Chess——三段式卡通着色 + 描边、棋子走过会倒伏的草地、吃子演出用 async/await 分拍写，悔棋从重建 32 个角色的约 1 秒降到复用对象池的 10 ms&lt;/a&gt;(Codrops（作者 Qinghe Ban）)&lt;br&gt;【解决什么问题】
 做网页 3D 游戏时，没有图形学背景的人很难同时搞定美术风格、角色动画、规则和 AI。作者是前端开发者，平时做 React、CSS、Vite，借助编码代理在约一天内做出了 Little Kingdom Chess：棋子是绘本风角色，每步移动和吃子都会在棋盘上表演出来。
