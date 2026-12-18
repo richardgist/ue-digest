@@ -2,7 +2,7 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
 <title>UE 日报阅读站</title><link>https://richardgist.github.io/ue-digest/</link>
 <description>每日筛选 Unreal Engine 渲染 / HLOD / 移动端优化资料</description><language>zh-CN</language>
-<lastBuildDate>Fri, 18 Dec 2026 09:02:09 +0800</lastBuildDate>
+<lastBuildDate>Fri, 18 Dec 2026 09:35:05 +0800</lastBuildDate>
 <atom:link href="https://richardgist.github.io/ue-digest/feed.xml" rel="self" type="application/rss+xml"/>
 <item><title>第 2026-12-18 期(5 条)</title><link>https://richardgist.github.io/ue-digest/issues/2026-12-18.html</link><guid isPermaLink="true">https://richardgist.github.io/ue-digest/issues/2026-12-18.html</guid><pubDate>Fri, 18 Dec 2026 08:42:00 +0800</pubDate><description>&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://forums.unrealengine.com/t/ue-5-8-4-tsr-fp16-blend-weights-underflow-in-updatehistory-producing-black-specks-on-bright-surfaces-during-camera-movement/2883787&quot;&gt;论坛：UE 5.8.4 的 TSR 在 NVIDIA 上走 FP16 路径时，UpdateHistory 里两个混合权重乘积会下溢为 0，镜头移向明亮墙面时出现黑色斑点；作者提交了把这两个乘法提升到 float 精度的 PR（#13）&lt;/a&gt;(Epic 开发者社区论坛（用户 SilentGarud） · 作者在 UE 5.8.4 源码版上复现（Windows 11、D3D12、SM6、RTX 3070）；帖子“影响版本”栏写的是 5.9；修复 PR 针对 ue5-main)&lt;br&gt;【解决什么问题】
 开着 TSR（Temporal Super Resolution，时域超分辨率抗锯齿）时，镜头朝一面被太阳照亮的墙推进，墙面上会出现零星的黑色斑点。这些像素在进入 TSR 的画面里本来是亮的，黑点第一次出现在新写入的 TSR 历史缓冲里，并且经过历史解析后仍然存在。问题出在 NVIDIA 显卡上默认启用的 16 位（FP16）计算路径：历史更新里最后两次混合权重乘法在半精度下进行，权重很小时两个乘积都会下溢成 0，于是一个本来有亮度的像素被写成了黑色。普通的调画质参数解决不了，因为这是计算精度问题。
