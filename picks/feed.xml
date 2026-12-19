@@ -2,7 +2,7 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
 <title>每日精选</title><link>https://richardgist.github.io/ue-digest/picks/</link>
 <description>每天一批有用的输入:效率方法、好用的工具、前沿信息(科技 / AI / 游戏开发 / 图形 / 编程)</description><language>zh-CN</language>
-<lastBuildDate>Fri, 18 Dec 2026 09:35:05 +0800</lastBuildDate>
+<lastBuildDate>Sat, 19 Dec 2026 09:00:38 +0800</lastBuildDate>
 <atom:link href="https://richardgist.github.io/ue-digest/picks/feed.xml" rel="self" type="application/rss+xml"/>
 <item><title>每日精选 2026-12-18(5 条)</title><link>https://richardgist.github.io/ue-digest/picks/2026-12-18.html</link><guid isPermaLink="true">https://richardgist.github.io/ue-digest/picks/2026-12-18.html</guid><pubDate>Fri, 18 Dec 2026 09:00:00 +0800</pubDate><description>&lt;ul&gt;&lt;li&gt;[效率] &lt;a href=&quot;https://discourse.threejs.org/t/opencraft-zero-download-webgl-voxel-sandbox-4-19-km-rome-3d-1-234-blocks-browser-3d-schematic-viewer/99361&quot;&gt;OpenCraft：Three.js 浏览器体素沙盒在低配 Chromebook 和手机上的四个性能修复——worker 重复回传区块网格从 3,419 条降到 2 条、ArrayBuffer 周转从约 2.8 GiB 降到约 90 MiB，远处实体休眠把 10 秒内 15 万次以上的未加载地形查询降到 0&lt;/a&gt;(three.js 论坛 Showcase（作者 shi_hardy）)&lt;br&gt;【解决什么问题】
 浏览器体素游戏（类 Minecraft）要在桌面、Chromebook 和手机上直接运行，不下载、不登录。作者说实际玩家大多用低配 Intel Chromebook 和手机 Safari，快速飞行、加载大量区块时会出现内存暴涨、卡顿尖峰和远处实体的大量无效查询。

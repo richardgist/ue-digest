@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T09:34+08:00",
+ "updated": "2026-12-19T09:00+08:00",
  "keep_days": 30,
  "status": {
   "Unreal Engine 官方": {
@@ -8,8 +8,8 @@
    "ok": true,
    "error": null,
    "title": "Unreal Engine - News, Developer Interviews, Spotlights, Tech Blogs",
-   "checked": "2026-12-18T09:34+08:00",
-   "last_new": 0
+   "checked": "2026-12-19T09:00+08:00",
+   "last_new": 2
   },
   "NVIDIA Technical Blog": {
    "url": "https://developer.nvidia.com/blog/feed/",
@@ -17,8 +17,8 @@
    "ok": true,
    "error": null,
    "title": "NVIDIA Technical Blog",
-   "checked": "2026-12-18T09:34+08:00",
-   "last_new": 0
+   "checked": "2026-12-19T09:00+08:00",
+   "last_new": 1
   },
   "AMD GPUOpen": {
    "url": "https://gpuopen.com/feed/",
@@ -26,7 +26,7 @@
    "ok": true,
    "error": null,
    "title": "AMD GPUOpen",
-   "checked": "2026-12-18T09:34+08:00",
+   "checked": "2026-12-19T09:00+08:00",
    "last_new": 0
   },
   "Jendrik Illner(Graphics Programming Weekly)": {
@@ -35,7 +35,7 @@
    "ok": true,
    "error": null,
    "title": "Jendrik Illner - 3D Programmer on Jendrik Illner - 3D Programmer",
-   "checked": "2026-12-18T09:34+08:00",
+   "checked": "2026-12-19T09:00+08:00",
    "last_new": 0
   },
   "Aras Pranckevičius": {
@@ -44,7 +44,7 @@
    "ok": true,
    "error": null,
    "title": "Aras' website",
-   "checked": "2026-12-18T09:34+08:00",
+   "checked": "2026-12-19T09:00+08:00",
    "last_new": 0
   },
   "Tom Looman(UE 性能与渲染)": {
@@ -53,7 +53,7 @@
    "ok": true,
    "error": null,
    "title": "Tom Looman",
-   "checked": "2026-12-18T09:34+08:00",
+   "checked": "2026-12-19T09:00+08:00",
    "last_new": 0
   },
   "Unity Blog": {
@@ -62,16 +62,16 @@
    "ok": true,
    "error": null,
    "title": "Unity Blog RSS Feed",
-   "checked": "2026-12-18T09:34+08:00",
-   "last_new": 0
+   "checked": "2026-12-19T09:00+08:00",
+   "last_new": 1
   },
   "Game Developer": {
    "url": "https://www.gamedeveloper.com/rss.xml",
    "topic": "游戏开发",
-   "ok": true,
-   "error": null,
+   "ok": false,
+   "error": "HTTPError: HTTP Error 403: Forbidden",
    "title": "gamedeveloper",
-   "checked": "2026-12-18T09:34+08:00",
+   "checked": "2026-12-19T09:00+08:00",
    "last_new": 0
   },
   "Godot Engine": {
@@ -80,7 +80,7 @@
    "ok": true,
    "error": null,
    "title": "Godot Engine Official",
-   "checked": "2026-12-18T09:34+08:00",
+   "checked": "2026-12-19T09:00+08:00",
    "last_new": 0
   },
   "Simon Willison": {
@@ -89,16 +89,16 @@
    "ok": true,
    "error": null,
    "title": "Simon Willison's Weblog",
-   "checked": "2026-12-18T09:34+08:00",
-   "last_new": 0
+   "checked": "2026-12-19T09:00+08:00",
+   "last_new": 7
   },
   "Hacker News 首页(250 分以上)": {
    "url": "https://hnrss.org/frontpage?points=250",
    "topic": "AI 工具",
-   "ok": true,
-   "error": null,
+   "ok": false,
+   "error": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1029)>",
    "title": "Hacker News: Front Page",
-   "checked": "2026-12-18T09:34+08:00",
+   "checked": "2026-12-19T09:00+08:00",
    "last_new": 1
   },
   "Hugging Face Blog": {
@@ -107,11 +107,110 @@
    "ok": true,
    "error": null,
    "title": "Hugging Face - Blog",
-   "checked": "2026-12-18T09:34+08:00",
-   "last_new": 0
+   "checked": "2026-12-19T09:00+08:00",
+   "last_new": 2
   }
  },
  "entries": [
+  {
+   "id": "a970be8b664e",
+   "title": "Search open data portals and import data into Datasette (Datasette Advent Day 18)",
+   "link": "https://simonwillison.net/2026/Dec/18/search-open-data-portals/",
+   "summary": "Search open data portals and import data into Datasette (Datasette Advent Day 18) Two new plugins for Datasette Advent today: datasette-import-from-url provides a UI for pasting in a URL to CSV, TSV, and JSON data to import into a table datasette-open-data-search searches Socrata government open data portals for URLs to data, then pre-populates the import-from-url form to kick off those imports. You can try them out directly in Datasette Lite in your browser. Tags: open-data , youtube …",
+   "source": "Simon Willison",
+   "topic": "AI 工具",
+   "comments": null,
+   "date": "2026-12-19T05:31+08:00",
+   "first_seen": "2026-12-19T09:00+08:00"
+  },
+  {
+   "id": "ff32ed48d2af",
+   "title": "datasette-import-from-url 0.1a1",
+   "link": "https://simonwillison.net/2026/Dec/18/datasette-import-from-url/",
+   "summary": "Release: datasette-import-from-url 0.1a1 The other of the two new plugins demonstrated in today's advent video . Tags: datasette",
+   "source": "Simon Willison",
+   "topic": "AI 工具",
+   "comments": null,
+   "date": "2026-12-19T03:58+08:00",
+   "first_seen": "2026-12-19T09:00+08:00"
+  },
+  {
+   "id": "8d277147b2a2",
+   "title": "datasette-open-data-search 0.1a0",
+   "link": "https://simonwillison.net/2026/Dec/18/datasette-open-data-search/",
+   "summary": "Release: datasette-open-data-search 0.1a0 One of the two new plugins demonstrated in today's advent video . Tags: datasette",
+   "source": "Simon Willison",
+   "topic": "AI 工具",
+   "comments": null,
+   "date": "2026-12-19T03:54+08:00",
+   "first_seen": "2026-12-19T09:00+08:00"
+  },
+  {
+   "id": "c137467bbd30",
+   "title": "ijson-pyodide 3.6.0.post1",
+   "link": "https://simonwillison.net/2026/Dec/18/ijson-pyodide/",
+   "summary": "Release: ijson-pyodide 3.6.0.post1 See alse re2-pyodide the other day - the ijson Python streaming JSON parser library doesn't yet have a WebAssembly/Pyodide wheel on PyPI, so I've published this one as a stop-gap until they have their own. You can use it in pyproject.toml like this: dependencies = [ \"ijson; sys_platform != 'emscripten'\", \"ijson-pyodide; sys_platform == 'emscripten'\", ] Now that Datasette plugins work in Datasette Lite I keep finding dependencies like this that need a Pyodide…",
+   "source": "Simon Willison",
+   "topic": "AI 工具",
+   "comments": null,
+   "date": "2026-12-19T01:30+08:00",
+   "first_seen": "2026-12-19T09:00+08:00"
+  },
+  {
+   "id": "aed4992f8e8d",
+   "title": "Run Any Inference Engine in Its Own Container with a More Modular Dynamo",
+   "link": "https://developer.nvidia.com/blog/run-any-inference-engine-in-its-own-container-with-a-more-modular-dynamo/",
+   "summary": "An optimization in vLLM, SGLang, or NVIDIA TensorRT-LLM can help the same GPUs generate more tokens per second. How much of that gain reaches users depends on...",
+   "source": "NVIDIA Technical Blog",
+   "topic": "图形渲染",
+   "comments": null,
+   "date": "2026-12-19T01:00+08:00",
+   "first_seen": "2026-12-19T09:00+08:00"
+  },
+  {
+   "id": "dc6c07dd5bda",
+   "title": "datasette-unsafe-root-for-all 0.1a0",
+   "link": "https://simonwillison.net/2026/Dec/18/datasette-unsafe-root-for-all/",
+   "summary": "Release: datasette-unsafe-root-for-all 0.1a0 A really simple Datasette plugin - here's the full implementation: from datasette import hookimpl @ hookimpl def actor_from_request (): return { \"id\" : \"root\" } I found myself wanting this for my local development servers - running this to get a root session for all requests is useful for testing new plugins: uvx --with datasette-unsafe-root-for-all datasette Tags: datasette , uv",
+   "source": "Simon Willison",
+   "topic": "AI 工具",
+   "comments": null,
+   "date": "2026-12-18T23:33+08:00",
+   "first_seen": "2026-12-19T09:00+08:00"
+  },
+  {
+   "id": "feb51e51277e",
+   "title": "Quoting Hang Xu",
+   "link": "https://simonwillison.net/2026/Dec/18/hang-xu/",
+   "summary": "Unlike previous methods of building products from simple MVPs to big and complex products, Al design tools go broad and complex first, thus requiring the designer to actively scale it back down. [...] Instead of deciding what to build, designers will make decisions on which features generated by the Al tool to remove. Designers ironically will become de-constructors instead of 'builders'. — Hang Xu , with the perfect illustration of working with coding agents Tags: coding-agents , llms , ai …",
+   "source": "Simon Willison",
+   "topic": "AI 工具",
+   "comments": null,
+   "date": "2026-12-18T16:03+08:00",
+   "first_seen": "2026-12-19T09:00+08:00"
+  },
+  {
+   "id": "0bc221c09be6",
+   "title": "llm-openai-via-codex 0.1a1",
+   "link": "https://simonwillison.net/2026/Dec/18/llm-openai-via-codex/",
+   "summary": "Release: llm-openai-via-codex 0.1a1 I fixed this plugin for compatibility with the latest LLM releases. It uses your existing OpenAI Codex/ChatGPT session to provide access to models that are then billed to your existing subscription. Tags: openai , llm",
+   "source": "Simon Willison",
+   "topic": "AI 工具",
+   "comments": null,
+   "date": "2026-12-18T15:10+08:00",
+   "first_seen": "2026-12-19T09:00+08:00"
+  },
+  {
+   "id": "ba9fb1fbc4a9",
+   "title": "Arabic ASR with NVIDIA Nemotron 3.5 Transcribe: Why the Prompt Language Matters",
+   "link": "https://huggingface.co/blog/nvidia/nemotron-transcribe-arabic-prompts",
+   "summary": "",
+   "source": "Hugging Face Blog",
+   "topic": "AI 工具",
+   "comments": null,
+   "date": "2026-12-18T13:00+08:00",
+   "first_seen": "2026-12-19T09:00+08:00"
+  },
   {
    "id": "c41b235adb2f",
    "title": "Quoting Gilad Edelman",
@@ -122,6 +221,50 @@
    "comments": null,
    "date": "2026-12-18T08:27+08:00",
    "first_seen": "2026-12-18T09:01+08:00"
+  },
+  {
+   "id": "545311597401",
+   "title": "December Epic learning content: Unreal Canvas, Gaussian splats, and more",
+   "link": "https://www.unrealengine.com/learning/december-epic-learning-content-unreal-canvas-gaussian-splats-and-more",
+   "summary": "The holidays are almost here, so we’re handing out a few gifts early. Explore Unreal Canvas and WebAssembly in UE 5.9, compare Verse and Blueprint, build massive open worlds, try Gaussian splats, and more in this month’s free learning content.",
+   "source": "Unreal Engine 官方",
+   "topic": "图形渲染",
+   "comments": null,
+   "date": "2026-12-18T08:00+08:00",
+   "first_seen": "2026-12-19T09:00+08:00"
+  },
+  {
+   "id": "69795efe1c43",
+   "title": "On, Dasher! Inside Brown Bag Films’ all-in Unreal Engine pipeline",
+   "link": "https://www.unrealengine.com/spotlights/on-dasher-inside-brown-bag-films-all-in-unreal-engine-pipeline",
+   "summary": "Brown Bag Films made Dasher, its holiday special for Disney Junior and Disney+, entirely in Unreal Engine, keyframe animation included. Find out how moving to a real-time pipeline affected reviews, collaboration, and creative experimentation.",
+   "source": "Unreal Engine 官方",
+   "topic": "图形渲染",
+   "comments": null,
+   "date": "2026-12-18T08:00+08:00",
+   "first_seen": "2026-12-19T09:00+08:00"
+  },
+  {
+   "id": "10e61c4cc1dd",
+   "title": "How Elm Park Labs used AI to put experts in charge of VR training",
+   "link": "https://unity.com/blog/elm-park-labs-vr-training",
+   "summary": "Elm Park Labs built Unity editor tools with AI so experts can edit VR training directly, then used the same workflow to speed up AptiveXR on Meta Quest 3.",
+   "source": "Unity Blog",
+   "topic": "游戏开发",
+   "comments": null,
+   "date": "2026-12-18T08:00+08:00",
+   "first_seen": "2026-12-19T09:00+08:00"
+  },
+  {
+   "id": "120b6e63fa50",
+   "title": "The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level",
+   "link": "https://huggingface.co/blog/qwen4-harness-adapters",
+   "summary": "",
+   "source": "Hugging Face Blog",
+   "topic": "AI 工具",
+   "comments": null,
+   "date": "2026-12-18T08:00+08:00",
+   "first_seen": "2026-12-19T09:00+08:00"
   },
   {
    "id": "6980c9af86c2",
@@ -5963,193 +6106,6 @@
    "comments": "https://news.ycombinator.com/item?id=50556287",
    "date": "2026-11-19T13:09+08:00",
    "first_seen": "2026-11-20T08:58+08:00"
-  },
-  {
-   "id": "d4283acee0fe",
-   "title": "llm-gemini 0.38",
-   "link": "https://simonwillison.net/2026/Nov/18/llm-gemini/",
-   "summary": "Release: llm-gemini 0.38 Today Google introduced Gemini 4 Neon . I wrote recently about how confusing the pricing for the Gemini 4 series was - Neon has somehow made this even worse. Previously the Gemini 4 lineup was Hydrogen, Argon, and Carbon - where Argon and Carbon were the same price , and Hydrogen was 3/4 of that price now but will be 1/4 of that price when the other two double an 1st December once their initial discount pricing expires. The Neon announcement pretends that Argon doesn't…",
-   "source": "Simon Willison",
-   "topic": "AI 工具",
-   "comments": null,
-   "date": "2026-11-19T07:59+08:00",
-   "first_seen": "2026-11-20T08:58+08:00"
-  },
-  {
-   "id": "b1f27447c28c",
-   "title": "Gemini 4 Neon",
-   "link": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/",
-   "summary": "Hacker News 热度:419 分,398 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50552424",
-   "date": "2026-11-19T05:34+08:00",
-   "first_seen": "2026-11-19T09:06+08:00"
-  },
-  {
-   "id": "c64d42b7f42b",
-   "title": "Connecting Energy Use to Scientific Output with Science per Joule",
-   "link": "https://developer.nvidia.com/blog/connecting-energy-use-to-scientific-output-with-science-per-joule/",
-   "summary": "For high-performance computing (HPC) centers operating under a fixed power budget, every joule spent computing needs to translate into useful scientific work....",
-   "source": "NVIDIA Technical Blog",
-   "topic": "图形渲染",
-   "comments": null,
-   "date": "2026-11-19T05:26+08:00",
-   "first_seen": "2026-11-24T08:58+08:00"
-  },
-  {
-   "id": "b32907a6f843",
-   "title": "DaisyRose-27B: Pushing the Frontier of Post-Training Efficiency",
-   "link": "https://huggingface.co/blog/RadixArk/daisyrose-27b-pushing-the-frontier-of-post-trainin",
-   "summary": "",
-   "source": "Hugging Face Blog",
-   "topic": "AI 工具",
-   "comments": null,
-   "date": "2026-11-19T03:54+08:00",
-   "first_seen": "2026-11-19T09:00+08:00"
-  },
-  {
-   "id": "47969bbe68f0",
-   "title": "Why your fine-tuning job takes longer than the FLOPs say",
-   "link": "https://huggingface.co/blog/Dharma-AI/predicting-fine-tuning-time",
-   "summary": "",
-   "source": "Hugging Face Blog",
-   "topic": "AI 工具",
-   "comments": null,
-   "date": "2026-11-19T02:53+08:00",
-   "first_seen": "2026-11-19T09:00+08:00"
-  },
-  {
-   "id": "e0a91645e51e",
-   "title": "datasette-arrows 0.1a0",
-   "link": "https://simonwillison.net/2026/Nov/18/datasette-arrows/",
-   "summary": "Release: datasette-arrows 0.1a0 Datasette 1.0a43 added the ability for plugins to implement streaming export formats. Datasette core supports streaming CSV and TSV - you can export millions of lines of data from a table without needing to load it all into memory, because those two file formats support streaming data in chunks. The register_output_renderer() plugin hook can now be used to implement the same pattern for other formats. I've learned never to release a new plugin feature without…",
-   "source": "Simon Willison",
-   "topic": "AI 工具",
-   "comments": null,
-   "date": "2026-11-19T01:09+08:00",
-   "first_seen": "2026-11-20T08:58+08:00"
-  },
-  {
-   "id": "489dc77d699f",
-   "title": "Build Training-Ready Physical AI Datasets with Two Prompts in NVIDIA Cosmos",
-   "link": "https://developer.nvidia.com/blog/build-training-ready-physical-ai-datasets-with-two-prompts-in-nvidia-cosmos/",
-   "summary": "World model accuracy starts with high-quality, diverse training datasets. Yet capturing rare defects, nighttime incidents, and other challenging scenarios is...",
-   "source": "NVIDIA Technical Blog",
-   "topic": "图形渲染",
-   "comments": null,
-   "date": "2026-11-19T01:00+08:00",
-   "first_seen": "2026-11-19T09:00+08:00"
-  },
-  {
-   "id": "ce8ed3851d3c",
-   "title": "Seven new models at scalable price-performance",
-   "link": "https://microsoft.ai/news/microsoft-ignite-2026/",
-   "summary": "Hacker News 热度:445 分,308 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50548021",
-   "date": "2026-11-19T00:08+08:00",
-   "first_seen": "2026-11-19T09:06+08:00"
-  },
-  {
-   "id": "b825f2b733c4",
-   "title": "Quoting Daniel Stenberg",
-   "link": "https://simonwillison.net/2026/Nov/18/daniel-stenberg/",
-   "summary": "During the time these agents converted 185,000 lines of C code into 340,000 lines of Rust code (I counted), we merged over 300 commits in the actual curl project. We actually improved curl during these a little more than three weeks. A little over 200 bugfixes actually. 200 bugfixes that none of those rust rewrites have. We also fixed a few vulnerabilities. In another month we have done another 200 and maybe fixed a few more vulnerabilities. Will these clones keep up? — Daniel Stenberg , Actual…",
-   "source": "Simon Willison",
-   "topic": "AI 工具",
-   "comments": null,
-   "date": "2026-11-18T23:58+08:00",
-   "first_seen": "2026-11-19T09:00+08:00"
-  },
-  {
-   "id": "2069295c6caf",
-   "title": "AI agents ask better questions than KPMG accountants in audit trial",
-   "link": "https://europeanbusinessmagazine.com/ai-agents-better-questions-kpmg/",
-   "summary": "Hacker News 热度:350 分,157 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50547777",
-   "date": "2026-11-18T23:49+08:00",
-   "first_seen": "2026-11-19T09:06+08:00"
-  },
-  {
-   "id": "e5f6c548c5b8",
-   "title": "Inside Deutsche Bank",
-   "link": "https://www.inside-db.com/",
-   "summary": "Hacker News 热度:557 分,189 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50547620",
-   "date": "2026-11-18T23:38+08:00",
-   "first_seen": "2026-11-19T09:06+08:00"
-  },
-  {
-   "id": "97a3bfd94b53",
-   "title": "Unauthenticated remote code execution in Nginx",
-   "link": "https://www.wiz.io/blog/nginx-http2-rce-vulnerabilities",
-   "summary": "https://www.cve.org/CVERecord?id=CVE-2026-123633 https://www.cve.org/CVERecord?id=CVE-2026-123007 Comments URL: https://news.ycombinator.com/item?id=50547374 Points: 1131 # Comments: 502",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50547374",
-   "date": "2026-11-18T23:19+08:00",
-   "first_seen": "2026-11-19T09:06+08:00"
-  },
-  {
-   "id": "37570ae7b491",
-   "title": "Tackling GPU Bottlenecks in Plane-Wave DFT with K-Point Batching and Mixed Precision",
-   "link": "https://developer.nvidia.com/blog/tackling-gpu-bottlenecks-in-plane-wave-dft-with-k-point-batching-and-mixed-precision/",
-   "summary": "Training a next-generation machine learning interatomic potential (MLIP) requires ground truth: tens to hundreds of millions of density functional theory (DFT)...",
-   "source": "NVIDIA Technical Blog",
-   "topic": "图形渲染",
-   "comments": null,
-   "date": "2026-11-18T23:00+08:00",
-   "first_seen": "2026-11-19T09:00+08:00"
-  },
-  {
-   "id": "49631bdc003b",
-   "title": "Time-Series Models in the Streamhouse: A New Frontier and Use Cases",
-   "link": "https://huggingface.co/blog/ibm-research/time-series-powered-streamhouse",
-   "summary": "",
-   "source": "Hugging Face Blog",
-   "topic": "AI 工具",
-   "comments": null,
-   "date": "2026-11-18T23:00+08:00",
-   "first_seen": "2026-11-19T09:00+08:00"
-  },
-  {
-   "id": "3def604a6d93",
-   "title": "Nintendo takes Picofly firmware down from GitHub [video]",
-   "link": "https://www.youtube.com/watch?v=-TLCGUpoD6c",
-   "summary": "Hacker News 热度:253 分,98 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50547048",
-   "date": "2026-11-18T22:56+08:00",
-   "first_seen": "2026-11-20T08:58+08:00"
-  },
-  {
-   "id": "e7363487ddbc",
-   "title": "The PSF end-of-year fundraiser",
-   "link": "https://simonwillison.net/2026/Nov/18/psf-end-of-year-fundraiser/",
-   "summary": "The PSF end-of-year fundraiser With my Python Software Foundation board director hat on: we've launched our end-of-year fundraiser for the non-profit that supports Python development and the Python community. If your company or your work benefits from Python, please consider donating this year! The PSF looks after the IP behind Python, operates PyPI, sponsors core developer sprints, supports community events (including running PyCon US every year), and employs a small and excellent staff team…",
-   "source": "Simon Willison",
-   "topic": "AI 工具",
-   "comments": null,
-   "date": "2026-11-18T22:44+08:00",
-   "first_seen": "2026-11-19T09:00+08:00"
-  },
-  {
-   "id": "df326524b769",
-   "title": "DNS resolvers are the wrong place to fight piracy",
-   "link": "https://techstackups.com/articles/quad9-leaves-france-dns-blocking/",
-   "summary": "Hacker News 热度:593 分,222 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50545958",
-   "date": "2026-11-18T21:18+08:00",
-   "first_seen": "2026-11-19T09:06+08:00"
   },
   {
    "id": "37df04188e7d",
