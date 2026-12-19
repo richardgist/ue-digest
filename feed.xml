@@ -2,7 +2,7 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
 <title>UE 日报阅读站</title><link>https://richardgist.github.io/ue-digest/</link>
 <description>每日筛选 Unreal Engine 渲染 / HLOD / 移动端优化资料</description><language>zh-CN</language>
-<lastBuildDate>Sat, 19 Dec 2026 09:00:38 +0800</lastBuildDate>
+<lastBuildDate>Sat, 19 Dec 2026 09:26:44 +0800</lastBuildDate>
 <atom:link href="https://richardgist.github.io/ue-digest/feed.xml" rel="self" type="application/rss+xml"/>
 <item><title>第 2026-12-19 期(5 条)</title><link>https://richardgist.github.io/ue-digest/issues/2026-12-19.html</link><guid isPermaLink="true">https://richardgist.github.io/ue-digest/issues/2026-12-19.html</guid><pubDate>Sat, 19 Dec 2026 08:42:00 +0800</pubDate><description>&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://dev.epicgames.com/community/learning/tutorials/2YWJl/unreal-engine-debugging-gpu-crashes-from-live-shipping-builds-with-aftermath-and-shader-symbols&quot;&gt;Epic 官方教程：如何为 Shipping 正式版配置 NVIDIA Aftermath 与着色器符号，把玩家机器上的 GPU 崩溃转储精确追到 HLSL 源码行&lt;/a&gt;(Epic 开发者社区教程（Epic 员工 Alex Peterson） · UE 5.5–5.9（教程专门区分各版本差异：5.7+ 日志直接输出 Shader PDB/Hash，5.6 仅输出注册名，5.9+ 新增确定性符号导出）)&lt;br&gt;【解决什么问题】
 线上 PC 玩家的 Shipping 正式版发生 GPU 崩溃时，即使收到了 NVIDIA Aftermath 的 `.nv-gpudmp` 转储文件，默认在 Nsight Graphics 里往往只能看到晦涩的底层汇编（SASS），根本不知道是哪个材质或哪行 HLSL 炸了。原因有两个：一是驱动生成 `.nvdbg` 的 `r.GPUCrashDebugging.Aftermath.DumpShaderDebugInfo` 开销太大，不能在正式版里打开；二是如果 Cook 阶段没有让 DXC 生成并剥离符号，线上字节码里连 PDB 文件名和哈希都没有，事后重编也无法补救。

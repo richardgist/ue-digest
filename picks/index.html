@@ -22,7 +22,153 @@
 <div class="tabrow"><nav class="tabs" aria-label="栏目"><a href="../index.html">本期精选</a><a href="../direction/rendering.html">图形渲染</a><a href="../direction/game.html">游戏开发</a><a href="../direction/ai.html">AI 工具</a><a href="../feeds/index.html">订阅源<span class="badge" data-badge="feeds" hidden></span></a><a href="../search.html">搜索<span class="badge sb" data-badge="star" hidden></span></a><a href="../archive.html" class="cur" aria-current="page">往期</a></nav></div>
 </header>
 <main class="wrap">
-<h1 class="title">每日精选</h1><p class="lead">每天一批有用的输入:效率方法、好用的工具、前沿信息(科技 / AI / 游戏开发 / 图形 / 编程)。共 74 天 / 340 条。</p><div class="tools" id="tools"><input id="q" type="search" placeholder="搜索关键词:标题、摘要、来源…" aria-label="搜索"><div class="filters" id="dirf" role="group" aria-label="方向筛选"><button type="button" class="f active" data-dir="">全部方向</button><button type="button" class="f" data-dir="图形渲染">图形渲染</button><button type="button" class="f" data-dir="游戏开发">游戏开发</button><button type="button" class="f" data-dir="AI 工具">AI 工具</button></div><div class="filters" id="topicf" role="group" aria-label="主题筛选"><button type="button" class="f active" data-topic="">全部主题</button><button type="button" class="f" data-topic="效率">效率</button><button type="button" class="f" data-topic="工具">工具</button><button type="button" class="f" data-topic="前沿">前沿</button></div><div class="filters" id="statusf" role="group" aria-label="状态筛选"><button type="button" class="f active" data-st="">全部</button><button type="button" class="f" data-st="unread">只看未读</button><button type="button" class="f" data-st="star">★ 已收藏</button></div><div class="bar2"><span id="counter" class="counter">未读 <b id="unread">0</b> / 共 <b id="total">0</b></span><span class="sp"></span><button type="button" id="markall" class="btn sm">全部标记已读</button><button type="button" id="readmode" class="btn sm" aria-pressed="false">阅读模式</button></div><details class="adv"><summary>更多筛选与数据</summary><div class="advbody"><div class="row"><label>起始日期 <input type="date" id="from"></label><label>截止日期 <input type="date" id="to"></label><label>排序 <select id="sort"><option value="new">最新优先</option><option value="old">最早优先</option></select></label><button type="button" id="resetf" class="btn sm">清除筛选</button></div><div class="row data"><button type="button" id="export" class="btn sm">导出已读/收藏(JSON)</button><button type="button" id="import" class="btn sm">导入(合并)</button><button type="button" id="importreplace" class="btn sm">导入(覆盖)</button><input type="file" id="file" accept="application/json,.json" hidden></div><p class="note">已读和收藏只保存在当前浏览器(localStorage)。换设备或换浏览器前先导出,到另一边导入即可同步。</p></div></details><p id="status" class="status" aria-live="polite"></p><p class="keys">快捷键:j / k 上下条 · o 打开原文 · e 展开 · s 收藏 · m 已读/未读 · / 搜索</p></div><div id="list"><section class="issue" data-date="2026-12-18"><h2><a href="2026-12-18.html">2026-12-18</a> <small>5 条</small></h2><article class="item" id="a-5300cffaf0b5" data-id="5300cffaf0b5" data-sec="picks" data-topics="效率" data-dir="游戏开发" data-date="2026-12-18" data-key="2026-12-18|99" data-source="three.js 论坛 Showcase（作者 shi_hardy）" data-text="opencraft：three.js 浏览器体素沙盒在低配 chromebook 和手机上的四个性能修复——worker 重复回传区块网格从 3,419 条降到 2 条、arraybuffer 周转从约 2.8 gib 降到约 90 mib，远处实体休眠把 10 秒内 15 万次以上的未加载地形查询降到 0 three.js 论坛 showcase（作者 shi_hardy） 【解决什么问题】
+<h1 class="title">每日精选</h1><p class="lead">每天一批有用的输入:效率方法、好用的工具、前沿信息(科技 / AI / 游戏开发 / 图形 / 编程)。共 75 天 / 345 条。</p><div class="tools" id="tools"><input id="q" type="search" placeholder="搜索关键词:标题、摘要、来源…" aria-label="搜索"><div class="filters" id="dirf" role="group" aria-label="方向筛选"><button type="button" class="f active" data-dir="">全部方向</button><button type="button" class="f" data-dir="图形渲染">图形渲染</button><button type="button" class="f" data-dir="游戏开发">游戏开发</button><button type="button" class="f" data-dir="AI 工具">AI 工具</button></div><div class="filters" id="topicf" role="group" aria-label="主题筛选"><button type="button" class="f active" data-topic="">全部主题</button><button type="button" class="f" data-topic="效率">效率</button><button type="button" class="f" data-topic="工具">工具</button><button type="button" class="f" data-topic="前沿">前沿</button></div><div class="filters" id="statusf" role="group" aria-label="状态筛选"><button type="button" class="f active" data-st="">全部</button><button type="button" class="f" data-st="unread">只看未读</button><button type="button" class="f" data-st="star">★ 已收藏</button></div><div class="bar2"><span id="counter" class="counter">未读 <b id="unread">0</b> / 共 <b id="total">0</b></span><span class="sp"></span><button type="button" id="markall" class="btn sm">全部标记已读</button><button type="button" id="readmode" class="btn sm" aria-pressed="false">阅读模式</button></div><details class="adv"><summary>更多筛选与数据</summary><div class="advbody"><div class="row"><label>起始日期 <input type="date" id="from"></label><label>截止日期 <input type="date" id="to"></label><label>排序 <select id="sort"><option value="new">最新优先</option><option value="old">最早优先</option></select></label><button type="button" id="resetf" class="btn sm">清除筛选</button></div><div class="row data"><button type="button" id="export" class="btn sm">导出已读/收藏(JSON)</button><button type="button" id="import" class="btn sm">导入(合并)</button><button type="button" id="importreplace" class="btn sm">导入(覆盖)</button><input type="file" id="file" accept="application/json,.json" hidden></div><p class="note">已读和收藏只保存在当前浏览器(localStorage)。换设备或换浏览器前先导出,到另一边导入即可同步。</p></div></details><p id="status" class="status" aria-live="polite"></p><p class="keys">快捷键:j / k 上下条 · o 打开原文 · e 展开 · s 收藏 · m 已读/未读 · / 搜索</p></div><div id="list"><section class="issue" data-date="2026-12-19"><h2><a href="2026-12-19.html">2026-12-19</a> <small>5 条</small></h2><article class="item" id="a-a04e864aca1e" data-id="a04e864aca1e" data-sec="picks" data-topics="前沿" data-dir="图形渲染" data-date="2026-12-19" data-key="2026-12-19|99" data-source="DEV Community（Alban Pasquelin）" data-text="alban pasquelin：用 webgpu 在浏览器标签页里跑 2 公里城市街道（trillion3d）——rust 编译器预切最多 128 三角面的簇与多级 lod、http range 按页流式加载、gpu 选簇 + 可见性缓冲 + hlod 远景替代 dev community（alban pasquelin） 【解决什么问题】
+在浏览器标签页里渲染 2 公里长的城市街道时，把全部三角面放进显存或每帧全部提交都会爆掉；而远景建筑大多小于一个像素、大量几何体被墙体遮挡，关键是如何低成本跳过这些无效三角面。
+
+【应用场景】
+基于 webgpu 的浏览器端大场景 3d 应用、城市级数字孪生、以及想在 web 游戏里做流式大世界渲染的技术参考。
+
+【技术要点】
+作者开发的 trillion3d（typescript 运行时 + rust 原生编译器）采用虚拟化几何体：离线或页面内编译 gltf，把模型切成每块最多 128 个三角面的簇（cluster）并生成更粗糙的 lod 版本、压缩纹理瓦片和清单文件；每个簇存为独立页面，通过普通 http range 请求按需流式加载。顶点位置、uv 和法线量化到精细网格以缩小页面体积，同时记录量化误差。显存采用几何页池和纹理瓦片池两个固定预算池（`world.budget`），每个模型最粗一层常驻显存，超出预算时降级画粗模而不是出现缺块；远景整组网格进一步用 hlod 合并替代。
+
+【怎么工作的】
+加载阶段不再直接渲染 gltf，而是先用 `npx trillion3d-compile` 预编译，把每帧的计算前移成一次性构建。运行时每帧分四步：先用上一帧结果做遮挡剔除，再由 gpu 按屏幕像素误差阈值（`pixelerror`）选出每个部位最粗但视觉准确的簇，写入可见性缓冲（visibility buffer）记录每个像素对应的三角形，随后按像素读取材质，最后完成光照、阴影和时间性抗锯齿（taa）。
+
+注：原文标注为 ai-assisted，属于个人作者介绍自有项目，且项目采用 polyform noncommercial 1.0.0（非商用免费，非开源）、无 webgl 回退（缺少 webgpu 会报 `webgpu_unavailable`），物理线程与页内编译需 coop/coep；原文未给出帧率与显存实测数据，本站未运行验证。 前沿 图形渲染 2026-12-19 把类似 nanite 的簇切分、可见性缓冲、固定预算显存池和 hlod 搬进 webgpu 浏览器的清晰拆解，对做 web 游戏大场景流式加载和移动端/浏览器端 lod 预算控制很有参考价值。 在支持 webgpu 的浏览器中打开 https://www.trillion3d.com/en/examples/long-district/ 观察 2 公里街道与 hlod 切换位置，或查看 https://github.com/pasquelin/trillion3d 了解编译器与运行时结构。"><div class="ihead"><h3><a class="orig" href="https://dev.to/alban_pasquelin_bcc1e7ada/how-i-made-a-2-km-city-street-run-in-a-browser-tab-with-webgpu-6nl" target="_blank" rel="noopener noreferrer">Alban Pasquelin：用 WebGPU 在浏览器标签页里跑 2 公里城市街道（Trillion3D）——Rust 编译器预切最多 128 三角面的簇与多级 LOD、HTTP Range 按页流式加载、GPU 选簇 + 可见性缓冲 + HLOD 远景替代</a></h3><button type="button" class="star" aria-pressed="false" aria-label="收藏" title="收藏(s)">☆</button></div><div class="meta"><span>DEV Community（Alban Pasquelin）</span><span>发布:2026-12-17</span></div><div class="chips"><span class="chip dir d-0">图形渲染</span><span class="chip t-2">前沿</span></div><p class="summary">【解决什么问题】
+在浏览器标签页里渲染 2 公里长的城市街道时，把全部三角面放进显存或每帧全部提交都会爆掉；而远景建筑大多小于一个像素、大量几何体被墙体遮挡，关键是如何低成本跳过这些无效三角面。
+
+【应用场景】
+基于 WebGPU 的浏览器端大场景 3D 应用、城市级数字孪生、以及想在 Web 游戏里做流式大世界渲染的技术参考。
+
+【技术要点】
+作者开发的 Trillion3D（TypeScript 运行时 + Rust 原生编译器）采用虚拟化几何体：离线或页面内编译 glTF，把模型切成每块最多 128 个三角面的簇（cluster）并生成更粗糙的 LOD 版本、压缩纹理瓦片和清单文件；每个簇存为独立页面，通过普通 HTTP Range 请求按需流式加载。顶点位置、UV 和法线量化到精细网格以缩小页面体积，同时记录量化误差。显存采用几何页池和纹理瓦片池两个固定预算池（`world.budget`），每个模型最粗一层常驻显存，超出预算时降级画粗模而不是出现缺块；远景整组网格进一步用 HLOD 合并替代。
+
+【怎么工作的】
+加载阶段不再直接渲染 glTF，而是先用 `npx trillion3d-compile` 预编译，把每帧的计算前移成一次性构建。运行时每帧分四步：先用上一帧结果做遮挡剔除，再由 GPU 按屏幕像素误差阈值（`pixelError`）选出每个部位最粗但视觉准确的簇，写入可见性缓冲（visibility buffer）记录每个像素对应的三角形，随后按像素读取材质，最后完成光照、阴影和时间性抗锯齿（TAA）。
+
+注：原文标注为 AI-assisted，属于个人作者介绍自有项目，且项目采用 PolyForm Noncommercial 1.0.0（非商用免费，非开源）、无 WebGL 回退（缺少 WebGPU 会报 `WEBGPU_UNAVAILABLE`），物理线程与页内编译需 COOP/COEP；原文未给出帧率与显存实测数据，本站未运行验证。</p><div class="more"><div class="why"><h4>为什么有用</h4><p>把类似 Nanite 的簇切分、可见性缓冲、固定预算显存池和 HLOD 搬进 WebGPU 浏览器的清晰拆解，对做 Web 游戏大场景流式加载和移动端/浏览器端 LOD 预算控制很有参考价值。</p></div><div class="try"><h4>值得试</h4><p>在支持 WebGPU 的浏览器中打开 https://www.trillion3d.com/en/examples/long-district/ 观察 2 公里街道与 HLOD 切换位置，或查看 https://github.com/pasquelin/Trillion3D 了解编译器与运行时结构。</p></div></div><div class="acts"><a class="btn primary orig" href="https://dev.to/alban_pasquelin_bcc1e7ada/how-i-made-a-2-km-city-street-run-in-a-browser-tab-with-webgpu-6nl" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a><button type="button" class="btn tog" aria-expanded="false">展开全文</button><button type="button" class="btn rd" aria-pressed="false">标记已读</button></div></article><article class="item" id="a-675c48c7f4bd" data-id="675c48c7f4bd" data-sec="picks" data-topics="工具" data-dir="游戏开发" data-date="2026-12-19" data-key="2026-12-19|98" data-source="GitHub（esengine/estella）" data-text="estella v0.135.0：webgpu/原生游戏引擎新增 placerenderorigin 大世界渲染原点重定位，ssao/gtao 合成改为仅在低分辨率网格漏掉细长前景边缘时算全分辨率，透明物体排序改用紧凑索引并跳过相同键段 github（esengine/estella） 【解决什么问题】
+面向大世界和复杂场景的 webgpu/原生渲染器常见的几类开销与精度问题：相机远离世界原点时的浮点精度抖动、全屏 ssao/gtao 合成开销高、大量透明物体在相机移动时 cpu 排序和合批耗时、零密度高度雾仍跑后处理通道、以及大场景下普通网格的 cpu 内存占用。
+
+【应用场景】
+webgpu / webgl 游戏引擎渲染管线优化、开放世界或长距离传送的浮点原点管理，以及移动端/浏览器端的透明物体与后处理减负。
+
+【技术要点】
+- 大世界原点：新增 `placerenderorigin(x, y, z)`，配合 `setrenderoriginstep` 可在传送前或测试时主动把渲染原点重定位到指定坐标，直到相机移动超出步长前保持不变。
+- 屏幕空间遮蔽：原生与 webgpu 后端的 ssao/gtao 合成通道改为只在低分辨率网格漏掉表面（如细长前景边缘）的像素上计算全分辨率遮蔽。
+- 透明绘制与合批：排序改为排紧凑索引并跳过列表中相同的键段，同时保留同键提交顺序（不影响重叠精灵与 ui 遮罩）；合批时边写实例条目边统计并合并兼容绘制，省去额外遍历。
+- 雾效与材质减负：height fog 密度降为 0 时直接跳过全分辨率合成与体积光照通道；带 sheen 层的材质复用基础层的环境/光照探针间接光采样；普通网格不再预分配实例组专用的包围盒、lod 网格和选中缓存；gl 后端标记 `es_mesh_first` 的材质按需延迟链接合批着色器。
+
+【怎么工作的】
+这些改动把原本每帧无差别执行的工作改成按需触发或只针对差异部分计算：例如 ssao/gtao 把全分辨率计算收敛到几何不连续边缘，透明排序避免重复比较公共高位键并把合批与实例写入合并为单遍扫描，零密度雾效和未用到的合批着色器则直接短路跳过。
+
+注：内容整理自官方 github release 说明，发布页未附具体帧时间或内存下降百分比，本站未在本地构建实测。 工具 游戏开发 2026-12-19 这一版集中给出了六个非常具体、可迁移到自研引擎或 web 游戏渲染器的实战优化点，涵盖大世界浮点原点、ssao/gtao 边缘回退、透明排序和零密度雾短路。 查看 https://github.com/esengine/estella/releases/tag/v0.135.0 对应的改动说明与代码库，排查自己项目里的透明排序、零密度后处理通道和 ssao 合成是否也在做冗余计算。"><div class="ihead"><h3><a class="orig" href="https://github.com/esengine/estella/releases/tag/v0.135.0" target="_blank" rel="noopener noreferrer">Estella v0.135.0：WebGPU/原生游戏引擎新增 placeRenderOrigin 大世界渲染原点重定位，SSAO/GTAO 合成改为仅在低分辨率网格漏掉细长前景边缘时算全分辨率，透明物体排序改用紧凑索引并跳过相同键段</a></h3><button type="button" class="star" aria-pressed="false" aria-label="收藏" title="收藏(s)">☆</button></div><div class="meta"><span>GitHub（esengine/estella）</span><span>发布:2026-12-16</span></div><div class="chips"><span class="chip dir d-1">游戏开发</span><span class="chip t-1">工具</span></div><p class="summary">【解决什么问题】
+面向大世界和复杂场景的 WebGPU/原生渲染器常见的几类开销与精度问题：相机远离世界原点时的浮点精度抖动、全屏 SSAO/GTAO 合成开销高、大量透明物体在相机移动时 CPU 排序和合批耗时、零密度高度雾仍跑后处理通道、以及大场景下普通网格的 CPU 内存占用。
+
+【应用场景】
+WebGPU / WebGL 游戏引擎渲染管线优化、开放世界或长距离传送的浮点原点管理，以及移动端/浏览器端的透明物体与后处理减负。
+
+【技术要点】
+- 大世界原点：新增 `placeRenderOrigin(x, y, z)`，配合 `setRenderOriginStep` 可在传送前或测试时主动把渲染原点重定位到指定坐标，直到相机移动超出步长前保持不变。
+- 屏幕空间遮蔽：原生与 WebGPU 后端的 SSAO/GTAO 合成通道改为只在低分辨率网格漏掉表面（如细长前景边缘）的像素上计算全分辨率遮蔽。
+- 透明绘制与合批：排序改为排紧凑索引并跳过列表中相同的键段，同时保留同键提交顺序（不影响重叠精灵与 UI 遮罩）；合批时边写实例条目边统计并合并兼容绘制，省去额外遍历。
+- 雾效与材质减负：Height Fog 密度降为 0 时直接跳过全分辨率合成与体积光照通道；带 sheen 层的材质复用基础层的环境/光照探针间接光采样；普通网格不再预分配实例组专用的包围盒、LOD 网格和选中缓存；GL 后端标记 `ES_MESH_FIRST` 的材质按需延迟链接合批着色器。
+
+【怎么工作的】
+这些改动把原本每帧无差别执行的工作改成按需触发或只针对差异部分计算：例如 SSAO/GTAO 把全分辨率计算收敛到几何不连续边缘，透明排序避免重复比较公共高位键并把合批与实例写入合并为单遍扫描，零密度雾效和未用到的合批着色器则直接短路跳过。
+
+注：内容整理自官方 GitHub Release 说明，发布页未附具体帧时间或内存下降百分比，本站未在本地构建实测。</p><div class="more"><div class="why"><h4>为什么有用</h4><p>这一版集中给出了六个非常具体、可迁移到自研引擎或 Web 游戏渲染器的实战优化点，涵盖大世界浮点原点、SSAO/GTAO 边缘回退、透明排序和零密度雾短路。</p></div><div class="try"><h4>值得试</h4><p>查看 https://github.com/esengine/estella/releases/tag/v0.135.0 对应的改动说明与代码库，排查自己项目里的透明排序、零密度后处理通道和 SSAO 合成是否也在做冗余计算。</p></div></div><div class="acts"><a class="btn primary orig" href="https://github.com/esengine/estella/releases/tag/v0.135.0" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a><button type="button" class="btn tog" aria-expanded="false">展开全文</button><button type="button" class="btn rd" aria-pressed="false">标记已读</button></div></article><article class="item" id="a-b25912910811" data-id="b25912910811" data-sec="picks" data-topics="效率" data-dir="AI 工具" data-date="2026-12-19" data-key="2026-12-19|97" data-source="LangChain Blog（Marat Gaipov）" data-text="langchain：面向编程代理重构 langsmith cli 的五项设计——按故障类型分退出码、报错直接给出修复命令、幂等创建与确认删除、把常见排障做成单条复合命令，调试类基准任务 token 消耗减少 30%–78% langchain blog（marat gaipov） 【解决什么问题】
+langsmith cli 原本面向终端里的人类工程师，但现在大部分流量来自编程代理（五周内增长近 4 倍）。模糊报错会让代理反复猜测并把完整对话重新发给模型，输入 token 随调用次数近似平方增长；超时重试可能造成重复创建，细碎的底层 api 命令也让代理耗费大量轮次拼装排障流程。
+
+【应用场景】
+为内部工具、游戏构建/资源管线 cli 或开发平台编写面向 claude code、codex、cursor 等编程代理的命令行接口。
+
+【技术要点】
+文章总结了五条面向代理的 cli 设计：
+1. 报错直接说明原因和下一步：用 1–7 退出码区分输入错误、鉴权、未找到、冲突、超时、服务不可用和限流；报错末尾直接给出列出合法 id 或切换 workspace 的具体命令；为代理常猜错的参数名（如 `--start-time`）加隐藏别名。
+2. 安全可重试：创建类命令支持 `--if-not-exists` 幂等返回已有资源；删除类命令在非交互终端拒绝管道输入 `y`，要求先向用户确认再传 `--yes`；密钥存系统钥匙串，不进对话上下文。
+3. 接口可预测：统一游标分页、全命令 `--format json`（空列表返回 `[]` 而非 `null`）、内置 `--jq` 过滤且发请求前先校验语法、默认返回精简树结构、截断或弃用警告以 json 打到 stderr 保持 stdout 纯净。
+4. 高频任务单次完成：封装 `investigate`（对比近 24 小时与前一周、并行拉取最多 200 条失败运行、剥离 id/数字聚合报错并给出后续命令）、`replay`（用生产失败输入回放修复后的程序并给 ci 判定）和 `verify`（需满足预期至少 3 次失败的流量门槛才判已修复）。
+5. 全覆盖加兜底：常规命令从 api 定义自动生成，未封装端点由 `langsmith api` 与 `api info &lt;op&gt;` 兜底。
+
+【怎么工作的】
+通过把“查文档—试错—解析大段输出—多步拉数”压缩成确定性报错、结构化精简输出和单条复合命令，减少代理的来回调用次数，从而压低按调用次数平方膨胀的上下文输入 token。
+
+注：文章来自 langchain 官方博客，评测基于其内部 15 项任务基准；原文同时披露，在两种配置都通过的 13 项任务里，完整 cli 虽然略快但平均 token 用量略高于纯 `langsmith api`，30%–78% 的节省主要体现在调试与分析类任务，本站未复现。 效率 ai 工具 2026-12-19 不只是介绍 langsmith cli，而是给出了一套可直接套用在任何内部研发工具或构建脚本上的“代理友好 cli”检查清单。 对照文中的五项原则检查自己常用的内部 cli 或构建脚本：先加上统一的 `--format json`、明确退出码，以及在报错里直接打印可执行的下一步命令。"><div class="ihead"><h3><a class="orig" href="https://www.langchain.com/blog/building-a-cli-for-coding-agents" target="_blank" rel="noopener noreferrer">LangChain：面向编程代理重构 LangSmith CLI 的五项设计——按故障类型分退出码、报错直接给出修复命令、幂等创建与确认删除、把常见排障做成单条复合命令，调试类基准任务 Token 消耗减少 30%–78%</a></h3><button type="button" class="star" aria-pressed="false" aria-label="收藏" title="收藏(s)">☆</button></div><div class="meta"><span>LangChain Blog（Marat Gaipov）</span><span>发布:2026-12-17</span></div><div class="chips"><span class="chip dir d-2">AI 工具</span><span class="chip t-0">效率</span></div><p class="summary">【解决什么问题】
+LangSmith CLI 原本面向终端里的人类工程师，但现在大部分流量来自编程代理（五周内增长近 4 倍）。模糊报错会让代理反复猜测并把完整对话重新发给模型，输入 Token 随调用次数近似平方增长；超时重试可能造成重复创建，细碎的底层 API 命令也让代理耗费大量轮次拼装排障流程。
+
+【应用场景】
+为内部工具、游戏构建/资源管线 CLI 或开发平台编写面向 Claude Code、Codex、Cursor 等编程代理的命令行接口。
+
+【技术要点】
+文章总结了五条面向代理的 CLI 设计：
+1. 报错直接说明原因和下一步：用 1–7 退出码区分输入错误、鉴权、未找到、冲突、超时、服务不可用和限流；报错末尾直接给出列出合法 ID 或切换 workspace 的具体命令；为代理常猜错的参数名（如 `--start-time`）加隐藏别名。
+2. 安全可重试：创建类命令支持 `--if-not-exists` 幂等返回已有资源；删除类命令在非交互终端拒绝管道输入 `y`，要求先向用户确认再传 `--yes`；密钥存系统钥匙串，不进对话上下文。
+3. 接口可预测：统一游标分页、全命令 `--format json`（空列表返回 `[]` 而非 `null`）、内置 `--jq` 过滤且发请求前先校验语法、默认返回精简树结构、截断或弃用警告以 JSON 打到 stderr 保持 stdout 纯净。
+4. 高频任务单次完成：封装 `investigate`（对比近 24 小时与前一周、并行拉取最多 200 条失败运行、剥离 ID/数字聚合报错并给出后续命令）、`replay`（用生产失败输入回放修复后的程序并给 CI 判定）和 `verify`（需满足预期至少 3 次失败的流量门槛才判已修复）。
+5. 全覆盖加兜底：常规命令从 API 定义自动生成，未封装端点由 `langsmith api` 与 `api info &lt;op&gt;` 兜底。
+
+【怎么工作的】
+通过把“查文档—试错—解析大段输出—多步拉数”压缩成确定性报错、结构化精简输出和单条复合命令，减少代理的来回调用次数，从而压低按调用次数平方膨胀的上下文输入 Token。
+
+注：文章来自 LangChain 官方博客，评测基于其内部 15 项任务基准；原文同时披露，在两种配置都通过的 13 项任务里，完整 CLI 虽然略快但平均 Token 用量略高于纯 `langsmith api`，30%–78% 的节省主要体现在调试与分析类任务，本站未复现。</p><div class="more"><div class="why"><h4>为什么有用</h4><p>不只是介绍 LangSmith CLI，而是给出了一套可直接套用在任何内部研发工具或构建脚本上的“代理友好 CLI”检查清单。</p></div><div class="try"><h4>值得试</h4><p>对照文中的五项原则检查自己常用的内部 CLI 或构建脚本：先加上统一的 `--format json`、明确退出码，以及在报错里直接打印可执行的下一步命令。</p></div></div><div class="acts"><a class="btn primary orig" href="https://www.langchain.com/blog/building-a-cli-for-coding-agents" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a><button type="button" class="btn tog" aria-expanded="false">展开全文</button><button type="button" class="btn rd" aria-pressed="false">标记已读</button></div></article><article class="item" id="a-120b6e63fa50" data-id="120b6e63fa50" data-sec="picks" data-topics="工具" data-dir="AI 工具" data-date="2026-12-19" data-key="2026-12-19|96" data-source="Hugging Face Blog（Younes Belkada 等）" data-text="hugging face 发布 qwen4-35b-a3b-pi-adapted：单个 lora 适配器覆盖 pi 代理的 low / high / xhigh 三档推理强度，swe-bench pro hard 上高推理档比基座低推理档少用 21% 输出 token 且维持 69.3% 解决率 hugging face blog（younes belkada 等） 【解决什么问题】
+在编程代理框架（harness）里用强化学习微调小规模 lora 适配器时，此前只针对单一推理强度训练的适配器很难迁移到其他档位（因为聊天模板会在系统提示里改写推理强度指令）；而直接加长度惩罚又容易让高推理档的输出长度塌缩到和低档一样，或拉低解题率。
+
+【应用场景】
+本地或私有部署开源编码模型（支持合并 gguf 后用 llama.cpp 运行），希望在不损失解决率的前提下压缩代理输出 token 数和工具调用次数、降低延迟与推理成本。
+
+【技术要点】
+团队用 trl 的 `asyncgrpotrainer`，基于 ultraterminal 困难子集的 447 道软件工程与终端任务，为 pi 编程代理训练了单个覆盖三档强度的 lora 适配器 `qwen4-35b-a3b-pi-adapted`（约 140 步优化检查点）。评测显示：
+- swe-bench pro hard 上，适配器在 `high` 档的每次成功求解输出 token 比基座模型 `low` 档少 21%，同时 `high` 档与基座同为 69.3%（avg@3）。
+- 在两个基准所有三档共六组设置中，只有基础配方第 140 步同时实现了更少输出 token 与更少工具调用：同档配对已解任务上，terminal-bench 2.1 少用 9%–11% 输出 token，swe-bench pro 少用 19%–33%。
+- 消融对比发现：过滤掉总能解出的任务、给惩罚设下限或去掉 grpo 标准差归一化，都会削弱长度约束信号，虽能多提 1.5–2.9 分，但 token 仅省 5%–7%。
+
+【怎么工作的】
+每个 grpo 训练步对同一道题分别在 `low`、`high`、`xhigh` 三档各采样一组尝试（rollout），三档共享相同的工具调用预算，长度惩罚从第一个 token 起线性增长，分别在 8k / 16k / 32k token 处封顶；每档在组内单独算优势值与 grpo 损失，最后取三者平均更新同一个冻结基座上的 lora 权重。
+
+注：数据和训练配方来自 hugging face 官方博客；第 140 步在 terminal-bench 2.1 低档比基座低 4.5 分（95% bootstrap 置信区间 -10.7 到 +1.9，所有六组置信区间均包含 0），且原文披露基座与适配器在 terminal-bench 少数题上查到了公开解法（剔除后影响小于 1 个百分点），本站未复现。 工具 ai 工具 2026-12-19 开源了可直接本地跑的省 token 编程适配器，同时完整公开了多档推理强度联合 grpo 训练里“为什么最简单的基线反而比复杂改法更省 token”的踩坑记录。 在 hugging face hub 搜索 `qwen4-35b-a3b-pi-adapted` 或 `harness-adapter` 标签，拉取合并后的 gguf 权重用 llama.cpp 本地试跑，并对比不同推理档位的 token 消耗与工具调用次数。"><div class="ihead"><h3><a class="orig" href="https://huggingface.co/blog/qwen4-harness-adapters" target="_blank" rel="noopener noreferrer">Hugging Face 发布 Qwen4-35B-A3B-pi-adapted：单个 LoRA 适配器覆盖 Pi 代理的 low / high / xhigh 三档推理强度，SWE-bench Pro Hard 上高推理档比基座低推理档少用 21% 输出 Token 且维持 69.3% 解决率</a></h3><button type="button" class="star" aria-pressed="false" aria-label="收藏" title="收藏(s)">☆</button></div><div class="meta"><span>Hugging Face Blog（Younes Belkada 等）</span><span>发布:2026-12-18</span></div><div class="chips"><span class="chip dir d-2">AI 工具</span><span class="chip t-1">工具</span></div><p class="summary">【解决什么问题】
+在编程代理框架（harness）里用强化学习微调小规模 LoRA 适配器时，此前只针对单一推理强度训练的适配器很难迁移到其他档位（因为聊天模板会在系统提示里改写推理强度指令）；而直接加长度惩罚又容易让高推理档的输出长度塌缩到和低档一样，或拉低解题率。
+
+【应用场景】
+本地或私有部署开源编码模型（支持合并 GGUF 后用 llama.cpp 运行），希望在不损失解决率的前提下压缩代理输出 Token 数和工具调用次数、降低延迟与推理成本。
+
+【技术要点】
+团队用 TRL 的 `AsyncGRPOTrainer`，基于 UltraTerminal 困难子集的 447 道软件工程与终端任务，为 Pi 编程代理训练了单个覆盖三档强度的 LoRA 适配器 `Qwen4-35B-A3B-pi-adapted`（约 140 步优化检查点）。评测显示：
+- SWE-bench Pro Hard 上，适配器在 `high` 档的每次成功求解输出 Token 比基座模型 `low` 档少 21%，同时 `high` 档与基座同为 69.3%（avg@3）。
+- 在两个基准所有三档共六组设置中，只有基础配方第 140 步同时实现了更少输出 Token 与更少工具调用：同档配对已解任务上，Terminal-Bench 2.1 少用 9%–11% 输出 Token，SWE-bench Pro 少用 19%–33%。
+- 消融对比发现：过滤掉总能解出的任务、给惩罚设下限或去掉 GRPO 标准差归一化，都会削弱长度约束信号，虽能多提 1.5–2.9 分，但 Token 仅省 5%–7%。
+
+【怎么工作的】
+每个 GRPO 训练步对同一道题分别在 `low`、`high`、`xhigh` 三档各采样一组尝试（rollout），三档共享相同的工具调用预算，长度惩罚从第一个 Token 起线性增长，分别在 8k / 16k / 32k Token 处封顶；每档在组内单独算优势值与 GRPO 损失，最后取三者平均更新同一个冻结基座上的 LoRA 权重。
+
+注：数据和训练配方来自 Hugging Face 官方博客；第 140 步在 Terminal-Bench 2.1 低档比基座低 4.5 分（95% bootstrap 置信区间 -10.7 到 +1.9，所有六组置信区间均包含 0），且原文披露基座与适配器在 Terminal-Bench 少数题上查到了公开解法（剔除后影响小于 1 个百分点），本站未复现。</p><div class="more"><div class="why"><h4>为什么有用</h4><p>开源了可直接本地跑的省 Token 编程适配器，同时完整公开了多档推理强度联合 GRPO 训练里“为什么最简单的基线反而比复杂改法更省 Token”的踩坑记录。</p></div><div class="try"><h4>值得试</h4><p>在 Hugging Face Hub 搜索 `Qwen4-35B-A3B-pi-adapted` 或 `harness-adapter` 标签，拉取合并后的 GGUF 权重用 llama.cpp 本地试跑，并对比不同推理档位的 Token 消耗与工具调用次数。</p></div></div><div class="acts"><a class="btn primary orig" href="https://huggingface.co/blog/qwen4-harness-adapters" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a><button type="button" class="btn tog" aria-expanded="false">展开全文</button><button type="button" class="btn rd" aria-pressed="false">标记已读</button></div></article><article class="item" id="a-095590ad8c10" data-id="095590ad8c10" data-sec="picks" data-topics="前沿" data-dir="AI 工具" data-date="2026-12-19" data-key="2026-12-19|95" data-source="Hugging Face Blog（AllenAI / Christopher Clark）" data-text="allenai：把 molmo 3 的无文本指点与分割头接入 vllm 的工程实战——通过三级粒度注意力键（28×28 / 14×14 / 3.5×3.5）替代文本坐标生成，以插件方式绕过推理框架假设而无需分叉 vllm hugging face blog（allenai / christopher clark） 【解决什么问题】
+常见多模态大模型做图像定位靠生成“x=64.2, y=45.2”这类纯文本坐标，效率低且难学；molmo 3 改用基于注意力的指点头和分割头输出位置索引与掩码，但主流推理引擎 vllm 默认假设模型只做常规文本 token 预测，不支持把额外视觉特征和定位索引在预处理、缓存与前向推理间透传。
+
+【应用场景】
+3d/2d 视觉定位、ui/画面元素点击、图像分割等视觉代理任务的高吞吐推理部署，以及为非标准多模态架构编写 vllm 插件时的工程参考。
+
+【技术要点】
+- 三级粒度定位键：vit 提取 14×14 patch 特征，connector 池化成 28×28 视觉 token 送入语言模型；系统分别构建 28×28 的 patch 键（来自最终隐藏态）、14×14 的 subpatch 键（来自池化前 vit 特征）和 3.5×3.5 像素的 location 键（每个 subpatch 分 16 格）。
+- 词表新增四个定位 token：`&lt;|patch|&gt;`、`&lt;|subpatch|&gt;`、`&lt;|location|&gt;` 和 `&lt;|mask|&gt;`。指点时按由粗到细顺序输出前三者，每步用点积注意力选最高分键的索引（location id），再后处理换算成像素坐标；分割时先发 `&lt;|patch|&gt;` 定粗锚点，再发 `&lt;|mask|&gt;` 激活掩码头对三级键打分求和并缩回原图尺寸。
+- 无分叉接入 vllm：以插件方式透传图像尺寸、位置映射和 vit 特征；利用 vllm 未校验 `embed_multimodal` 返回张量宽度的特点把额外特征夹带传给 `embed_input_ids` 并兼容多模态缓存；过程中还顺带发现了 vllm 核心里一个会把双向注意力图像 token 错误切块送入 `forward` 的 bug。
+
+【怎么工作的】
+当模型输入或生成定位 token 时，对应的指点头/分割头用该 token 的隐藏态生成查询向量（并结合 rope 编码相对上一个点的距离），直接与三级视觉键做点积打分来选定坐标或生成掩码；再次作为输入时，被选中的位置特征会叠加到后续 token 的嵌入里，客户端既可传扩展 token 文本，也可直接传 json 坐标对象。
+
+注：文章为 allenai 研究员的工程实战记录与对“推理基础设施锁定（infrastructure lock-in）”的反思，文中未给出 vllm 插件的吞吐或延迟基准数据，本站未本地部署验证。 前沿 ai 工具 2026-12-19 既讲清了无文本坐标指点与分割头的具体实现细节（对游戏画面识别、gui 自动化和 3d 视觉定位都有启发），也展示了不 fork vllm 强行扩展非标准多模态架构的真实工程边界。 阅读原文了解 molmo 3 的三级注意力键设计与 vllm 插件数据流，如果正在做 gui/游戏画面点击代理或自定义多模态推理，可参考其 json 坐标预处理与 `embed_multimodal` 透传思路。"><div class="ihead"><h3><a class="orig" href="https://huggingface.co/blog/allenai/molmo3-vllm" target="_blank" rel="noopener noreferrer">AllenAI：把 Molmo 3 的无文本指点与分割头接入 vLLM 的工程实战——通过三级粒度注意力键（28×28 / 14×14 / 3.5×3.5）替代文本坐标生成，以插件方式绕过推理框架假设而无需分叉 vLLM</a></h3><button type="button" class="star" aria-pressed="false" aria-label="收藏" title="收藏(s)">☆</button></div><div class="meta"><span>Hugging Face Blog（AllenAI / Christopher Clark）</span><span>发布:2026-12-17</span></div><div class="chips"><span class="chip dir d-2">AI 工具</span><span class="chip t-2">前沿</span></div><p class="summary">【解决什么问题】
+常见多模态大模型做图像定位靠生成“x=64.2, y=45.2”这类纯文本坐标，效率低且难学；Molmo 3 改用基于注意力的指点头和分割头输出位置索引与掩码，但主流推理引擎 vLLM 默认假设模型只做常规文本 Token 预测，不支持把额外视觉特征和定位索引在预处理、缓存与前向推理间透传。
+
+【应用场景】
+3D/2D 视觉定位、UI/画面元素点击、图像分割等视觉代理任务的高吞吐推理部署，以及为非标准多模态架构编写 vLLM 插件时的工程参考。
+
+【技术要点】
+- 三级粒度定位键：ViT 提取 14×14 patch 特征，connector 池化成 28×28 视觉 Token 送入语言模型；系统分别构建 28×28 的 patch 键（来自最终隐藏态）、14×14 的 subpatch 键（来自池化前 ViT 特征）和 3.5×3.5 像素的 location 键（每个 subpatch 分 16 格）。
+- 词表新增四个定位 Token：`&lt;|PATCH|&gt;`、`&lt;|SUBPATCH|&gt;`、`&lt;|LOCATION|&gt;` 和 `&lt;|MASK|&gt;`。指点时按由粗到细顺序输出前三者，每步用点积注意力选最高分键的索引（location ID），再后处理换算成像素坐标；分割时先发 `&lt;|PATCH|&gt;` 定粗锚点，再发 `&lt;|MASK|&gt;` 激活掩码头对三级键打分求和并缩回原图尺寸。
+- 无分叉接入 vLLM：以插件方式透传图像尺寸、位置映射和 ViT 特征；利用 vLLM 未校验 `embed_multimodal` 返回张量宽度的特点把额外特征夹带传给 `embed_input_ids` 并兼容多模态缓存；过程中还顺带发现了 vLLM 核心里一个会把双向注意力图像 Token 错误切块送入 `forward` 的 Bug。
+
+【怎么工作的】
+当模型输入或生成定位 Token 时，对应的指点头/分割头用该 Token 的隐藏态生成查询向量（并结合 RoPE 编码相对上一个点的距离），直接与三级视觉键做点积打分来选定坐标或生成掩码；再次作为输入时，被选中的位置特征会叠加到后续 Token 的嵌入里，客户端既可传扩展 Token 文本，也可直接传 JSON 坐标对象。
+
+注：文章为 AllenAI 研究员的工程实战记录与对“推理基础设施锁定（infrastructure lock-in）”的反思，文中未给出 vLLM 插件的吞吐或延迟基准数据，本站未本地部署验证。</p><div class="more"><div class="why"><h4>为什么有用</h4><p>既讲清了无文本坐标指点与分割头的具体实现细节（对游戏画面识别、GUI 自动化和 3D 视觉定位都有启发），也展示了不 fork vLLM 强行扩展非标准多模态架构的真实工程边界。</p></div><div class="try"><h4>值得试</h4><p>阅读原文了解 Molmo 3 的三级注意力键设计与 vLLM 插件数据流，如果正在做 GUI/游戏画面点击代理或自定义多模态推理，可参考其 JSON 坐标预处理与 `embed_multimodal` 透传思路。</p></div></div><div class="acts"><a class="btn primary orig" href="https://huggingface.co/blog/allenai/molmo3-vllm" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a><button type="button" class="btn tog" aria-expanded="false">展开全文</button><button type="button" class="btn rd" aria-pressed="false">标记已读</button></div></article></section><section class="issue" data-date="2026-12-18"><h2><a href="2026-12-18.html">2026-12-18</a> <small>5 条</small></h2><article class="item" id="a-5300cffaf0b5" data-id="5300cffaf0b5" data-sec="picks" data-topics="效率" data-dir="游戏开发" data-date="2026-12-18" data-key="2026-12-18|99" data-source="three.js 论坛 Showcase（作者 shi_hardy）" data-text="opencraft：three.js 浏览器体素沙盒在低配 chromebook 和手机上的四个性能修复——worker 重复回传区块网格从 3,419 条降到 2 条、arraybuffer 周转从约 2.8 gib 降到约 90 mib，远处实体休眠把 10 秒内 15 万次以上的未加载地形查询降到 0 three.js 论坛 showcase（作者 shi_hardy） 【解决什么问题】
 浏览器体素游戏（类 minecraft）要在桌面、chromebook 和手机上直接运行，不下载、不登录。作者说实际玩家大多用低配 intel chromebook 和手机 safari，快速飞行、加载大量区块时会出现内存暴涨、卡顿尖峰和远处实体的大量无效查询。
 
 【应用场景】
