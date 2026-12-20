@@ -2,7 +2,7 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
 <title>UE 日报阅读站</title><link>https://richardgist.github.io/ue-digest/</link>
 <description>每日筛选 Unreal Engine 渲染 / HLOD / 移动端优化资料</description><language>zh-CN</language>
-<lastBuildDate>Sun, 20 Dec 2026 08:57:35 +0800</lastBuildDate>
+<lastBuildDate>Sun, 20 Dec 2026 09:34:38 +0800</lastBuildDate>
 <atom:link href="https://richardgist.github.io/ue-digest/feed.xml" rel="self" type="application/rss+xml"/>
 <item><title>第 2026-12-20 期(5 条)</title><link>https://richardgist.github.io/ue-digest/issues/2026-12-20.html</link><guid isPermaLink="true">https://richardgist.github.io/ue-digest/issues/2026-12-20.html</guid><pubDate>Sun, 20 Dec 2026 08:42:00 +0800</pubDate><description>&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://forums.unrealengine.com/t/ue-5-9-0-mesh-partition-generates-different-vertex-normals-at-matching-mesh-terrain-section-boundaries/2884669&quot;&gt;论坛：UE 5.9.0 的 Mesh Partition 在 Mesh Terrain 渲染分块边界上生成不一致的顶点法线，平滑地形出现沿边界的直线接缝&lt;/a&gt;(Epic 开发者社区论坛（Issues and Bug Reporting） · UE 5.9.0)&lt;br&gt;【解决什么问题】
 用 UE 5.9 新的 Mesh Terrain（网格地形）做一片连续、平滑的地形时，渲染出来的地面上会沿渲染分块（render section）的边界出现一条条笔直的明暗接缝，编辑器和 PIE 里都能看到。问题不在模型形状：接缝两侧同一个世界坐标上的顶点 XYZ 完全相同，但保存下来的 LOD 0 顶点法线方向不一样，报告者测到相差 9.656 度。法线决定受光和坡度判断，所以依赖法线的材质（例如按坡度混合草地和岩石的坡度遮罩）在边界两侧会突然跳变：同一位置的 20–35 度坡度遮罩从 0.158784 变成 0.985041。靠调材质或加平滑很难根治，因为数据本身在边界处就不连续。

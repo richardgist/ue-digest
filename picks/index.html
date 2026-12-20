@@ -22,7 +22,159 @@
 <div class="tabrow"><nav class="tabs" aria-label="栏目"><a href="../index.html">本期精选</a><a href="../direction/rendering.html">图形渲染</a><a href="../direction/game.html">游戏开发</a><a href="../direction/ai.html">AI 工具</a><a href="../feeds/index.html">订阅源<span class="badge" data-badge="feeds" hidden></span></a><a href="../search.html">搜索<span class="badge sb" data-badge="star" hidden></span></a><a href="../archive.html" class="cur" aria-current="page">往期</a></nav></div>
 </header>
 <main class="wrap">
-<h1 class="title">每日精选</h1><p class="lead">每天一批有用的输入:效率方法、好用的工具、前沿信息(科技 / AI / 游戏开发 / 图形 / 编程)。共 75 天 / 345 条。</p><div class="tools" id="tools"><input id="q" type="search" placeholder="搜索关键词:标题、摘要、来源…" aria-label="搜索"><div class="filters" id="dirf" role="group" aria-label="方向筛选"><button type="button" class="f active" data-dir="">全部方向</button><button type="button" class="f" data-dir="图形渲染">图形渲染</button><button type="button" class="f" data-dir="游戏开发">游戏开发</button><button type="button" class="f" data-dir="AI 工具">AI 工具</button></div><div class="filters" id="topicf" role="group" aria-label="主题筛选"><button type="button" class="f active" data-topic="">全部主题</button><button type="button" class="f" data-topic="效率">效率</button><button type="button" class="f" data-topic="工具">工具</button><button type="button" class="f" data-topic="前沿">前沿</button></div><div class="filters" id="statusf" role="group" aria-label="状态筛选"><button type="button" class="f active" data-st="">全部</button><button type="button" class="f" data-st="unread">只看未读</button><button type="button" class="f" data-st="star">★ 已收藏</button></div><div class="bar2"><span id="counter" class="counter">未读 <b id="unread">0</b> / 共 <b id="total">0</b></span><span class="sp"></span><button type="button" id="markall" class="btn sm">全部标记已读</button><button type="button" id="readmode" class="btn sm" aria-pressed="false">阅读模式</button></div><details class="adv"><summary>更多筛选与数据</summary><div class="advbody"><div class="row"><label>起始日期 <input type="date" id="from"></label><label>截止日期 <input type="date" id="to"></label><label>排序 <select id="sort"><option value="new">最新优先</option><option value="old">最早优先</option></select></label><button type="button" id="resetf" class="btn sm">清除筛选</button></div><div class="row data"><button type="button" id="export" class="btn sm">导出已读/收藏(JSON)</button><button type="button" id="import" class="btn sm">导入(合并)</button><button type="button" id="importreplace" class="btn sm">导入(覆盖)</button><input type="file" id="file" accept="application/json,.json" hidden></div><p class="note">已读和收藏只保存在当前浏览器(localStorage)。换设备或换浏览器前先导出,到另一边导入即可同步。</p></div></details><p id="status" class="status" aria-live="polite"></p><p class="keys">快捷键:j / k 上下条 · o 打开原文 · e 展开 · s 收藏 · m 已读/未读 · / 搜索</p></div><div id="list"><section class="issue" data-date="2026-12-19"><h2><a href="2026-12-19.html">2026-12-19</a> <small>5 条</small></h2><article class="item" id="a-a04e864aca1e" data-id="a04e864aca1e" data-sec="picks" data-topics="前沿" data-dir="图形渲染" data-date="2026-12-19" data-key="2026-12-19|99" data-source="DEV Community（Alban Pasquelin）" data-text="alban pasquelin：用 webgpu 在浏览器标签页里跑 2 公里城市街道（trillion3d）——rust 编译器预切最多 128 三角面的簇与多级 lod、http range 按页流式加载、gpu 选簇 + 可见性缓冲 + hlod 远景替代 dev community（alban pasquelin） 【解决什么问题】
+<h1 class="title">每日精选</h1><p class="lead">每天一批有用的输入:效率方法、好用的工具、前沿信息(科技 / AI / 游戏开发 / 图形 / 编程)。共 76 天 / 350 条。</p><div class="tools" id="tools"><input id="q" type="search" placeholder="搜索关键词:标题、摘要、来源…" aria-label="搜索"><div class="filters" id="dirf" role="group" aria-label="方向筛选"><button type="button" class="f active" data-dir="">全部方向</button><button type="button" class="f" data-dir="图形渲染">图形渲染</button><button type="button" class="f" data-dir="游戏开发">游戏开发</button><button type="button" class="f" data-dir="AI 工具">AI 工具</button></div><div class="filters" id="topicf" role="group" aria-label="主题筛选"><button type="button" class="f active" data-topic="">全部主题</button><button type="button" class="f" data-topic="效率">效率</button><button type="button" class="f" data-topic="工具">工具</button><button type="button" class="f" data-topic="前沿">前沿</button></div><div class="filters" id="statusf" role="group" aria-label="状态筛选"><button type="button" class="f active" data-st="">全部</button><button type="button" class="f" data-st="unread">只看未读</button><button type="button" class="f" data-st="star">★ 已收藏</button></div><div class="bar2"><span id="counter" class="counter">未读 <b id="unread">0</b> / 共 <b id="total">0</b></span><span class="sp"></span><button type="button" id="markall" class="btn sm">全部标记已读</button><button type="button" id="readmode" class="btn sm" aria-pressed="false">阅读模式</button></div><details class="adv"><summary>更多筛选与数据</summary><div class="advbody"><div class="row"><label>起始日期 <input type="date" id="from"></label><label>截止日期 <input type="date" id="to"></label><label>排序 <select id="sort"><option value="new">最新优先</option><option value="old">最早优先</option></select></label><button type="button" id="resetf" class="btn sm">清除筛选</button></div><div class="row data"><button type="button" id="export" class="btn sm">导出已读/收藏(JSON)</button><button type="button" id="import" class="btn sm">导入(合并)</button><button type="button" id="importreplace" class="btn sm">导入(覆盖)</button><input type="file" id="file" accept="application/json,.json" hidden></div><p class="note">已读和收藏只保存在当前浏览器(localStorage)。换设备或换浏览器前先导出,到另一边导入即可同步。</p></div></details><p id="status" class="status" aria-live="polite"></p><p class="keys">快捷键:j / k 上下条 · o 打开原文 · e 展开 · s 收藏 · m 已读/未读 · / 搜索</p></div><div id="list"><section class="issue" data-date="2026-12-20"><h2><a href="2026-12-20.html">2026-12-20</a> <small>5 条</small></h2><article class="item" id="a-123c7e627425" data-id="123c7e627425" data-sec="picks" data-topics="工具" data-dir="游戏开发" data-date="2026-12-20" data-key="2026-12-20|99" data-source="PlayCanvas GitHub Release" data-text="playcanvas engine v2.25.0：webgpu 新增反向深度缓冲与烘焙探针体积，并加入离屏动画剔除与 v8 数学类拆箱优化 playcanvas github release 【解决什么问题】
+web 3d 游戏和大场景在浏览器里常同时面临三类瓶颈：远距离深度精度不足引发 z-fighting、动态角色数量一多骨骼动画 cpu 采样开销飙升，以及着色器编译卡顿和 v8 堆分配拖慢主线程。
+
+【应用场景】
+基于 playcanvas 开发的 webgpu/webgl 浏览器游戏、大视角开放场景、含大量 npc/角色的 3d web 应用、gaussian splatting 网页展示以及 webxr 交互项目。
+
+【技术要点】
+- webgpu 渲染增强：新增 `cameracomponent#reversez` 在 webgpu 上启用反向深度缓冲（同时让 gaussian splatting 支持 reverse-z 渲染）；新增 `cameracomponent#publishscenedepthmap` 暴露应用帧 pass 产出的场景深度图；支持 webgpu `atomic-vec2u-min-max` 特性。
+- 间接光照：新增 probe volumes（探针体积）支持烘焙间接光照（#10079）。
+- 动画 cpu 优化：新增 `animcomponent#offscreenupdate` 跳过不可见角色的动画更新，以及 `animcomponent#evaluationinterval` 和 `animupdateoptimizer` 脚本，支持按间隔降频更新角色动画。
+- 运行时与启动性能：优化数学类数值字段在 v8 中保持为 unboxed doubles（避免装箱分配，#9987），并支持并行预编译着色器与渲染管线（#9997）。
+- gaussian splatting：sog 文件支持整型 blind data、work buffer modifier 增加可选 `keepsplat()` 过滤、sog v3 支持从 `quats.webp` 读取旋转，并在多个文件引用同 url 时共享 sog 纹理。
+
+【怎么工作的】
+反向深度缓冲通过把近平面映射到 1、远平面映射到 0 来配合浮点深度分布，显著改善 webgpu 远景深度精度；动画优化器则把视锥剔除（offscreenupdate）与按帧间隔评估（evaluationinterval）结合起来，减少屏幕外和远景角色的骨骼矩阵计算；并行管线预编译把原本集中在首帧触发的着色器/pso 编译摊开到并行阶段执行。
+
+注：以上整理自 playcanvas v2.25.0 官方 release notes，未包含官方帧率基准数据，本站未本地实测具体项目的性能提升幅度。 工具 游戏开发 2026-12-20 直击 web 3d 游戏在 webgpu 深度精度、大量角色动画 cpu 开销和首帧着色器卡顿三大痛点，功能可直接用于浏览器游戏工程。 在现有 playcanvas 项目升级到 v2.25.0，对 webgpu 相机开启 `camera.reversez = true`，并在多角色场景中试用 `animcomponent#offscreenupdate` 与 `animupdateoptimizer` 观察 cpu 帧耗时变化。"><div class="ihead"><h3><a class="orig" href="https://github.com/playcanvas/engine/releases/tag/v2.25.0" target="_blank" rel="noopener noreferrer">PlayCanvas Engine v2.25.0：WebGPU 新增反向深度缓冲与烘焙探针体积，并加入离屏动画剔除与 V8 数学类拆箱优化</a></h3><button type="button" class="star" aria-pressed="false" aria-label="收藏" title="收藏(s)">☆</button></div><div class="meta"><span>PlayCanvas GitHub Release</span><span>发布:2026-12-17</span></div><div class="chips"><span class="chip dir d-1">游戏开发</span><span class="chip t-1">工具</span></div><p class="summary">【解决什么问题】
+Web 3D 游戏和大场景在浏览器里常同时面临三类瓶颈：远距离深度精度不足引发 Z-fighting、动态角色数量一多骨骼动画 CPU 采样开销飙升，以及着色器编译卡顿和 V8 堆分配拖慢主线程。
+
+【应用场景】
+基于 PlayCanvas 开发的 WebGPU/WebGL 浏览器游戏、大视角开放场景、含大量 NPC/角色的 3D Web 应用、Gaussian Splatting 网页展示以及 WebXR 交互项目。
+
+【技术要点】
+- WebGPU 渲染增强：新增 `CameraComponent#reverseZ` 在 WebGPU 上启用反向深度缓冲（同时让 Gaussian Splatting 支持 reverse-z 渲染）；新增 `CameraComponent#publishSceneDepthMap` 暴露应用帧 Pass 产出的场景深度图；支持 WebGPU `atomic-vec2u-min-max` 特性。
+- 间接光照：新增 Probe Volumes（探针体积）支持烘焙间接光照（#10079）。
+- 动画 CPU 优化：新增 `AnimComponent#offscreenUpdate` 跳过不可见角色的动画更新，以及 `AnimComponent#evaluationInterval` 和 `AnimUpdateOptimizer` 脚本，支持按间隔降频更新角色动画。
+- 运行时与启动性能：优化数学类数值字段在 V8 中保持为 unboxed doubles（避免装箱分配，#9987），并支持并行预编译着色器与渲染管线（#9997）。
+- Gaussian Splatting：SOG 文件支持整型 blind data、work buffer modifier 增加可选 `keepSplat()` 过滤、SOG v3 支持从 `quats.webp` 读取旋转，并在多个文件引用同 URL 时共享 SOG 纹理。
+
+【怎么工作的】
+反向深度缓冲通过把近平面映射到 1、远平面映射到 0 来配合浮点深度分布，显著改善 WebGPU 远景深度精度；动画优化器则把视锥剔除（offscreenUpdate）与按帧间隔评估（evaluationInterval）结合起来，减少屏幕外和远景角色的骨骼矩阵计算；并行管线预编译把原本集中在首帧触发的着色器/PSO 编译摊开到并行阶段执行。
+
+注：以上整理自 PlayCanvas v2.25.0 官方 Release Notes，未包含官方帧率基准数据，本站未本地实测具体项目的性能提升幅度。</p><div class="more"><div class="why"><h4>为什么有用</h4><p>直击 Web 3D 游戏在 WebGPU 深度精度、大量角色动画 CPU 开销和首帧着色器卡顿三大痛点，功能可直接用于浏览器游戏工程。</p></div><div class="try"><h4>值得试</h4><p>在现有 PlayCanvas 项目升级到 v2.25.0，对 WebGPU 相机开启 `camera.reverseZ = true`，并在多角色场景中试用 `AnimComponent#offscreenUpdate` 与 `AnimUpdateOptimizer` 观察 CPU 帧耗时变化。</p></div></div><div class="acts"><a class="btn primary orig" href="https://github.com/playcanvas/engine/releases/tag/v2.25.0" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a><button type="button" class="btn tog" aria-expanded="false">展开全文</button><button type="button" class="btn rd" aria-pressed="false">标记已读</button></div></article><article class="item" id="a-c4917af595d3" data-id="c4917af595d3" data-sec="picks" data-topics="前沿" data-dir="图形渲染" data-date="2026-12-20" data-key="2026-12-20|98" data-source="GitHub (meshy-dev/ThreeRT)" data-text="threert pr #403：基于 wgpu 31 为 three.js r187 webgpurenderer 接入原生混合光追渲染器（硬件 ray query + 自动 blas refit） github (meshy-dev/threert) 【解决什么问题】
+使用 three.js `webgpurenderer` 开发的 web 3d 应用想在桌面端获得硬件光追阴影、环境光遮蔽、间接漫反射和屏幕外反射，通常需要魔改引擎甚至重写整套渲染器，难以保持同一份 three.js 代码在 web 与原生端共用。
+
+【应用场景】
+基于 three.js r187 开发的 3d web 游戏、产品展示与互动场景，希望不修改 three.js 源码即可通过打包工具输出带硬件光追能力的桌面原生版本。
+
+【技术要点】
+- 无侵入打包适配：打包器在构建时适配应用入口而不修改 three.js 本身；three.js 仍负责主视图光栅化、tsl 节点材质与后处理，原生后端用硬件 ray query 补足阴影、ao、间接漫反射和含屏幕外几何体的反射；不支持 ray query 的设备自动回退到普通光栅路径。
+- 统一 gpu 栈：将底层升级到带补丁的 `wgpu 31`，新建共享 `gpu/` 工作区（`threert-gpu`、`threert-rt-scene`、`threert-reconstruction`），供路径追踪器、桌面 webgpu 宿主和移动端原生宿主共用。
+- 动态形变与 blas refit：支持 gpu 蒙皮与 morph 形变，vulkan 上对拓扑稳定的网格默认启用自动 blas refit（tlas refit 为可选开关），拓扑变化时自动失效重建。
+- 实测性能（作者提供）：在 windows rtx 5070 laptop gpu（vulkan、1280×720、预热 960 帧）上，100 个动态角色场景（tidal flight）相比同系列早期混合实现，p50 帧耗时从 22.66 ms 降至 10.56 ms，p95 从 27.00 ms 降至 12.80 ms；但单帧内从 1 个角色突增到 100 个角色仍耗时 86.42 ms。
+
+【怎么工作的】
+命令行工具 `tools/build.ts --renderer hybrid` 将 three.js 应用与桌面原生宿主 `threert-hybrid` 打包。运行时 three.js 通过 webgpu 接口完成主视图与 tsl/后处理，底层 wgpu 31 宿主在同步场景几何、姿态与蒙皮缓冲后维护 blas/tlas，在原生混合 pass 中发起硬件 ray query 并做重建合成，使 web 生态的三维应用无缝获得原生光追效果。
+
+注：pr 作者明确标注了当前限制——二次命中对部分 tsl、透明材质和自定义顶点效果为近似处理；浏览器 dom 支持有限；实测数据仅覆盖一块 windows gpu，android/ios 仅通过了 arm64 编译检查，尚未完成真机测试。本站未本地复现构建。 前沿 图形渲染 2026-12-20 展示了把 three.js webgpu 项目直接升级为桌面原生硬件混合光追的可行架构，对 web 游戏多端发布与 wgpu 光追管线设计很有参考价值。 在支持 vulkan 硬件 ray query 的桌面机器上克隆 `meshy-dev/threert`，按 pr 说明运行 `npm ci` 和 `node tools/build.ts --renderer hybrid --entry webgpu/sample/tidal-flight.ts --out out/tidal-flight ...`，启动 `threert-hybrid` 后按 f6 实时切换对比光栅与混合光追画面。"><div class="ihead"><h3><a class="orig" href="https://github.com/meshy-dev/ThreeRT/pull/403" target="_blank" rel="noopener noreferrer">ThreeRT PR #403：基于 wgpu 31 为 Three.js r187 WebGPURenderer 接入原生混合光追渲染器（硬件 Ray Query + 自动 BLAS Refit）</a></h3><button type="button" class="star" aria-pressed="false" aria-label="收藏" title="收藏(s)">☆</button></div><div class="meta"><span>GitHub (meshy-dev/ThreeRT)</span><span>发布:2026-12-17</span></div><div class="chips"><span class="chip dir d-0">图形渲染</span><span class="chip t-2">前沿</span></div><p class="summary">【解决什么问题】
+使用 Three.js `WebGPURenderer` 开发的 Web 3D 应用想在桌面端获得硬件光追阴影、环境光遮蔽、间接漫反射和屏幕外反射，通常需要魔改引擎甚至重写整套渲染器，难以保持同一份 Three.js 代码在 Web 与原生端共用。
+
+【应用场景】
+基于 Three.js r187 开发的 3D Web 游戏、产品展示与互动场景，希望不修改 Three.js 源码即可通过打包工具输出带硬件光追能力的桌面原生版本。
+
+【技术要点】
+- 无侵入打包适配：打包器在构建时适配应用入口而不修改 Three.js 本身；Three.js 仍负责主视图光栅化、TSL 节点材质与后处理，原生后端用硬件 Ray Query 补足阴影、AO、间接漫反射和含屏幕外几何体的反射；不支持 Ray Query 的设备自动回退到普通光栅路径。
+- 统一 GPU 栈：将底层升级到带补丁的 `wgpu 31`，新建共享 `gpu/` 工作区（`threert-gpu`、`threert-rt-scene`、`threert-reconstruction`），供路径追踪器、桌面 WebGPU 宿主和移动端原生宿主共用。
+- 动态形变与 BLAS Refit：支持 GPU 蒙皮与 Morph 形变，Vulkan 上对拓扑稳定的网格默认启用自动 BLAS Refit（TLAS Refit 为可选开关），拓扑变化时自动失效重建。
+- 实测性能（作者提供）：在 Windows RTX 5070 Laptop GPU（Vulkan、1280×720、预热 960 帧）上，100 个动态角色场景（Tidal Flight）相比同系列早期混合实现，P50 帧耗时从 22.66 ms 降至 10.56 ms，P95 从 27.00 ms 降至 12.80 ms；但单帧内从 1 个角色突增到 100 个角色仍耗时 86.42 ms。
+
+【怎么工作的】
+命令行工具 `tools/build.ts --renderer hybrid` 将 Three.js 应用与桌面原生宿主 `threert-hybrid` 打包。运行时 Three.js 通过 WebGPU 接口完成主视图与 TSL/后处理，底层 wgpu 31 宿主在同步场景几何、姿态与蒙皮缓冲后维护 BLAS/TLAS，在原生混合 Pass 中发起硬件 Ray Query 并做重建合成，使 Web 生态的三维应用无缝获得原生光追效果。
+
+注：PR 作者明确标注了当前限制——二次命中对部分 TSL、透明材质和自定义顶点效果为近似处理；浏览器 DOM 支持有限；实测数据仅覆盖一块 Windows GPU，Android/iOS 仅通过了 ARM64 编译检查，尚未完成真机测试。本站未本地复现构建。</p><div class="more"><div class="why"><h4>为什么有用</h4><p>展示了把 Three.js WebGPU 项目直接升级为桌面原生硬件混合光追的可行架构，对 Web 游戏多端发布与 wgpu 光追管线设计很有参考价值。</p></div><div class="try"><h4>值得试</h4><p>在支持 Vulkan 硬件 Ray Query 的桌面机器上克隆 `meshy-dev/ThreeRT`，按 PR 说明运行 `npm ci` 和 `node tools/build.ts --renderer hybrid --entry webgpu/sample/tidal-flight.ts --out out/tidal-flight ...`，启动 `threert-hybrid` 后按 F6 实时切换对比光栅与混合光追画面。</p></div></div><div class="acts"><a class="btn primary orig" href="https://github.com/meshy-dev/ThreeRT/pull/403" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a><button type="button" class="btn tog" aria-expanded="false">展开全文</button><button type="button" class="btn rd" aria-pressed="false">标记已读</button></div></article><article class="item" id="a-f170dd114af2" data-id="f170dd114af2" data-sec="picks" data-topics="前沿" data-dir="图形渲染" data-date="2026-12-20" data-key="2026-12-20|97" data-source="Forged Case Studies" data-text="forged：js 应用层 + 原生 vulkan 路径追踪器 + dlss ray reconstruction 在 rtx 5070 上跑出 30+ fps 实时路径追踪 forged case studies 【解决什么问题】
+全路径追踪通常被认为帧耗时过高，难以在主流显卡上做到实时交互；同时，游戏逻辑层想保留 javascript 的开发效率，又不能让脚本层成为场景遍历、bvh 维护和每帧渲染提交的性能瓶颈。
+
+【应用场景】
+实时光线/路径追踪渲染器架构设计、汽车/写实场景实时可视化、以及采用“脚本业务层 + rust/c 原生渲染内核”分层的跨平台（含 webgpu 回退）游戏引擎。
+
+【技术要点】
+- 轻量分层架构：业务逻辑用 javascript 编写，运行在自研原生运行时 proton 上（基于 javascriptcore，只提供原生 gpu 画布、不含网页 dom）；底层由 rust 写的 `nativeengine` 管理场景图、视锥剔除和显示列表，js 对象直接作为核心内存的零拷贝视图读取位姿，避免跨边界复制。
+- 跨后端光追：vulkan（linux/windows）与 metal（macos）原生渲染，rtx 5070 上走硬件光追，无硬件光追 gpu 回退到普通 compute shader，并可在 chrome 上通过 webgpu 运行。
+- 单样本路径追踪加速：每像素每帧仅发 1 条带抖动主路径（按场景追踪 2–6 次弹射），结合 restir（首命中光源采样 + 时空复用）与世界空间哈希辐照度缓存（262,144 个槽位、每槽 6 个方向，粗糙表面弹射命中已填充槽位即可提前终止），让 2 次弹射承载多跳光照效果。
+- 实测耗时（作者提供）：在 rtx 5070 上配合 nvidia ngx dlss ray reconstruction 输出 1080p 画面，6 个场景（含 38.6 万面 porsche 911、地下车库 14 根灯管 / 3,650 个自发光三角面区域光）gpu 帧耗时 13.6–29.3 ms，均超过 30 fps。
+
+【怎么工作的】
+每帧由 js 更新相机和画质预设（从不遍历像素或三角面）→ rust 核心更新变换、剔除并生成显示列表 → 先跑一遍极简光栅 pass 输出深度、运动矢量并把材质加载进 256 张纹理表 → 原生 c 光追层按需对网格/实例 bvh 做 refit 或重建 → 单个 glsl compute shader 执行路径追踪输出带噪 hdr 图与法线/粗糙度/反照率等引导缓冲 → 同一个 command buffer 内直接调用 dlss ray reconstruction 降噪到 1080p → 进入雾效、泛光和调色 pass。此外还复用同一套 bvh 写了阴影、镜面反射和 4 射线抗锯齿线框等调试视图。
+
+注：本文为 forged 团队为其赛车游戏 aura underground 打造的内部自研运行时 proton 案例展示，性能数据来自作者在单卡 rtx 5070 上的 gpu 时间戳测量，运行时未开源且本站未复测。 前沿 图形渲染 2026-12-20 完整拆解了“js 决策 + rust 场景管理 + c/vulkan 路径追踪（restir + 哈希辐照度缓存）+ dlss rr”的单帧数据流，每层职责和工程取舍写得非常透彻。 重点阅读原文《how it connects》与《the frame, layer by layer》两节，对照排查自己渲染器里浅光栅前置 pass（深度+运动矢量）、bvh refit 阈值与世界空间辐照度缓存的衔接方式。"><div class="ihead"><h3><a class="orig" href="https://casestudies.forged.build/ray-traced/" target="_blank" rel="noopener noreferrer">Forged：JS 应用层 + 原生 Vulkan 路径追踪器 + DLSS Ray Reconstruction 在 RTX 5070 上跑出 30+ fps 实时路径追踪</a></h3><button type="button" class="star" aria-pressed="false" aria-label="收藏" title="收藏(s)">☆</button></div><div class="meta"><span>Forged Case Studies</span><span>发布:2026-12-14</span></div><div class="chips"><span class="chip dir d-0">图形渲染</span><span class="chip t-2">前沿</span></div><p class="summary">【解决什么问题】
+全路径追踪通常被认为帧耗时过高，难以在主流显卡上做到实时交互；同时，游戏逻辑层想保留 JavaScript 的开发效率，又不能让脚本层成为场景遍历、BVH 维护和每帧渲染提交的性能瓶颈。
+
+【应用场景】
+实时光线/路径追踪渲染器架构设计、汽车/写实场景实时可视化、以及采用“脚本业务层 + Rust/C 原生渲染内核”分层的跨平台（含 WebGPU 回退）游戏引擎。
+
+【技术要点】
+- 轻量分层架构：业务逻辑用 JavaScript 编写，运行在自研原生运行时 Proton 上（基于 JavaScriptCore，只提供原生 GPU 画布、不含网页 DOM）；底层由 Rust 写的 `NativeEngine` 管理场景图、视锥剔除和显示列表，JS 对象直接作为核心内存的零拷贝视图读取位姿，避免跨边界复制。
+- 跨后端光追：Vulkan（Linux/Windows）与 Metal（macOS）原生渲染，RTX 5070 上走硬件光追，无硬件光追 GPU 回退到普通 Compute Shader，并可在 Chrome 上通过 WebGPU 运行。
+- 单样本路径追踪加速：每像素每帧仅发 1 条带抖动主路径（按场景追踪 2–6 次弹射），结合 ReSTIR（首命中光源采样 + 时空复用）与世界空间哈希辐照度缓存（262,144 个槽位、每槽 6 个方向，粗糙表面弹射命中已填充槽位即可提前终止），让 2 次弹射承载多跳光照效果。
+- 实测耗时（作者提供）：在 RTX 5070 上配合 NVIDIA NGX DLSS Ray Reconstruction 输出 1080p 画面，6 个场景（含 38.6 万面 Porsche 911、地下车库 14 根灯管 / 3,650 个自发光三角面区域光）GPU 帧耗时 13.6–29.3 ms，均超过 30 fps。
+
+【怎么工作的】
+每帧由 JS 更新相机和画质预设（从不遍历像素或三角面）→ Rust 核心更新变换、剔除并生成显示列表 → 先跑一遍极简光栅 Pass 输出深度、运动矢量并把材质加载进 256 张纹理表 → 原生 C 光追层按需对网格/实例 BVH 做 Refit 或重建 → 单个 GLSL Compute Shader 执行路径追踪输出带噪 HDR 图与法线/粗糙度/反照率等引导缓冲 → 同一个 Command Buffer 内直接调用 DLSS Ray Reconstruction 降噪到 1080p → 进入雾效、泛光和调色 Pass。此外还复用同一套 BVH 写了阴影、镜面反射和 4 射线抗锯齿线框等调试视图。
+
+注：本文为 Forged 团队为其赛车游戏 Aura Underground 打造的内部自研运行时 Proton 案例展示，性能数据来自作者在单卡 RTX 5070 上的 GPU 时间戳测量，运行时未开源且本站未复测。</p><div class="more"><div class="why"><h4>为什么有用</h4><p>完整拆解了“JS 决策 + Rust 场景管理 + C/Vulkan 路径追踪（ReSTIR + 哈希辐照度缓存）+ DLSS RR”的单帧数据流，每层职责和工程取舍写得非常透彻。</p></div><div class="try"><h4>值得试</h4><p>重点阅读原文《How it connects》与《The frame, layer by layer》两节，对照排查自己渲染器里浅光栅前置 Pass（深度+运动矢量）、BVH Refit 阈值与世界空间辐照度缓存的衔接方式。</p></div></div><div class="acts"><a class="btn primary orig" href="https://casestudies.forged.build/ray-traced/" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a><button type="button" class="btn tog" aria-expanded="false">展开全文</button><button type="button" class="btn rd" aria-pressed="false">标记已读</button></div></article><article class="item" id="a-f4751621b3e0" data-id="f4751621b3e0" data-sec="picks" data-topics="效率" data-dir="AI 工具" data-date="2026-12-20" data-key="2026-12-20|96" data-source="Atlassian Engineering" data-text="atlassian engineering：engram——面向团队的跨编程代理共享记忆系统（6 步管线与分支级权限治理） atlassian engineering 【解决什么问题】
+编程代理每次新开会话都从零开始，反复重新摸索仓库专属流程、踩同一批坑；而团队手写 `agents.md` 规范文件又容易膨胀、过时，每次全量塞进上下文既费 token 又稀释注意力。
+
+【应用场景】
+多人协作的大型代码仓库中高频使用 ai 编程代理的研发团队，或正在设计“跨会话/跨成员代理长期记忆”机制的工程团队。
+
+【技术要点】
+- 只记“代码里不好直接看出来”的知识：架构决策原因、隐性约束、试过失败的方案、实际可用的构建/测试命令与仓库约定，而不是把整段历史对话原样喂回。
+- 六步闭环管线：upload（会话结束自动上传日志）→ sanitize（隔离区扫描脱敏个人/敏感/恶意内容）→ extract（提炼可复用记忆）→ store（建索引支持快速上下文检索）→ maintain（随代码推送自动重新校验与对齐，淘汰失效或从未被召回的记忆）→ recall（代理按当前任务/代码/工具按需召回）。
+- 权限与隐私边界：原始会话日志仅上传者本人可见且最多保留 30 天；提炼出的记忆绑定仓库权限和工作分支，在分支合并进默认主分支前仅对本人私有，合并后才向同仓库队友共享。
+- 实验结果（作者提供）：在 148 个内部仓库约 700 个真实编码任务的离线基准上验证代码质量提升；在使用 gpt 5.6 sol 的线上随机对照实验中，启用记忆的会话成本降低 16.8%、用户提示轮次减少 8.7%。
+
+【怎么工作的】
+开发者在现有编程代理中接入 atlassian teamwork graph（twg）cli 插件。会话结束时插件自动上传日志到后端，经脱敏与抽取变成结构化记忆条目并关联仓库/分支；当仓库有新提交时后台主动核对并淘汰过时条目；后续自己或队友开启新会话遇到相关文件或工具时，代理只向记忆服务查询当前任务相关的几条记忆注入上下文。
+
+注：engram 依赖 atlassian teamwork graph 平台，离线与线上收益数据来自 atlassian 内部实验报告，本站未独立验证。 效率 ai 工具 2026-12-20 把“为什么 agents.md 会腐烂”讲清楚，并给出了一套带分支隔离、提交触发重校验和淘汰机制的团队级代理记忆工程蓝图，思路可直接借鉴到自建工作流。 借鉴其“分支私有→合入共享”和“按代码提交失效淘汰”两条原则，检查自己仓库现有的 `agents.md` 或记忆文档，把容易过时的临时结论和可从代码直接推断的内容清理掉。"><div class="ihead"><h3><a class="orig" href="https://engineering.atlassian.com/blog/engram-memory-for-coding-agents" target="_blank" rel="noopener noreferrer">Atlassian Engineering：Engram——面向团队的跨编程代理共享记忆系统（6 步管线与分支级权限治理）</a></h3><button type="button" class="star" aria-pressed="false" aria-label="收藏" title="收藏(s)">☆</button></div><div class="meta"><span>Atlassian Engineering</span><span>发布:2026-12-17</span></div><div class="chips"><span class="chip dir d-2">AI 工具</span><span class="chip t-0">效率</span></div><p class="summary">【解决什么问题】
+编程代理每次新开会话都从零开始，反复重新摸索仓库专属流程、踩同一批坑；而团队手写 `AGENTS.md` 规范文件又容易膨胀、过时，每次全量塞进上下文既费 Token 又稀释注意力。
+
+【应用场景】
+多人协作的大型代码仓库中高频使用 AI 编程代理的研发团队，或正在设计“跨会话/跨成员代理长期记忆”机制的工程团队。
+
+【技术要点】
+- 只记“代码里不好直接看出来”的知识：架构决策原因、隐性约束、试过失败的方案、实际可用的构建/测试命令与仓库约定，而不是把整段历史对话原样喂回。
+- 六步闭环管线：Upload（会话结束自动上传日志）→ Sanitize（隔离区扫描脱敏个人/敏感/恶意内容）→ Extract（提炼可复用记忆）→ Store（建索引支持快速上下文检索）→ Maintain（随代码推送自动重新校验与对齐，淘汰失效或从未被召回的记忆）→ Recall（代理按当前任务/代码/工具按需召回）。
+- 权限与隐私边界：原始会话日志仅上传者本人可见且最多保留 30 天；提炼出的记忆绑定仓库权限和工作分支，在分支合并进默认主分支前仅对本人私有，合并后才向同仓库队友共享。
+- 实验结果（作者提供）：在 148 个内部仓库约 700 个真实编码任务的离线基准上验证代码质量提升；在使用 GPT 5.6 Sol 的线上随机对照实验中，启用记忆的会话成本降低 16.8%、用户提示轮次减少 8.7%。
+
+【怎么工作的】
+开发者在现有编程代理中接入 Atlassian Teamwork Graph（TWG）CLI 插件。会话结束时插件自动上传日志到后端，经脱敏与抽取变成结构化记忆条目并关联仓库/分支；当仓库有新提交时后台主动核对并淘汰过时条目；后续自己或队友开启新会话遇到相关文件或工具时，代理只向记忆服务查询当前任务相关的几条记忆注入上下文。
+
+注：Engram 依赖 Atlassian Teamwork Graph 平台，离线与线上收益数据来自 Atlassian 内部实验报告，本站未独立验证。</p><div class="more"><div class="why"><h4>为什么有用</h4><p>把“为什么 AGENTS.md 会腐烂”讲清楚，并给出了一套带分支隔离、提交触发重校验和淘汰机制的团队级代理记忆工程蓝图，思路可直接借鉴到自建工作流。</p></div><div class="try"><h4>值得试</h4><p>借鉴其“分支私有→合入共享”和“按代码提交失效淘汰”两条原则，检查自己仓库现有的 `AGENTS.md` 或记忆文档，把容易过时的临时结论和可从代码直接推断的内容清理掉。</p></div></div><div class="acts"><a class="btn primary orig" href="https://engineering.atlassian.com/blog/engram-memory-for-coding-agents" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a><button type="button" class="btn tog" aria-expanded="false">展开全文</button><button type="button" class="btn rd" aria-pressed="false">标记已读</button></div></article><article class="item" id="a-3a6bb0545a22" data-id="3a6bb0545a22" data-sec="picks" data-topics="工具" data-dir="AI 工具" data-date="2026-12-20" data-key="2026-12-20|95" data-source="Google Cloud Blog" data-text="google cloud 开源 spannercg：用 spanner 代码图谱与 mcp 替代多轮文件扫描，降低编程代理 token 消耗 google cloud blog 【解决什么问题】
+在大型多仓库代码库里，ai 编程代理为了定位代码经常做多轮盲目文件扫描；由于对话有状态，前期扫进上下文的数万 token 会在后续每一轮被反复重发计费，不仅账单失控，还会稀释上下文导致漏看跨服务调用的影响面（blast radius）。
+
+【应用场景】
+多仓库/微服务大型代码库团队、需要控制编程代理 token 账单的平台工程团队，以及希望给 mcp 兼容代理提供确定性调用链与影响面查询的开发者。
+
+【技术要点】
+- 开源索引器 + mcp 工具：`spannercg`（`@google-cloud/spannercg`）将仓库语法结构、符号定义、调用路径和跨仓库依赖建图存入 spanner graph，并可选导入 scip 文件以获得编译器校验级的精确符号关系。
+- 确定性图查询替代盲扫：代理不再逐个 grep/读整文件，而是通过 mcp 发起图遍历，直接取回精确代码切片、调用者链和受影响的下游路径。
+- ci/cd 增量同步与数据主权：解析过程在本地或企业 ci/cd 内完成，仅把结构化图元数据写入客户自管 spanner 实例（支持 cmek 与数据驻留），源码本身不离开企业边界；pr 合并时运行 `spannercg sync` 保持图谱最新。
+- 厂商披露数据：google cloud 内部在开源多文件仓库上的 a/b 测试称，相比标准文件搜索，spannercg 最多可减少 50% token 消耗与 65% 工具调用次数（具体幅度受代码库结构、语言、推理强度和代理输出上限影响）。
+
+【怎么工作的】
+平台团队先在 ci/cd 中用 cli（或 terraform 模板）把代码库及可选的 scip 索引同步到 spanner graph；随后开发者全局安装 `@google-cloud/spannercg` 并运行 `spannercg connect` 将 mcp 服务接入自己的编程代理。代理在排查调用链或评估改动影响时直接调用 mcp 图查询，只拉取最小必要代码片段。
+
+注：本文为 google cloud 官方博客，属 spanner 商业生态推广内容（个人开发者可用 spanneromni developer 版免费本地试用 90 天）；50% token / 65% 工具调用降幅为厂商自测“最高值”，本站未本地部署验证。 工具 ai 工具 2026-12-20 抓住了有状态多轮会话里“早期探索 token 每轮反复计费”的痛点，并给出了 ci/cd + scip + 图数据库 + mcp 的标准工程落地形态。 如果正在评估大型代码库的代理检索优化，可先查看 `@google-cloud/spannercg` 的架构与 mcp 工具定义，或结合已有 scip 索引评估“图查询切片”是否能替代当前工作流里的多轮文件扫描。"><div class="ihead"><h3><a class="orig" href="https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner" target="_blank" rel="noopener noreferrer">Google Cloud 开源 SpannerCG：用 Spanner 代码图谱与 MCP 替代多轮文件扫描，降低编程代理 Token 消耗</a></h3><button type="button" class="star" aria-pressed="false" aria-label="收藏" title="收藏(s)">☆</button></div><div class="meta"><span>Google Cloud Blog</span><span>发布:2026-12-18</span></div><div class="chips"><span class="chip dir d-2">AI 工具</span><span class="chip t-1">工具</span></div><p class="summary">【解决什么问题】
+在大型多仓库代码库里，AI 编程代理为了定位代码经常做多轮盲目文件扫描；由于对话有状态，前期扫进上下文的数万 Token 会在后续每一轮被反复重发计费，不仅账单失控，还会稀释上下文导致漏看跨服务调用的影响面（blast radius）。
+
+【应用场景】
+多仓库/微服务大型代码库团队、需要控制编程代理 Token 账单的平台工程团队，以及希望给 MCP 兼容代理提供确定性调用链与影响面查询的开发者。
+
+【技术要点】
+- 开源索引器 + MCP 工具：`SpannerCG`（`@google-cloud/spannercg`）将仓库语法结构、符号定义、调用路径和跨仓库依赖建图存入 Spanner Graph，并可选导入 SCIP 文件以获得编译器校验级的精确符号关系。
+- 确定性图查询替代盲扫：代理不再逐个 grep/读整文件，而是通过 MCP 发起图遍历，直接取回精确代码切片、调用者链和受影响的下游路径。
+- CI/CD 增量同步与数据主权：解析过程在本地或企业 CI/CD 内完成，仅把结构化图元数据写入客户自管 Spanner 实例（支持 CMEK 与数据驻留），源码本身不离开企业边界；PR 合并时运行 `spannercg sync` 保持图谱最新。
+- 厂商披露数据：Google Cloud 内部在开源多文件仓库上的 A/B 测试称，相比标准文件搜索，SpannerCG 最多可减少 50% Token 消耗与 65% 工具调用次数（具体幅度受代码库结构、语言、推理强度和代理输出上限影响）。
+
+【怎么工作的】
+平台团队先在 CI/CD 中用 CLI（或 Terraform 模板）把代码库及可选的 SCIP 索引同步到 Spanner Graph；随后开发者全局安装 `@google-cloud/spannercg` 并运行 `spannercg connect` 将 MCP 服务接入自己的编程代理。代理在排查调用链或评估改动影响时直接调用 MCP 图查询，只拉取最小必要代码片段。
+
+注：本文为 Google Cloud 官方博客，属 Spanner 商业生态推广内容（个人开发者可用 SpannerOmni Developer 版免费本地试用 90 天）；50% Token / 65% 工具调用降幅为厂商自测“最高值”，本站未本地部署验证。</p><div class="more"><div class="why"><h4>为什么有用</h4><p>抓住了有状态多轮会话里“早期探索 Token 每轮反复计费”的痛点，并给出了 CI/CD + SCIP + 图数据库 + MCP 的标准工程落地形态。</p></div><div class="try"><h4>值得试</h4><p>如果正在评估大型代码库的代理检索优化，可先查看 `@google-cloud/spannercg` 的架构与 MCP 工具定义，或结合已有 SCIP 索引评估“图查询切片”是否能替代当前工作流里的多轮文件扫描。</p></div></div><div class="acts"><a class="btn primary orig" href="https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a><button type="button" class="btn tog" aria-expanded="false">展开全文</button><button type="button" class="btn rd" aria-pressed="false">标记已读</button></div></article></section><section class="issue" data-date="2026-12-19"><h2><a href="2026-12-19.html">2026-12-19</a> <small>5 条</small></h2><article class="item" id="a-a04e864aca1e" data-id="a04e864aca1e" data-sec="picks" data-topics="前沿" data-dir="图形渲染" data-date="2026-12-19" data-key="2026-12-19|99" data-source="DEV Community（Alban Pasquelin）" data-text="alban pasquelin：用 webgpu 在浏览器标签页里跑 2 公里城市街道（trillion3d）——rust 编译器预切最多 128 三角面的簇与多级 lod、http range 按页流式加载、gpu 选簇 + 可见性缓冲 + hlod 远景替代 dev community（alban pasquelin） 【解决什么问题】
 在浏览器标签页里渲染 2 公里长的城市街道时，把全部三角面放进显存或每帧全部提交都会爆掉；而远景建筑大多小于一个像素、大量几何体被墙体遮挡，关键是如何低成本跳过这些无效三角面。
 
 【应用场景】
