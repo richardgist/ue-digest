@@ -2,8 +2,106 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
 <title>UE 日报阅读站</title><link>https://richardgist.github.io/ue-digest/</link>
 <description>每日筛选 Unreal Engine 渲染 / HLOD / 移动端优化资料</description><language>zh-CN</language>
-<lastBuildDate>Sat, 19 Dec 2026 09:26:44 +0800</lastBuildDate>
+<lastBuildDate>Sun, 20 Dec 2026 08:57:35 +0800</lastBuildDate>
 <atom:link href="https://richardgist.github.io/ue-digest/feed.xml" rel="self" type="application/rss+xml"/>
+<item><title>第 2026-12-20 期(5 条)</title><link>https://richardgist.github.io/ue-digest/issues/2026-12-20.html</link><guid isPermaLink="true">https://richardgist.github.io/ue-digest/issues/2026-12-20.html</guid><pubDate>Sun, 20 Dec 2026 08:42:00 +0800</pubDate><description>&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://forums.unrealengine.com/t/ue-5-9-0-mesh-partition-generates-different-vertex-normals-at-matching-mesh-terrain-section-boundaries/2884669&quot;&gt;论坛：UE 5.9.0 的 Mesh Partition 在 Mesh Terrain 渲染分块边界上生成不一致的顶点法线，平滑地形出现沿边界的直线接缝&lt;/a&gt;(Epic 开发者社区论坛（Issues and Bug Reporting） · UE 5.9.0)&lt;br&gt;【解决什么问题】
+用 UE 5.9 新的 Mesh Terrain（网格地形）做一片连续、平滑的地形时，渲染出来的地面上会沿渲染分块（render section）的边界出现一条条笔直的明暗接缝，编辑器和 PIE 里都能看到。问题不在模型形状：接缝两侧同一个世界坐标上的顶点 XYZ 完全相同，但保存下来的 LOD 0 顶点法线方向不一样，报告者测到相差 9.656 度。法线决定受光和坡度判断，所以依赖法线的材质（例如按坡度混合草地和岩石的坡度遮罩）在边界两侧会突然跳变：同一位置的 20–35 度坡度遮罩从 0.158784 变成 0.985041。靠调材质或加平滑很难根治，因为数据本身在边界处就不连续。
+
+【应用场景】
+在 UE 5.9 里用 Mesh Terrain / Mesh Partition 做大地形、开放世界地面，并且材质依赖顶点法线或坡度的项目。尤其是地形曲线刚好跨过渲染分块边界时最明显。不适用或局限：这是一份用户 bug 报告，截至收录时帖子只有楼主一帖，没有 Epic 回复或修复版本说明；传统 Landscape 不在讨论范围；报告者的工程侧绕过办法需要自己改生成流程，不是引擎开关。
+
+【技术要点】
+以下数字均来自报告者 Glatzemann1 在帖子中给出的测量：
+1）测试地形顶点间距 100 cm，每个渲染分块由四个 252 × 252 四边形底块组成。
+2）可视化方法：用不发光材质显示 saturate(3 × (1 - saturate(normalize(VertexNormalWS).z))) 的灰度，或对坡度做 20 度到 35 度之间的 smoothstep；用 Show Built Mesh Partition Sections 找到分块边界。
+3）在 12,132 对明确的分块边界点上，两侧法线最大夹角 19.374 度。另有 6 个点一侧有两个顶点 ID、另一侧只有一个，这些 ID 的 channel UV 不同，但源 UV 相同，也没有硬边标记。
+4）报告者的推断（他自己标注为“可能原因”）：按分块内部的顶点 ID 重新计算法线，能在这些样本上复现已存储的法线，误差在 0.000005 度以内；他建议 Epic 检查修改器之后按分块局部重算法线的步骤，以及 MeshPartitionStaticMeshTransformer 在 channel UV 展开后可选的法线重算。
+5）工程侧绕过办法：在归一化之前，把该平滑顶点周围完整的三角扇形都累加进去，同时保留原来的 UV 和顶点 ID。报告者称这样处理后，预览、两种保存的渲染版本和 PIE 加载的编译网格中，全部 12,093 个共享位置的法线都一致。附件里有 8 个小三角邻域样本、技术报告和可独立运行的 Python 检查脚本。
+
+【怎么工作的】
+1）平滑法线的算法是：一个顶点的法线等于它周围所有相邻三角形法线的加权平均，再归一化。只要两侧拿到的“周围三角形”集合一样，同一个位置的法线就一样。
+2）Mesh Partition 把地形切成多个渲染分块分别构建。报告者的证据指向：边界顶点的法线是按“本分块内部”的顶点来收集相邻三角形的。位于边界上的顶点，在相邻分块里只能看到属于本分块那一半的三角形，于是两边平均出来的法线朝向不同。UV 图表拆分让同一个位置出现多个顶点 ID，进一步放大了这种局部计算。
+3）法线一变，光照和按法线 Z 分量算的坡度就跟着变，所以接缝是一条沿分块边界的直线，而不是随机噪声。
+4）绕过办法的思路是跨分块收集：对边界顶点，把两侧分块中所有相邻三角形都纳入平均，再归一化，这样两边得到同一个结果，接缝消失。&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://secondchancegame.com/devlog/2026-12-17-cold-start&quot;&gt;开发日志：UE 5.8 每次启动都重新编译 9 个 Niagara 系统、每个约 67 秒——重新保存这 9 个特效后启动时编译数降为 0，启动到首个窗口从 504–525 秒降到 283 秒&lt;/a&gt;(Second Chance 开发日志（Cold Start） · UE 5.8)&lt;br&gt;【解决什么问题】
+这个 UE 5.8 城镇模拟项目每次启动游戏，在世界开始前都会触发 9 次 Niagara 重新编译，每次约 67 秒，启动非常慢。之前一直把这些日志归咎于着色器缓存，所以往着色器缓存方向查都没有效果。真正原因是 9 个特效（雨、雪、烟、干冰等）保存时的数据状态比当前引擎预期的旧，引擎每次启动都重新构建它们，用完又把结果丢掉，下次启动再来一遍。
+
+【应用场景】
+UE 项目（日志中为 5.8）启动慢、日志里反复出现 Niagara 编译，尤其是项目从旧版本升级、或特效资产很久没有重新保存过的情况。也适合参考它同一天的性能验证方法：同一个开关开、关各测三次再下结论。不适用或局限：这是单个项目的开发日志，原文没有写出那“一行引擎设置”的具体变量名，不能照抄配置；日志也说明特效外观是否正确要等下一步检查，没有宣称画面已验证无误。
+
+【技术要点】
+以下数据均来自该开发日志作者的记录：
+1）修复前：每次启动 9 次 Niagara 重编译，每次约 67 秒。
+2）处理分两步，由开发者选定：先重新保存这 9 个特效；再加一行引擎设置，停止引擎按系统编译 GPU 脚本。9 个文件先备份到第二块硬盘，一次编辑器会话 30 秒内全部重新保存，重新加载后确认都已同步。
+3）修复后：一次 12.9 分钟的测试运行中，加载时编译的 Niagara 系统为 0 个（基线是 9 个）。从启动到第一个运行窗口用时 283 秒，而 12 月 10 日的几次运行需要 504 到 525 秒。
+4）同日另一项游戏线程优化（计时门控加 tick 预算）：在商店场景测 23 分钟、6 个窗口（开 3 次、关 3 次）。关闭时 17.5–21 FPS，开启时 20.5–22.2 FPS；游戏线程耗时中位数下降 6.47 ms，第 95 百分位下降 15.75 ms。事先定好的通过标准是中位数至少降 1.5 ms、尾部至少降 5 ms，两项都通过。
+5）反例：远处路灯关闭阴影的剔除确实关掉了 308 盏路灯的阴影，前两组对比中阴影绘制分别减少 351 和 438 次，但 GPU 时间几乎没变，帧率反而下降，三组里只有一组变好，所以这项保持关闭。
+
+【怎么工作的】
+1）Niagara 系统保存时会带上编译结果和版本信息。资产是在旧状态下保存的，引擎加载时发现不匹配，就在启动阶段重新编译。
+2）编译结果没有被写回资产，所以每次启动都重复同样的编译，看起来像缓存失效，实际是资产本身过期。
+3）在编辑器里重新保存这 9 个特效，资产就变成当前引擎期望的状态，加载时不再判定为过期。
+4）再加上停止按系统编译 GPU 脚本的设置，启动阶段的 Niagara 编译彻底消失，启动时间因此大幅缩短。
+5）性能结论的可信度来自测量方式：同一个开关在同一场景里开、关各跑三次，而不是只比一次开关；路灯阴影那个反例正说明单次对比可能被异常的一次运行误导。&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://devcol.net/blog/2026-12-19-pseudo-niagara-gpu-rain-depth-collision-splash-no-rain-volumes-mpc&quot;&gt;技术博客：UE5 跟随镜头的 Niagara GPU 雨不进屋——深度缓冲碰撞加可见水花、关闭 Kill Occluded，再用材质参数集合传入禁雨盒在材质里隐藏室内雨滴&lt;/a&gt;(DevCol 技术博客（PSEUDO 项目，作者 In Goo Lee） · 原文未标注（项目使用 Unreal Engine 5）)&lt;br&gt;【解决什么问题】
+第三人称动作 RPG PSEUDO 的开场地图有暴风雨，用跟随镜头的 Niagara GPU 雨。第一版有四个问题：雨滴是 1 到 1.6 cm 宽、约 50 cm 长的细线，在偏暗的画面里像屏幕划痕；落地水花从来没人看见过；雨经过树干、树枝背后就变稀；雨会直接穿过地图上唯一一处室内（一座高塔，顶盖没有碰撞）的屋顶落进屋里。逐个调参数解决不了，因为每个问题来自不同的模块设置或机制。
+
+【应用场景】
+UE5 中用跟随摄像机的 GPU 粒子做雨雪天气，场景里有森林、建筑或室内空间的项目。适合需要两档雨量预设、并控制粒子开销的情况。不适用或局限：作者说明亮度、雨滴和水花大小只是在停靠的编辑器视口里初定的；没有在打包版本、Medium/Low 画质或客户端上检查过；目前只有高塔放了禁雨体积，大拱门和楼梯下方还没处理；水坑涟漪需要第二个发射器，之前尝试时遇到编译错误。
+
+【技术要点】
+以下数据均来自作者 In Goo Lee 在文章中的记录和测量：
+1）雨滴外观：新材质在与速度对齐的短 sprite 上绘制雨滴图集，Light 为 2.6 × 24 cm，Heavy 为 2.8 × 32 cm。图集是 3 × 2 共六种雨滴形状，红通道是边缘、绿通道是主体明暗、蓝通道是遮罩，另有法线贴图。材质不发光光照（unlit），亮度 4；作者说低于约 3 时雨几乎看不见。距离镜头 60 cm 以内的雨滴淡出。
+2）水花看不见的原因：碰撞模块的 Age Colliding Particles 让雨滴第一次碰撞后老化速度加快 25 倍，落地约 0.03 秒就消失。关闭后由发射器自己计时，水花持续 0.22 秒。水花年龄通过覆写 Particles.NormalizedAge 传给材质（材质读作 ParticleRelativeTime），因为脚本写入的动态材质参数没有传到材质。
+3）Kill Occluded 会在粒子被深度缓冲判定为在物体后面时立刻杀死它，森林里几乎每滴雨都会遇到，所以关闭它，保留深度碰撞。
+4）室内禁雨：新建只能绕 Z 轴旋转的禁雨盒 Actor。天气 Actor 每 0.2 秒按离镜头的距离排序，把最近的 8 个写入材质参数集合，每个盒两个向量，Yaw 的余弦和正弦放在第四个分量里。雨滴材质检测自身位置是否在这 8 个盒内，在里面就把遮罩设为 0，雨滴和水花都不画。圆形高塔用三个分别旋转 0、30、60 度的盒子叠成 12 边棱柱，半径 30 m，高度 0 到 60 m。镜头在盒内时视为有遮蔽：镜头上不再生成新雨滴，雨声音量降到 35%。
+5）数量：Light 每秒 16,000 滴 × 强度 0.55 = 每秒 8,800 滴，约 9,000 滴存活；Heavy 每秒 24,000 滴，约 25,000 滴存活；旧版每秒约 40,000 滴，约 50,000 滴存活。生成区域改为镜头上方 2.5 到 11.5 m 的圆柱，Light 宽 12 m、Heavy 宽 15 m，寿命 1.2 到 1.7 秒。
+6）性能（1080p、High、关闭编辑器，作者测量，平均 / 第 95 百分位，单位 ms）：例如起点视角无雨 15.93 / 17.91，旧雨 15.82 / 17.82，Light 15.75 / 18.67，Heavy 16.44 / 18.51。作者结论：Light 与旧雨开销相同，与无雨相比在约 ±0.3 ms 的运行误差内；Heavy 比 Light 多 0.2 到 0.7 ms；所有视角平均都低于 16.67 ms。
+
+【怎么工作的】
+1）雨滴用深度缓冲碰撞：每滴雨和屏幕上已有的深度比较，碰到镜头能看到的表面就停住，所以不需要给每个物体单独做碰撞。
+2）停住后，如果碰撞模块加速老化，雨滴马上被删掉，水花来不及显示。关掉加速老化，改成雨滴减速后开始计水花年龄，把 sprite 换成竖立的水皇冠并逐渐变大，0.22 秒后结束，水花就能看见。
+3）Kill Occluded 的本意是省掉看不见的粒子，但对雨来说，“在树后面”只是暂时被挡，雨滴之后还会落到可见的地方；提前杀掉就让雨变稀。关掉后，原本由它顺带处理的“从下往上看屋顶下的雨”交给禁雨盒。
+4）室内的顶盖没有碰撞，深度缓冲看不到它，所以雨会穿进来。作者没有在 Niagara 里按体积杀粒子（会遇到大世界坐标位置问题和大量用户参数），而是让粒子照常模拟，只在像素着色器里判断位置是否落在禁雨盒中，是就不输出。这样雨滴和室内地面上的水花一起被隐藏，也不需要给每个盒子单独传 Niagara 参数。
+5）生成带从 6 到 26 m 降到 2.5 到 11.5 m，减少了在半空中就消失、玩家根本看不到的雨滴，所以新版雨滴更少但看起来更明显。&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://devcol.net/blog/2026-12-20-pseudo-blood-river-floor-local-niagara-fluid-patches-flow-map&quot;&gt;技术博客：UE5 中 36 × 36 m 可涉水液体地面不必整体做流体模拟——整块地面用流动贴图材质表现，只在角色脚边放置跟随的小型 Niagara Fluids 浅水块，流体部分实测 0.44 ms&lt;/a&gt;(DevCol 技术博客（PSEUDO 项目，作者 In Goo Lee） · 原文未标注（项目使用 Unreal Engine 5）)&lt;br&gt;【解决什么问题】
+PSEUDO 第一个 Boss 竞技场有一块 36 × 36 m 的液体地面，要求角色走进去时液体会对脚步产生反应。如果整块地面都跑流体模拟，面积大、网格密，开销和内存都很难控制；如果只用材质，地面看起来像液体，但角色走过不会留下波纹和尾迹。作者把两者拆开：整块地面只负责“看起来像”，真正的模拟只在角色周围的小块里进行。
+
+【应用场景】
+UE5 中需要大面积可涉水液体（血池、浅水、泥浆）并且希望角色经过时有局部反应的场景，尤其是单人或少量角色同时站在液体中的情况。适合作为纯表现效果，不需要网络同步。不适用或局限：作者说明第二个涉水角色和 Boss 的路径没有实际测到；新液体块开始时是平的，角色快速直线冲刺时大约每秒换一块，衔接可见；液体块比地面颜色略深，某些角度能看到圆形遮罩边缘；视觉检查只在 High 画质下进行；如果地面投射阴影，地面材质的世界位置偏移会让虚拟阴影贴图缓存每帧失效。
+
+【技术要点】
+以下数据均来自作者 In Goo Lee 在文章中的记录和测量：
+1）地面：原来的引擎平面保留为可行走地面和碰撞，但隐藏；在它上面附加一块 95 × 95 格的网格作为可见地面，不做碰撞、不投影。
+2）地面材质：不透明 Default Lit。法线用两相流动贴图，两份相差半个周期交叉淡入淡出，再用低频噪声扭曲流向。FlowScale 0.00045（约 22 m 一个重复），FlowSpeed 0.03，NormalStrength 0.3（强度越低越显得粘稠）。世界位置偏移为固定抬高 8 cm 加 3 cm 的缓慢起伏，8 cm 让可见液面与流体块高度一致，脚会陷进去。
+3）流体块调度：每台机器每 0.1 秒检查一次。本地玩家不在竞技场范围（外扩 3 m）内就停止所有块；否则收集竞技场里步行的角色，本地玩家优先，最多 MaxTrackedPawns 3 个，排除飞行宠物。角色离自己液体块中心超过 RecenterRadius 230 cm 时，在速度方向前方 LeadDistance 170 cm 处放一个新的 800 × 800 cm、80 格的块；旧块保留尾迹 TrailLifetime 2.5 秒后停止。
+4）数量上限：每个角色最多 PatchesPerPawn 2 个模拟（当前块加一个尾迹）。达到上限时复用自己最旧的尾迹块，否则用空闲块，再否则用别人最旧的尾迹块；当前块不会被抢走。最初规则是谁空闲用谁，结果一个奔跑的角色占满了全部 6 个块。
+5）性能（独立 -game 运行、关闭编辑器、1920 × 1080、High、测量 8 秒，作者测量）：只剩平面、隐藏所有新 Actor 时平均 9.62 ms / p95 11.75 ms；全部内容但关闭流体时 11.26 / 13.49 ms；全部开启时 11.70 / 13.96 ms。因此场景布置、地面和上空特效共 1.64 ms，站立玩家的流体块 0.44 ms，11.70 ms 约合 85 FPS。每次运行传送后的第一秒都有 49 到 66 ms 的最差帧。
+
+【怎么工作的】
+1）远处和整体的液体观感由材质完成：流动贴图让法线缓慢流动，低法线强度让表面显得厚重，世界位置偏移让液面轻微起伏并抬到与流体块相同的高度。这部分开销和普通材质差不多。
+2）只有角色脚下需要真正的交互。系统定期检查角色和自己液体块中心的距离，超过阈值就在角色前进方向前方放一个新块，这样角色是走进一个已经存在的块，而不是踩上去之后才生成。
+3）旧块不立刻删除，而是继续保留 2.5 秒显示尾迹，然后停止，避免身后的波纹突然消失。
+4）按角色限制块数，防止一个跑得快的角色把所有模拟槽位占完，保证其他角色也有自己的块。
+5）复用的流体系统在初始化时读取碰撞源 Actor，所以要先设置碰撞源再重新初始化。
+6）效果是纯本地表现：每台机器根据本地玩家和同步过来的角色位置自行决定，专用服务器不执行，因此不增加网络负担。&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://github.com/melonjs/melonJS/releases/tag/20.21.0&quot;&gt;melonJS 20.21.0：内置物理和指针事件改用一个动态 BVH 取代四叉树和八叉树，数百个物体时物理更新快 2 到 5 倍；详细道具上的射线检测从尝试 5,097 个三角形降到 12 个&lt;/a&gt;(GitHub：melonJS 发布说明 · Web 游戏引擎 melonJS 20.21.0（HTML5，WebGL / WebGPU，2D 与 3D）)&lt;br&gt;【解决什么问题】
+浏览器游戏里，物理碰撞、鼠标/触摸点击检测、射线检测都要回答“哪些物体在这个位置附近”。melonJS 原来在 2D 用四叉树、3D 用八叉树来缩小搜索范围，两套结构需要分别维护和调参；3D 三角网格（TriangleMesh3d）用网格划分查找，遇到三角形很多的精细道具时，一次射线可能要逐个尝试大量三角形。物体数量上来以后，这些查询会占掉每帧时间。
+
+【应用场景】
+用 melonJS 做的 HTML5 网页游戏，尤其是同屏有数百个物理物体、使用内置物理、大量指针交互，或者 3D 关卡里有精细三角网格道具的项目。也适合需要逐帧调试（暂停后单步推进）或排查 WebGL 每帧卡顿的项目。不适用或局限：发布说明里的加速倍数是项目方给出的，没有说明测试设备和具体场景；使用 matter 或 planck 等第三方物理插件的项目，受益范围与内置物理不同。
+
+【技术要点】
+以下内容来自 melonJS 20.21.0 发布说明：
+1）内置物理：动态 BVH 取代四叉树和八叉树，2D 和 3D 统一，不再需要调参；数百个物体时，一次物理更新快 2 到 5 倍。
+2）3D 内置物理：TriangleMesh3d 改为通过树查找；对一个精细道具做射线检测时，尝试的三角形从 5,097 个降到 12 个。
+3）新增 Camera3d.pickAll(x, y, container, options)，返回屏幕某点下的所有网格，按由近到远排序；includeUnpickable 可以连同设置为不可选取的部分一起检测，包括 glTF 部件。GLTFModel.intersectRay 也支持 includeUnpickable。
+4）新增 state.step(frames, dt) 和 app.step()：暂停的游戏按整帧推进，每帧都更新并绘制，结束后仍保持暂停。
+5）性能修复：Mesh.getBounds3d() 会缓存包围盒，直到网格移动或改变；没有设置 shadowGroundY 的 blob 阴影不再每帧遍历所有顶点。WebGL 下，一组自动实例化的网格不再每帧向上下文查询面剔除状态，这个查询之前每帧都会造成停顿。
+6）物理修复：形状远大于渲染体外框的物体（例如整个关卡）不再让其他物体穿过去；一个物体同时接触 TriangleMesh3d 超过 32 个三角形时，推出方向的判定改为稳定规则。
+
+【怎么工作的】
+1）BVH（层次包围盒）把场景中的物体按空间位置逐层分组，每个节点记录一个包住子节点的盒子。查询某个区域时，只要一个节点的盒子不相交，就跳过它下面的全部物体，所以不用逐个检查。
+2）“动态”意味着物体移动时树会更新，适合游戏中不断运动的物体。2D 和 3D 共用同一种结构后，原来四叉树、八叉树各自的划分参数就不需要了。
+3）对三角网格，同样的思路用在三角形上：射线先和包围盒比较，不相交的整组三角形直接跳过，所以精细道具上的射线只需尝试 12 个三角形，而原来的网格划分要试 5,097 个。
+4）指针事件也用这棵树查找指针下方的区域，因此物理和点击检测共享同一套空间索引。
+5）缓存包围盒和去掉每帧的 GL 状态查询，减少的是每帧重复但不必要的计算或同步等待，这类开销在物体多时会累积成卡顿。&lt;/li&gt;&lt;/ul&gt;</description></item>
 <item><title>第 2026-12-19 期(5 条)</title><link>https://richardgist.github.io/ue-digest/issues/2026-12-19.html</link><guid isPermaLink="true">https://richardgist.github.io/ue-digest/issues/2026-12-19.html</guid><pubDate>Sat, 19 Dec 2026 08:42:00 +0800</pubDate><description>&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://dev.epicgames.com/community/learning/tutorials/2YWJl/unreal-engine-debugging-gpu-crashes-from-live-shipping-builds-with-aftermath-and-shader-symbols&quot;&gt;Epic 官方教程：如何为 Shipping 正式版配置 NVIDIA Aftermath 与着色器符号，把玩家机器上的 GPU 崩溃转储精确追到 HLSL 源码行&lt;/a&gt;(Epic 开发者社区教程（Epic 员工 Alex Peterson） · UE 5.5–5.9（教程专门区分各版本差异：5.7+ 日志直接输出 Shader PDB/Hash，5.6 仅输出注册名，5.9+ 新增确定性符号导出）)&lt;br&gt;【解决什么问题】
 线上 PC 玩家的 Shipping 正式版发生 GPU 崩溃时，即使收到了 NVIDIA Aftermath 的 `.nv-gpudmp` 转储文件，默认在 Nsight Graphics 里往往只能看到晦涩的底层汇编（SASS），根本不知道是哪个材质或哪行 HLSL 炸了。原因有两个：一是驱动生成 `.nvdbg` 的 `r.GPUCrashDebugging.Aftermath.DumpShaderDebugInfo` 开销太大，不能在正式版里打开；二是如果 Cook 阶段没有让 DXC 生成并剥离符号，线上字节码里连 PDB 文件名和哈希都没有，事后重编也无法补救。
 
@@ -338,5 +436,4 @@ Epic（ThomasC_Epic，2026-11-09）：工程以 WebAssembly + WebGPU 在浏览�
 <item><title>第 2026-11-23 期(3 条)</title><link>https://richardgist.github.io/ue-digest/issues/2026-11-23.html</link><guid isPermaLink="true">https://richardgist.github.io/ue-digest/issues/2026-11-23.html</guid><pubDate>Mon, 23 Nov 2026 08:42:00 +0800</pubDate><description>&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://forums.unrealengine.com/t/5-8-lumen-diffuse-is-zero-in-game-processes-at-gi-scalability-low-or-medium/2859838&quot;&gt;论坛：UE 5.8 在 GI 可扩展性为 Low 或 Medium 时，游戏进程里 Lumen 漫反射会变成 0&lt;/a&gt;(Epic Developer Community Forums · UE 5.8（源码构建，GitHub 5.8 分支提交 f97cae4acf019789ed431e0ac28d47e15422784c）)&lt;br&gt;作者 @FrankieDcreator 报告：在源码构建的 UE 5.8（Windows 11、RTX 5070）上，把 GI 可扩展性设为 Low 或 Medium 后，打包或游戏进程里 Lumen 漫反射为 0，Lumen GI 消失；提高到更高品质后，Lumen GI 会恢复。他在 2026-11-15 用一张诊断关卡隔离了这个问题，并询问这是否为 5.8 的预期可扩展性行为，以及在不把品质强制提到 Epic 或 Cinematic 的前提下，怎样配置才能让打包/游戏运行仍保留 Lumen GI。发帖时还没有回复，帖中也没有给出已验证的变通或官方说明。&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://forums.unrealengine.com/t/ue-5-6-1-ue5-main-crash-on-level-travel-fvirtualshadowmapclipmap-does-a-game-world-line-trace-from-a-render-task-racing-uworld-teardown-chaos-lock-leaked-islocked-assert/2853526&quot;&gt;论坛：正交相机 + VSM 切图时，渲染线程会对正在销毁的世界做物理查询（已验证关掉 r.Ortho.VSM.RayCastViewOrigin）&lt;/a&gt;(Epic Developer Community Forums · UE 5.6 / 5.7 / 5.8（作者写代码在 ue5-main 上仍未改）)&lt;br&gt;作者 @AlexandreStAmant 报告：在没有 ViewTarget 的正交相机（例如独立 CameraActor）上启用 Virtual Shadow Maps 和可移动方向光时，FVirtualShadowMapClipmap 构造函数会在渲染任务 FGatherShadowPrimitivesPrepareTask 里调用 UWorld::LineTraceSingleByObjectType()，由默认开启的 r.Ortho.VSM.RayCastViewOrigin 控制。这条物理查询没有和游戏线程同步。切图时游戏线程会在 LoadMap → TrimMemory → GC → UWorld::FinishDestroy 中销毁旧世界和 FChaosScene，渲染任务仍可能在查询它。他们遇到的崩溃是：渲染工作线程在场景查询里拿到 Chaos 求解器的外部数据读锁后进入崩溃处理却仍持有该锁，游戏线程随后销毁求解器并触发 Assertion failed: !IsLocked()（“Destroying a lock that is still held!”）。作者写这段代码在 5.6、5.7、5.8 和当时的 ue5-main 中都还在（VirtualShadowMapClipmap.cpp，5.8 约第 283 行），CVar 默认仍为 true。复现条件是场景里有正在模拟的刚体，并在打包的 Win64/D3D12 Development 构建里循环 OpenLevel；他们大约每 50 次切图出现一次。建议的修复是把视点估计改到游戏线程再经 FSceneView 传入，或至少在修复前把该 CVar 默认改为 false。已验证的变通是在 [SystemSettings] 里设置 r.Ortho.VSM.RayCastViewOrigin=0，以关闭这条渲染侧射线。发帖时还没有 Epic 答复。&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://forums.unrealengine.com/t/ue-5-8-2-render-thread-crash-null-uworld-deref-in-fcomputeviewextension-getflags-during-map-travel-with-hw-ray-tracing/2853527&quot;&gt;论坛：开启硬件光追后，切图时 ComputeViewExtension::GetFlags() 会在渲染线程空解引用 UWorld（含补丁建议）&lt;/a&gt;(Epic Developer Community Forums · UE 5.8.2（作者写截至 2026 年 11 月 ue5-main 仍未改）)&lt;br&gt;同一作者 @AlexandreStAmant 另报：在开启 r.RayTracing 且启用 ComputeFramework 插件的 5.8.2 源码构建（Win64/D3D12，打包 Development）里，切图时渲染线程会在 FComputeViewExtension::GetFlags() 里对空 UWorld 解引用，出现读取地址 0x258 的访问违例。原因是该函数先用 TWeakObjectPtr 的 IsValid() 检查世界，再用 operator-&amp;gt; 取 Scene；这两次会分别解析弱指针。LoadMap 时游戏线程可能正在销毁旧世界，两次解析之间世界失效，第二次 Get() 返回空指针后访问 WorldPtr-&amp;gt;Scene 就会崩溃。PostTLASBuild_RenderThread() 也用了同样写法。作者还指出可变成员 ComputeWorkers 被当作临时缓冲，多个 view family 并发调用时并不线程安全。他认为这条路径来自 2026-03-26 的提交 344f81b（“[PCG] Add engine infrastructure for PCG GPU inline ray tracing”）。复现是在三张小地图之间循环 OpenLevel，大约每 3–4 秒一次；他们跑了约 9 小时、700 次 LoadMap 后才撞上，竞争窗口很窄。建议的修复是不要在渲染线程碰 UWorld，改为把 FSceneInterface* 传给扩展并缓存，并用局部数组替换那个可变成员。变通是设 r.RayTracing=False，因为 FDeferredShadingSceneRenderer 里两处 GetFlags() 调用都在 IsRayTracingEnabled() 之后。发帖时还没有 Epic 答复。&lt;/li&gt;&lt;/ul&gt;</description></item>
 <item><title>第 2026-11-22 期(2 条)</title><link>https://richardgist.github.io/ue-digest/issues/2026-11-22.html</link><guid isPermaLink="true">https://richardgist.github.io/ue-digest/issues/2026-11-22.html</guid><pubDate>Sun, 22 Nov 2026 08:42:00 +0800</pubDate><description>&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://forums.unrealengine.com/t/alphaholdout-shows-a-black-silhouette-in-ue-5-7-4-and-5-8-4/2859251&quot;&gt;论坛：UE 5.7.4 / 5.8.4 里 AlphaHoldout 会留下黑色剪影，分离半透明并给接收材质加微弱 IOR 后可挖洞&lt;/a&gt;(Epic Developer Community Forums · UE 5.7.4 / 5.8.4（原文在 5.8.4 上验证了变通）)&lt;br&gt;作者 @caste117 想在编辑器视口里用 AlphaHoldout 给半透明平面挖洞，直接看到后面的不透明墙和地面。他先在 UE 5.7.4 遇到问题，随后在 5.8.4、Deferred、DX12、SM6 上复现。测试场景是一块橙色半透明平面前放一个 AlphaHoldout 立方体，平面后再放不透明墙；两种材质都是 Unlit、Before DOF、Opacity = 1，平面的 Translucency Sort Priority 为 0、立方体为 1，并且已打开 Alpha Output 与 Support Primitive Alpha Holdout (Deferred)。当平面的 Refraction Method 为 None 时，立方体只会留下黑色剪影。他在 5.8.4 上把平面的 Refraction Method 改成 Index Of Refraction、IOR 设为 1.01，并在 Output Log 执行 r.SeparateTranslucency 1 与 r.Translucency.StandardSeparated 1 后，可以看到墙和地面从挖洞处透出；若把 r.Translucency.StandardSeparated 改回 0，或把折射方法改回 None，黑色剪影会回来。文档里的 AlphaHoldout 小节只写了背景应从洞中透出，没有提到这两条控制台变量或 distortion pass。作者还指向更早的帖子：该效果在 5.4 可用，5.5 / 5.6 已出现同样的黑色剪影。他询问版本之间行为是否改过，以及在接收材质保持 Refraction Method = None 时有没有官方支持的做法，因为并不需要折射，也不想只为挖洞多开一个渲染通道。发帖时还没有回复。&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://forums.unrealengine.com/t/when-will-ray-traced-shadows-match-geometry-displaced-by-nanite-tessellation/2859830&quot;&gt;论坛：开启 Nanite Tessellation 后，硬件光追阴影对不齐置换后的表面（社区解释原因）&lt;/a&gt;(Epic Developer Community Forums · UE 5.6 / 5.8（提问者所用；答复未声称已在某版本修复）)&lt;br&gt;作者 @HN1214 报告：在 UE 5.6 / 5.8 上使用 Lumen 与硬件光线追踪时，打开 Nanite Tessellation 后能看到网格上的置换，但光线追踪阴影对不齐置换后的表面。这个问题在侧光特写镜头里尤其明显，对影视镜头很关键。他询问更新的引擎版本是否已修复，若仍在开发则目标版本是什么。次日 @glitchered 给出社区技术解释（并非 Epic 官方答复）：Nanite 置换是实时变换的可视几何，而光线追踪依赖放进加速结构（BVH）里、预先变换好的静态或“动态”几何；Nanite 细节太多，难以即时重建 BVH，因此会使用更低分辨率的代理 BVH，这份代理不会为虚拟置换后的几何计算正确阴影，所以对不齐。答复认为这需要较长时间才能解决，帖中没有给出已验证的变通，也没有官方修复或目标版本。&lt;/li&gt;&lt;/ul&gt;</description></item>
 <item><title>第 2026-11-21 期(3 条)</title><link>https://richardgist.github.io/ue-digest/issues/2026-11-21.html</link><guid isPermaLink="true">https://richardgist.github.io/ue-digest/issues/2026-11-21.html</guid><pubDate>Sat, 21 Nov 2026 08:42:00 +0800</pubDate><description>&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://forums.unrealengine.com/t/tsr-output-srv-exposes-unwritten-mip-1-on-camera-cut-frames-tonemap-samples-stale-data-5-8-main/2854936&quot;&gt;论坛：UE 5.8/5.9 摄像机切镜帧上，TSR 未写入的 mip 1 会让 Tonemap 采到过期画面（含修复建议）&lt;/a&gt;(Epic 论坛 · UE 5.8 / 5.9)&lt;br&gt;作者 @Michael.Edwards 报告：在开启 TSR、运动模糊且 r.MotionBlur.HalfResInput=1（默认）时，摄像机切镜的那一帧画面边缘会出现一帧旧画面残影；把抗锯齿改成非 TSR，或设 r.MotionBlurQuality=0，残影会消失。根因是 5.8 起 TSR 会为运动模糊预过滤分配半分辨率 mip 1，但写入与分配是分开的：PassInputs.bGenerateOutputMip1 决定分配，还要加上 PassConfig.MotionBlurValidInCurrentFrame 才写入。切镜帧上 View.bCameraCut 或 View.bPrevTransformsReset 会使 MotionBlurValidInCurrentFrame 为假，于是 mip 1 仍占用池化纹理里的旧内容（常常是另一台摄像机的画面），输出 SRV 却覆盖两个 mip。切镜帧会跳过运动模糊，Tonemap 直接采样 TSR 输出；色差等会放大 UV 的导数 LOD，在屏幕边缘把过期的 mip 1 混进来。作者用 RenderDoc 确认切镜帧上 TSR.History.Color 的 mip 1 是旧帧，下一帧 mip 1 被重新写入后画面恢复。建议在未写入 mip 1 时把输出 SRV 限制为 mip 0，或在已分配时始终写入 mip 1，或让 Tonemap 用 SampleLevel(..., 0)。原文询问是否已在后续改动中修复、能否进 5.8.x 热修或 5.9；发帖时没有 Epic 回复。平台为 Windows。&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://forums.unrealengine.com/t/opacity-mask-is-broken-in-some-masked-materials-in-5-8/2854782&quot;&gt;论坛：UE 5.8 部分 Masked 材质会忽略 Opacity Mask（bCanMaskedBeAssumedOpaque 被置真）&lt;/a&gt;(Epic 论坛 · UE 5.8（原文实测 5.8.3 / 5.8.4）)&lt;br&gt;作者 @lyaflora 在空白项目中复现：复制引擎自带的 Niagara 默认精灵材质 DefaultSpriteMaterial（Engine/Niagara/DefaultAssets），把 Blend Mode 改为 Masked，并把 Opacity Mask 设为 0 后，预览网格仍完全可见，像是 Opacity Mask 为 1。作者发现出问题的材质里 bCanMaskedBeAssumedOpaque 为真，生成的 HLSL 里 PixelMaterialInputs.OpacityMask 在多处被写成 1.0f。按另一帖提供的 C++ 修复函数跑完后，该标志会变为假、HLSL 也暂时正确，但预览外观仍不变；一旦再改材质并 Apply，标志又会被重置为真，HLSL 再次写错。给该故障材质做实例、并在实例上把 Blend Mode 设为 Masked，实例侧可以正常工作，父材质仍然是坏的。作者试过关闭 Substrate、改 GBuffer Format 等项目设置，都没有解决问题。原文指向一篇关于 5.8.1 旧材质忽略 Opacity Mask 与 AO 的相关帖，发帖时没有 Epic 回复。平台为 Windows。&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://forums.unrealengine.com/t/lumenpt-crash-most-likely-issues-with-megalight/2854350&quot;&gt;论坛：UE 5.9 同时开启 LumenPT、MegaLights 与 World Cache 会在全局着色器编译阶段失败&lt;/a&gt;(Epic 论坛 · UE 5.9)&lt;br&gt;作者 @John70176162 报告：在 UE 5.9 的 DefaultEngine.ini 里启用 LumenPT，并同时打开 MegaLights 与 World Cache 后重启工程，启动画面阶段就会因全局着色器编译失败而崩溃。致命错误来自 ShaderCompilerEditor.cpp，平台为 PCD3D_SM6，共 6 个错误。帖中贴出的报错包括：MegaLightsShading.ush 中 UnpackSubstrateHeaderIn 与 SubstrateDeferredLighting 没有匹配的函数重载；LumenPTInitialSampling.usf 中 FMegaLightsMaterial 没有名为 GBuffer 的成员（FLumenPTInitialSamplingRGS、FLumenPTVisualizeHardwareRayTracingRGS 等 permutation 都会受影响）。调试信息被写到项目 Saved/ShaderDebugInfo 下对应全局着色器目录。发帖时没有给出已验证的变通，也没有 Epic 回复。平台为 Windows。该组合仍属 5.9 预览期能力，建议先在项目副本上验证。&lt;/li&gt;&lt;/ul&gt;</description></item>
-<item><title>第 2026-11-20 期(3 条)</title><link>https://richardgist.github.io/ue-digest/issues/2026-11-20.html</link><guid isPermaLink="true">https://richardgist.github.io/ue-digest/issues/2026-11-20.html</guid><pubDate>Fri, 20 Nov 2026 08:42:00 +0800</pubDate><description>&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://x.com/UnrealEngine/status/2123417780800348277&quot;&gt;官方：UE 5.9 Preview 2 已发布，移动端 Deferred 单 Pass 光照与 Web 移动档画质改进&lt;/a&gt;(Unreal Engine（X） · UE 5.9 Preview 2)&lt;br&gt;官方 @UnrealEngine 于 2026-11-19 22:07（香港时间）宣布 5.9 Preview 2 已推出：仅蓝图项目也可把 Web 作为目标平台，AI 辅助工作流默认开启，并指向同日更新的官方发布说明（页面标注 Last updated 11/19/26）。发布说明中此前未在日报展开的渲染/移动端改动包括：移动端 Deferred 可用 r.Mobile.DeferredLighting.SingleShadingModelPass 在单次光照 Pass 里照亮所有 lit shading model；新增默认关闭的 r.Mobile.DeferredLighting.CameraInsideLightDepthTest，在相机位于本地光源几何内部时对光源背面做深度测试；没有 build data 的 Mobile Reflection Capture 不再渲染成黑色。方向光 Virtual Shadow Maps 增加投影与页管理优化，以及 Stochastic PCSS（接触处更硬、远处更软），并修复阴影投影进行中把 r.ShadowQuality 降到 0 会崩溃的问题。Web 方面，移动档改用引擎默认抗锯齿 TAA（不再用 FXAA），Deferred 档启用 Extended GBuffer，使清漆、贴花法线与材质环境光遮蔽能完整呈现；手机/平板会优先加载更轻的 ASTC 纹理集，各设备只下载所运行档的着色器数据，默认把帧率限制在显示器刷新率以省电散热。Preview 2 还规定：项目未设置帧率上限时改用平台默认上限；未使用的遗留 Reflection Capture 不再随地图构建数据一起 cook/转存；Lyra 的 Web 移动档用纹理与天空光上限把流送控制在预算内。该 Preview 仍是预览构建，官方建议用项目副本测试。&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://forums.unrealengine.com/t/tricubic-volumetric-fog-filtering-broken-h0-z-overwritten-in-samplevolumetricfogfiltered/2857282&quot;&gt;论坛：UE 5.8 体积雾 tricubic 过滤把 h0.z 写错，Quality 2 会采到错误深度（含修复建议）&lt;/a&gt;(Epic 论坛 · UE 5.8)&lt;br&gt;作者 @Ruben_designer 报告：将 r.VolumetricFog.Filtering.Quality 设为 2（tricubic）时，HeightFogCommon.ush 的 SampleVolumetricFogFiltered() 会采到错误深度。B 样条准备段在 bicubic 与 tricubic 共用后以 h0.z = VolumeUV.z 结尾，这对只在 XY 过滤、Z 上按原始深度线性采样的 bicubic 是对的；但 tricubic 分支也会用 h0.z / h1.z 与 g0.z 做 lerp，等于在 Z 上把未过滤深度与 B 样条偏移后的 h1.z 混合，过滤是错的。复现步骤：加 Exponential Height Fog（体积雾）和带 volumetric scattering 的聚光灯，设 r.VolumetricFog.Jitter 0 让边缘静止，在锥体边缘对比 Quality 0、1、2。作者观察 Quality 2 看起来与三线性差不多甚至更差（聚光灯边缘的 froxel 台阶仍在），Quality 1 才能正确抹平。建议把 h0.z = VolumeUV.z; 移进 PERMUTATION_VOLUMETRIC_FOG_FILTERING_QUALITY == 1 分支，让 tricubic 保留计算出的 h0.z；并指向 GitHub PR #15392。原文标注影响 UE 5.8、Windows，发帖时没有 Epic 回复。&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://forums.unrealengine.com/t/rendering-issues-with-niagara-in-ue-5-8/2858504&quot;&gt;论坛：从 5.6 升到 5.8 后，Niagara 空纹理绑定会回退到根材质，且完成后再次激活不重建渲染状态&lt;/a&gt;(Epic 论坛 · UE 5.8（原文亦列 5.7 / 5.9）)&lt;br&gt;作者 @leopaul3 在项目从 UE 5.6 升到 5.8 后遇到两处 Niagara 渲染回归。其一：renderer 使用覆盖了父材质贴图的材质实例，同时把同一纹理参数的绑定设为 null 时，5.6 会回退到父材质实例上的贴图，5.7+ 因 CL 45127665 改为显式查找根材质的默认贴图；作者建议把查找从 MatDyn-&amp;gt;GetMaterial() 改为 MatDyn-&amp;gt;Parent，认为改动风险较低。其二：系统已经 Complete 后，在不 Reset 的情况下再次 Activate（例如只在尚未播放时激活），5.6 可以重新显示，5.8+ 因 CL 50513903 在执行状态仍为 Complete 时跳过创建渲染状态；而 UNiagaraComponent::ActivateInternal 会在 SystemInstanceController-&amp;gt;Activate 之前调用 CreateRenderState_Concurrent，于是重建被跳过——Niagara Debugger 里能看到模拟在跑，但粒子不绘制。作者暂在 Activate 之后、若已不再是 Complete 且没有 SceneProxy 时补了 MarkRenderStateDirty，并询问这样改是否可取、该不该上游。原文给出最小复现步骤，平台为 Windows，发帖时没有 Epic 回复。&lt;/li&gt;&lt;/ul&gt;</description></item>
 </channel></rss>

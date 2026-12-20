@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T09:26+08:00",
+ "updated": "2026-12-20T08:57+08:00",
  "keep_days": 30,
  "status": {
   "Unreal Engine 官方": {
@@ -8,7 +8,7 @@
    "ok": true,
    "error": null,
    "title": "Unreal Engine - News, Developer Interviews, Spotlights, Tech Blogs",
-   "checked": "2026-12-19T09:26+08:00",
+   "checked": "2026-12-20T08:57+08:00",
    "last_new": 0
   },
   "NVIDIA Technical Blog": {
@@ -17,7 +17,7 @@
    "ok": true,
    "error": null,
    "title": "NVIDIA Technical Blog",
-   "checked": "2026-12-19T09:26+08:00",
+   "checked": "2026-12-20T08:57+08:00",
    "last_new": 0
   },
   "AMD GPUOpen": {
@@ -26,7 +26,7 @@
    "ok": true,
    "error": null,
    "title": "AMD GPUOpen",
-   "checked": "2026-12-19T09:26+08:00",
+   "checked": "2026-12-20T08:57+08:00",
    "last_new": 0
   },
   "Jendrik Illner(Graphics Programming Weekly)": {
@@ -35,7 +35,7 @@
    "ok": true,
    "error": null,
    "title": "Jendrik Illner - 3D Programmer on Jendrik Illner - 3D Programmer",
-   "checked": "2026-12-19T09:26+08:00",
+   "checked": "2026-12-20T08:57+08:00",
    "last_new": 0
   },
   "Aras Pranckevičius": {
@@ -44,7 +44,7 @@
    "ok": true,
    "error": null,
    "title": "Aras' website",
-   "checked": "2026-12-19T09:26+08:00",
+   "checked": "2026-12-20T08:57+08:00",
    "last_new": 0
   },
   "Tom Looman(UE 性能与渲染)": {
@@ -53,7 +53,7 @@
    "ok": true,
    "error": null,
    "title": "Tom Looman",
-   "checked": "2026-12-19T09:26+08:00",
+   "checked": "2026-12-20T08:57+08:00",
    "last_new": 0
   },
   "Unity Blog": {
@@ -62,7 +62,7 @@
    "ok": true,
    "error": null,
    "title": "Unity Blog RSS Feed",
-   "checked": "2026-12-19T09:26+08:00",
+   "checked": "2026-12-20T08:57+08:00",
    "last_new": 0
   },
   "Game Developer": {
@@ -71,7 +71,7 @@
    "ok": false,
    "error": "HTTPError: HTTP Error 403: Forbidden",
    "title": "gamedeveloper",
-   "checked": "2026-12-19T09:26+08:00",
+   "checked": "2026-12-20T08:57+08:00",
    "last_new": 0
   },
   "Godot Engine": {
@@ -80,7 +80,7 @@
    "ok": true,
    "error": null,
    "title": "Godot Engine Official",
-   "checked": "2026-12-19T09:26+08:00",
+   "checked": "2026-12-20T08:57+08:00",
    "last_new": 0
   },
   "Simon Willison": {
@@ -89,8 +89,8 @@
    "ok": true,
    "error": null,
    "title": "Simon Willison's Weblog",
-   "checked": "2026-12-19T09:26+08:00",
-   "last_new": 0
+   "checked": "2026-12-20T08:57+08:00",
+   "last_new": 2
   },
   "Hacker News 首页(250 分以上)": {
    "url": "https://hnrss.org/frontpage?points=250",
@@ -98,8 +98,8 @@
    "ok": true,
    "error": null,
    "title": "Hacker News: Front Page",
-   "checked": "2026-12-19T09:26+08:00",
-   "last_new": 9
+   "checked": "2026-12-20T08:57+08:00",
+   "last_new": 7
   },
   "Hugging Face Blog": {
    "url": "https://huggingface.co/blog/feed.xml",
@@ -107,11 +107,110 @@
    "ok": true,
    "error": null,
    "title": "Hugging Face - Blog",
-   "checked": "2026-12-19T09:26+08:00",
+   "checked": "2026-12-20T08:57+08:00",
    "last_new": 0
   }
  },
  "entries": [
+  {
+   "id": "e7118ed468fe",
+   "title": "How datasette.io (and the Datasette advent calendar) are built on top of Datasette (Advent Day 19)",
+   "link": "https://simonwillison.net/2026/Dec/19/datasette-io/",
+   "summary": "How datasette.io (and the Datasette advent calendar) are built on top of Datasette (Advent Day 19) I behind-the-scenes look at how datasette.io runs on top of Datasette, how the new Advent calendar works, and how the video transcript pages are constructed using MacWhisper and Claude Code. See also The Baked Data architectural pattern and the simonw/datasette.io repository on GitHub. Tags: youtube , datasette , baked-data",
+   "source": "Simon Willison",
+   "topic": "AI 工具",
+   "comments": null,
+   "date": "2026-12-20T07:56+08:00",
+   "first_seen": "2026-12-20T08:57+08:00"
+  },
+  {
+   "id": "b366571665d4",
+   "title": "Don't pay Claude API rates",
+   "link": "https://lukasschwab.me/blog/gen/dont-pay-claude-api-rates.html",
+   "summary": "Hacker News 热度:299 分,153 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50971112",
+   "date": "2026-12-20T06:47+08:00",
+   "first_seen": "2026-12-20T08:57+08:00"
+  },
+  {
+   "id": "559f6dd96f22",
+   "title": "Quoting Maciej Cegłowski",
+   "link": "https://simonwillison.net/2026/Dec/19/maciej-ceglowski/",
+   "summary": "There was a sharp divide between participants who used AI coding assistants in their work, and those who had only interacted with them in text. Anyone who wrote code or massaged data with AI help was completely persuaded that AI was a transformative technology, while participants in the humanities and social sciences were more inclined to dismiss AI as an overhyped engine for turning mass copyright violations into bad student writing. It was hard to argue across this code/text divide without…",
+   "source": "Simon Willison",
+   "topic": "AI 工具",
+   "comments": null,
+   "date": "2026-12-20T05:53+08:00",
+   "first_seen": "2026-12-20T08:57+08:00"
+  },
+  {
+   "id": "91b8e010b5ea",
+   "title": "Tell HN: LinkedIn is resorting to fraud to sell premium",
+   "link": "https://news.ycombinator.com/item?id=50968901",
+   "summary": "I offer \"services\" - a feature offered by LinkedIn to showcase the services on your profile that people can connect with you for, Eg. Consulting, Development, Designing. It's arbitrary. You can have multiple service offerings. And for each of these, people can \"request\" services. This goes into a request queue that you can view. Previously, you could see who requested which service in this queue. Recently, LinkedIn made this list available for only premium users. However, you still get…",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50968901",
+   "date": "2026-12-20T03:18+08:00",
+   "first_seen": "2026-12-20T08:57+08:00"
+  },
+  {
+   "id": "09739d761cc8",
+   "title": "Tell HN: Opus 5.5 refuses to work on any “biology-adjacent” code",
+   "link": "https://news.ycombinator.com/item?id=50968353",
+   "summary": "I'm a postdoc and work in biomedical research. Our group focuses on computational analysis of human blood cells and we routinely train deep learning models on our data. I've been using OpenAI and OpenCode for most of my code for some time now. Recently, we got a Claude For Science where scientific teams get a 100$ pro sub with a massive discount. It's a very good deal and it worked great for about two months. Many people in our institute signed up for the same package as well. The quality…",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50968353",
+   "date": "2026-12-20T02:29+08:00",
+   "first_seen": "2026-12-20T08:57+08:00"
+  },
+  {
+   "id": "568875f64ac9",
+   "title": "MIT + NO CLAUDE License (MITNC-1.0)",
+   "link": "https://github.com/the-shop/mitnc",
+   "summary": "Hacker News 热度:1646 分,404 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50966598",
+   "date": "2026-12-20T00:14+08:00",
+   "first_seen": "2026-12-20T08:57+08:00"
+  },
+  {
+   "id": "b6f2668a71bc",
+   "title": "1Password to stop using Linux devices after fake job interview led to breach",
+   "link": "https://www.theregister.com/security/2026/12/18/1password-to-ditch-corporate-linux-devices-after-bogus-job-interview-led-to-breach/5317662",
+   "summary": "Hacker News 热度:250 分,231 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50965782",
+   "date": "2026-12-19T23:15+08:00",
+   "first_seen": "2026-12-20T08:57+08:00"
+  },
+  {
+   "id": "7f42db00e1af",
+   "title": "Anthropic is becoming one of the greatest threats to scientific freedom",
+   "link": "https://twitter.com/mark_k/status/2134189805395120497",
+   "summary": "https://twitter.com/ylecun/status/2134295429923676256 Comments URL: https://news.ycombinator.com/item?id=50965083 Points: 1947 # Comments: 687",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50965083",
+   "date": "2026-12-19T22:06+08:00",
+   "first_seen": "2026-12-20T08:57+08:00"
+  },
+  {
+   "id": "f45ca0ebe08a",
+   "title": "Wix refunded my com domain transfer, locked my account, and now claims ownership",
+   "link": "https://news.ycombinator.com/item?id=50962809",
+   "summary": "I transferred a domain I have owned for many years from another registrar to Wix. After the transfer, Wix refunded the transaction and blocked my new and only account, with only activity on it - domain transfer. Wix then requested photos of my ID and bank card through an insecure email channel and refused to provide a secure KYC upload link. After I submitted the ID and bank card photos - matching the exact legal name of the Registered Name Holder (RNH) and domain administrator - Wix still…",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50962809",
+   "date": "2026-12-19T16:04+08:00",
+   "first_seen": "2026-12-20T08:57+08:00"
+  },
   {
    "id": "a970be8b664e",
    "title": "Search open data portals and import data into Datasette (Datasette Advent Day 18)",
@@ -751,6 +850,17 @@
    "first_seen": "2026-12-18T09:01+08:00"
   },
   {
+   "id": "88f4e90bab67",
+   "title": "Datasette Enrichments (Datasette Advent Day 16)",
+   "link": "https://simonwillison.net/2026/Dec/16/datasette-enrichments/",
+   "summary": "Datasette Enrichments (Datasette Advent Day 16) Datasette Enrichments provides a way to apply row-by-row transformations to a table, for things like Geocoding or extracting data using regular expressions. The latest release adds support for Datasette Agent, so your agent can now suggest and configure enrichments for you to run against your data. Tags: youtube , datasette , enrichments , datasette-agent",
+   "source": "Simon Willison",
+   "topic": "AI 工具",
+   "comments": null,
+   "date": "2026-12-17T07:54+08:00",
+   "first_seen": "2026-12-17T09:10+08:00"
+  },
+  {
    "id": "143447d58a52",
    "title": "I don't want your goddamn Claude output",
    "link": "https://news.ycombinator.com/item?id=50927814",
@@ -760,17 +870,6 @@
    "comments": "https://news.ycombinator.com/item?id=50927814",
    "date": "2026-12-17T07:28+08:00",
    "first_seen": "2026-12-17T09:32+08:00"
-  },
-  {
-   "id": "88f4e90bab67",
-   "title": "datasette-enrichments 0.7a0",
-   "link": "https://simonwillison.net/2026/Dec/16/datasette-enrichments/",
-   "summary": "Release: datasette-enrichments 0.7a0 Datasette Enrichments provides a platform for enriching tables in Datasette - by performing actions that work against every row in a table or filtered table, such as geocoding. This new release of the base plugin upgrades enrichments for Datasette's new design, in particular by moving the enrichments interface into a modal dialog similar to how insert/update and alter table work in Datasette core. Enrichments also now integrate with Datasette Agent . You can…",
-   "source": "Simon Willison",
-   "topic": "AI 工具",
-   "comments": null,
-   "date": "2026-12-17T06:37+08:00",
-   "first_seen": "2026-12-17T09:10+08:00"
   },
   {
    "id": "502a3cc04170",
@@ -5998,83 +6097,6 @@
    "first_seen": "2026-11-21T09:31+08:00"
   },
   {
-   "id": "fd5eebd46c47",
-   "title": "Where 3D meets the real world: highlights from Unity Industry Summit Munich 2026",
-   "link": "https://unity.com/blog/unity-industry-summit-munich-2026-recap",
-   "summary": "Unity Industry Summit 2026 recap: customer sessions from Mazda to Lufthansa, an F1 simulator, 13 demo stations, and talks on AI agents, robotics, and 3D data.",
-   "source": "Unity Blog",
-   "topic": "游戏开发",
-   "comments": null,
-   "date": "2026-11-20T08:00+08:00",
-   "first_seen": "2026-11-21T09:31+08:00"
-  },
-  {
-   "id": "a1ffa7842909",
-   "title": "Phone or computer? How to plan your video game controls",
-   "link": "https://unity.com/blog/video-game-controls-phone-or-computer",
-   "summary": "Plan video game controls for phone and computer in six steps, from mapping actions to testing on real devices, before your first Unity Spark prompt.",
-   "source": "Unity Blog",
-   "topic": "游戏开发",
-   "comments": null,
-   "date": "2026-11-20T08:00+08:00",
-   "first_seen": "2026-11-21T09:31+08:00"
-  },
-  {
-   "id": "a4f31a72ec57",
-   "title": "Welcome Inkling 2 Mini, Cutting-edge Performance for your Local Setup",
-   "link": "https://huggingface.co/blog/inkling2mini",
-   "summary": "",
-   "source": "Hugging Face Blog",
-   "topic": "AI 工具",
-   "comments": null,
-   "date": "2026-11-20T08:00+08:00",
-   "first_seen": "2026-11-21T09:31+08:00"
-  },
-  {
-   "id": "daa5ed95b3ec",
-   "title": "Introducing harness adapters: adapt your favorite model to your harness to improve performance and cost",
-   "link": "https://huggingface.co/blog/harness-adapters-at-scale",
-   "summary": "",
-   "source": "Hugging Face Blog",
-   "topic": "AI 工具",
-   "comments": null,
-   "date": "2026-11-20T08:00+08:00",
-   "first_seen": "2026-11-21T09:31+08:00"
-  },
-  {
-   "id": "8037befc371f",
-   "title": "Manage Liquid-Cooled AI Factories with NVIDIA Mission Control",
-   "link": "https://developer.nvidia.com/blog/manage-liquid-cooled-ai-factories-with-nvidia-mission-control/",
-   "summary": "Managing AI infrastructure such as NVIDIA Vera Rubin NVL72 requires coordinated operation of compute, power, and cooling systems. In liquid-cooled AI factories,...",
-   "source": "NVIDIA Technical Blog",
-   "topic": "图形渲染",
-   "comments": null,
-   "date": "2026-11-20T06:02+08:00",
-   "first_seen": "2026-11-26T08:59+08:00"
-  },
-  {
-   "id": "397a14fbcc71",
-   "title": "PostgreSQL 19 Released",
-   "link": "https://simonwillison.net/2026/Nov/19/postgresql-19/",
-   "summary": "PostgreSQL 19 Released Most years PostgreSQL ships a new release in September, but this year's release came two months later thanks mainly to the flurry of issues that the PostgreSQL team needed to address as part of the ongoing AI-reported vulnerability apocalypse. This release was definitely worth the wait. My favorite new feature is this one: For applications that send reads to standbys, PostgreSQL 19 adds \"read-your-writes\" consistency with the new WAIT FOR LSN command. A session on a…",
-   "source": "Simon Willison",
-   "topic": "AI 工具",
-   "comments": null,
-   "date": "2026-11-20T04:43+08:00",
-   "first_seen": "2026-11-20T08:58+08:00"
-  },
-  {
-   "id": "5e942a0578a4",
-   "title": "Reducing Rollout Bottlenecks in Reinforcement Learning with NVIDIA Dynamo",
-   "link": "https://developer.nvidia.com/blog/reducing-rollout-bottlenecks-in-reinforcement-learning-with-nvidia-dynamo/",
-   "summary": "Reinforcement learning (RL) uses rewards to train models to solve problems and complete tasks more successfully. Inference drives this process. Workers generate...",
-   "source": "NVIDIA Technical Blog",
-   "topic": "图形渲染",
-   "comments": null,
-   "date": "2026-11-20T04:28+08:00",
-   "first_seen": "2026-11-20T08:58+08:00"
-  },
-  {
    "id": "bb0e5efb5d05",
    "title": "Godot Showreel 2026",
    "link": "https://godotengine.org/article/godot-showreel-2026/",
@@ -6083,127 +6105,6 @@
    "topic": "游戏开发",
    "comments": null,
    "date": "2026-11-20T02:00+08:00",
-   "first_seen": "2026-11-20T08:58+08:00"
-  },
-  {
-   "id": "5dce429552ea",
-   "title": "Claude solves two open problems in the physics of black holes",
-   "link": "https://www.anthropic.com/research/claude-black-hole-physics",
-   "summary": "Hacker News 热度:362 分,163 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50563148",
-   "date": "2026-11-20T01:30+08:00",
-   "first_seen": "2026-11-20T08:58+08:00"
-  },
-  {
-   "id": "d11338b5a123",
-   "title": "Pancreatic cancer halted by virus injection in three patients",
-   "link": "https://www.newscientist.com/article/2528235-pancreatic-cancer-halted-by-virus-injection-in-three-patients/",
-   "summary": "https://archive.ph/2Et0x Comments URL: https://news.ycombinator.com/item?id=50563066 Points: 522 # Comments: 74",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50563066",
-   "date": "2026-11-20T01:25+08:00",
-   "first_seen": "2026-11-20T08:58+08:00"
-  },
-  {
-   "id": "c6c8f53811c3",
-   "title": "Anthropic’s Nasdaq debut",
-   "link": "https://www.reuters.com/business/finance/anthropics-historic-debut-put-ais-promise-peril-wall-st-test-2026-11-19/",
-   "summary": "Hacker News 热度:864 分,1679 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50562754",
-   "date": "2026-11-20T01:02+08:00",
-   "first_seen": "2026-11-20T08:58+08:00"
-  },
-  {
-   "id": "c5825bf8ac99",
-   "title": "Enabling Real-Time AI for Scientific Instruments with GPU-Native Data Acquisition",
-   "link": "https://developer.nvidia.com/blog/enabling-real-time-ai-for-scientific-instruments-with-gpu-native-data-acquisition/",
-   "summary": "In science and industry, analyzing sensor measurements in real time can enable AI to adjust processes, guide experiments, and search for better operating...",
-   "source": "NVIDIA Technical Blog",
-   "topic": "图形渲染",
-   "comments": null,
-   "date": "2026-11-20T01:00+08:00",
-   "first_seen": "2026-11-20T08:58+08:00"
-  },
-  {
-   "id": "f55cbc1d0bf4",
-   "title": "Build Tool-Calling Parsers in Rust with AI Agents",
-   "link": "https://developer.nvidia.com/blog/build-tool-calling-parsers-in-rust-with-ai-agents/",
-   "summary": "A tool call can arrive in pieces, an argument can be cut short, or model-specific markup can leak into the answer. A frontend parser turns that output, received...",
-   "source": "NVIDIA Technical Blog",
-   "topic": "图形渲染",
-   "comments": null,
-   "date": "2026-11-20T00:30+08:00",
-   "first_seen": "2026-11-20T08:58+08:00"
-  },
-  {
-   "id": "a3d213ab8cf1",
-   "title": "UK government forced to admit it issued Apple a secret encryption order",
-   "link": "https://macanorak.com/uk-government-forced-to-admit-it-issued-apple-a-secret-encryption-order/",
-   "summary": "Hacker News 热度:477 分,203 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50562113",
-   "date": "2026-11-20T00:21+08:00",
-   "first_seen": "2026-11-20T08:58+08:00"
-  },
-  {
-   "id": "30db966fa55d",
-   "title": "Someone reported java4shell bug in September 2026",
-   "link": "https://github.com/openjdk/jdk/pull/32781",
-   "summary": "Hacker News 热度:354 分,91 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50558906",
-   "date": "2026-11-19T19:47+08:00",
-   "first_seen": "2026-11-20T08:58+08:00"
-  },
-  {
-   "id": "5cb8e8d61277",
-   "title": "How the European Commission rolled out Matrix to more than 40k staff",
-   "link": "https://element.io/blog/how-the-european-commission-rolled-out-matrix-to-more-than-40-000-staff/",
-   "summary": "Hacker News 热度:656 分,313 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50558533",
-   "date": "2026-11-19T18:58+08:00",
-   "first_seen": "2026-11-20T08:58+08:00"
-  },
-  {
-   "id": "6c45b55d112c",
-   "title": "What's New in PHP 8.6",
-   "link": "https://www.php.net/releases/8.6/en.php",
-   "summary": "Hacker News 热度:272 分,126 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50557870",
-   "date": "2026-11-19T17:27+08:00",
-   "first_seen": "2026-11-20T08:58+08:00"
-  },
-  {
-   "id": "f6ba1c49eb9c",
-   "title": "Distributed, high-performance blob storage on SQLite",
-   "link": "https://zerodha.tech/blog/high-performance-distributed-blob-storage/",
-   "summary": "Hacker News 热度:257 分,69 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50557537",
-   "date": "2026-11-19T16:39+08:00",
-   "first_seen": "2026-11-20T08:58+08:00"
-  },
-  {
-   "id": "843c19afde46",
-   "title": "Ruby2ßhell: Pre-authentication RCE on stock Rails",
-   "link": "https://verialabs.com/ruby2shell/",
-   "summary": "Hacker News 热度:380 分,161 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50556287",
-   "date": "2026-11-19T13:09+08:00",
    "first_seen": "2026-11-20T08:58+08:00"
   },
   {
