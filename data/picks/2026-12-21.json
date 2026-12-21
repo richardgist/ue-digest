@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-21",
+  "items": [
+    {
+      "title": "Three.js PR #36036：新增 WebGPU 综合场景 webgpu_demo_hall，自适应步长体积光 + 半分辨率深度感知上采样将 Haze GPU 耗时削减 78%",
+      "url": "https://github.com/mrdoob/three.js/pull/36036",
+      "source": "GitHub (mrdoob/three.js)",
+      "published": "2026-12-19",
+      "category": "前沿",
+      "direction": "图形渲染",
+      "summary": "【解决什么问题】\n在浏览器 WebGPU 场景中同时开启体积光（光束与水汽）、实时反射、焦散与间接光照时，体积光步进往往成为帧率瓶颈——在 PR 初版中，仅开启 `VolumeNodeMaterial` 光束就让 M2 Pro 帧率从 60 FPS 掉到约 30 FPS，Haze 通道耗时接近 Bloom 的 15 倍。\n\n【应用场景】\n基于 Three.js WebGPURenderer 与 TSL（Three Shading Language）构建的 Web 3D 展示厅、室内光影演示及中重度浏览器游戏场景，尤其适合需要在中端核显/移动芯片上平衡体积雾质感与帧耗时的项目。\n\n【技术要点】\n- 自适应步长体积光（关联 PR #36066）：按相同步进间距动态缩短较短射线的步进次数，避免近处或薄体积区域浪费采样。\n- 半分辨率体积渲染 + 深度感知上采样 + TRAA：把 Haze 降到半分辨率渲染，用深度感知滤波上采样后交由时域抗锯齿（TRAA）收敛噪点；步数与分辨率可在 GUI 的 Light Shafts 面板实时调节。\n- 全流程程序化整合：除一张仓库自带的水面法线贴图外全场景程序化生成，同屏串联 `LightProbeGrid`（加载期烘焙间接光）、`reflector()`（湿润地面与水面平面反射）、与水面扭曲共源的焦散计算、TRAA 与 Bloom，并按审阅建议把 `velocity` 缓冲格式改为 `THREE.RGFormat` 以节省带宽。\n- 实测收益（作者 sunag 提供，M2 Pro / Chrome / WebGPU / 1600×900）：整帧 GPU 耗时从 11.36 ms 降至 7.00 ms（−38%），Haze 通道从 5.54 ms 降至 1.20 ms（−78%）。\n\n【怎么工作的】\n页面加载时先为室内泳池烘焙 `LightProbeGrid` 提供漫反射反弹光；每帧渲染时，主场景输出颜色与 `RGFormat` 速度缓冲，体积光模块在半分辨率下以自适应步长执行射线步进并做深度感知上采样，水面同时驱动法线扭曲与同源焦散及平面反射，最后经由 TRAA 与 Bloom 合成输出。\n\n注：帧耗时数据来自 PR 作者在 M2 Pro 上的对比实测（审阅者 Mugen87 确认性能明显改善），本站未在本地设备复测。",
+      "why_useful": "把 WebGPU + TSL 下体积光最实用的两招优化（自适应步长 + 半分辨率深度感知上采样配 TRAA）连同实测数据与完整可运行示例直接合并进了 Three.js 主干。",
+      "try_it": "在 Three.js 最新 dev 分支或 r188 示例中打开 `examples/webgpu_demo_hall.html`，对比调整 GUI 里 Light Shafts 的步数与分辨率，并参考 `velocityTexture.format = THREE.RGFormat` 检查自己项目的后处理通道格式。"
+    },
+    {
+      "title": "Godot 4.8 Forward+ 8K 大战略地图地表架构：16-bit 省份 ID 纹理 + 双 1D LUT 实现 7 种地图模式零重建切换",
+      "url": "https://dev.to/dynasturn/tech-dev-diary-01-building-an-8k-grand-strategy-map-surface-in-godot-4-forward-province-id-24b5",
+      "source": "DEV Community (Dynasturn)",
+      "published": "2026-12-20",
+      "category": "效率",
+      "direction": "图形渲染",
+      "summary": "【解决什么问题】\n大战略地图需要同时满足「4,600 单位全球俯瞰到 45 单位城墙特写的无缝缩放」「跨 180° 国际日期变更线环绕」以及「2,787 个不规则省份在 5 倍速战局下高频变色与 7 种地图模式即时切换」；若为每个省份建独立 `MeshInstance3D`，Draw Call 会爆炸且极难做像素级平滑国界与海岸线。\n\n【应用场景】\n基于 Godot 4（原文在 Godot 4.8-stable Vulkan Forward+ 验证）或其他现代引擎开发的大战略、SLG、沙盘推演与地理可视化项目，同样适用于需要把「静态区域划分」与「高频业务着色」解耦的地图系统。\n\n【技术要点】\n- 静态几何与动态语义彻底分离：`tIds`（`8192×3584 RG8`，约 58.7 MB 显存，启动上传一次只读）以 `pid = R + G × 256` 存 16-bit 省份 ID，严格关闭 mipmap 与双线性过滤（否则边界插值会算出错误省份 ID，出现彩虹噪点）；动态颜色与交互拆进两张仅 16 KB 的 `4096×1 RGBA8` 1D LUT（`tLut` 存填充色，`tState` 存选中/悬停/聚焦及动态边界分组码 `A`）。\n- 动态边界分组免烘焙国界：不在 8K 贴图里写死国界，而是把当前视图下的归属组号（国家、文化、宗教或商品）写入 `tState.A`（`3..252` 共 250 槽），着色器自动按分组差异描边；作者也坦诚指出超过 250 个独立政体时取模会产生撞色丢边，升级路径是改用 `RGBA16UI` 或位打包释放 16-bit 组号。\n- 零 Shader 改动的玩法视图：战时占领维护独立覆盖表，仅对 `dirty_pids` 做 0.72 权重插值刷写 16 KB `tLut`（作者称 `< 0.3 ms`）；势力范围视图沿宗主链最多回溯 8 跳（带环检测）按 3 档混合羊皮纸底色。\n- 三处 Vulkan Forward+ 实坑：禁止按缩放距离动态切换 `msaa_3d`（触发 Render Target 重建导致 1 帧黑屏）；锁定 `DirectionalLight3D` 的 CSM 切分距离（动态改 `shadow_max_distance` 会破坏纹素对齐导致山影抖动，改为 `dist >= 560.0` 直接关阴影）；三块共享顶点缓冲的 `PlaneMesh` 摆在 `-W / 0 / +W` 实现跨日期变更线无缝环绕，CPU 拾取仅需一次 `fposmod`。\n\n【怎么工作的】\n地表片元着色器先用整数最近邻坐标采样 `tIds` 还原 16-bit 省份 ID，再以该 ID 索引两张 16 KB 1D 纹理获取当前模式颜色、高亮状态和邻域边界组码，从而在不重建任何网格和着色器的前提下完成模式切换与实时占领着色。\n\n注：本文为作者自研项目 Shanhe Atlas 的工程开发日志，`< 0.3 ms` 等数据为作者环境实测，本站未本地复现。",
+      "why_useful": "把大战略地图「ID 贴图 + 双 1D LUT + 动态分组描边」的数据布局、容量权衡和 Godot Vulkan Forward+ 的具体渲染坑一次性讲透了，可直接套用于 SLG/沙盘地图。",
+      "try_it": "在自己的区域地图原型里用单张关 mipmap/近邻采样的 RG8 ID 贴图搭配 1D 颜色 LUT 验证零网格重建换色，并在 Godot Forward+ 中检查是否存在按视距动态修改 `msaa_3d` 或 `shadow_max_distance` 的逻辑。"
+    },
+    {
+      "title": "Ochrebound 复盘：Unity 6.6 WebGL 手绘风网页游戏冷启动等待从 30.8 秒压到 2.76 秒，主线程卡顿从 4.9 秒降到 0.18 秒",
+      "url": "https://dev.to/xibbax/getting-a-painted-unity-webgl-game-from-308-s-to-3-s-of-waiting-12an",
+      "source": "DEV Community (Ibrahim Sultan)",
+      "published": "2026-12-11",
+      "category": "效率",
+      "direction": "游戏开发",
+      "summary": "【解决什么问题】\nUnity WebGL 网页游戏首屏通常面临包体大、WASM 下载后集中编译阻塞主线程、平台单文件体积上限以及贴图显存暴涨四大痛点；作者的手绘风 2.5D 网页游戏 Ochrebound 最初在 60 秒开场影片播完后才开始拉取与编译引擎，导致 Painterly High 档冷启动额外干等 30.8 秒且出现 4.9 秒主线程卡死。\n\n【应用场景】\n面向浏览器分发的 Unity WebGL（及同类 WASM 网页 3D/2.5D）游戏，特别是部署在 Cloudflare Workers/Pages 等有单文件体积限制的边缘平台、且包含大量手绘或非 2 次幂纹理的项目。\n\n【技术要点】\n- 过场即加载 + 边缘压缩：开场 60 秒影片播放期间并行拉取并编译引擎；构建产物输出未压缩 `.wasm`（22.8 MB），交给 Cloudflare 边缘按客户端动态做 zstd（Chrome）或 brotli 压缩（网络传输降到 8.2 MB），避免预压缩后又被边缘二次重编。\n- 流式编译与原生解压避开主线程：用 `WebAssembly.compileStreaming` 边下边编并把已编译模块交给 Unity Loader；游戏数据包拆为 13 个不超过 24 MiB 的内容哈希 gzip 分片（绕开 Cloudflare 25 MiB 单文件限制），用浏览器原生 `DecompressionStream` 解压替代 JS 解压器，评论区作者补充实测片尾最长主线程卡顿从 4.9 s 降至 0.18 s。\n- 构建哈希缓存 + 引擎瘦身：关闭 Unity 默认 IndexedDB 缓存，改用 Cache Storage 按构建哈希缓存分片（`/Build/` 配 1 年 `immutable`）；配合磁盘体积优先的 LTO、体积优先 IL2CPP、高强度托管裁剪（加 `link.xml` 保活反射调用）并去掉调试符号，WASM 从 44.6 MB 缩到 22.4 MB 且未测出帧耗时损失。\n- 意外显存大头：10 张非 2 次幂（NPOT）尺寸的手绘街道底图因带 mipmap 被 Unity WebGL 退回为未压缩格式；对屏幕不会缩小的底图关闭 mipmap 后顺利走 BC7 压缩，街道显存直接从 96.5 MB 降到 19.7 MB。\n\n【怎么工作的】\n玩家点开网页观看开场影片的同时，前端通过 `compileStreaming` 边下边编边缘压缩后的 WASM，并发拉取 13 个内容哈希数据分片交给浏览器原生 `DecompressionStream` 解压并写入 Cache Storage；影片结束时引擎与数据已基本就绪，冷启动等待（Painterly High）从 30.8 s 降至 2.76 s，热重载从 11.1 s 降至 2.60 s。\n\n注：原文于 2026-12-11 发布、12-14 更新；作者在评论区注明热启动为同浏览器复载，桌面 Safari 7 天脚本存储清理策略尚未纳入实测，且未单独发布影片播放期间的主线程卡顿数值；本站未本地复测。",
+      "why_useful": "针对 Web 游戏最影响留存的「冷启动等待 + 主线程卡顿 + WebGL NPOT 纹理未压缩显存翻倍」给出了可逐条照抄的工程清单和前后对比数据。",
+      "try_it": "排查自己 WebGL 项目的构建产物：先检查非 2 次幂贴图是否因开启 mipmap 而跳过压缩，再核对 WASM 是否走了 `WebAssembly.compileStreaming` 与浏览器原生 `DecompressionStream`。"
+    },
+    {
+      "title": "Holon Labs：用类型化存根（flong）进一步压低代码模式 MCP 代理成本，3,632 次评测揭示 Haiku / Sonnet / Opus 的分化行为",
+      "url": "https://holonlabs.ai/blog/code-mode-mcp-agents",
+      "source": "Holon Labs",
+      "published": "2026-12-15",
+      "category": "前沿",
+      "direction": "AI 工具",
+      "summary": "【解决什么问题】\n让编程代理写代码一次性编排多次 MCP 调用的「代码模式（Code Mode）」，相比原生每轮调用一个工具已能省下 56%–94% 成本；但在代码模式下，如果直接把冗长的 `tools/list` 原始 JSON Schema 和通用 `callTool(name, args)` 塞给模型，仍会浪费大量输入与生成 Token。\n\n【应用场景】\n构建多 MCP 服务器协作的编程代理或自动化执行环境（如接入 GitHub、PostgreSQL、MongoDB 与文件系统等十几个以上工具集），需要在不牺牲任务通过率的前提下压缩 Token 账单的工程团队。\n\n【技术要点】\n- 类型存根替代原始 JSON：作者开发的 `flong` 将 MCP 服务的 `tools/list` JSON 编译成紧凑的 TypeScript 声明文件（`index.d.mts`）和强类型方法调用（`servers.postgres.get_top_queries({...})` 替代 `callTool(\"get_top_queries\", {...})`）。\n- 大规模对照评测：在 Claude Code 会话中跑了 51 个 MCPMark 任务和 115 个 MCP-Atlas 任务（覆盖低/中/高三档推理强度，共 3,632 次有效运行，采用 10,000 次自助采样与 Holm 校正），对比原始 JSON 代码模式与 `flong`。\n- 分模型收益与机制拆解：\n  - **Sonnet**：单次成功任务成本在 MCP-Atlas 降 11.0%（p=0.002）、MCPMark 降 9.0%（p=0.016），通过率无显著变化；小工具集省输入，大工具集（21 个服务）靠生成代码缩短 24% 使输出 Token 降 15.8%。\n  - **Haiku**：单次运行成本降 11.0%–12.2%（打开工具说明的比例从 85%–88% 降至 54%–63%，读取描述文本量少 63%–75%），MCPMark 单次成功成本降 12.2%，但 MCP-Atlas 低推理档通过率小幅下滑（校正后不显著）拉平了部分收益。\n  - **Opus**：成本基本持平（+0.3% / −1.8%），原因是 Opus 在原始 JSON 模式下 55%–61% 的运行会在第 1 轮写短脚本提取字段并直接调用，换成 `.d.mts` 后反而在第 1 轮单独整读类型文件，导致首调延后 0.4–0.5 轮、总轮次多 8.5%–8.8%，抵消了前 3 轮的 6%–11% 节省。\n\n【怎么工作的】\n在沙箱启动前，生成器根据已连接 MCP 服务器的工具元数据产出强类型 `.d.mts` 声明与包装客户端；代理按需查阅类型签名后直接编写 TypeScript 脚本执行批量工具调用，仅把聚合后的结果返回对话上下文。\n\n注：本文由 `flong` 开发者 Holon Labs 发布，属于工具作者自测基准（含 90 个未参与开发的 MCP-Atlas 留出集验证，Sonnet 留出集同样降 11.8%）；价格按 2026-12-09 温缓存标价折算，本站未独立复跑。",
+      "why_useful": "不仅给出了「代码模式 + 强类型 MCP 存根」的实证省费幅度，还罕见地按输入/输出/轮次拆出了不同档位模型对同一接口封装截然不同的阅读习惯。",
+      "try_it": "在自建代码模式代理里，把常用 MCP 的 JSON Schema 精简为 `.d.mts` 风格签名做小样本 A/B，重点观察模型第 1 轮是否从「探查+调用合一」退化成「多出一轮纯读文档」。"
+    },
+    {
+      "title": "OpenAI Codex CLI v0.179.0 发布：新增双侧栏专注模式、Vim 选择复制、MCP 登录补全与两项关键沙箱安全修复",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.179.0",
+      "source": "GitHub (openai/codex)",
+      "published": "2026-12-17",
+      "category": "工具",
+      "direction": "AI 工具",
+      "summary": "【解决什么问题】\n终端编程代理在长对话与多 Cloud 任务并行时容易被侧栏和折叠命令块打断阅读，同时本地沙箱在符号链接路径和无沙箱重试审批上存在权限边界风险，频繁的模型 HTTP 建连与启动期 Git 查询也会拖慢日常交互响应。\n\n【应用场景】\n日常在 macOS、Linux（含 Alpine ARM64 容器）及 WSL 环境下使用 Codex CLI TUI 编写代码、管理 Cloud 后台代理任务和对接 MCP 服务的开发者。\n\n【技术要点】\n- TUI 专注与导航效率：按 `Ctrl+X` 后按 `o` 可收起双侧栏进入专注对话模式且不丢草稿；选择模式支持 Vim 风格光标移动复制记录、按 `Enter` 直接打开链接；可单独展开分组日志里的某条命令，并在 macOS/Linux 侧栏直接打开文件或在桌面文件管理器中定位。\n- Cloud 与 MCP 工作流补强：代理总览支持置顶 Cloud 任务（无共享分组时退回本地置顶）；`/mcp login` 支持 MCP 服务名自动补全；修复临时 HTTP 启动失败后后续轮次丢失 MCP 工具的问题，以及重连 Cloud 线程出现重复或残缺回复的缺陷。\n- 安全边界修复：无沙箱重试原本受沙箱限制的命令时强制要求单独审批（#67933）；修复通过符号链接访问目录时绕过只读沙箱限制的问题（#68036）。\n- 启动与网络开销优化：跨模型请求复用 HTTP 连接；Linux 启动期并行执行无障碍查询并减少冗余 Git 操作；Linux ARM64 打包静态链接 ripgrep 以原生兼容 Alpine Linux；修复 WSL 仅 PNG 剪贴板图片粘贴。\n\n【怎么工作的】\n作为开源 Rust CLI 发行版，用户在终端运行 Codex TUI 时通过新增快捷键和事件调度完成界面聚焦、选择复制与 Cloud 线程同步，底层在执行工具命令前强制校验沙箱重试审批与符号链接真实路径，并通过持久 HTTP 连接池降低连续推理轮次的建连延迟。\n\n注：本文为 GitHub 官方 Release 说明整理，各项体验与启动加速效果为官方变更日志所述，本站未本地升级实测。",
+      "why_useful": "属于高含金量的实用版本更新，既补齐了高频 TUI 操作效率（专注模式、Vim 复制、MCP 补全），又修掉了两个值得立刻升级的沙箱安全漏洞。",
+      "try_it": "正在使用 Codex CLI 的用户可直接升级到 `rust-v0.179.0`，在 TUI 中试按 `Ctrl+X` 再按 `o` 切换专注视图，并用 `/mcp login` 测试服务名自动补全。"
+    }
+  ]
+}
