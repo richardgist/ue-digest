@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T09:34+08:00",
+ "updated": "2026-12-21T08:55+08:00",
  "keep_days": 30,
  "status": {
   "Unreal Engine 官方": {
@@ -8,7 +8,7 @@
    "ok": true,
    "error": null,
    "title": "Unreal Engine - News, Developer Interviews, Spotlights, Tech Blogs",
-   "checked": "2026-12-20T09:34+08:00",
+   "checked": "2026-12-21T08:55+08:00",
    "last_new": 0
   },
   "NVIDIA Technical Blog": {
@@ -17,7 +17,7 @@
    "ok": true,
    "error": null,
    "title": "NVIDIA Technical Blog",
-   "checked": "2026-12-20T09:34+08:00",
+   "checked": "2026-12-21T08:55+08:00",
    "last_new": 0
   },
   "AMD GPUOpen": {
@@ -26,7 +26,7 @@
    "ok": true,
    "error": null,
    "title": "AMD GPUOpen",
-   "checked": "2026-12-20T09:34+08:00",
+   "checked": "2026-12-21T08:55+08:00",
    "last_new": 0
   },
   "Jendrik Illner(Graphics Programming Weekly)": {
@@ -35,7 +35,7 @@
    "ok": true,
    "error": null,
    "title": "Jendrik Illner - 3D Programmer on Jendrik Illner - 3D Programmer",
-   "checked": "2026-12-20T09:34+08:00",
+   "checked": "2026-12-21T08:55+08:00",
    "last_new": 0
   },
   "Aras Pranckevičius": {
@@ -44,7 +44,7 @@
    "ok": true,
    "error": null,
    "title": "Aras' website",
-   "checked": "2026-12-20T09:34+08:00",
+   "checked": "2026-12-21T08:55+08:00",
    "last_new": 0
   },
   "Tom Looman(UE 性能与渲染)": {
@@ -53,7 +53,7 @@
    "ok": true,
    "error": null,
    "title": "Tom Looman",
-   "checked": "2026-12-20T09:34+08:00",
+   "checked": "2026-12-21T08:55+08:00",
    "last_new": 0
   },
   "Unity Blog": {
@@ -62,7 +62,7 @@
    "ok": true,
    "error": null,
    "title": "Unity Blog RSS Feed",
-   "checked": "2026-12-20T09:34+08:00",
+   "checked": "2026-12-21T08:55+08:00",
    "last_new": 0
   },
   "Game Developer": {
@@ -71,7 +71,7 @@
    "ok": false,
    "error": "HTTPError: HTTP Error 403: Forbidden",
    "title": "gamedeveloper",
-   "checked": "2026-12-20T09:34+08:00",
+   "checked": "2026-12-21T08:55+08:00",
    "last_new": 0
   },
   "Godot Engine": {
@@ -80,7 +80,7 @@
    "ok": true,
    "error": null,
    "title": "Godot Engine Official",
-   "checked": "2026-12-20T09:34+08:00",
+   "checked": "2026-12-21T08:55+08:00",
    "last_new": 0
   },
   "Simon Willison": {
@@ -89,8 +89,8 @@
    "ok": true,
    "error": null,
    "title": "Simon Willison's Weblog",
-   "checked": "2026-12-20T09:34+08:00",
-   "last_new": 0
+   "checked": "2026-12-21T08:55+08:00",
+   "last_new": 1
   },
   "Hacker News 首页(250 分以上)": {
    "url": "https://hnrss.org/frontpage?points=250",
@@ -98,8 +98,8 @@
    "ok": true,
    "error": null,
    "title": "Hacker News: Front Page",
-   "checked": "2026-12-20T09:34+08:00",
-   "last_new": 0
+   "checked": "2026-12-21T08:55+08:00",
+   "last_new": 8
   },
   "Hugging Face Blog": {
    "url": "https://huggingface.co/blog/feed.xml",
@@ -107,16 +107,93 @@
    "ok": true,
    "error": null,
    "title": "Hugging Face - Blog",
-   "checked": "2026-12-20T09:34+08:00",
+   "checked": "2026-12-21T08:55+08:00",
    "last_new": 0
   }
  },
  "entries": [
   {
+   "id": "41400a6d37ec",
+   "title": "The Web Component (Datasette Advent Day 20)",
+   "link": "https://simonwillison.net/2026/Dec/20/datasette-lite-web-component/",
+   "summary": "The Web Component (Datasette Advent Day 20) Datasette Lite runs Datasette entirely in your web browser using Pyodide and WebAssembly - see this previous video for more on how that works. Until recently, self-hosting Datasette Lite on your own site has been an undocumented and convoluted process. I've just released a datasette-lite npm package which turns Datasette Lite into a reusable Web Component - something you can install with npm or load directly from a CDN. The new Datasette Lite Web…",
+   "source": "Simon Willison",
+   "topic": "AI 工具",
+   "comments": null,
+   "date": "2026-12-21T06:50+08:00",
+   "first_seen": "2026-12-21T08:55+08:00"
+  },
+  {
+   "id": "38900df43150",
+   "title": "I got a live feed of everyone's Gemini chat titles",
+   "link": "https://paul.koeck.dev/writeups/gemini-chat-titles",
+   "summary": "Hacker News 热度:399 分,124 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50980867",
+   "date": "2026-12-21T03:52+08:00",
+   "first_seen": "2026-12-21T08:55+08:00"
+  },
+  {
+   "id": "540a2cf19e62",
+   "title": "Ask HN: What are your predictions for 2027?",
+   "link": "https://news.ycombinator.com/item?id=50977627",
+   "summary": "- Use lists instead of long paragraphs. - One prediction per list item. Historical: 2026: https://news.ycombinator.com/item?id=46297348 2025: https://news.ycombinator.com/item?id=42490343 2024: https://news.ycombinator.com/item?id=38777115 2023: https://news.ycombinator.com/item?id=34125628 2022: https://news.ycombinator.com/item?id=29746236 2021: https://news.ycombinator.com/item?id=25594068 2020: https://news.ycombinator.com/item?id=21802596 2019: https://news.ycombinator.com/item?id=18753859…",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50977627",
+   "date": "2026-12-20T23:06+08:00",
+   "first_seen": "2026-12-21T08:55+08:00"
+  },
+  {
+   "id": "759185bc21bf",
+   "title": "Block Anthropic traffic from your websites",
+   "link": "https://github.com/LEXUGE/robotic",
+   "summary": "Hacker News 热度:1379 分,595 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50976255",
+   "date": "2026-12-20T20:37+08:00",
+   "first_seen": "2026-12-21T08:55+08:00"
+  },
+  {
+   "id": "c6afdba11609",
+   "title": "Cloudflare blocks users who try to avoid being fingerprinted",
+   "link": "https://lemmy.ml/pictrs/image/62b066e7-d3b4-43c0-b8a2-b4b4f6d5fe2f.jpeg",
+   "summary": "Hacker News 热度:668 分,333 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50975635",
+   "date": "2026-12-20T19:13+08:00",
+   "first_seen": "2026-12-21T08:55+08:00"
+  },
+  {
+   "id": "090a5198b0ae",
+   "title": "Show HN: A web browser for going down rabbit holes",
+   "link": "https://news.ycombinator.com/item?id=50975131",
+   "summary": "Hey HN! I'm John, the solo dev behind Canvas Browser. I've been working with canvas like UIs for work and wondered: what if we could apply the same UX to browsing the internet? After a few months of working on this, I'm sharing my little experiment: https://canvasbrowser.io Instead of opening tabs, you open webpages on an infinite canvas. Option+click a link and a new page opens next to its source. You can move pages around, resize them, zoom out to see your entire rabbit hole or hit SPACE to…",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50975131",
+   "date": "2026-12-20T17:50+08:00",
+   "first_seen": "2026-12-21T08:55+08:00"
+  },
+  {
+   "id": "e20757eb1997",
+   "title": "TypeScript's new Content Mapper API is a big deal",
+   "link": "https://colinhacks.com/essays/typescript-content-mappers",
+   "summary": "Hacker News 热度:540 分,139 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50974454",
+   "date": "2026-12-20T15:48+08:00",
+   "first_seen": "2026-12-21T08:55+08:00"
+  },
+  {
    "id": "e7118ed468fe",
    "title": "How datasette.io (and the Datasette advent calendar) are built on top of Datasette (Advent Day 19)",
    "link": "https://simonwillison.net/2026/Dec/19/datasette-io/",
-   "summary": "How datasette.io (and the Datasette advent calendar) are built on top of Datasette (Advent Day 19) I behind-the-scenes look at how datasette.io runs on top of Datasette, how the new Advent calendar works, and how the video transcript pages are constructed using MacWhisper and Claude Code. See also The Baked Data architectural pattern and the simonw/datasette.io repository on GitHub. Tags: youtube , datasette , baked-data",
+   "summary": "How datasette.io (and the Datasette advent calendar) are built on top of Datasette (Advent Day 19) A behind-the-scenes look at how datasette.io runs on top of Datasette, how the new Advent calendar works, and how the video transcript pages are constructed using MacWhisper and Claude Code. See also The Baked Data architectural pattern and the simonw/datasette.io repository on GitHub. Tags: youtube , datasette , baked-data",
    "source": "Simon Willison",
    "topic": "AI 工具",
    "comments": null,
@@ -344,6 +421,17 @@
    "first_seen": "2026-12-19T09:00+08:00"
   },
   {
+   "id": "0fd7a3ba1332",
+   "title": "Mistral 5 Architecture Notes",
+   "link": "https://sebastianraschka.com/blog/2026/mistral-5-architecture-notes.html",
+   "summary": "Hacker News 热度:325 分,43 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50952276",
+   "date": "2026-12-18T22:51+08:00",
+   "first_seen": "2026-12-21T08:55+08:00"
+  },
+  {
    "id": "69c957091eab",
    "title": "Long Live Anna's Archive",
    "link": "https://murugappan.com/long-live-annas-archive/",
@@ -408,6 +496,17 @@
    "comments": null,
    "date": "2026-12-18T13:00+08:00",
    "first_seen": "2026-12-19T09:00+08:00"
+  },
+  {
+   "id": "fa8439f269bf",
+   "title": "We Still Need to Memorise",
+   "link": "https://www.dcaulfield.com/memorisation-chatgpt",
+   "summary": "Hacker News 热度:302 分,109 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50945257",
+   "date": "2026-12-18T08:31+08:00",
+   "first_seen": "2026-12-21T08:55+08:00"
   },
   {
    "id": "c41b235adb2f",
@@ -5899,193 +5998,6 @@
    "first_seen": "2026-11-24T08:58+08:00"
   },
   {
-   "id": "ca9094c1bd2d",
-   "title": "Ask HN: I have been unemployed for 2y. 15 years of experience, US. What to do?",
-   "link": "https://news.ycombinator.com/item?id=50583761",
-   "summary": "I'm Senior software engineer in the US (DMV area), with 15y of experience. Worked for Fortune 50+ company and bunch of mid-size companies. Been unemployed for 2y and can't find a job, within those 2 years, I pretty much spent my savings that I've saved through years, maybe have 4-5 months left to support my household. Currently, I tutor math and probably about to start working as manager in pizzaria. In Jan 2025, I quit from a mid-size insurance tech company(1000+) after working there for…",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50583761",
-   "date": "2026-11-21T07:18+08:00",
-   "first_seen": "2026-11-22T09:03+08:00"
-  },
-  {
-   "id": "2678cdde9e63",
-   "title": "Pill to treat pancreatic cancer hailed as 'biggest breakthrough in decades'",
-   "link": "https://www.theguardian.com/society/2026/nov/20/pill-pancreatic-cancer-breakthrough-daraxonrasib",
-   "summary": "Hacker News 热度:583 分,140 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50582069",
-   "date": "2026-11-21T05:03+08:00",
-   "first_seen": "2026-11-22T09:03+08:00"
-  },
-  {
-   "id": "f8b92555d99d",
-   "title": "Inkling 2 Mini",
-   "link": "https://thinkingmachines.ai/news/inkling-2-mini/",
-   "summary": "Hacker News 热度:1384 分,280 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50581260",
-   "date": "2026-11-21T04:12+08:00",
-   "first_seen": "2026-11-21T09:31+08:00"
-  },
-  {
-   "id": "e41553a2492f",
-   "title": "Quoting Ravi Vakil",
-   "link": "https://simonwillison.net/2026/Nov/20/ravi-vakil/",
-   "summary": "Alessandro Masullo has a proposed proof of [Generalized Riemann Hypothesis], and Brian Conrad has been looking closely at it for months and gave extensive feedback which is being incorporated, and it is so far looking good. It is all human, with no AI. The hope was to bring Alessandro to Stanford for a year to polish the writing and then announce it after running it by enough people. Now it seems best to put out the current draft. — Ravi Vakil , Hurried Announcement: Alessandro Masullo GRH…",
-   "source": "Simon Willison",
-   "topic": "AI 工具",
-   "comments": null,
-   "date": "2026-11-21T03:21+08:00",
-   "first_seen": "2026-11-21T09:31+08:00"
-  },
-  {
-   "id": "829bae4301c9",
-   "title": "Hurried Announcement: Alessandro Masullo GRH",
-   "link": "https://math216.wordpress.com/2026/11/20/hurried-announcement-alessandro-masullo-grh/",
-   "summary": "Related: Levent Alpöge claims proof of the Generalized Riemann Hypothesis [pdf] - https://news.ycombinator.com/item?id=50574968 Comments URL: https://news.ycombinator.com/item?id=50579568 Points: 2389 # Comments: 1160",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50579568",
-   "date": "2026-11-21T02:33+08:00",
-   "first_seen": "2026-11-21T09:31+08:00"
-  },
-  {
-   "id": "20a2a1800bd2",
-   "title": "We promoted developers into architects without informing them",
-   "link": "https://manidoraisamy.com/developer-to-architect.html",
-   "summary": "Hacker News 热度:289 分,179 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50579331",
-   "date": "2026-11-21T02:17+08:00",
-   "first_seen": "2026-11-21T09:31+08:00"
-  },
-  {
-   "id": "91eff5a67a71",
-   "title": "Unforced Navier-Stokes Singularity and the Generalized Riemann Hypothesis",
-   "link": "https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/",
-   "summary": "Hacker News 热度:334 分,139 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50578358",
-   "date": "2026-11-21T01:21+08:00",
-   "first_seen": "2026-11-21T09:31+08:00"
-  },
-  {
-   "id": "fa3cdc99c8af",
-   "title": "Quoting Levent Alpöge",
-   "link": "https://simonwillison.net/2026/Nov/20/levent-alpoge/",
-   "summary": "I believe I have, working with Claude, discovered a proof of the Riemann Hypothesis. In fact, the method easily extends much further, resolving the so-called Generalized Riemann Hypothesis, and I expect, with more time, the Extended Riemann Hypothesis too. Claude and I have also formalized the arguments without assumptions. It is natural to feel that this is an end, in my case a loss of a principal guiding light, but what I saw during the course of progress so amazed me that I believe it is one…",
-   "source": "Simon Willison",
-   "topic": "AI 工具",
-   "comments": null,
-   "date": "2026-11-21T00:30+08:00",
-   "first_seen": "2026-11-21T09:31+08:00"
-  },
-  {
-   "id": "5137d27ea569",
-   "title": "Language Models Can Rewrite Their Own Weights",
-   "link": "https://arxiv.org/abs/2611.21885",
-   "summary": "Hacker News 热度:335 分,108 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50577265",
-   "date": "2026-11-21T00:29+08:00",
-   "first_seen": "2026-11-21T09:31+08:00"
-  },
-  {
-   "id": "d776a0b72973",
-   "title": "Finite-time blow-up for the Navier–Stokes equations",
-   "link": "https://github.com/tristanbuckmaster/navier-stokes/",
-   "summary": "Hacker News 热度:257 分,82 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50576232",
-   "date": "2026-11-20T23:34+08:00",
-   "first_seen": "2026-11-21T09:31+08:00"
-  },
-  {
-   "id": "546f34c7b3ad",
-   "title": "Why there are still no non-WebKit browsers on iOS",
-   "link": "https://blog.mozilla.org/en/mozilla/internet-policy/apple-ios-browser-engine-rules/",
-   "summary": "Hacker News 热度:480 分,269 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50575644",
-   "date": "2026-11-20T23:03+08:00",
-   "first_seen": "2026-11-22T09:03+08:00"
-  },
-  {
-   "id": "5f509172a58a",
-   "title": "Levent Alpöge claims proof of the Generalized Riemann Hypothesis [pdf]",
-   "link": "https://alpo.ge/remark.pdf",
-   "summary": "Hacker News 热度:2345 分,1585 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50574968",
-   "date": "2026-11-20T22:16+08:00",
-   "first_seen": "2026-11-21T09:31+08:00"
-  },
-  {
-   "id": "c68595a7dab2",
-   "title": "Frostbite: A new CPU architecture discovered, designed and verified by AI",
-   "link": "https://architectlabs.com/blog/frostbite",
-   "summary": "Hacker News 热度:621 分,326 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50572503",
-   "date": "2026-11-20T18:01+08:00",
-   "first_seen": "2026-11-21T09:31+08:00"
-  },
-  {
-   "id": "11860c684375",
-   "title": "If you can't explain something in simple terms, you don't understand it (2017)",
-   "link": "https://kottke.org/17/06/if-you-cant-explain-something-in-simple-terms-you-dont-understand-it",
-   "summary": "Hacker News 热度:621 分,290 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50572355",
-   "date": "2026-11-20T17:43+08:00",
-   "first_seen": "2026-11-21T09:31+08:00"
-  },
-  {
-   "id": "9a5c17e015f9",
-   "title": "Restricting AI agents in mobile operating systems platforms from capturing data",
-   "link": "https://signal.org/blog/protecting-your-privacy/",
-   "summary": "Hacker News 热度:504 分,301 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50572348",
-   "date": "2026-11-20T17:42+08:00",
-   "first_seen": "2026-11-21T09:31+08:00"
-  },
-  {
-   "id": "187df28c97c8",
-   "title": "llm-gemini 0.38.1",
-   "link": "https://simonwillison.net/2026/Nov/20/llm-gemini/",
-   "summary": "Release: llm-gemini 0.38.1 Gemini 4 Carbon only supports low , medium and high reasoning levels - but Gemini 4 Hydrogen and Gemini 4 Neon both have an extra xhigh level. I missed that when I added those models to the llm-gemini plugin, which is now fixed in this dot release. The xhigh setting for Hydrogen makes a significant difference. I updated my Gemini 4 comparison grid - note how Hydrogen at high used 5,311 output tokens and cost 3.99 cents, but the same model at xhigh used 31,477 output…",
-   "source": "Simon Willison",
-   "topic": "AI 工具",
-   "comments": null,
-   "date": "2026-11-20T11:01+08:00",
-   "first_seen": "2026-11-22T09:03+08:00"
-  },
-  {
-   "id": "10ccd3813e57",
-   "title": "Token fraud is here and it’s BAD (YouTube)",
-   "link": "https://simonwillison.net/2026/Nov/20/token-fraud-is-here-and-its-bad/",
-   "summary": "Token fraud is here and it’s BAD (YouTube) Claire Vo runs ChatPRD , an AI platform that helps product managers \"turn an idea into a spec\". The product has been live since the GPT-4 era, and Claire has been building it in public for much of that time. In this YouTube video (see also the accompanying Twitter post ) Claire describes the flood of token fraud she has seen from groups abusing the product's free trial, sometimes just to get free AI usage but often to resell tokens or run other…",
-   "source": "Simon Willison",
-   "topic": "AI 工具",
-   "comments": null,
-   "date": "2026-11-20T10:49+08:00",
-   "first_seen": "2026-11-21T09:31+08:00"
-  },
-  {
    "id": "f96bcdfa0e97",
    "title": "An update on Blueprints and the path to UE6",
    "link": "https://www.unrealengine.com/news/an-update-on-blueprints-and-the-path-to-ue6",
@@ -6392,17 +6304,6 @@
    "comments": null,
    "date": "2026-10-25T12:00+08:00",
    "first_seen": "2026-10-30T08:57+08:00"
-  },
-  {
-   "id": "a4fb6ae9fb25",
-   "title": "Vibe your way to $50k: the 2026 Epic AI MegaJam is coming",
-   "link": "https://www.unrealengine.com/news/2026-epic-ai-megajam",
-   "summary": "The 2026 Epic AI MegaJam runs November 12–15. Team up with up to four other humans and as many AI agents as you want to build a playable game in Unreal Engine or UEFN, and compete for cash prizes.",
-   "source": "Unreal Engine 官方",
-   "topic": "图形渲染",
-   "comments": null,
-   "date": "2026-10-22T08:00+08:00",
-   "first_seen": "2026-10-23T08:03+08:00"
   }
  ]
 }

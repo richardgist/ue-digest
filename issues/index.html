@@ -16,13 +16,177 @@
 <header class="mast wrap">
 <div class="mast-row">
 <a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="18" fill="currentColor"/><g fill="none" stroke="var(--logofg)" stroke-width="2.2" stroke-linecap="round"><path d="M10.5 12.5a8.5 8.5 0 0 0 0 11"/><path d="M25.5 12.5a8.5 8.5 0 0 1 0 11"/><path d="M14.2 15a4.6 4.6 0 0 0 0 6"/><path d="M21.8 15a4.6 4.6 0 0 1 0 6"/></g><circle cx="18" cy="18" r="1.9" fill="var(--logofg)"/></svg><span class="bname"><b>每日信号</b><small>DAILY SIGNAL</small></span></a>
-<div class="mast-r"><span class="mdate">2026.12.20</span><a class="arch" href="../archive.html">往期</a><button id="theme" type="button" aria-label="切换明暗主题" title="切换明暗主题">◐</button></div>
+<div class="mast-r"><span class="mdate">2026.12.21</span><a class="arch" href="../archive.html">往期</a><button id="theme" type="button" aria-label="切换明暗主题" title="切换明暗主题">◐</button></div>
 </div>
 
 <div class="tabrow"><nav class="tabs" aria-label="栏目"><a href="../index.html">本期精选</a><a href="../direction/rendering.html">图形渲染</a><a href="../direction/game.html">游戏开发</a><a href="../direction/ai.html">AI 工具</a><a href="../feeds/index.html">订阅源<span class="badge" data-badge="feeds" hidden></span></a><a href="../search.html">搜索<span class="badge sb" data-badge="star" hidden></span></a><a href="../archive.html" class="cur" aria-current="page">往期</a></nav></div>
 </header>
 <main class="wrap">
-<h1 class="title">UE 日报阅读站</h1><p class="lead">每日筛选 Unreal Engine 渲染 / HLOD / 移动端优化资料。共 66 期 / 248 条。</p><div class="tools" id="tools"><input id="q" type="search" placeholder="搜索关键词:标题、摘要、命令、版本…" aria-label="搜索"><div class="filters" id="dirf" role="group" aria-label="方向筛选"><button type="button" class="f active" data-dir="">全部方向</button><button type="button" class="f" data-dir="图形渲染">图形渲染</button><button type="button" class="f" data-dir="游戏开发">游戏开发</button><button type="button" class="f" data-dir="AI 工具">AI 工具</button></div><div class="filters" id="topicf" role="group" aria-label="主题筛选"><button type="button" class="f active" data-topic="">全部主题</button><button type="button" class="f" data-topic="渲染">渲染</button><button type="button" class="f" data-topic="HLOD">HLOD</button><button type="button" class="f" data-topic="移动端">移动端</button></div><div class="filters" id="statusf" role="group" aria-label="状态筛选"><button type="button" class="f active" data-st="">全部</button><button type="button" class="f" data-st="unread">只看未读</button><button type="button" class="f" data-st="star">★ 已收藏</button></div><div class="bar2"><span id="counter" class="counter">未读 <b id="unread">0</b> / 共 <b id="total">0</b></span><span class="sp"></span><button type="button" id="markall" class="btn sm">全部标记已读</button><button type="button" id="readmode" class="btn sm" aria-pressed="false">阅读模式</button></div><details class="adv"><summary>更多筛选与数据</summary><div class="advbody"><div class="row"><label>起始日期 <input type="date" id="from"></label><label>截止日期 <input type="date" id="to"></label><label>排序 <select id="sort"><option value="new">最新优先</option><option value="old">最早优先</option></select></label><button type="button" id="resetf" class="btn sm">清除筛选</button></div><div class="row data"><button type="button" id="export" class="btn sm">导出已读/收藏(JSON)</button><button type="button" id="import" class="btn sm">导入(合并)</button><button type="button" id="importreplace" class="btn sm">导入(覆盖)</button><input type="file" id="file" accept="application/json,.json" hidden></div><p class="note">已读和收藏只保存在当前浏览器(localStorage)。换设备或换浏览器前先导出,到另一边导入即可同步。</p></div></details><p id="status" class="status" aria-live="polite"></p><p class="keys">快捷键:j / k 上下条 · o 打开原文 · e 展开 · s 收藏 · m 已读/未读 · / 搜索</p></div><div id="list"><section class="issue" data-date="2026-12-20"><h2><a href="2026-12-20.html">第 2026-12-20 期</a> <small>5 条</small></h2><article class="item" id="a-a03814c343ad" data-id="a03814c343ad" data-sec="ue" data-topics="渲染" data-dir="图形渲染" data-date="2026-12-20" data-key="2026-12-20|99" data-source="Epic 开发者社区论坛（Issues and Bug Reporting）" data-text="论坛：ue 5.9.0 的 mesh partition 在 mesh terrain 渲染分块边界上生成不一致的顶点法线，平滑地形出现沿边界的直线接缝 epic 开发者社区论坛（issues and bug reporting） 【解决什么问题】
+<h1 class="title">UE 日报阅读站</h1><p class="lead">每日筛选 Unreal Engine 渲染 / HLOD / 移动端优化资料。共 67 期 / 253 条。</p><div class="tools" id="tools"><input id="q" type="search" placeholder="搜索关键词:标题、摘要、命令、版本…" aria-label="搜索"><div class="filters" id="dirf" role="group" aria-label="方向筛选"><button type="button" class="f active" data-dir="">全部方向</button><button type="button" class="f" data-dir="图形渲染">图形渲染</button><button type="button" class="f" data-dir="游戏开发">游戏开发</button><button type="button" class="f" data-dir="AI 工具">AI 工具</button></div><div class="filters" id="topicf" role="group" aria-label="主题筛选"><button type="button" class="f active" data-topic="">全部主题</button><button type="button" class="f" data-topic="渲染">渲染</button><button type="button" class="f" data-topic="HLOD">HLOD</button><button type="button" class="f" data-topic="移动端">移动端</button></div><div class="filters" id="statusf" role="group" aria-label="状态筛选"><button type="button" class="f active" data-st="">全部</button><button type="button" class="f" data-st="unread">只看未读</button><button type="button" class="f" data-st="star">★ 已收藏</button></div><div class="bar2"><span id="counter" class="counter">未读 <b id="unread">0</b> / 共 <b id="total">0</b></span><span class="sp"></span><button type="button" id="markall" class="btn sm">全部标记已读</button><button type="button" id="readmode" class="btn sm" aria-pressed="false">阅读模式</button></div><details class="adv"><summary>更多筛选与数据</summary><div class="advbody"><div class="row"><label>起始日期 <input type="date" id="from"></label><label>截止日期 <input type="date" id="to"></label><label>排序 <select id="sort"><option value="new">最新优先</option><option value="old">最早优先</option></select></label><button type="button" id="resetf" class="btn sm">清除筛选</button></div><div class="row data"><button type="button" id="export" class="btn sm">导出已读/收藏(JSON)</button><button type="button" id="import" class="btn sm">导入(合并)</button><button type="button" id="importreplace" class="btn sm">导入(覆盖)</button><input type="file" id="file" accept="application/json,.json" hidden></div><p class="note">已读和收藏只保存在当前浏览器(localStorage)。换设备或换浏览器前先导出,到另一边导入即可同步。</p></div></details><p id="status" class="status" aria-live="polite"></p><p class="keys">快捷键:j / k 上下条 · o 打开原文 · e 展开 · s 收藏 · m 已读/未读 · / 搜索</p></div><div id="list"><section class="issue" data-date="2026-12-21"><h2><a href="2026-12-21.html">第 2026-12-21 期</a> <small>5 条</small></h2><article class="item" id="a-cdd42432c569" data-id="cdd42432c569" data-sec="ue" data-topics="渲染" data-dir="图形渲染" data-date="2026-12-21" data-key="2026-12-21|99" data-source="Epic 开发者社区论坛" data-text="论坛：ue 5.9.0 的 metahuman creator 每重新打开一次同一角色就多滞留约 1 gib 专用显存——3 次开关后从 2,707 mib 涨到 6,314 mib，手动 gc 无法释放 epic 开发者社区论坛 【解决什么问题】
+在 ue 5.9.0 编辑器里反复打开和关闭同一个已绑定的 metahuman 角色时，unrealeditor.exe 占用的专用显存会持续阶梯式上涨，而不是在首次缓存后趋于稳定；即便手动触发垃圾回收（gc）也降不下来，长时间编辑容易触发显存超预算警告甚至逼近显存上限。
+
+【应用场景】
+适合在 ue 5.9.0（windows）中使用 metahuman creator 反复调脸、改绑定或批量检查高面数角色的 ta 与角色美术，尤其是显存为 12–16 gb 的工作站。不涉及打包后的游戏运行时，也未在非 metahuman 资产编辑器中复现。
+
+【技术要点】
+以下数据由报告者 crashtx 在 windows + rtx 5080（16 gb vram）、ue 5.9.0（build 5.9.0-61469031）空 open world 地图上测得（通过 windows 性能计数器记录同一 unrealeditor.exe pid 的专用显存）：
+1）测试对象为已绑定骨骼与混合变形的自定义 metahuman，预览面部网格含 875 根骨骼和 858 个 morph target。
+2）初始空地图基线为 2,707 mib。第 1 次打开涨到 5,985 mib，关闭后回落到 4,263 mib（较基线净增 +1,556 mib）。
+3）第 2 次打开涨到 6,981 mib，关闭后为 5,262 mib（再净增 +999 mib）；第 3 次打开涨到 8,032 mib，关闭后为 6,314 mib（再净增 +1,052 mib），累计高出基线 3,607 mib（3.52 gib）。
+4）每次关闭虽能释放约 1.68 gib，但在第 2、3 次关闭后调用 unreal.systemlibrary.collect_garbage() 并等待数秒，显存读数完全不变（仍为 5,262 mib 和 6,314 mib）。
+5）在另一段更长的编辑会话中，编辑器专用显存升至 12,462 mib，视口在绑定后出现约 253 mb 超预算的显存警告（报告者注明三轮复现脚本未复现该警告本身，也未确认底层泄露源）。
+
+【怎么工作的】
+1）正常情况下，资产编辑器关闭后，预览视口创建的临时渲染目标、蒙皮/morph target 缓冲区和材质资源应随视口销毁一起释放，下一次打开同一资产时复用已有缓存，显存应维持在平台期。
+2）报告者用 python 的 asseteditorsubsystem.open_editor_for_assets() 与 close_all_editors_for_asset() 对同一资产不做任何修改、不复制、不重绑，连续开关三次，每次关闭仅回收约 1.68 gib，却稳定多留约 1 gib 专用显存。
+3）手动执行 uobject 垃圾回收没有带来任何下降，说明滞留的 gpu 资源要么仍被编辑器某处强引用，要么其底层 rhi/渲染资源未随 uobject 回收路径释放（原文未定位到具体 c++ 泄露点）。在官方修复前，长时间高频开关 metahuman 角色时建议阶段性重启编辑器以清空滞留显存。 渲染 图形渲染 2026-12-21 ue 5.9.0（windows） 在 ue 5.9.0 上批量检视或反复编辑 metahuman 时，留意任务管理器或 gpu 计数器中 unrealeditor.exe 的专用显存，接近上限前及时保存并重启编辑器。 如果团队有自动化检查脚本（基于 asseteditorsubsystem 批量打开 metahuman），避免在同一个编辑器进程里循环打开大量角色，拆分成多进程批次更稳妥。"><div class="ihead"><h3><a class="orig" href="https://forums.unrealengine.com/t/ue-5-9-0-metahuman-creator-retains-about-1-gib-of-additional-dedicated-gpu-memory-per-reopen/2885142" target="_blank" rel="noopener noreferrer">论坛：UE 5.9.0 的 MetaHuman Creator 每重新打开一次同一角色就多滞留约 1 GiB 专用显存——3 次开关后从 2,707 MiB 涨到 6,314 MiB，手动 GC 无法释放</a></h3><button type="button" class="star" aria-pressed="false" aria-label="收藏" title="收藏(s)">☆</button></div><div class="meta"><span>Epic 开发者社区论坛</span><span>发布:2026-12-20</span><span>适用版本:UE 5.9.0（Windows）</span></div><div class="chips"><span class="chip dir d-0">图形渲染</span><span class="chip t-0">渲染</span></div><p class="summary">【解决什么问题】
+在 UE 5.9.0 编辑器里反复打开和关闭同一个已绑定的 MetaHuman 角色时，UnrealEditor.exe 占用的专用显存会持续阶梯式上涨，而不是在首次缓存后趋于稳定；即便手动触发垃圾回收（GC）也降不下来，长时间编辑容易触发显存超预算警告甚至逼近显存上限。
+
+【应用场景】
+适合在 UE 5.9.0（Windows）中使用 MetaHuman Creator 反复调脸、改绑定或批量检查高面数角色的 TA 与角色美术，尤其是显存为 12–16 GB 的工作站。不涉及打包后的游戏运行时，也未在非 MetaHuman 资产编辑器中复现。
+
+【技术要点】
+以下数据由报告者 crashtx 在 Windows + RTX 5080（16 GB VRAM）、UE 5.9.0（build 5.9.0-61469031）空 Open World 地图上测得（通过 Windows 性能计数器记录同一 UnrealEditor.exe PID 的专用显存）：
+1）测试对象为已绑定骨骼与混合变形的自定义 MetaHuman，预览面部网格含 875 根骨骼和 858 个 Morph Target。
+2）初始空地图基线为 2,707 MiB。第 1 次打开涨到 5,985 MiB，关闭后回落到 4,263 MiB（较基线净增 +1,556 MiB）。
+3）第 2 次打开涨到 6,981 MiB，关闭后为 5,262 MiB（再净增 +999 MiB）；第 3 次打开涨到 8,032 MiB，关闭后为 6,314 MiB（再净增 +1,052 MiB），累计高出基线 3,607 MiB（3.52 GiB）。
+4）每次关闭虽能释放约 1.68 GiB，但在第 2、3 次关闭后调用 unreal.SystemLibrary.collect_garbage() 并等待数秒，显存读数完全不变（仍为 5,262 MiB 和 6,314 MiB）。
+5）在另一段更长的编辑会话中，编辑器专用显存升至 12,462 MiB，视口在绑定后出现约 253 MB 超预算的显存警告（报告者注明三轮复现脚本未复现该警告本身，也未确认底层泄露源）。
+
+【怎么工作的】
+1）正常情况下，资产编辑器关闭后，预览视口创建的临时渲染目标、蒙皮/Morph Target 缓冲区和材质资源应随视口销毁一起释放，下一次打开同一资产时复用已有缓存，显存应维持在平台期。
+2）报告者用 Python 的 AssetEditorSubsystem.open_editor_for_assets() 与 close_all_editors_for_asset() 对同一资产不做任何修改、不复制、不重绑，连续开关三次，每次关闭仅回收约 1.68 GiB，却稳定多留约 1 GiB 专用显存。
+3）手动执行 UObject 垃圾回收没有带来任何下降，说明滞留的 GPU 资源要么仍被编辑器某处强引用，要么其底层 RHI/渲染资源未随 UObject 回收路径释放（原文未定位到具体 C++ 泄露点）。在官方修复前，长时间高频开关 MetaHuman 角色时建议阶段性重启编辑器以清空滞留显存。</p><div class="more"><div class="try"><h4>值得试的点</h4><ul><li>在 UE 5.9.0 上批量检视或反复编辑 MetaHuman 时，留意任务管理器或 GPU 计数器中 UnrealEditor.exe 的专用显存，接近上限前及时保存并重启编辑器。</li><li>如果团队有自动化检查脚本（基于 AssetEditorSubsystem 批量打开 MetaHuman），避免在同一个编辑器进程里循环打开大量角色，拆分成多进程批次更稳妥。</li></ul></div></div><div class="acts"><a class="btn primary orig" href="https://forums.unrealengine.com/t/ue-5-9-0-metahuman-creator-retains-about-1-gib-of-additional-dedicated-gpu-memory-per-reopen/2885142" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a><button type="button" class="btn tog" aria-expanded="false">展开全文</button><button type="button" class="btn rd" aria-pressed="false">标记已读</button></div></article><article class="item" id="a-d8b519c7bf29" data-id="d8b519c7bf29" data-sec="ue" data-topics="渲染|移动端" data-dir="图形渲染" data-date="2026-12-21" data-key="2026-12-21|98" data-source="Epic 开发者社区论坛" data-text="论坛：ue 5.9 执行 build all levels 后报告成功，却会让 level instance 里的静态光完全消失，而 build lighting only 正常 epic 开发者社区论坛 【解决什么问题】
+在 ue 5.9 中开启静态光照并使用 level instance 组装关卡时，点击「build all levels」虽然会提示构建成功，但 level instance 里面的静态光（static light）既没有烘焙结果，连动态预览光也一起消失，导致场景变黑且极易被误判为灯光参数设错。
+
+【应用场景】
+直接影响仍依赖烘焙静态光照（关闭 lumen gi 与反射）并采用 level instance 复用房间/模块的项目，常见于移动端、低配 pc 或纯烘焙光照的写实/建筑可视化项目。全动态 lumen 光照且关闭 allow static lighting 的项目不受此问题影响。
+
+【技术要点】
+以下复现步骤与现象来自报告者 loux_xavier 在官方启动器版 ue 5.9（windows）新建空白项目中的对照测试：
+1）project settings &gt; rendering 开启 allow static lighting（ballowstaticlighting = true）并重启编辑器；放一个无界 post process volume，将 global illumination method 和 reflection method 都设为 none。
+2）建一个子关卡，放入模型、一盏 movable 光和一盏 static 光，以 level instance 形式放进三张配置完全一致的测试图。
+3）三组对照：1_testnobake（不烘焙）中静态光预览正常；2_testlightonlybake（执行 build lighting only）中静态光烘焙光照正常显示；3_testbuildallbake（执行 build all levels）报告完成后，静态光的烘焙光照和动态预览贡献全部消失。
+4）原文未给出引擎内部代码定位与具体数值，但确认在全新空白项目即可稳定复现，与个人项目或自编译引擎无关。
+
+【怎么工作的】
+1）静态光在未烘焙前会以临时预览方式照亮场景；执行光照构建后，编辑器会把光照贴图数据写入对应关卡并关闭预览。
+2）「build lighting only」只走光照烘焙与光照贴图回写流程，level instance 里的静态光结果能正常保留并生效。
+3）「build all levels」会把几何、导航、hlod、光照等多项构建打包一起跑；在 ue 5.9 中，该组合流程虽然向界面报告成功，却破坏或丢失了 level instance 内的静态光烘焙数据，同时又清掉了未烘焙预览态，结果就是静态光彻底“静音”。在官方修复前，遇到该场景时用「build lighting only」单独烘焙光照即可绕过。 渲染 移动端 图形渲染 2026-12-21 ue 5.9（windows） 在 ue 5.9 中做静态烘焙 + level instance 关卡时，先用「build lighting only」替代「build all levels」烘焙光照，避免静态光被静默清零。 如果 ci/自动化构建脚本里调用了整图 build all 流程，升级到 5.9 后务必对含 level instance 静态光的关卡做一次截图回归校验。"><div class="ihead"><h3><a class="orig" href="https://forums.unrealengine.com/t/build-all-levels-completes-successfully-but-breaks-static-lighting-in-level-instances-ue-5-9/2884865" target="_blank" rel="noopener noreferrer">论坛：UE 5.9 执行 Build All Levels 后报告成功，却会让 Level Instance 里的静态光完全消失，而 Build Lighting Only 正常</a></h3><button type="button" class="star" aria-pressed="false" aria-label="收藏" title="收藏(s)">☆</button></div><div class="meta"><span>Epic 开发者社区论坛</span><span>发布:2026-12-19</span><span>适用版本:UE 5.9（Windows）</span></div><div class="chips"><span class="chip dir d-0">图形渲染</span><span class="chip t-0">渲染</span><span class="chip t-2">移动端</span></div><p class="summary">【解决什么问题】
+在 UE 5.9 中开启静态光照并使用 Level Instance 组装关卡时，点击「Build All Levels」虽然会提示构建成功，但 Level Instance 里面的静态光（Static Light）既没有烘焙结果，连动态预览光也一起消失，导致场景变黑且极易被误判为灯光参数设错。
+
+【应用场景】
+直接影响仍依赖烘焙静态光照（关闭 Lumen GI 与反射）并采用 Level Instance 复用房间/模块的项目，常见于移动端、低配 PC 或纯烘焙光照的写实/建筑可视化项目。全动态 Lumen 光照且关闭 Allow Static Lighting 的项目不受此问题影响。
+
+【技术要点】
+以下复现步骤与现象来自报告者 Loux_xavier 在官方启动器版 UE 5.9（Windows）新建空白项目中的对照测试：
+1）Project Settings &gt; Rendering 开启 Allow Static Lighting（bAllowStaticLighting = True）并重启编辑器；放一个无界 Post Process Volume，将 Global Illumination Method 和 Reflection Method 都设为 None。
+2）建一个子关卡，放入模型、一盏 Movable 光和一盏 Static 光，以 Level Instance 形式放进三张配置完全一致的测试图。
+3）三组对照：1_TestNoBake（不烘焙）中静态光预览正常；2_TestLightOnlyBake（执行 Build Lighting Only）中静态光烘焙光照正常显示；3_TestBuildAllBake（执行 Build All Levels）报告完成后，静态光的烘焙光照和动态预览贡献全部消失。
+4）原文未给出引擎内部代码定位与具体数值，但确认在全新空白项目即可稳定复现，与个人项目或自编译引擎无关。
+
+【怎么工作的】
+1）静态光在未烘焙前会以临时预览方式照亮场景；执行光照构建后，编辑器会把光照贴图数据写入对应关卡并关闭预览。
+2）「Build Lighting Only」只走光照烘焙与光照贴图回写流程，Level Instance 里的静态光结果能正常保留并生效。
+3）「Build All Levels」会把几何、导航、HLOD、光照等多项构建打包一起跑；在 UE 5.9 中，该组合流程虽然向界面报告成功，却破坏或丢失了 Level Instance 内的静态光烘焙数据，同时又清掉了未烘焙预览态，结果就是静态光彻底“静音”。在官方修复前，遇到该场景时用「Build Lighting Only」单独烘焙光照即可绕过。</p><div class="more"><div class="try"><h4>值得试的点</h4><ul><li>在 UE 5.9 中做静态烘焙 + Level Instance 关卡时，先用「Build Lighting Only」替代「Build All Levels」烘焙光照，避免静态光被静默清零。</li><li>如果 CI/自动化构建脚本里调用了整图 Build All 流程，升级到 5.9 后务必对含 Level Instance 静态光的关卡做一次截图回归校验。</li></ul></div></div><div class="acts"><a class="btn primary orig" href="https://forums.unrealengine.com/t/build-all-levels-completes-successfully-but-breaks-static-lighting-in-level-instances-ue-5-9/2884865" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a><button type="button" class="btn tog" aria-expanded="false">展开全文</button><button type="button" class="btn rd" aria-pressed="false">标记已读</button></div></article><article class="item" id="a-81398f033c60" data-id="81398f033c60" data-sec="ue" data-topics="渲染" data-dir="图形渲染" data-date="2026-12-21" data-key="2026-12-21|97" data-source="Epic 开发者社区论坛" data-text="论坛：nanite 体素簇对带 wpo 的植被材质写出错误运动矢量，导致远景 tsr 拖影和 lumen 光照晃动——一行 bevaluatewpo &amp;= !cluster.bvoxel 可止血 epic 开发者社区论坛 【解决什么问题】
+当开启 nanite 体素（r.nanite.allowvoxels=1）并给植被加上风吹摆动（world position offset，wpo）时，远处退化成体素渲染的树叶在 tsr 下会出现明显涂抹和残影，开 lumen gi 时光照还会跟着晃动，而近处三角形簇则完全正常。
+
+【应用场景】
+适用于在 ue 5.8+ 中启用 nanite 体素保形（shape preservation = voxelize）渲染远景植被、同时使用材质 wpo 做风动效果并开启 tsr 或 lumen 的项目。若使用 fxaa（不按速度缓冲做时域重投影）或材质不含 wpo，则不会看到该伪影。
+
+【技术要点】
+以下诊断、复现和修复建议来自报告者 michael.edwards（windows，ue 5.8）：
+1）复现配置：defaultengine.ini 的 [consolevariables] 中加 r.nanite.allowvoxels=1，抗锯齿设为 tsr（开 lumen gi 与反射更明显）；植被静态网格开启 nanite 且 shape preservation 设为 voxelize；材质加上随时间摆动的 wpo（例如 sin(time) * (100, 0, 0)）。
+2）验证手段：拉远镜头直到植被切入体素（可用 r.nanite.visualize voxels 确认），再执行 vis scenevelocity 对比：近处三角形簇的速度颜色会随摆动来回翻转，远处体素簇则呈现一块恒定不变的错误速度色。
+3）关键着色器位置：nanitevertexfactory.ush 中的 fetchnanitematerialpixelparameters_inner，以及体素位置重建函数 reconstructvoxel。
+4）报告者给出的源码级修复方向：在 wpo 标志检查（nanite_culling_flag_enable_wpo）之后加上一行 bevaluatewpo &amp;= !cluster.bvoxel;。
+
+【怎么工作的】
+1）渲染远景体素时，nanite 体素光栅化器本身并不执行 wpo 顶点偏移，reconstructvoxel 会把当前帧位置和上一帧位置都重建成同一个由深度反推出来的点（也就是说体素在画面上其实没按 wpo 动）。
+2）但到了着色阶段，fetchnanitematerialpixelparameters_inner 只要看到簇带着 nanite_culling_flag_enable_wpo 标志，就仍然会去算材质的 wpo，把上一帧位置算成「重建点 + 上一帧 wpo」。
+3）速度缓冲记录的是「当前位置 - 上一帧位置」，结果体素像素被硬生生写进了大约「负的上一帧 wpo」的假运动矢量。
+4）tsr 和 lumen 的时域复用都靠速度缓冲把上一帧像素投影到当前帧；拿到这个恒定错位的假速度后，就会不断把旁边的像素和光照错误拉过来，表现为拖影和光照晃动。加上 bevaluatewpo &amp;= !cluster.bvoxel; 后，体素簇在着色阶段也跳过 wpo 计算，速度回到 0（或仅保留物体自身刚体运动），重投影恢复稳定。 渲染 图形渲染 2026-12-21 ue 5.8（原文测试版本；启用 nanite 体素且使用 wpo 的项目均需关注） 项目里如果开了 r.nanite.allowvoxels=1 且植被有风动 wpo，直接用 r.nanite.visualize voxels 配合 vis scenevelocity 检查远景体素块是否出现恒定杂色。 自编译引擎团队可对照评估 nanitevertexfactory.ush 的 fetchnanitematerialpixelparameters_inner，加入 bevaluatewpo &amp;= !cluster.bvoxel; 后再测 tsr 与 lumen 远景稳定性。"><div class="ihead"><h3><a class="orig" href="https://forums.unrealengine.com/t/nanite-voxel-clusters-write-incorrect-velocity-for-world-position-offset-materials-causing-tsr-ghosting-and-lumen-swimming/2882090" target="_blank" rel="noopener noreferrer">论坛：Nanite 体素簇对带 WPO 的植被材质写出错误运动矢量，导致远景 TSR 拖影和 Lumen 光照晃动——一行 bEvaluateWPO &amp;= !Cluster.bVoxel 可止血</a></h3><button type="button" class="star" aria-pressed="false" aria-label="收藏" title="收藏(s)">☆</button></div><div class="meta"><span>Epic 开发者社区论坛</span><span>发布:2026-12-14</span><span>适用版本:UE 5.8（原文测试版本；启用 Nanite 体素且使用 WPO 的项目均需关注）</span></div><div class="chips"><span class="chip dir d-0">图形渲染</span><span class="chip t-0">渲染</span></div><p class="summary">【解决什么问题】
+当开启 Nanite 体素（r.Nanite.AllowVoxels=1）并给植被加上风吹摆动（World Position Offset，WPO）时，远处退化成体素渲染的树叶在 TSR 下会出现明显涂抹和残影，开 Lumen GI 时光照还会跟着晃动，而近处三角形簇则完全正常。
+
+【应用场景】
+适用于在 UE 5.8+ 中启用 Nanite 体素保形（Shape Preservation = Voxelize）渲染远景植被、同时使用材质 WPO 做风动效果并开启 TSR 或 Lumen 的项目。若使用 FXAA（不按速度缓冲做时域重投影）或材质不含 WPO，则不会看到该伪影。
+
+【技术要点】
+以下诊断、复现和修复建议来自报告者 Michael.Edwards（Windows，UE 5.8）：
+1）复现配置：DefaultEngine.ini 的 [ConsoleVariables] 中加 r.Nanite.AllowVoxels=1，抗锯齿设为 TSR（开 Lumen GI 与反射更明显）；植被静态网格开启 Nanite 且 Shape Preservation 设为 Voxelize；材质加上随时间摆动的 WPO（例如 sin(Time) * (100, 0, 0)）。
+2）验证手段：拉远镜头直到植被切入体素（可用 r.Nanite.Visualize Voxels 确认），再执行 vis SceneVelocity 对比：近处三角形簇的速度颜色会随摆动来回翻转，远处体素簇则呈现一块恒定不变的错误速度色。
+3）关键着色器位置：NaniteVertexFactory.ush 中的 FetchNaniteMaterialPixelParameters_Inner，以及体素位置重建函数 ReconstructVoxel。
+4）报告者给出的源码级修复方向：在 WPO 标志检查（NANITE_CULLING_FLAG_ENABLE_WPO）之后加上一行 bEvaluateWPO &amp;= !Cluster.bVoxel;。
+
+【怎么工作的】
+1）渲染远景体素时，Nanite 体素光栅化器本身并不执行 WPO 顶点偏移，ReconstructVoxel 会把当前帧位置和上一帧位置都重建成同一个由深度反推出来的点（也就是说体素在画面上其实没按 WPO 动）。
+2）但到了着色阶段，FetchNaniteMaterialPixelParameters_Inner 只要看到簇带着 NANITE_CULLING_FLAG_ENABLE_WPO 标志，就仍然会去算材质的 WPO，把上一帧位置算成「重建点 + 上一帧 WPO」。
+3）速度缓冲记录的是「当前位置 - 上一帧位置」，结果体素像素被硬生生写进了大约「负的上一帧 WPO」的假运动矢量。
+4）TSR 和 Lumen 的时域复用都靠速度缓冲把上一帧像素投影到当前帧；拿到这个恒定错位的假速度后，就会不断把旁边的像素和光照错误拉过来，表现为拖影和光照晃动。加上 bEvaluateWPO &amp;= !Cluster.bVoxel; 后，体素簇在着色阶段也跳过 WPO 计算，速度回到 0（或仅保留物体自身刚体运动），重投影恢复稳定。</p><div class="more"><div class="try"><h4>值得试的点</h4><ul><li>项目里如果开了 r.Nanite.AllowVoxels=1 且植被有风动 WPO，直接用 r.Nanite.Visualize Voxels 配合 vis SceneVelocity 检查远景体素块是否出现恒定杂色。</li><li>自编译引擎团队可对照评估 NaniteVertexFactory.ush 的 FetchNaniteMaterialPixelParameters_Inner，加入 bEvaluateWPO &amp;= !Cluster.bVoxel; 后再测 TSR 与 Lumen 远景稳定性。</li></ul></div></div><div class="acts"><a class="btn primary orig" href="https://forums.unrealengine.com/t/nanite-voxel-clusters-write-incorrect-velocity-for-world-position-offset-materials-causing-tsr-ghosting-and-lumen-swimming/2882090" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a><button type="button" class="btn tog" aria-expanded="false">展开全文</button><button type="button" class="btn rd" aria-pressed="false">标记已读</button></div></article><article class="item" id="a-84a6f97c942c" data-id="84a6f97c942c" data-sec="ue" data-topics="渲染|HLOD|移动端" data-dir="图形渲染" data-date="2026-12-21" data-key="2026-12-21|96" data-source="SpeedrunCI" data-text="源码分析：ue 5.9.0 发布同期主干提交拆解——lumen gi 补上 historyfix 抗遮挡闪烁、ue6-main 用 webrhi 替换 webgpurhi，并修复远原点 hlod 烘焙全黑 speedrunci 【解决什么问题】
+在 ue 5.9.0 发布同期，epic 主干集中解决了几类老大难渲染问题：镜头切换或遮挡解除时 lumen 屏幕探针闪烁、lumen medium 室内过亮与天光漏光、远离世界原点的旋转/非均匀缩放网格在 hlod 烘焙后变纯黑、rvt 与距离场阴影开销偏高，以及 5.9 的 webgpurhi 路线与后续 ue6 web 渲染架构的分叉。
+
+【应用场景】
+适合关注 ue 5.9 升级、维护自建 5.x/ue5-main 分支、需要做远景大世界 hlod 烘焙、移动端/掌机（switch）渲染优化，或正在评估 ue 5.9 wasm 网页导出的渲染工程师与 ta。注意：多数提交目前位于 ue6-main 与 ue5-main（准备进入后续 5.x 版本），并非 5.9.0 现成热修。
+
+【技术要点】
+以下提交编号与性能数据均来自 speedrunci 对 2026-12-07 至 12-13 一周内 epic 源码提交（ue6-main 1,473 次、ue5-main 156 次）的逐项梳理与提交说明原文：
+1）lumen gi 质量与耗时（已同步至 ue5-main）：新增 historyfix 通道（r.lumen.screenprobegather.historyfix，代码默认关，basescalability.ini 在 epic/cinematic 档开启，提交 576342d1），提交说明称主机 1080p 下静止镜头多花 +0.166 ms、切镜头多花 +0.480 ms；天光归一化（1b376916）使 compositetraces 从 70 us 降到 54 us；新增探针遮挡过滤 r.lumen.radiancecache.probeocclusionfilter（默认 1，c231452b），并移除了 occlusionproberesolution 等 4 个旧 cvar。
+2）hlod 修复（1deff50f）：修复远离世界原点的旋转或非均匀缩放网格在 merged/simplified hlod 中烘焙成纯黑的问题。
+3）rvt 与距离场阴影优化：虚拟纹理（rvt）手动三线性分带（15704b5b）提交说明称采样省约 23%；距离场阴影新增时域棋盘格 r.dfshadowtemporalcheckerboard（3f8ddd95，默认 0、switch 上开启），提交说明称 df 阴影通道省约 20% 且肉眼无差异。
+4）移动端与 web 平台：移动端 gpuscene 新增逐实例 viewindex（ff4ee70b，用于支持点光源阴影）；ue6-main 新增基于 webgpu（浏览器及桌面 dawn）的 webrhi（3eb473ad），直接替换了 5.9.0 网页平台随附的 webgpurhi。
+
+【怎么工作的】
+1）lumen historyfix 的做法是在新暴露出来的区域（镜头切镜或遮挡解除处）对 screen probe gather 连续跑 n 帧循环模糊，把来不及积累历史样本的噪点抹平；而辐射度缓存过滤与天光归一化修正了过去无阴影天光偏亮和室内漏天光的偏差，因此同步后室内画面会更暗、更贴近参考图。
+2）距离场阴影时域棋盘格把阴影追踪按像素棋盘格交错分摊到相邻帧里做，再用时域数据补全，从而把单帧追踪量压低约两成，非常适合 switch 等掌机/中低端 gpu。
+3）web 平台方面，虽然 ue 5.9.0 刚刚放出带 webgpurhi 的实验性 wasm 导出，但 ue6-main 已经用全新的 webrhi 取代了 webgpurhi；这意味着如果团队打算基于 5.9 做深度 web 渲染器定制，底层 rhi 代码未来迁移到 ue6 时大概率要返工，现阶段更适合先验证打包与业务可行性。 渲染 hlod 移动端 图形渲染 2026-12-21 ue 5.9.0 / ue5-main / ue6-main 如果项目里有远离世界原点且带非均匀缩放的资产做 merged/simplified hlod 发黑，可对照提交 1deff50f 检查是否可 cherry-pick 到自建分支。 维护 ue5-main 或计划升级后续 5.x 的团队，提前检查项目 ini 里有没有覆盖已删除的 4 个 lumen 辐射度缓存旧 cvar，并为 lumen-medium 室内亮度变化预留截图回归预期。 正在试水 ue 5.9 wasm 网页导出的团队，暂勿在 webgpurhi 底层投入过重定制，持续跟踪 ue6-main 的 webrhi 动向。"><div class="ihead"><h3><a class="orig" href="https://speedrun.ci/en/blog/last-week-in-unreal-dec-7-13-2026" target="_blank" rel="noopener noreferrer">源码分析：UE 5.9.0 发布同期主干提交拆解——Lumen GI 补上 HistoryFix 抗遮挡闪烁、ue6-main 用 WebRHI 替换 WebGPURHI，并修复远原点 HLOD 烘焙全黑</a></h3><button type="button" class="star" aria-pressed="false" aria-label="收藏" title="收藏(s)">☆</button></div><div class="meta"><span>SpeedrunCI</span><span>发布:2026-12-14</span><span>适用版本:UE 5.9.0 / ue5-main / ue6-main</span></div><div class="chips"><span class="chip dir d-0">图形渲染</span><span class="chip t-0">渲染</span><span class="chip t-1">HLOD</span><span class="chip t-2">移动端</span></div><p class="summary">【解决什么问题】
+在 UE 5.9.0 发布同期，Epic 主干集中解决了几类老大难渲染问题：镜头切换或遮挡解除时 Lumen 屏幕探针闪烁、Lumen Medium 室内过亮与天光漏光、远离世界原点的旋转/非均匀缩放网格在 HLOD 烘焙后变纯黑、RVT 与距离场阴影开销偏高，以及 5.9 的 WebGPURHI 路线与后续 UE6 Web 渲染架构的分叉。
+
+【应用场景】
+适合关注 UE 5.9 升级、维护自建 5.x/ue5-main 分支、需要做远景大世界 HLOD 烘焙、移动端/掌机（Switch）渲染优化，或正在评估 UE 5.9 Wasm 网页导出的渲染工程师与 TA。注意：多数提交目前位于 ue6-main 与 ue5-main（准备进入后续 5.x 版本），并非 5.9.0 现成热修。
+
+【技术要点】
+以下提交编号与性能数据均来自 SpeedrunCI 对 2026-12-07 至 12-13 一周内 Epic 源码提交（ue6-main 1,473 次、ue5-main 156 次）的逐项梳理与提交说明原文：
+1）Lumen GI 质量与耗时（已同步至 ue5-main）：新增 HistoryFix 通道（r.Lumen.ScreenProbeGather.HistoryFix，代码默认关，BaseScalability.ini 在 Epic/Cinematic 档开启，提交 576342d1），提交说明称主机 1080p 下静止镜头多花 +0.166 ms、切镜头多花 +0.480 ms；天光归一化（1b376916）使 CompositeTraces 从 70 us 降到 54 us；新增探针遮挡过滤 r.Lumen.RadianceCache.ProbeOcclusionFilter（默认 1，c231452b），并移除了 OcclusionProbeResolution 等 4 个旧 cvar。
+2）HLOD 修复（1deff50f）：修复远离世界原点的旋转或非均匀缩放网格在 Merged/Simplified HLOD 中烘焙成纯黑的问题。
+3）RVT 与距离场阴影优化：虚拟纹理（RVT）手动三线性分带（15704b5b）提交说明称采样省约 23%；距离场阴影新增时域棋盘格 r.DFShadowTemporalCheckerboard（3f8ddd95，默认 0、Switch 上开启），提交说明称 DF 阴影通道省约 20% 且肉眼无差异。
+4）移动端与 Web 平台：移动端 GPUScene 新增逐实例 ViewIndex（ff4ee70b，用于支持点光源阴影）；ue6-main 新增基于 WebGPU（浏览器及桌面 Dawn）的 WebRHI（3eb473ad），直接替换了 5.9.0 网页平台随附的 WebGPURHI。
+
+【怎么工作的】
+1）Lumen HistoryFix 的做法是在新暴露出来的区域（镜头切镜或遮挡解除处）对 Screen Probe Gather 连续跑 N 帧循环模糊，把来不及积累历史样本的噪点抹平；而辐射度缓存过滤与天光归一化修正了过去无阴影天光偏亮和室内漏天光的偏差，因此同步后室内画面会更暗、更贴近参考图。
+2）距离场阴影时域棋盘格把阴影追踪按像素棋盘格交错分摊到相邻帧里做，再用时域数据补全，从而把单帧追踪量压低约两成，非常适合 Switch 等掌机/中低端 GPU。
+3）Web 平台方面，虽然 UE 5.9.0 刚刚放出带 WebGPURHI 的实验性 Wasm 导出，但 ue6-main 已经用全新的 WebRHI 取代了 WebGPURHI；这意味着如果团队打算基于 5.9 做深度 Web 渲染器定制，底层 RHI 代码未来迁移到 UE6 时大概率要返工，现阶段更适合先验证打包与业务可行性。</p><div class="more"><div class="try"><h4>值得试的点</h4><ul><li>如果项目里有远离世界原点且带非均匀缩放的资产做 Merged/Simplified HLOD 发黑，可对照提交 1deff50f 检查是否可 cherry-pick 到自建分支。</li><li>维护 ue5-main 或计划升级后续 5.x 的团队，提前检查项目 ini 里有没有覆盖已删除的 4 个 Lumen 辐射度缓存旧 cvar，并为 Lumen-Medium 室内亮度变化预留截图回归预期。</li><li>正在试水 UE 5.9 Wasm 网页导出的团队，暂勿在 WebGPURHI 底层投入过重定制，持续跟踪 ue6-main 的 WebRHI 动向。</li></ul></div></div><div class="acts"><a class="btn primary orig" href="https://speedrun.ci/en/blog/last-week-in-unreal-dec-7-13-2026" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a><button type="button" class="btn tog" aria-expanded="false">展开全文</button><button type="button" class="btn rd" aria-pressed="false">标记已读</button></div></article><article class="item" id="a-1565202e82f8" data-id="1565202e82f8" data-sec="ue" data-topics="渲染|移动端" data-dir="游戏开发" data-date="2026-12-21" data-key="2026-12-21|95" data-source="The New Stack" data-text="web 游戏实战：shopify 如何把多人 3d 滑板游戏压进 20 mb 浏览器包并在手机上跑顺——超级着色器、角色动态合批与 webgpu 计算着色器虚拟阴影贴图 the new stack 【解决什么问题】
+在浏览器里做一个桌面和手机都能玩的多人 3d 滑板游戏，同时卡在四个互相打架的硬约束上：下载包必须小（每张贴图都在涨体积）、draw call 必须低（材质一多手机就掉帧）、显存与加载不能卡顿（png 解码会阻塞渲染线程），以及移动端做清晰硬阴影时，烘焙贴图太大太糊、级联阴影贴图（csm）又太吃性能。
+
+【应用场景】
+非常适合需要“点开链接几秒就能玩”、兼顾桌面高刷与移动端浏览器的 3d 网页游戏、营销互动空间和多人轻量化 3d 应用（可直接在 bfcm.shop/skate 实机试玩）。不适合依赖大量写实 4k 扫描贴图、无法接受程序化风格化材质的写实 3a 展示项目。
+
+【技术要点】
+以下架构与实测数据来自 shopify distinguished engineer daniel beauchamp 的实战总结：
+1）技术栈与规模：three.js + react three fiber v10 alpha，运行在 webgpu 渲染器上；rapier 物理引擎（角色用胶囊体碰撞）；整包体积压在 20 mb 以内，桌面端可跑 4k / 120 fps 并支持手机端游玩，联机采用 webtransport（基于 udp 传输玩家位置，覆盖 170+ 国家玩家）。
+2）几何与合批：整个滑板场关卡手工迭代 300+ 版，最终控制在 50 万三角面以内，绝大部分合并成一个大网格且未做 lod；每个滑手角色的头、上衣、下装、鞋子在运行时动态合并成单个蒙皮网格，合并耗时约 0.15 ms；场内所有数据广告牌共用同一个着色器且不使用渲染纹理（render texture）。
+3）贴图策略：几乎不用贴图，所有表面走单一超级着色器（uber shader）配合 blender 自定义插件制作的程序化纹理（木纹、混凝土、棋盘格等），很多表面甚至没有 uv，直接用三平面映射（triplanar mapping）；少量保留的贴图统一转成 ktx2 压缩格式。
+4）阴影开销：自研基于 webgpu 计算着色器的虚拟阴影贴图（virtual shadow mapping），作者实测桌面端耗时 0.1 ms、移动端耗时 1 ms；画面配合简化卡通着色、随距离淡出的手绘描边和 smaa 抗锯齿。
+
+【怎么工作的】
+1）省体积与省 draw call 的核心是「用数学换贴图、用合批换材质」：把多种建筑材质规则塞进一个超级着色器，通过程序化噪点和三平面映射生成细节，既省掉成百上千张贴图下载，又让整张地图能合成极少网格一次提交；换装角色在入场时花 0.15 ms 拼成单个蒙皮网格，避免每个部位拆一次绘制调用；少数必须用的贴图走 ktx2 直接进显存，避开 png 主线程解码卡顿。
+2）手机上也能跑清晰硬阴影的关键，是把 3a 引擎常见的虚拟阴影贴图搬进了 webgpu：把整个世界划成一张巨大的虚拟小瓦片网格，每帧先用 webgpu 计算着色器扫描相机当前真正能看到哪些区域，只按需渲染「新变得可见」的阴影瓦片并缓存在 gpu 里，已缓存的直接复用。这样既保留锐利卡通硬阴影，又把移动端阴影成本压到了 1 ms。
+3）性能调优并非靠桌面端拍脑袋，而是把多台真机手机一直连着跑基准测试，并用自动化代理循环扫描可删减或合并的着色器，持续把显存和帧时间压在手机预算内。 渲染 移动端 游戏开发 2026-12-21 three.js + react three fiber v10 alpha / webgpu / rapier / webtransport（桌面与移动端浏览器） 直接用手机和电脑打开 https://bfcm.shop/skate 体验加载速度、卡通硬阴影清晰度和移动端帧率，对照观察文章提到的描边远距淡出和无 render texture 广告牌。 做 three.js / webgpu 移动端项目时，优先落地三招：贴图全切 ktx2 防解码掉帧、换装角色运行时合并单蒙皮网格、探索用 webgpu compute shader 按需缓存阴影瓦片替代全量 csm。"><div class="ihead"><h3><a class="orig" href="https://thenewstack.io/shopify-webgpu-skateboarding-game/" target="_blank" rel="noopener noreferrer">Web 游戏实战：Shopify 如何把多人 3D 滑板游戏压进 20 MB 浏览器包并在手机上跑顺——超级着色器、角色动态合批与 WebGPU 计算着色器虚拟阴影贴图</a></h3><button type="button" class="star" aria-pressed="false" aria-label="收藏" title="收藏(s)">☆</button></div><div class="meta"><span>The New Stack</span><span>发布:2026-12-09</span><span>适用版本:Three.js + React Three Fiber v10 alpha / WebGPU / Rapier / WebTransport（桌面与移动端浏览器）</span></div><div class="chips"><span class="chip dir d-1">游戏开发</span><span class="chip t-0">渲染</span><span class="chip t-2">移动端</span></div><p class="summary">【解决什么问题】
+在浏览器里做一个桌面和手机都能玩的多人 3D 滑板游戏，同时卡在四个互相打架的硬约束上：下载包必须小（每张贴图都在涨体积）、Draw Call 必须低（材质一多手机就掉帧）、显存与加载不能卡顿（PNG 解码会阻塞渲染线程），以及移动端做清晰硬阴影时，烘焙贴图太大太糊、级联阴影贴图（CSM）又太吃性能。
+
+【应用场景】
+非常适合需要“点开链接几秒就能玩”、兼顾桌面高刷与移动端浏览器的 3D 网页游戏、营销互动空间和多人轻量化 3D 应用（可直接在 bfcm.shop/skate 实机试玩）。不适合依赖大量写实 4K 扫描贴图、无法接受程序化风格化材质的写实 3A 展示项目。
+
+【技术要点】
+以下架构与实测数据来自 Shopify Distinguished Engineer Daniel Beauchamp 的实战总结：
+1）技术栈与规模：Three.js + React Three Fiber v10 alpha，运行在 WebGPU 渲染器上；Rapier 物理引擎（角色用胶囊体碰撞）；整包体积压在 20 MB 以内，桌面端可跑 4K / 120 fps 并支持手机端游玩，联机采用 WebTransport（基于 UDP 传输玩家位置，覆盖 170+ 国家玩家）。
+2）几何与合批：整个滑板场关卡手工迭代 300+ 版，最终控制在 50 万三角面以内，绝大部分合并成一个大网格且未做 LOD；每个滑手角色的头、上衣、下装、鞋子在运行时动态合并成单个蒙皮网格，合并耗时约 0.15 ms；场内所有数据广告牌共用同一个着色器且不使用渲染纹理（Render Texture）。
+3）贴图策略：几乎不用贴图，所有表面走单一超级着色器（Uber Shader）配合 Blender 自定义插件制作的程序化纹理（木纹、混凝土、棋盘格等），很多表面甚至没有 UV，直接用三平面映射（Triplanar Mapping）；少量保留的贴图统一转成 KTX2 压缩格式。
+4）阴影开销：自研基于 WebGPU 计算着色器的虚拟阴影贴图（Virtual Shadow Mapping），作者实测桌面端耗时 0.1 ms、移动端耗时 1 ms；画面配合简化卡通着色、随距离淡出的手绘描边和 SMAA 抗锯齿。
+
+【怎么工作的】
+1）省体积与省 Draw Call 的核心是「用数学换贴图、用合批换材质」：把多种建筑材质规则塞进一个超级着色器，通过程序化噪点和三平面映射生成细节，既省掉成百上千张贴图下载，又让整张地图能合成极少网格一次提交；换装角色在入场时花 0.15 ms 拼成单个蒙皮网格，避免每个部位拆一次绘制调用；少数必须用的贴图走 KTX2 直接进显存，避开 PNG 主线程解码卡顿。
+2）手机上也能跑清晰硬阴影的关键，是把 3A 引擎常见的虚拟阴影贴图搬进了 WebGPU：把整个世界划成一张巨大的虚拟小瓦片网格，每帧先用 WebGPU 计算着色器扫描相机当前真正能看到哪些区域，只按需渲染「新变得可见」的阴影瓦片并缓存在 GPU 里，已缓存的直接复用。这样既保留锐利卡通硬阴影，又把移动端阴影成本压到了 1 ms。
+3）性能调优并非靠桌面端拍脑袋，而是把多台真机手机一直连着跑基准测试，并用自动化代理循环扫描可删减或合并的着色器，持续把显存和帧时间压在手机预算内。</p><div class="more"><div class="try"><h4>值得试的点</h4><ul><li>直接用手机和电脑打开 https://bfcm.shop/skate 体验加载速度、卡通硬阴影清晰度和移动端帧率，对照观察文章提到的描边远距淡出和无 Render Texture 广告牌。</li><li>做 Three.js / WebGPU 移动端项目时，优先落地三招：贴图全切 KTX2 防解码掉帧、换装角色运行时合并单蒙皮网格、探索用 WebGPU Compute Shader 按需缓存阴影瓦片替代全量 CSM。</li></ul></div></div><div class="acts"><a class="btn primary orig" href="https://thenewstack.io/shopify-webgpu-skateboarding-game/" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a><button type="button" class="btn tog" aria-expanded="false">展开全文</button><button type="button" class="btn rd" aria-pressed="false">标记已读</button></div></article></section><section class="issue" data-date="2026-12-20"><h2><a href="2026-12-20.html">第 2026-12-20 期</a> <small>5 条</small></h2><article class="item" id="a-a03814c343ad" data-id="a03814c343ad" data-sec="ue" data-topics="渲染" data-dir="图形渲染" data-date="2026-12-20" data-key="2026-12-20|99" data-source="Epic 开发者社区论坛（Issues and Bug Reporting）" data-text="论坛：ue 5.9.0 的 mesh partition 在 mesh terrain 渲染分块边界上生成不一致的顶点法线，平滑地形出现沿边界的直线接缝 epic 开发者社区论坛（issues and bug reporting） 【解决什么问题】
 用 ue 5.9 新的 mesh terrain（网格地形）做一片连续、平滑的地形时，渲染出来的地面上会沿渲染分块（render section）的边界出现一条条笔直的明暗接缝，编辑器和 pie 里都能看到。问题不在模型形状：接缝两侧同一个世界坐标上的顶点 xyz 完全相同，但保存下来的 lod 0 顶点法线方向不一样，报告者测到相差 9.656 度。法线决定受光和坡度判断，所以依赖法线的材质（例如按坡度混合草地和岩石的坡度遮罩）在边界两侧会突然跳变：同一位置的 20–35 度坡度遮罩从 0.158784 变成 0.985041。靠调材质或加平滑很难根治，因为数据本身在边界处就不连续。
 
 【应用场景】

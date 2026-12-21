@@ -2,7 +2,7 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
 <title>每日精选</title><link>https://richardgist.github.io/ue-digest/picks/</link>
 <description>每天一批有用的输入:效率方法、好用的工具、前沿信息(科技 / AI / 游戏开发 / 图形 / 编程)</description><language>zh-CN</language>
-<lastBuildDate>Sun, 20 Dec 2026 09:34:38 +0800</lastBuildDate>
+<lastBuildDate>Mon, 21 Dec 2026 08:56:03 +0800</lastBuildDate>
 <atom:link href="https://richardgist.github.io/ue-digest/picks/feed.xml" rel="self" type="application/rss+xml"/>
 <item><title>每日精选 2026-12-20(5 条)</title><link>https://richardgist.github.io/ue-digest/picks/2026-12-20.html</link><guid isPermaLink="true">https://richardgist.github.io/ue-digest/picks/2026-12-20.html</guid><pubDate>Sun, 20 Dec 2026 09:00:00 +0800</pubDate><description>&lt;ul&gt;&lt;li&gt;[工具] &lt;a href=&quot;https://github.com/playcanvas/engine/releases/tag/v2.25.0&quot;&gt;PlayCanvas Engine v2.25.0：WebGPU 新增反向深度缓冲与烘焙探针体积，并加入离屏动画剔除与 V8 数学类拆箱优化&lt;/a&gt;(PlayCanvas GitHub Release)&lt;br&gt;【解决什么问题】
 Web 3D 游戏和大场景在浏览器里常同时面临三类瓶颈：远距离深度精度不足引发 Z-fighting、动态角色数量一多骨骼动画 CPU 采样开销飙升，以及着色器编译卡顿和 V8 堆分配拖慢主线程。
