@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T08:58+08:00",
+ "updated": "2026-12-22T09:33+08:00",
  "keep_days": 30,
  "status": {
   "Unreal Engine 官方": {
@@ -8,7 +8,7 @@
    "ok": true,
    "error": null,
    "title": "Unreal Engine - News, Developer Interviews, Spotlights, Tech Blogs",
-   "checked": "2026-12-22T08:58+08:00",
+   "checked": "2026-12-22T09:33+08:00",
    "last_new": 0
   },
   "NVIDIA Technical Blog": {
@@ -17,7 +17,7 @@
    "ok": true,
    "error": null,
    "title": "NVIDIA Technical Blog",
-   "checked": "2026-12-22T08:58+08:00",
+   "checked": "2026-12-22T09:33+08:00",
    "last_new": 0
   },
   "AMD GPUOpen": {
@@ -26,7 +26,7 @@
    "ok": true,
    "error": null,
    "title": "AMD GPUOpen",
-   "checked": "2026-12-22T08:58+08:00",
+   "checked": "2026-12-22T09:33+08:00",
    "last_new": 0
   },
   "Jendrik Illner(Graphics Programming Weekly)": {
@@ -35,8 +35,8 @@
    "ok": true,
    "error": null,
    "title": "Jendrik Illner - 3D Programmer on Jendrik Illner - 3D Programmer",
-   "checked": "2026-12-22T08:58+08:00",
-   "last_new": 1
+   "checked": "2026-12-22T09:33+08:00",
+   "last_new": 0
   },
   "Aras Pranckevičius": {
    "url": "https://aras-p.info/atom.xml",
@@ -44,7 +44,7 @@
    "ok": true,
    "error": null,
    "title": "Aras' website",
-   "checked": "2026-12-22T08:58+08:00",
+   "checked": "2026-12-22T09:33+08:00",
    "last_new": 0
   },
   "Tom Looman(UE 性能与渲染)": {
@@ -53,7 +53,7 @@
    "ok": true,
    "error": null,
    "title": "Tom Looman",
-   "checked": "2026-12-22T08:58+08:00",
+   "checked": "2026-12-22T09:33+08:00",
    "last_new": 0
   },
   "Unity Blog": {
@@ -62,7 +62,7 @@
    "ok": true,
    "error": null,
    "title": "Unity Blog RSS Feed",
-   "checked": "2026-12-22T08:58+08:00",
+   "checked": "2026-12-22T09:33+08:00",
    "last_new": 0
   },
   "Game Developer": {
@@ -71,7 +71,7 @@
    "ok": false,
    "error": "HTTPError: HTTP Error 403: Forbidden",
    "title": "gamedeveloper",
-   "checked": "2026-12-22T08:58+08:00",
+   "checked": "2026-12-22T09:33+08:00",
    "last_new": 0
   },
   "Godot Engine": {
@@ -80,7 +80,7 @@
    "ok": true,
    "error": null,
    "title": "Godot Engine Official",
-   "checked": "2026-12-22T08:58+08:00",
+   "checked": "2026-12-22T09:33+08:00",
    "last_new": 0
   },
   "Simon Willison": {
@@ -89,8 +89,8 @@
    "ok": true,
    "error": null,
    "title": "Simon Willison's Weblog",
-   "checked": "2026-12-22T08:58+08:00",
-   "last_new": 3
+   "checked": "2026-12-22T09:33+08:00",
+   "last_new": 0
   },
   "Hacker News 首页(250 分以上)": {
    "url": "https://hnrss.org/frontpage?points=250",
@@ -98,8 +98,8 @@
    "ok": true,
    "error": null,
    "title": "Hacker News: Front Page",
-   "checked": "2026-12-22T08:58+08:00",
-   "last_new": 11
+   "checked": "2026-12-22T09:33+08:00",
+   "last_new": 1
   },
   "Hugging Face Blog": {
    "url": "https://huggingface.co/blog/feed.xml",
@@ -107,8 +107,8 @@
    "ok": true,
    "error": null,
    "title": "Hugging Face - Blog",
-   "checked": "2026-12-22T08:58+08:00",
-   "last_new": 2
+   "checked": "2026-12-22T09:33+08:00",
+   "last_new": 0
   }
  },
  "entries": [
@@ -138,7 +138,7 @@
    "id": "081550d54df2",
    "title": "Opus 5.6 can't write a tokenizer",
    "link": "https://claude.ai/share/0d902ed2-54a7-4197-9558-4317fb8ca8b1",
-   "summary": "Hacker News 热度:458 分,134 条评论",
+   "summary": "Hacker News 热度:643 分,209 条评论",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=50999227",
@@ -149,7 +149,7 @@
    "id": "21b671c63cd1",
    "title": "Don't cancel your subscriptions, open-source your traces",
    "link": "https://www.jonat.li/writing/share-your-traces",
-   "summary": "Hacker News 热度:560 分,131 条评论",
+   "summary": "Hacker News 热度:605 分,133 条评论",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=50997088",
@@ -171,7 +171,7 @@
    "id": "6079b1761c88",
    "title": "Upload your agent logs to accelerate open-source LLM research",
    "link": "https://commontraces.org/",
-   "summary": "Hacker News 热度:369 分,43 条评论",
+   "summary": "Hacker News 热度:414 分,46 条评论",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=50996047",
@@ -182,7 +182,7 @@
    "id": "68c08a330908",
    "title": "Opus 5.6 and Sonnet 5.6",
    "link": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
-   "summary": "System card: https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb... Comments URL: https://news.ycombinator.com/item?id=50995718 Points: 938 # Comments: 1114",
+   "summary": "System card: https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb... Comments URL: https://news.ycombinator.com/item?id=50995718 Points: 970 # Comments: 1133",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=50995718",
@@ -204,7 +204,7 @@
    "id": "692e97cac70a",
    "title": "Google Antigravity on Android and iOS",
    "link": "https://antigravity.google/blog/antigravity-mobile/",
-   "summary": "Hacker News 热度:359 分,120 条评论",
+   "summary": "Hacker News 热度:372 分,123 条评论",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=50994007",
@@ -226,7 +226,7 @@
    "id": "714d70d32220",
    "title": "Pi Roam",
    "link": "https://pi.dev/roam",
-   "summary": "Hacker News 热度:680 分,197 条评论",
+   "summary": "Hacker News 热度:695 分,199 条评论",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=50993391",
@@ -237,7 +237,7 @@
    "id": "ebb4f5c58c59",
    "title": "4k malicious agent skills on skills.sh deliver a Windows infostealer",
    "link": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
-   "summary": "Hacker News 热度:267 分,84 条评论",
+   "summary": "Hacker News 热度:272 分,86 条评论",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=50992330",
@@ -248,7 +248,7 @@
    "id": "ab244d0ebe01",
    "title": "Darktable 5.8",
    "link": "https://www.darktable.org/2026/12/darktable-5.8.0-released/",
-   "summary": "Hacker News 热度:265 分,67 条评论",
+   "summary": "Hacker News 热度:268 分,68 条评论",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=50991037",
@@ -259,7 +259,7 @@
    "id": "2874c8d5e21b",
    "title": "OpenAI Voyager",
    "link": "https://openai.com/index/voyager/",
-   "summary": "Hacker News 热度:524 分,388 条评论",
+   "summary": "Hacker News 热度:537 分,389 条评论",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=50990681",
@@ -270,7 +270,7 @@
    "id": "a9a0830cd796",
    "title": "GPT‑Ada helps physicists make progress on decades-old problems",
    "link": "https://openai.com/index/gpt-ada-physics/",
-   "summary": "Related: https://www.math.columbia.edu/~woit/wordpress/?p=16057 Comments URL: https://news.ycombinator.com/item?id=50990663 Points: 325 # Comments: 151",
+   "summary": "Related: https://www.math.columbia.edu/~woit/wordpress/?p=16057 Comments URL: https://news.ycombinator.com/item?id=50990663 Points: 331 # Comments: 154",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=50990663",
@@ -281,12 +281,23 @@
    "id": "84efded18e0e",
    "title": "Brain adapts to robotic 'Third Thumb' almost instantly, study finds",
    "link": "https://www.cam.ac.uk/research/news/brain-adapts-to-robotic-third-thumb-almost-instantly-study-finds",
-   "summary": "Hacker News 热度:317 分,120 条评论",
+   "summary": "Hacker News 热度:320 分,121 条评论",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=50989948",
    "date": "2026-12-21T20:54+08:00",
    "first_seen": "2026-12-22T08:58+08:00"
+  },
+  {
+   "id": "ff8fdba0969b",
+   "title": "Working on Servo and improving the web platform for everyone",
+   "link": "https://blogs.igalia.com/mrego/working-on-servo-and-improving-the-web-platform-for-everyone/",
+   "summary": "Hacker News 热度:419 分,130 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50988234",
+   "date": "2026-12-21T17:47+08:00",
+   "first_seen": "2026-12-22T09:33+08:00"
   },
   {
    "id": "41400a6d37ec",

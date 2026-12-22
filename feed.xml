@@ -2,7 +2,7 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
 <title>UE 日报阅读站</title><link>https://richardgist.github.io/ue-digest/</link>
 <description>每日筛选 Unreal Engine 渲染 / HLOD / 移动端优化资料</description><language>zh-CN</language>
-<lastBuildDate>Tue, 22 Dec 2026 08:59:02 +0800</lastBuildDate>
+<lastBuildDate>Tue, 22 Dec 2026 09:33:13 +0800</lastBuildDate>
 <atom:link href="https://richardgist.github.io/ue-digest/feed.xml" rel="self" type="application/rss+xml"/>
 <item><title>第 2026-12-22 期(5 条)</title><link>https://richardgist.github.io/ue-digest/issues/2026-12-22.html</link><guid isPermaLink="true">https://richardgist.github.io/ue-digest/issues/2026-12-22.html</guid><pubDate>Tue, 22 Dec 2026 08:42:00 +0800</pubDate><description>&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://forums.unrealengine.com/t/ue-5-8-5-9-animbank-wind-buffer-leak-and-crash-on-render-state-rebuild/2885751&quot;&gt;论坛：UE 5.8–5.9 的 AnimBank 风动植被每重建一次渲染状态，SequenceTransformBuffer 就翻倍（448→896→1792 MiB），第四次重建时崩溃或 GPU 挂起——原因是 UnregisterAnimBank 释放时用错了长度，改一行即可&lt;/a&gt;(Epic 开发者社区论坛 · UE 5.8–5.9（报告者在原版 5.8.3 上复现，在 5.8.3 源码构建上验证修复；Windows / Linux）)&lt;br&gt;【解决什么问题】
 使用 AnimBank 做风动的 Nanite 蒙皮植被，平时运行时显存是稳定的，但只要渲染状态被拆掉再重建，存放动画骨骼变换的 GPU 缓冲就会翻倍，而且永远不缩小，最后显存耗尽。切换画质或全局光照档位、切换关卡、植被流送都会触发重建，所以问题会在正常游玩中慢慢累积，却很难在一次短测试里发现。

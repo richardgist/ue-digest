@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>每日精选 2026-12-22 - 每日信号</title>
+<meta name="description" content="每日筛选 Unreal Engine 渲染 / HLOD / 移动端优化资料">
+<link rel="alternate" type="application/rss+xml" title="UE 日报阅读站" href="../feed.xml">
+<link rel="alternate" type="application/rss+xml" title="每日精选" href="../picks/feed.xml">
+<link rel="alternate" type="application/rss+xml" title="订阅源" href="../feeds/feed.xml">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 36 36%27%3E%3Ccircle cx=%2718%27 cy=%2718%27 r=%2718%27 fill=%27%231f5d4a%27/%3E%3Ccircle cx=%2718%27 cy=%2718%27 r=%273%27 fill=%27%23fff%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;if(localStorage.getItem('digest.reading')==='1')document.documentElement.classList.add('reading')}catch(e){}</script>
+</head>
+<body data-root="../" data-kind="day" data-section="picks">
+<header class="mast wrap">
+<div class="mast-row">
+<a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="18" fill="currentColor"/><g fill="none" stroke="var(--logofg)" stroke-width="2.2" stroke-linecap="round"><path d="M10.5 12.5a8.5 8.5 0 0 0 0 11"/><path d="M25.5 12.5a8.5 8.5 0 0 1 0 11"/><path d="M14.2 15a4.6 4.6 0 0 0 0 6"/><path d="M21.8 15a4.6 4.6 0 0 1 0 6"/></g><circle cx="18" cy="18" r="1.9" fill="var(--logofg)"/></svg><span class="bname"><b>每日信号</b><small>DAILY SIGNAL</small></span></a>
+<div class="mast-r"><span class="mdate">2026.12.22</span><a class="arch" href="../archive.html">往期</a><button id="theme" type="button" aria-label="切换明暗主题" title="切换明暗主题">◐</button></div>
+</div>
+
+<div class="tabrow"><nav class="tabs" aria-label="栏目"><a href="../index.html">本期精选</a><a href="../direction/rendering.html">图形渲染</a><a href="../direction/game.html">游戏开发</a><a href="../direction/ai.html">AI 工具</a><a href="../feeds/index.html">订阅源<span class="badge" data-badge="feeds" hidden></span></a><a href="../search.html">搜索<span class="badge sb" data-badge="star" hidden></span></a><a href="../archive.html" class="cur" aria-current="page">往期</a></nav></div>
+</header>
+<main class="wrap">
+<p class="crumb"><a href="index.html">← 全部精选</a> · <a href="../editions/2026-12-22.html">本日合订版</a></p><h1 class="title">每日精选 2026-12-22</h1><p class="lead">今日 5 条。</p><div class="tools"><div class="bar2"><span id="counter" class="counter">未读 <b id="unread">0</b> / 共 <b id="total">0</b></span><span class="sp"></span><button type="button" id="markall" class="btn sm">全部标记已读</button><button type="button" id="readmode" class="btn sm" aria-pressed="false">阅读模式</button></div><p class="keys">快捷键:j / k 上下条 · o 打开原文 · e 展开 · s 收藏 · m 已读/未读</p></div><section class="issue" id="list"><article class="item" id="a-ac9346a632bf" data-id="ac9346a632bf" data-sec="picks" data-topics="前沿" data-dir="图形渲染" data-date="2026-12-22" data-key="2026-12-22|99" data-source="GitHub (NVIDIA-RTX/Whitepapers) / NVIDIA" data-text="nvidia 开源森林光追 demo「into the woods」：25 km²、6000 万株独立风动植物，omm + mega geometry 让 lod 资产、实例与加速结构内存缩小 8 倍，ptlas 局部重建减少 25% 帧时间 github (nvidia-rtx/whitepapers) / nvidia 【解决什么问题】
+实时路径追踪一片会随风摆动的大森林时，光栅化可以在顶点着色器里对共享几何做形变，而光追没有顶点着色器阶段，所有形变后的几何和加速结构都必须在追踪前就准备好；如果把植物拆成可刚体摆动的部件，6000 万株植物在全细节下约需 160 亿个实例。传统 tlas 即使只有一个实例变化也要整体更新，远景植物停止动画后仍要参与这部分开销。
+
+【应用场景】
+开放世界、森林类游戏和影视实时预览中的大规模动态植被路径追踪；也适合研究光追下的 lod、地形细分和加速结构局部更新。
+
+【技术要点】
+- 规模与性能（nvidia 给出）：25 km² 场景由 29 个植物模型实例化出 6000 万株，各自独立风动；在 rtx 4090 上超过 60 fps；场景资产与加速结构共占 6.0 gb 显存；路径追踪 2560×1440，dlss ray reconstruction 输出 3840×2160。
+- 植物 lod：按屏幕上的几何误差和运动误差估计来切换层级，距离越远，把独立摆动的部件合并成更大的运动组，减少实例数量；同时用带不透明度微贴图（omm）的代理三角形替代细小枝叶，保留茂密外观。
+- 几何复用：同一根枝条在树内、各 lod 之间以及同物种不同模型之间共享 omm 数据；用簇加速结构（clas）在中间 lod 之间共享几何，部件合并时把同一批簇重新组合成更少的 blas 和实例。远景用 omm 把整株植物近似成 3 个带遮罩的三角形，动画截止距离之外再烘进聚合 blas；低矮地被植物直接“印”进地形高度与着色。几何复用加微贴图让 lod 资产、实例和加速结构的总内存缩小 8 倍。
+- 自适应地形：光追遍历时不能现场细分，所以每帧按相机距离和位移后的地表形状自适应分块细分，用预建的簇模板配合新生成的位移顶点实例化出地形簇，再组装成地形 blas。
+- 局部重建：用分区顶层加速结构（ptlas）按四叉树把植物分到各分区，目标每区约 1024 个实例；只提交变化的实例，ptlas 只重建受影响分区，与每帧整体重建传统 tlas 相比总帧时间减少 25%。植物管理全部在 gpu 上由计算着色器完成，cpu 不需要回读变化数量。
+- 开源：提供 vulkan 版 vk_forest_ray_tracing（需要 vk_nv_cluster_acceleration_structure、vk_nv_partitioned_acceleration_structure、vk_ext_opacity_micromap）和 directx 12 版 dx12_forest_ray_tracing（使用目前处于预览阶段的 dxr api），均为 apache 2.0；lod 生成算法单独放在 ommlod 库中，提供 c api 以及 vulkan / dx12 的 gpu 烘焙适配。
+
+【怎么工作的】
+启动时用 ommlod 为植物模型生成各级 lod 和 omm 代理，并预建地形簇模板。每帧由 gpu 计算着色器根据上一帧的屏幕覆盖率选择植物 lod、分配持久实例索引、按风场和时间无状态地算出各部件变换，并生成 ptlas 更新记录；地形按模板实例化并位移。两条路径汇入间接 ptlas 构建，只重建变化的分区。随后做表面路径追踪（默认 1 spp、2 次间接光反弹，nee + mis），再用单独的低分辨率计算通道做雾和尘埃的光线步进，最后由 dlss ray reconstruction 降噪并放大。
+
+注：性能与内存数据来自 nvidia 自己的测试（i9-14900k + rtx 4090），本站未复测。这是厂商发布的技术内容。局限方面，原文说明 demo 针对几米到几公里外的植被，假定生物群落较均一，25 km² 的地形图和植物分布全部放在显存里，更大的世界需要流式加载。 前沿 图形渲染 2026-12-22 把“光追大规模动态植被”的内存和更新成本问题拆成可复用的几块：omm 代理、clas 几何共享、ptlas 局部重建，并且有开源实现和可单独接入的 ommlod 库。 克隆 https://github.com/nvpro-samples/vk_forest_ray_tracing（--recursive，vulkan sdk 1.4.350 或更新，需要支持上述 nvidia 扩展），阅读 implementation_notes.md 和 libs/ommlod/integration_notes.md，对照自己项目的植被 lod 与加速结构更新策略。"><div class="ihead"><h3><a class="orig" href="https://github.com/NVIDIA-RTX/Whitepapers/tree/main/blogs_demos/forest_blog" target="_blank" rel="noopener noreferrer">NVIDIA 开源森林光追 Demo「Into the Woods」：25 km²、6000 万株独立风动植物，OMM + Mega Geometry 让 LOD 资产、实例与加速结构内存缩小 8 倍，PTLAS 局部重建减少 25% 帧时间</a></h3><button type="button" class="star" aria-pressed="false" aria-label="收藏" title="收藏(s)">☆</button></div><div class="meta"><span>GitHub (NVIDIA-RTX/Whitepapers) / NVIDIA</span><span>发布:2026-12-17</span></div><div class="chips"><span class="chip dir d-0">图形渲染</span><span class="chip t-2">前沿</span></div><p class="summary">【解决什么问题】
+实时路径追踪一片会随风摆动的大森林时，光栅化可以在顶点着色器里对共享几何做形变，而光追没有顶点着色器阶段，所有形变后的几何和加速结构都必须在追踪前就准备好；如果把植物拆成可刚体摆动的部件，6000 万株植物在全细节下约需 160 亿个实例。传统 TLAS 即使只有一个实例变化也要整体更新，远景植物停止动画后仍要参与这部分开销。
+
+【应用场景】
+开放世界、森林类游戏和影视实时预览中的大规模动态植被路径追踪；也适合研究光追下的 LOD、地形细分和加速结构局部更新。
+
+【技术要点】
+- 规模与性能（NVIDIA 给出）：25 km² 场景由 29 个植物模型实例化出 6000 万株，各自独立风动；在 RTX 4090 上超过 60 FPS；场景资产与加速结构共占 6.0 GB 显存；路径追踪 2560×1440，DLSS Ray Reconstruction 输出 3840×2160。
+- 植物 LOD：按屏幕上的几何误差和运动误差估计来切换层级，距离越远，把独立摆动的部件合并成更大的运动组，减少实例数量；同时用带不透明度微贴图（OMM）的代理三角形替代细小枝叶，保留茂密外观。
+- 几何复用：同一根枝条在树内、各 LOD 之间以及同物种不同模型之间共享 OMM 数据；用簇加速结构（CLAS）在中间 LOD 之间共享几何，部件合并时把同一批簇重新组合成更少的 BLAS 和实例。远景用 OMM 把整株植物近似成 3 个带遮罩的三角形，动画截止距离之外再烘进聚合 BLAS；低矮地被植物直接“印”进地形高度与着色。几何复用加微贴图让 LOD 资产、实例和加速结构的总内存缩小 8 倍。
+- 自适应地形：光追遍历时不能现场细分，所以每帧按相机距离和位移后的地表形状自适应分块细分，用预建的簇模板配合新生成的位移顶点实例化出地形簇，再组装成地形 BLAS。
+- 局部重建：用分区顶层加速结构（PTLAS）按四叉树把植物分到各分区，目标每区约 1024 个实例；只提交变化的实例，PTLAS 只重建受影响分区，与每帧整体重建传统 TLAS 相比总帧时间减少 25%。植物管理全部在 GPU 上由计算着色器完成，CPU 不需要回读变化数量。
+- 开源：提供 Vulkan 版 vk_forest_ray_tracing（需要 VK_NV_cluster_acceleration_structure、VK_NV_partitioned_acceleration_structure、VK_EXT_opacity_micromap）和 DirectX 12 版 dx12_forest_ray_tracing（使用目前处于预览阶段的 DXR API），均为 Apache 2.0；LOD 生成算法单独放在 ommlod 库中，提供 C API 以及 Vulkan / DX12 的 GPU 烘焙适配。
+
+【怎么工作的】
+启动时用 ommlod 为植物模型生成各级 LOD 和 OMM 代理，并预建地形簇模板。每帧由 GPU 计算着色器根据上一帧的屏幕覆盖率选择植物 LOD、分配持久实例索引、按风场和时间无状态地算出各部件变换，并生成 PTLAS 更新记录；地形按模板实例化并位移。两条路径汇入间接 PTLAS 构建，只重建变化的分区。随后做表面路径追踪（默认 1 spp、2 次间接光反弹，NEE + MIS），再用单独的低分辨率计算通道做雾和尘埃的光线步进，最后由 DLSS Ray Reconstruction 降噪并放大。
+
+注：性能与内存数据来自 NVIDIA 自己的测试（i9-14900K + RTX 4090），本站未复测。这是厂商发布的技术内容。局限方面，原文说明 Demo 针对几米到几公里外的植被，假定生物群落较均一，25 km² 的地形图和植物分布全部放在显存里，更大的世界需要流式加载。</p><div class="more"><div class="why"><h4>为什么有用</h4><p>把“光追大规模动态植被”的内存和更新成本问题拆成可复用的几块：OMM 代理、CLAS 几何共享、PTLAS 局部重建，并且有开源实现和可单独接入的 ommlod 库。</p></div><div class="try"><h4>值得试</h4><p>克隆 https://github.com/nvpro-samples/vk_forest_ray_tracing（--recursive，Vulkan SDK 1.4.350 或更新，需要支持上述 NVIDIA 扩展），阅读 IMPLEMENTATION_NOTES.md 和 libs/ommlod/INTEGRATION_NOTES.md，对照自己项目的植被 LOD 与加速结构更新策略。</p></div></div><div class="acts"><a class="btn primary orig" href="https://github.com/NVIDIA-RTX/Whitepapers/tree/main/blogs_demos/forest_blog" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a><button type="button" class="btn tog" aria-expanded="false">展开全文</button><button type="button" class="btn rd" aria-pressed="false">标记已读</button></div></article><article class="item" id="a-53e3d1de56a5" data-id="53e3d1de56a5" data-sec="picks" data-topics="前沿" data-dir="图形渲染" data-date="2026-12-22" data-key="2026-12-22|98" data-source="Codrops Discover（作者 Chris Tate / Vercel）" data-text="ocean-wasm：约 6 kb 的 simd webassembly 模块做 fft 海浪合成，webgpu/wgsl 光线步进绘制海面与天空，浏览器实时海洋 codrops discover（作者 chris tate / vercel） 【解决什么问题】
+在浏览器里做实时海面，通常要在 javascript 或 gpu 计算里跑 fft 海浪模拟。这个示例把波浪计算放进一个只有 5,970 字节（gzip 后约 3 kb）、不从 javascript 导入任何东西的 webassembly 模块，再用一段很短的 wgsl 着色器绘制，展示了一种体积极小、可静态托管的 web 海面方案。
+
+【应用场景】
+网页游戏、交互展示和作品集里的海面背景；也适合了解“wasm 负责模拟、webgpu 负责绘制”的分工方式，以及手写/极小 wasm 模块的体积控制。
+
+【技术要点】
+- 波浪合成：启动时计算一次初始波谱（结合 jonswap 与 phillips 模型）并常驻内存，同时烘焙云、泡沫和细小波纹的静态纹理。每帧从波谱生成两张 256×256 波浪场，用逆 fft 把波谱变成浪高和水平位移，使用一次处理四个值的 simd 指令，同一步还写出斜率和泡沫场。
+- 无缝循环：波速经过量化，使每个波在 10 秒内完成整数个周期，因此动画是 10 秒循环；原文称对比循环首尾，送往 gpu 的数据没有一个字节不同。
+- 与页面的接口：模块每帧暴露一个函数，接收画布尺寸、毫秒时间和选择相机的 flags，返回一个 64 字节参数块的地址（相机高度、俯仰、浪高范围等）；另一个函数返回各缓冲区在模块内存中的位置和长度。波浪场每帧作为带硬件线性过滤的纹理上传，默认 16 位浮点，`?f32=1` 可在支持时改用 32 位浮点。
+- 绘制：wgsl 着色器采样这些纹理，从相机发射光线步进直到碰到浪面，再着色海水与天空。内部分辨率会动态缩放以保持 60 fps（`?drs=0` 关闭）。内存固定为 16 mib，不会增长。
+- 校验数据（作者提供）：与同一场景的 x86-64 版本在 1080×1080、3.5 秒处的渲染结果相比，32 位纹理时 psnr 为 51.29 db，16 位时为 49.66 db；在单个 2.50 ghz intel xeon vcpu 上用 node 运行，wasm 步骤每帧中位数 5.47 ms；在 mac 上用 chrome 以 1440×900 打开，页面角落显示 60 fps。
+
+【怎么工作的】
+页面加载后初始化 wasm 模块，模块先算好波谱和静态纹理。每一帧，模块用 simd 逆 fft 生成波浪高度、位移、斜率和泡沫场，页面把这些场上传为纹理，并把相机参数写进着色器；wgsl 着色器对浪面做光线步进，输出海水和天空，同时按帧率调整内部分辨率。打包好的 ocean.wasm 与源码一起提交，整个目录是无需构建的静态站点。
+
+注：性能和画质数据来自作者，本站只确认线上页面 https://ocean-wasm.vercel.dev/ 可以访问，未实测帧率。codrops 页面没有标注发布日期；源码所在的 vercel-labs/zerolang pr #596 创建于 2026-12-19 00:51（香港时间）。 前沿 图形渲染 2026-12-22 一个很小、可读的 web 海洋实现：cpu 端 simd fft 负责波浪，webgpu 光线步进负责绘制，并附带与原生版本的画质对比和体积数据，适合当作浏览器海面效果的参考。 在支持 webgpu 的 chrome / edge 打开 https://ocean-wasm.vercel.dev/，按 1/2/3 切换相机、空格暂停；源码在 https://github.com/vercel-labs/zerolang/tree/main/examples/ocean-wasm，本地可用 `python3 -m http.server 8000 --directory examples/ocean-wasm` 运行。"><div class="ihead"><h3><a class="orig" href="https://tympanus.net/codrops/discover/ocean-wasm/" target="_blank" rel="noopener noreferrer">ocean-wasm：约 6 KB 的 SIMD WebAssembly 模块做 FFT 海浪合成，WebGPU/WGSL 光线步进绘制海面与天空，浏览器实时海洋</a></h3><button type="button" class="star" aria-pressed="false" aria-label="收藏" title="收藏(s)">☆</button></div><div class="meta"><span>Codrops Discover（作者 Chris Tate / Vercel）</span><span>发布:原文未标注</span></div><div class="chips"><span class="chip dir d-0">图形渲染</span><span class="chip t-2">前沿</span></div><p class="summary">【解决什么问题】
+在浏览器里做实时海面，通常要在 JavaScript 或 GPU 计算里跑 FFT 海浪模拟。这个示例把波浪计算放进一个只有 5,970 字节（gzip 后约 3 KB）、不从 JavaScript 导入任何东西的 WebAssembly 模块，再用一段很短的 WGSL 着色器绘制，展示了一种体积极小、可静态托管的 Web 海面方案。
+
+【应用场景】
+网页游戏、交互展示和作品集里的海面背景；也适合了解“WASM 负责模拟、WebGPU 负责绘制”的分工方式，以及手写/极小 WASM 模块的体积控制。
+
+【技术要点】
+- 波浪合成：启动时计算一次初始波谱（结合 JONSWAP 与 Phillips 模型）并常驻内存，同时烘焙云、泡沫和细小波纹的静态纹理。每帧从波谱生成两张 256×256 波浪场，用逆 FFT 把波谱变成浪高和水平位移，使用一次处理四个值的 SIMD 指令，同一步还写出斜率和泡沫场。
+- 无缝循环：波速经过量化，使每个波在 10 秒内完成整数个周期，因此动画是 10 秒循环；原文称对比循环首尾，送往 GPU 的数据没有一个字节不同。
+- 与页面的接口：模块每帧暴露一个函数，接收画布尺寸、毫秒时间和选择相机的 flags，返回一个 64 字节参数块的地址（相机高度、俯仰、浪高范围等）；另一个函数返回各缓冲区在模块内存中的位置和长度。波浪场每帧作为带硬件线性过滤的纹理上传，默认 16 位浮点，`?f32=1` 可在支持时改用 32 位浮点。
+- 绘制：WGSL 着色器采样这些纹理，从相机发射光线步进直到碰到浪面，再着色海水与天空。内部分辨率会动态缩放以保持 60 FPS（`?drs=0` 关闭）。内存固定为 16 MiB，不会增长。
+- 校验数据（作者提供）：与同一场景的 x86-64 版本在 1080×1080、3.5 秒处的渲染结果相比，32 位纹理时 PSNR 为 51.29 dB，16 位时为 49.66 dB；在单个 2.50 GHz Intel Xeon vCPU 上用 Node 运行，WASM 步骤每帧中位数 5.47 ms；在 Mac 上用 Chrome 以 1440×900 打开，页面角落显示 60 fps。
+
+【怎么工作的】
+页面加载后初始化 WASM 模块，模块先算好波谱和静态纹理。每一帧，模块用 SIMD 逆 FFT 生成波浪高度、位移、斜率和泡沫场，页面把这些场上传为纹理，并把相机参数写进着色器；WGSL 着色器对浪面做光线步进，输出海水和天空，同时按帧率调整内部分辨率。打包好的 ocean.wasm 与源码一起提交，整个目录是无需构建的静态站点。
+
+注：性能和画质数据来自作者，本站只确认线上页面 https://ocean-wasm.vercel.dev/ 可以访问，未实测帧率。Codrops 页面没有标注发布日期；源码所在的 vercel-labs/zerolang PR #596 创建于 2026-12-19 00:51（香港时间）。</p><div class="more"><div class="why"><h4>为什么有用</h4><p>一个很小、可读的 Web 海洋实现：CPU 端 SIMD FFT 负责波浪，WebGPU 光线步进负责绘制，并附带与原生版本的画质对比和体积数据，适合当作浏览器海面效果的参考。</p></div><div class="try"><h4>值得试</h4><p>在支持 WebGPU 的 Chrome / Edge 打开 https://ocean-wasm.vercel.dev/，按 1/2/3 切换相机、空格暂停；源码在 https://github.com/vercel-labs/zerolang/tree/main/examples/ocean-wasm，本地可用 `python3 -m http.server 8000 --directory examples/ocean-wasm` 运行。</p></div></div><div class="acts"><a class="btn primary orig" href="https://tympanus.net/codrops/discover/ocean-wasm/" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a><button type="button" class="btn tog" aria-expanded="false">展开全文</button><button type="button" class="btn rd" aria-pressed="false">标记已读</button></div></article><article class="item" id="a-beca32428f61" data-id="beca32428f61" data-sec="picks" data-topics="效率" data-dir="游戏开发" data-date="2026-12-22" data-key="2026-12-22|97" data-source="DEV Community (Brian Darlianto / Bos Warung)" data-text="bos warung 复盘：react three fiber 3d 多人网页游戏面向低端手机，城市画面 draw call 从 401 降到 96，自适应分辨率只降不升，数据库批量写入 p95 从 177 ms 降到 88 ms dev community (brian darlianto / bos warung) 【解决什么问题】
+面向低端 android 手机的 3d 多人浏览器游戏，很多玩家从 instagram 或 tiktok 内的链接、用移动数据打开，首屏卡顿就会流失。文章总结了作者实际测量后有效的优化，而不是罗列所有技巧。
+
+【应用场景】
+用 react three fiber / three.js 做的手机网页游戏和 web 3d 应用，尤其是玩家设备偏弱、需要控制首屏加载、发热和服务器写入压力的项目。
+
+【技术要点】
+- 在慢速手机配置上测量生产构建：开发模式下 vite 加 react 开发版约占当时性能分析中一半的 cpu 时间，而这些开销在生产环境不存在。之后统一用生产构建，在无头 chrome 中设置 6 倍 cpu 降速、“fast 4g”、375×667 视口，每次重复 3 次，记录首屏时间、最长主线程卡顿、帧时间和 draw call。
+- draw call 从 401 降到 96：对重复物体做实例化，合并不会单独移动的静态几何，共享贴图和材质以便合批，只有最近的商店保留完整细节，屏幕外角色不更新骨骼。城市画面的 draw call 从 401 降到 96，帧时间中位数从 21–28 ms 降到约 7 ms。
+- 按需渲染：画面不变时不全速绘制。触摸或拖动时满帧率，空闲时限制为低帧率，地图不可见时不绘制，落地页空闲一小段时间后停止绘制，弱手机上更早停止。
+- 分辨率只降不升：初始像素比上限为 1.5；每 45 帧统计一次，低于 30 fps 就下调 0.25，最低 0.75。早期版本在 fps 高于 55 时会升回去，结果加载卡顿后反复升降，画布缩放 6 到 8 次，画面闪烁，bloom 还会被永久关闭。现在场景就绪后先等 8 秒再判断，并且只降不升；分辨率一旦下调就关闭 bloom，并记入 localstorage。
+- 资源体积：角色和特效用 draco 压缩，一个村民模型约 51 kb；所有角色共用一个动画文件；每个战斗特效不超过 200 个三角形。服务器原本没有对 .glb 开启 gzip，开启后共享动画文件从 148 kb 降到 31 kb。商店页面延迟加载背景音乐等资源后，首次下载从 2.8 mb 降到 2.0 mb，在降速测试中首屏从 3.68 秒降到 3.10 秒；落地页最长主线程卡顿从 2.1–2.5 秒降到 0.7 秒。
+- 多人与服务端：colyseus 房间每 100 ms 发送一次状态补丁；城市频道最多 30 人，狩猎场频道最多 15 人，满了就分流到下一个频道。用真实数据副本和 500 个模拟玩家压测时，瓶颈在数据库：每批操作都会重写商店的全部子表。改为只写回变化的行后，批量写入 p50 从 67 ms 降到 40 ms，p95 从 177 ms 降到 88 ms，mysql cpu 从 158% 降到 34%。另外游戏只支持横屏，减少了布局和测试工作量。
+
+【怎么工作的】
+先在接近目标用户的条件下建立基线，再依次处理每帧提交量（实例化、合并、共享材质、屏幕外停更）、无效绘制（按需渲染）、像素量（单向自适应分辨率）和下载体积（draco、gzip、延迟加载）；服务端则通过限制房间人数和只写变化的数据行来降低负载。
+
+注：所有数据来自作者的测量，本站未复测。游戏界面目前只有印尼语。 效率 游戏开发 2026-12-22 这是一份面向低端手机的 web 游戏性能清单，每一项都有前后数据；“自适应画质在同一场景内只降不升”和“检查服务器是否压缩了 3d 文件”这两点尤其容易被忽略。 在自己的 web 游戏生产构建上，用 chrome devtools 设置 6 倍 cpu 降速和 fast 4g，记录 draw call 与帧时间；检查服务器响应头里 .glb/.gltf 是否带 content-encoding: gzip 或 br；如果自适应分辨率会来回升降，改成只降不升，并在场景就绪后延迟几秒再开始判断。"><div class="ihead"><h3><a class="orig" href="https://dev.to/brian_darlianto/how-we-made-a-3d-multiplayer-browser-game-run-on-low-end-phones-2709" target="_blank" rel="noopener noreferrer">Bos Warung 复盘：React Three Fiber 3D 多人网页游戏面向低端手机，城市画面 Draw Call 从 401 降到 96，自适应分辨率只降不升，数据库批量写入 p95 从 177 ms 降到 88 ms</a></h3><button type="button" class="star" aria-pressed="false" aria-label="收藏" title="收藏(s)">☆</button></div><div class="meta"><span>DEV Community (Brian Darlianto / Bos Warung)</span><span>发布:2026-12-21</span></div><div class="chips"><span class="chip dir d-1">游戏开发</span><span class="chip t-0">效率</span></div><p class="summary">【解决什么问题】
+面向低端 Android 手机的 3D 多人浏览器游戏，很多玩家从 Instagram 或 TikTok 内的链接、用移动数据打开，首屏卡顿就会流失。文章总结了作者实际测量后有效的优化，而不是罗列所有技巧。
+
+【应用场景】
+用 React Three Fiber / Three.js 做的手机网页游戏和 Web 3D 应用，尤其是玩家设备偏弱、需要控制首屏加载、发热和服务器写入压力的项目。
+
+【技术要点】
+- 在慢速手机配置上测量生产构建：开发模式下 Vite 加 React 开发版约占当时性能分析中一半的 CPU 时间，而这些开销在生产环境不存在。之后统一用生产构建，在无头 Chrome 中设置 6 倍 CPU 降速、“Fast 4G”、375×667 视口，每次重复 3 次，记录首屏时间、最长主线程卡顿、帧时间和 Draw Call。
+- Draw Call 从 401 降到 96：对重复物体做实例化，合并不会单独移动的静态几何，共享贴图和材质以便合批，只有最近的商店保留完整细节，屏幕外角色不更新骨骼。城市画面的 Draw Call 从 401 降到 96，帧时间中位数从 21–28 ms 降到约 7 ms。
+- 按需渲染：画面不变时不全速绘制。触摸或拖动时满帧率，空闲时限制为低帧率，地图不可见时不绘制，落地页空闲一小段时间后停止绘制，弱手机上更早停止。
+- 分辨率只降不升：初始像素比上限为 1.5；每 45 帧统计一次，低于 30 fps 就下调 0.25，最低 0.75。早期版本在 fps 高于 55 时会升回去，结果加载卡顿后反复升降，画布缩放 6 到 8 次，画面闪烁，bloom 还会被永久关闭。现在场景就绪后先等 8 秒再判断，并且只降不升；分辨率一旦下调就关闭 bloom，并记入 localStorage。
+- 资源体积：角色和特效用 Draco 压缩，一个村民模型约 51 KB；所有角色共用一个动画文件；每个战斗特效不超过 200 个三角形。服务器原本没有对 .glb 开启 gzip，开启后共享动画文件从 148 KB 降到 31 KB。商店页面延迟加载背景音乐等资源后，首次下载从 2.8 MB 降到 2.0 MB，在降速测试中首屏从 3.68 秒降到 3.10 秒；落地页最长主线程卡顿从 2.1–2.5 秒降到 0.7 秒。
+- 多人与服务端：Colyseus 房间每 100 ms 发送一次状态补丁；城市频道最多 30 人，狩猎场频道最多 15 人，满了就分流到下一个频道。用真实数据副本和 500 个模拟玩家压测时，瓶颈在数据库：每批操作都会重写商店的全部子表。改为只写回变化的行后，批量写入 p50 从 67 ms 降到 40 ms，p95 从 177 ms 降到 88 ms，MySQL CPU 从 158% 降到 34%。另外游戏只支持横屏，减少了布局和测试工作量。
+
+【怎么工作的】
+先在接近目标用户的条件下建立基线，再依次处理每帧提交量（实例化、合并、共享材质、屏幕外停更）、无效绘制（按需渲染）、像素量（单向自适应分辨率）和下载体积（Draco、gzip、延迟加载）；服务端则通过限制房间人数和只写变化的数据行来降低负载。
+
+注：所有数据来自作者的测量，本站未复测。游戏界面目前只有印尼语。</p><div class="more"><div class="why"><h4>为什么有用</h4><p>这是一份面向低端手机的 Web 游戏性能清单，每一项都有前后数据；“自适应画质在同一场景内只降不升”和“检查服务器是否压缩了 3D 文件”这两点尤其容易被忽略。</p></div><div class="try"><h4>值得试</h4><p>在自己的 Web 游戏生产构建上，用 Chrome DevTools 设置 6 倍 CPU 降速和 Fast 4G，记录 Draw Call 与帧时间；检查服务器响应头里 .glb/.gltf 是否带 Content-Encoding: gzip 或 br；如果自适应分辨率会来回升降，改成只降不升，并在场景就绪后延迟几秒再开始判断。</p></div></div><div class="acts"><a class="btn primary orig" href="https://dev.to/brian_darlianto/how-we-made-a-3d-multiplayer-browser-game-run-on-low-end-phones-2709" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a><button type="button" class="btn tog" aria-expanded="false">展开全文</button><button type="button" class="btn rd" aria-pressed="false">标记已读</button></div></article><article class="item" id="a-82169ecd5369" data-id="82169ecd5369" data-sec="picks" data-topics="工具" data-dir="图形渲染" data-date="2026-12-22" data-key="2026-12-22|96" data-source="Amini Allight（个人博客）" data-text="gvrl：面向自定义引擎的离线光照贴图烘焙工具（vulkan 光追 + gltf），以及 gl_rayflagsterminateonfirsthitext 并不等于“取最近交点”的坑 amini allight（个人博客） 【解决什么问题】
+静态光照贴图能得到比实时光照更细致的间接光，但需要一套基于光线追踪的离线烘焙器，和游戏的实时渲染器原理完全不同；不用现成引擎的话，自己实现工作量大，也容易出错。作者因此做了 gvrl，一个与引擎无关的通用静态光照贴图烘焙器。文章同时记录了一个光线查询标志位引发的错误。
+
+【应用场景】
+使用自定义引擎、关卡较小且时间固定的游戏（作者举例：类似经典 fps 的战役关卡和多人地图），需要离线烘焙间接光；以及在 vulkan 中用 ray query 做相交判断的渲染或烘焙代码。
+
+【技术要点】
+- gvrl 是什么：gitlab 项目说明写的是“基于 vulkan 光线追踪、面向自定义渲染引擎的离线光照贴图烘焙方案”，项目创建于 2026-12-19，采用 gpl v3.0 或更新版本许可。按文章说法，只要场景能用 pbr 较好呈现并能导出为 gltf，就可以生成光照贴图；输出是基于 json 和 data uri 的简单格式，解析后可交给任意图形 api 使用。
+- 静态光照贴图的代价：难以支持动态光照（昼夜变化、闪烁灯光）和动态几何（可开关的门），关卡光照或几何一改就要重新生成，还会增加游戏体积。
+- 坑：作者的对称测试场景烘出来的光照贴图明显不对称，五根柱子里有四根没有在背后墙上投下应有的漫反射阴影。排查后发现原因是从示例代码沿用下来的 `gl_rayflagsterminateonfirsthitext`。作者原本以为它的意思是“只返回最近的交点”。
+- 正确含义：vulkan 文档写明，不带 terminateonfirsthitkhr 时，实现必须一直跟踪最近的已确认交点，直到所有几何都被测试完；带上该标志时，一旦确认第一个交点就结束追踪。也就是说，“first hit”指遍历加速结构时最先找到的交点，而不是离光线起点最近的交点。由于加速结构由厂商以不透明方式构建，远处的三角形可能在遍历中先被找到。这个标志本是为光追阴影设计的性能优化，因为判断是否在阴影中只需要任意一个交点。
+- 作者的反思：应该使用光线追踪管线，而不是 ray query；ray query 主要适合在已有渲染管线上叠加光追功能或实现光追阴影。
+
+【怎么工作的】
+烘焙器从光照贴图上的每个像素反推场景中的位置和方向并发射光线，光线在三角形之间多次反弹，累积各表面材质的影响，直到反弹次数用完，或击中天空、光源。gvrl 用 vulkan 硬件光追完成这一过程，输入 gltf 场景，输出光照贴图数据。如果相交查询提前在“第一个”而非“最近”的交点处结束，可见性和阴影判断就会出错，烘焙结果随之出现漏影和不对称。
+
+注：本站阅读了文章和 gitlab 项目页，没有下载或运行 gvrl，其烘焙质量和速度未经验证。 工具 图形渲染 2026-12-22 一是给自定义引擎提供了一个现成的离线光照贴图烘焙工具；二是提醒一个容易照抄示例代码带进来的 ray query 标志位误用，症状是随机漏掉阴影或出现穿透。 查看 https://gitlab.com/amini-allight/gvrl；检查自己项目里的 ray query 代码是否设置了 `gl_rayflagsterminateonfirsthitext`，如果需要的是最近交点（例如反射、烘焙、拾取），就不要用这个标志。"><div class="ihead"><h3><a class="orig" href="https://amini-allight.org/post/introducing-gvrl-and-watch-out-for-gl_rayflagsterminateonfirsthitext" target="_blank" rel="noopener noreferrer">gVRL：面向自定义引擎的离线光照贴图烘焙工具（Vulkan 光追 + glTF），以及 gl_RayFlagsTerminateOnFirstHitEXT 并不等于“取最近交点”的坑</a></h3><button type="button" class="star" aria-pressed="false" aria-label="收藏" title="收藏(s)">☆</button></div><div class="meta"><span>Amini Allight（个人博客）</span><span>发布:2026-12-19</span></div><div class="chips"><span class="chip dir d-0">图形渲染</span><span class="chip t-1">工具</span></div><p class="summary">【解决什么问题】
+静态光照贴图能得到比实时光照更细致的间接光，但需要一套基于光线追踪的离线烘焙器，和游戏的实时渲染器原理完全不同；不用现成引擎的话，自己实现工作量大，也容易出错。作者因此做了 gVRL，一个与引擎无关的通用静态光照贴图烘焙器。文章同时记录了一个光线查询标志位引发的错误。
+
+【应用场景】
+使用自定义引擎、关卡较小且时间固定的游戏（作者举例：类似经典 FPS 的战役关卡和多人地图），需要离线烘焙间接光；以及在 Vulkan 中用 ray query 做相交判断的渲染或烘焙代码。
+
+【技术要点】
+- gVRL 是什么：GitLab 项目说明写的是“基于 Vulkan 光线追踪、面向自定义渲染引擎的离线光照贴图烘焙方案”，项目创建于 2026-12-19，采用 GPL v3.0 或更新版本许可。按文章说法，只要场景能用 PBR 较好呈现并能导出为 glTF，就可以生成光照贴图；输出是基于 JSON 和 data URI 的简单格式，解析后可交给任意图形 API 使用。
+- 静态光照贴图的代价：难以支持动态光照（昼夜变化、闪烁灯光）和动态几何（可开关的门），关卡光照或几何一改就要重新生成，还会增加游戏体积。
+- 坑：作者的对称测试场景烘出来的光照贴图明显不对称，五根柱子里有四根没有在背后墙上投下应有的漫反射阴影。排查后发现原因是从示例代码沿用下来的 `gl_RayFlagsTerminateOnFirstHitEXT`。作者原本以为它的意思是“只返回最近的交点”。
+- 正确含义：Vulkan 文档写明，不带 TerminateOnFirstHitKHR 时，实现必须一直跟踪最近的已确认交点，直到所有几何都被测试完；带上该标志时，一旦确认第一个交点就结束追踪。也就是说，“first hit”指遍历加速结构时最先找到的交点，而不是离光线起点最近的交点。由于加速结构由厂商以不透明方式构建，远处的三角形可能在遍历中先被找到。这个标志本是为光追阴影设计的性能优化，因为判断是否在阴影中只需要任意一个交点。
+- 作者的反思：应该使用光线追踪管线，而不是 ray query；ray query 主要适合在已有渲染管线上叠加光追功能或实现光追阴影。
+
+【怎么工作的】
+烘焙器从光照贴图上的每个像素反推场景中的位置和方向并发射光线，光线在三角形之间多次反弹，累积各表面材质的影响，直到反弹次数用完，或击中天空、光源。gVRL 用 Vulkan 硬件光追完成这一过程，输入 glTF 场景，输出光照贴图数据。如果相交查询提前在“第一个”而非“最近”的交点处结束，可见性和阴影判断就会出错，烘焙结果随之出现漏影和不对称。
+
+注：本站阅读了文章和 GitLab 项目页，没有下载或运行 gVRL，其烘焙质量和速度未经验证。</p><div class="more"><div class="why"><h4>为什么有用</h4><p>一是给自定义引擎提供了一个现成的离线光照贴图烘焙工具；二是提醒一个容易照抄示例代码带进来的 ray query 标志位误用，症状是随机漏掉阴影或出现穿透。</p></div><div class="try"><h4>值得试</h4><p>查看 https://gitlab.com/amini-allight/gvrl；检查自己项目里的 ray query 代码是否设置了 `gl_RayFlagsTerminateOnFirstHitEXT`，如果需要的是最近交点（例如反射、烘焙、拾取），就不要用这个标志。</p></div></div><div class="acts"><a class="btn primary orig" href="https://amini-allight.org/post/introducing-gvrl-and-watch-out-for-gl_rayflagsterminateonfirsthitext" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a><button type="button" class="btn tog" aria-expanded="false">展开全文</button><button type="button" class="btn rd" aria-pressed="false">标记已读</button></div></article><article class="item" id="a-6484fdb70fc6" data-id="6484fdb70fc6" data-sec="picks" data-topics="工具" data-dir="AI 工具" data-date="2026-12-22" data-key="2026-12-22|95" data-source="GitHub (anthropics/claude-code)" data-text="claude code v2.1.354：opus 5.6 / sonnet 5.6 成为多数方案的默认模型，新增向连接器发送本地文件、shift+↑/↓ 调整 effort，并修复 worktree 误删等回归 github (anthropics/claude-code) 【解决什么问题】
+这是 claude code 在 2026-12-21 发布的版本（github 页面显示 21 dec 19:35）。它把新一代 opus 和 sonnet 模型设为默认，并修正了前几个版本引入的若干回归，包括 worktree 被误删、代码审查比对错分支等问题。
+
+【应用场景】
+日常使用 claude code 终端、vs code 或桌面版写代码的开发者；使用 bedrock、vertex、foundry 等云平台，或需要沙箱权限控制的团队。
+
+【技术要点】
+- 新模型：新增 claude opus 5.6（`claude-opus-5-6`）和 sonnet 5.6（`claude-sonnet-5-6`），在多数方案和平台上成为默认模型，均为 1m 上下文；发布说明列出的价格分别是每百万 token 4/20 美元和 2/10 美元。账号里保存的 5.5 选择会迁移到 5.6（企业版需管理员先允许）；5.6 上 effort 从 medium 开始，之前为 5.5 保存的 effort 或自动压缩窗口不会沿用，需要用 `/effort` 或 `/autocompact` 重新设置。
+- 平台差异：企业版默认关闭 5.6，需管理员开启；amazon bedrock 的 mantle 端点暂不支持；bedrock 在欧盟、日本、澳大利亚区域继续使用旧模型；microsoft foundry 的默认模型改为 sonnet 5.6。默认 opus 改为需要数据保留的模型，除非组织已确认零数据保留；想继续用 opus 5.5 可设置 `anthropic_default_opus_model`。
+- 文件与连接器：支持把本地文件发送给支持此功能的连接器，首次向每个连接器发送前会询问；也可以保存连接器提供的文件，存放在 `~/.claude/projects` 下的 connector-downloads 目录。团队版和企业版需要所有者开启 file transfers。
+- 交互与沙箱：shift+↑/↓ 调整 effort；新增 `sandbox.filesystem.ask`，被沙箱禁止打开的路径会先弹窗询问；在另一个终端恢复一个仍在别处打开的会话时会给出提示；auto memory 的 memory.md 超过 200 行或 25kb 加载上限时，启动时会警告；全屏模式下宽表格和代码块可以用鼠标横向滚动。
+- 修复：`claude -p --json-schema` 在内容过滤中止回复时误报成功（2.1.353 回归）；`/code-review --base &lt;branch&gt;` 经常审查该分支而不是自己的改动（2.1.349 回归）；删除一个后台会话时，连带删掉另一个已停止会话所在的 worktree 及其中未提交的改动；后台子代理在自己的 worktree 中尚未做任何修改时，如果在用量上限或轮次上限后恢复，会去改主检出目录；通过 sshfs 保存时，如果服务器无法写入新内容，文件会被清空或损坏，现在改为保存失败并保留旧文件。
+
+【怎么工作的】
+升级后，默认模型按所在方案和平台的规则切换到 5.6，或保持旧模型；用户可以用 `/model` 切回 5.5。effort、文件传输和沙箱询问分别通过快捷键、连接器权限开关和 `sandbox.filesystem.ask` 配置控制。
+
+注：模型能力和价格为 anthropic 发布说明中的说法，本站未测试。 工具 ai 工具 2026-12-22 升级前可以先确认默认模型、effort 和数据保留策略是否会变化；如果你用后台会话或 worktree，这次修复的误删和误改主检出目录问题值得留意。 升级后运行 `/status` 查看当前模型，用 `/model claude-opus-5-5` 可切回旧版；在设置中按需添加 `sandbox.filesystem.ask` 路径列表。"><div class="ihead"><h3><a class="orig" href="https://github.com/anthropics/claude-code/releases/tag/v2.1.354" target="_blank" rel="noopener noreferrer">Claude Code v2.1.354：Opus 5.6 / Sonnet 5.6 成为多数方案的默认模型，新增向连接器发送本地文件、Shift+↑/↓ 调整 effort，并修复 worktree 误删等回归</a></h3><button type="button" class="star" aria-pressed="false" aria-label="收藏" title="收藏(s)">☆</button></div><div class="meta"><span>GitHub (anthropics/claude-code)</span><span>发布:2026-12-21</span></div><div class="chips"><span class="chip dir d-2">AI 工具</span><span class="chip t-1">工具</span></div><p class="summary">【解决什么问题】
+这是 Claude Code 在 2026-12-21 发布的版本（GitHub 页面显示 21 Dec 19:35）。它把新一代 Opus 和 Sonnet 模型设为默认，并修正了前几个版本引入的若干回归，包括 worktree 被误删、代码审查比对错分支等问题。
+
+【应用场景】
+日常使用 Claude Code 终端、VS Code 或桌面版写代码的开发者；使用 Bedrock、Vertex、Foundry 等云平台，或需要沙箱权限控制的团队。
+
+【技术要点】
+- 新模型：新增 Claude Opus 5.6（`claude-opus-5-6`）和 Sonnet 5.6（`claude-sonnet-5-6`），在多数方案和平台上成为默认模型，均为 1M 上下文；发布说明列出的价格分别是每百万 token 4/20 美元和 2/10 美元。账号里保存的 5.5 选择会迁移到 5.6（企业版需管理员先允许）；5.6 上 effort 从 medium 开始，之前为 5.5 保存的 effort 或自动压缩窗口不会沿用，需要用 `/effort` 或 `/autocompact` 重新设置。
+- 平台差异：企业版默认关闭 5.6，需管理员开启；Amazon Bedrock 的 Mantle 端点暂不支持；Bedrock 在欧盟、日本、澳大利亚区域继续使用旧模型；Microsoft Foundry 的默认模型改为 Sonnet 5.6。默认 Opus 改为需要数据保留的模型，除非组织已确认零数据保留；想继续用 Opus 5.5 可设置 `ANTHROPIC_DEFAULT_OPUS_MODEL`。
+- 文件与连接器：支持把本地文件发送给支持此功能的连接器，首次向每个连接器发送前会询问；也可以保存连接器提供的文件，存放在 `~/.claude/projects` 下的 connector-downloads 目录。团队版和企业版需要所有者开启 File transfers。
+- 交互与沙箱：Shift+↑/↓ 调整 effort；新增 `sandbox.filesystem.ask`，被沙箱禁止打开的路径会先弹窗询问；在另一个终端恢复一个仍在别处打开的会话时会给出提示；auto memory 的 MEMORY.md 超过 200 行或 25KB 加载上限时，启动时会警告；全屏模式下宽表格和代码块可以用鼠标横向滚动。
+- 修复：`claude -p --json-schema` 在内容过滤中止回复时误报成功（2.1.353 回归）；`/code-review --base &lt;branch&gt;` 经常审查该分支而不是自己的改动（2.1.349 回归）；删除一个后台会话时，连带删掉另一个已停止会话所在的 worktree 及其中未提交的改动；后台子代理在自己的 worktree 中尚未做任何修改时，如果在用量上限或轮次上限后恢复，会去改主检出目录；通过 sshfs 保存时，如果服务器无法写入新内容，文件会被清空或损坏，现在改为保存失败并保留旧文件。
+
+【怎么工作的】
+升级后，默认模型按所在方案和平台的规则切换到 5.6，或保持旧模型；用户可以用 `/model` 切回 5.5。effort、文件传输和沙箱询问分别通过快捷键、连接器权限开关和 `sandbox.filesystem.ask` 配置控制。
+
+注：模型能力和价格为 Anthropic 发布说明中的说法，本站未测试。</p><div class="more"><div class="why"><h4>为什么有用</h4><p>升级前可以先确认默认模型、effort 和数据保留策略是否会变化；如果你用后台会话或 worktree，这次修复的误删和误改主检出目录问题值得留意。</p></div><div class="try"><h4>值得试</h4><p>升级后运行 `/status` 查看当前模型，用 `/model claude-opus-5-5` 可切回旧版；在设置中按需添加 `sandbox.filesystem.ask` 路径列表。</p></div></div><div class="acts"><a class="btn primary orig" href="https://github.com/anthropics/claude-code/releases/tag/v2.1.354" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a><button type="button" class="btn tog" aria-expanded="false">展开全文</button><button type="button" class="btn rd" aria-pressed="false">标记已读</button></div></article></section><nav class="pager"><a href="2026-12-21.html">← 前一天 2026-12-21</a><span></span></nav>
+</main>
+<footer class="wrap foot"><div class="foot-row"><span>每日更新 · 图形渲染 / 游戏开发 / AI 工具</span><span class="flinks">订阅 RSS:<a href="../feed.xml">UE 日报</a><a href="../picks/feed.xml">每日精选</a><a href="../feeds/feed.xml">订阅源聚合</a></span></div><div class="foot-row"><span class="flinks">归档:<a href="../picks/index.html">每日精选(可筛选)</a><a href="../issues/index.html">UE 日报(可筛选)</a><a href="../archive.html">全部往期</a></span></div></footer>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<script src="../assets/app.js"></script>
+</body>
+</html>
