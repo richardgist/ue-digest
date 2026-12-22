@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T09:30+08:00",
+ "updated": "2026-12-22T08:58+08:00",
  "keep_days": 30,
  "status": {
   "Unreal Engine 官方": {
@@ -8,7 +8,7 @@
    "ok": true,
    "error": null,
    "title": "Unreal Engine - News, Developer Interviews, Spotlights, Tech Blogs",
-   "checked": "2026-12-21T09:30+08:00",
+   "checked": "2026-12-22T08:58+08:00",
    "last_new": 0
   },
   "NVIDIA Technical Blog": {
@@ -17,7 +17,7 @@
    "ok": true,
    "error": null,
    "title": "NVIDIA Technical Blog",
-   "checked": "2026-12-21T09:30+08:00",
+   "checked": "2026-12-22T08:58+08:00",
    "last_new": 0
   },
   "AMD GPUOpen": {
@@ -26,7 +26,7 @@
    "ok": true,
    "error": null,
    "title": "AMD GPUOpen",
-   "checked": "2026-12-21T09:30+08:00",
+   "checked": "2026-12-22T08:58+08:00",
    "last_new": 0
   },
   "Jendrik Illner(Graphics Programming Weekly)": {
@@ -35,8 +35,8 @@
    "ok": true,
    "error": null,
    "title": "Jendrik Illner - 3D Programmer on Jendrik Illner - 3D Programmer",
-   "checked": "2026-12-21T09:30+08:00",
-   "last_new": 0
+   "checked": "2026-12-22T08:58+08:00",
+   "last_new": 1
   },
   "Aras Pranckevičius": {
    "url": "https://aras-p.info/atom.xml",
@@ -44,7 +44,7 @@
    "ok": true,
    "error": null,
    "title": "Aras' website",
-   "checked": "2026-12-21T09:30+08:00",
+   "checked": "2026-12-22T08:58+08:00",
    "last_new": 0
   },
   "Tom Looman(UE 性能与渲染)": {
@@ -53,7 +53,7 @@
    "ok": true,
    "error": null,
    "title": "Tom Looman",
-   "checked": "2026-12-21T09:30+08:00",
+   "checked": "2026-12-22T08:58+08:00",
    "last_new": 0
   },
   "Unity Blog": {
@@ -62,7 +62,7 @@
    "ok": true,
    "error": null,
    "title": "Unity Blog RSS Feed",
-   "checked": "2026-12-21T09:30+08:00",
+   "checked": "2026-12-22T08:58+08:00",
    "last_new": 0
   },
   "Game Developer": {
@@ -71,7 +71,7 @@
    "ok": false,
    "error": "HTTPError: HTTP Error 403: Forbidden",
    "title": "gamedeveloper",
-   "checked": "2026-12-21T09:30+08:00",
+   "checked": "2026-12-22T08:58+08:00",
    "last_new": 0
   },
   "Godot Engine": {
@@ -80,7 +80,7 @@
    "ok": true,
    "error": null,
    "title": "Godot Engine Official",
-   "checked": "2026-12-21T09:30+08:00",
+   "checked": "2026-12-22T08:58+08:00",
    "last_new": 0
   },
   "Simon Willison": {
@@ -89,8 +89,8 @@
    "ok": true,
    "error": null,
    "title": "Simon Willison's Weblog",
-   "checked": "2026-12-21T09:30+08:00",
-   "last_new": 0
+   "checked": "2026-12-22T08:58+08:00",
+   "last_new": 3
   },
   "Hacker News 首页(250 分以上)": {
    "url": "https://hnrss.org/frontpage?points=250",
@@ -98,8 +98,8 @@
    "ok": true,
    "error": null,
    "title": "Hacker News: Front Page",
-   "checked": "2026-12-21T09:30+08:00",
-   "last_new": 1
+   "checked": "2026-12-22T08:58+08:00",
+   "last_new": 11
   },
   "Hugging Face Blog": {
    "url": "https://huggingface.co/blog/feed.xml",
@@ -107,11 +107,187 @@
    "ok": true,
    "error": null,
    "title": "Hugging Face - Blog",
-   "checked": "2026-12-21T09:30+08:00",
-   "last_new": 0
+   "checked": "2026-12-22T08:58+08:00",
+   "last_new": 2
   }
  },
  "entries": [
+  {
+   "id": "60cc3cb454d4",
+   "title": "Quoting Artificial Analysis",
+   "link": "https://simonwillison.net/2026/Dec/21/artificial-analysis/",
+   "summary": "Anthropic has released Claude Opus 5.6 and Claude Sonnet 5.6, with Opus 5.6 taking the #1 spot on the Artificial Analysis Intelligence Index at less than half the Cost per Task versus Fable 5.2 Claude Opus 5.6 (max) scores 65 on the Intelligence Index, up 3 points from the previous top-scorer Fable 5.2 and up 10 points from Opus 5.5. It is strong at every effort level: Opus 5.6 (low) scores higher than Opus 5.5 (max) (59 vs. 55). — Artificial Analysis Tags: anthropic , claude …",
+   "source": "Simon Willison",
+   "topic": "AI 工具",
+   "comments": null,
+   "date": "2026-12-22T07:59+08:00",
+   "first_seen": "2026-12-22T08:58+08:00"
+  },
+  {
+   "id": "55d928539719",
+   "title": "Claude 5.6 Sonnet and Opus, provided Anthropic will let them work for you",
+   "link": "https://simonwillison.net/2026/Dec/21/claude-5-6/",
+   "summary": "Anthropic released two new models today , presumably their last releases before Christmas. Claude Sonnet 5.6 and Claude Opus 5.6 are priced the same as their predecessors but appear to be major upgrades in terms of capabilities. They're accompanied by a 2x usage limit and a free reset for Anthropic subscribers to use during the holiday period. The release is overshadowed by Anthropic's recent announcement of new restrictions on how their models can be used, best expressed in this tweet by…",
+   "source": "Simon Willison",
+   "topic": "AI 工具",
+   "comments": null,
+   "date": "2026-12-22T07:47+08:00",
+   "first_seen": "2026-12-22T08:58+08:00"
+  },
+  {
+   "id": "081550d54df2",
+   "title": "Opus 5.6 can't write a tokenizer",
+   "link": "https://claude.ai/share/0d902ed2-54a7-4197-9558-4317fb8ca8b1",
+   "summary": "Hacker News 热度:458 分,134 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50999227",
+   "date": "2026-12-22T07:34+08:00",
+   "first_seen": "2026-12-22T08:58+08:00"
+  },
+  {
+   "id": "21b671c63cd1",
+   "title": "Don't cancel your subscriptions, open-source your traces",
+   "link": "https://www.jonat.li/writing/share-your-traces",
+   "summary": "Hacker News 热度:560 分,131 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50997088",
+   "date": "2026-12-22T04:45+08:00",
+   "first_seen": "2026-12-22T08:58+08:00"
+  },
+  {
+   "id": "459af7e45b0c",
+   "title": "Datasette Files (Datasette Advent Day 21)",
+   "link": "https://simonwillison.net/2026/Dec/21/datasette-files/",
+   "summary": "Datasette Files (Datasette Advent Day 21) datasette-files is a plugin that adds file storage and management to Datasette. File content is stored in a BLOB table, on the filesystem, or in object storage using plugins like datasette-files-s3 . Files can be attached to existing rows, or you can populate a table automatically with a row for every file in an uploaded batch. You can preview it in your browser using Datasette Lite. Tags: youtube , datasette , datasette-lite",
+   "source": "Simon Willison",
+   "topic": "AI 工具",
+   "comments": null,
+   "date": "2026-12-22T04:27+08:00",
+   "first_seen": "2026-12-22T08:58+08:00"
+  },
+  {
+   "id": "6079b1761c88",
+   "title": "Upload your agent logs to accelerate open-source LLM research",
+   "link": "https://commontraces.org/",
+   "summary": "Hacker News 热度:369 分,43 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50996047",
+   "date": "2026-12-22T03:52+08:00",
+   "first_seen": "2026-12-22T08:58+08:00"
+  },
+  {
+   "id": "68c08a330908",
+   "title": "Opus 5.6 and Sonnet 5.6",
+   "link": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+   "summary": "System card: https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb... Comments URL: https://news.ycombinator.com/item?id=50995718 Points: 938 # Comments: 1114",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50995718",
+   "date": "2026-12-22T03:36+08:00",
+   "first_seen": "2026-12-22T08:58+08:00"
+  },
+  {
+   "id": "662b7c25da87",
+   "title": "Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters",
+   "link": "https://huggingface.co/blog/LiquidAI/lfm3-dflash2",
+   "summary": "",
+   "source": "Hugging Face Blog",
+   "topic": "AI 工具",
+   "comments": null,
+   "date": "2026-12-22T02:12+08:00",
+   "first_seen": "2026-12-22T08:58+08:00"
+  },
+  {
+   "id": "692e97cac70a",
+   "title": "Google Antigravity on Android and iOS",
+   "link": "https://antigravity.google/blog/antigravity-mobile/",
+   "summary": "Hacker News 热度:359 分,120 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50994007",
+   "date": "2026-12-22T01:48+08:00",
+   "first_seen": "2026-12-22T08:58+08:00"
+  },
+  {
+   "id": "fa119e6c517b",
+   "title": "From Prompt to Action: Agentic Control of Microduck in Isaac Sim and Jetson Orin Nano",
+   "link": "https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck",
+   "summary": "",
+   "source": "Hugging Face Blog",
+   "topic": "AI 工具",
+   "comments": null,
+   "date": "2026-12-22T01:08+08:00",
+   "first_seen": "2026-12-22T08:58+08:00"
+  },
+  {
+   "id": "714d70d32220",
+   "title": "Pi Roam",
+   "link": "https://pi.dev/roam",
+   "summary": "Hacker News 热度:680 分,197 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50993391",
+   "date": "2026-12-22T01:05+08:00",
+   "first_seen": "2026-12-22T08:58+08:00"
+  },
+  {
+   "id": "ebb4f5c58c59",
+   "title": "4k malicious agent skills on skills.sh deliver a Windows infostealer",
+   "link": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+   "summary": "Hacker News 热度:267 分,84 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50992330",
+   "date": "2026-12-21T23:50+08:00",
+   "first_seen": "2026-12-22T08:58+08:00"
+  },
+  {
+   "id": "ab244d0ebe01",
+   "title": "Darktable 5.8",
+   "link": "https://www.darktable.org/2026/12/darktable-5.8.0-released/",
+   "summary": "Hacker News 热度:265 分,67 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50991037",
+   "date": "2026-12-21T22:25+08:00",
+   "first_seen": "2026-12-22T08:58+08:00"
+  },
+  {
+   "id": "2874c8d5e21b",
+   "title": "OpenAI Voyager",
+   "link": "https://openai.com/index/voyager/",
+   "summary": "Hacker News 热度:524 分,388 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50990681",
+   "date": "2026-12-21T21:58+08:00",
+   "first_seen": "2026-12-22T08:58+08:00"
+  },
+  {
+   "id": "a9a0830cd796",
+   "title": "GPT‑Ada helps physicists make progress on decades-old problems",
+   "link": "https://openai.com/index/gpt-ada-physics/",
+   "summary": "Related: https://www.math.columbia.edu/~woit/wordpress/?p=16057 Comments URL: https://news.ycombinator.com/item?id=50990663 Points: 325 # Comments: 151",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50990663",
+   "date": "2026-12-21T21:56+08:00",
+   "first_seen": "2026-12-22T08:58+08:00"
+  },
+  {
+   "id": "84efded18e0e",
+   "title": "Brain adapts to robotic 'Third Thumb' almost instantly, study finds",
+   "link": "https://www.cam.ac.uk/research/news/brain-adapts-to-robotic-third-thumb-almost-instantly-study-finds",
+   "summary": "Hacker News 热度:317 分,120 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50989948",
+   "date": "2026-12-21T20:54+08:00",
+   "first_seen": "2026-12-22T08:58+08:00"
+  },
   {
    "id": "41400a6d37ec",
    "title": "The Web Component (Datasette Advent Day 20)",
@@ -199,6 +375,17 @@
    "comments": "https://news.ycombinator.com/item?id=50974454",
    "date": "2026-12-20T15:48+08:00",
    "first_seen": "2026-12-21T08:55+08:00"
+  },
+  {
+   "id": "05ad798c8592",
+   "title": "Graphics Programming weekly - Issue 468 - December 20th, 2026",
+   "link": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-468/",
+   "summary": "Into the Woods: Bringing Animated Forests to Real-Time Path Tracing presents a path-tracing demo with 60 million independently animated plants across 25 square kilometers explains how opacity micromaps, reusable cluster acceleration structures, and distance-based LOD preserve foliage appearance while merging motion and geometry additionally covers partitioned acceleration structure updates and adaptive terrain wayback-archive Wave-Optics Glints BRDF: from Research to Production presents an…",
+   "source": "Jendrik Illner(Graphics Programming Weekly)",
+   "topic": "图形渲染",
+   "comments": null,
+   "date": "2026-12-20T12:00+08:00",
+   "first_seen": "2026-12-22T08:58+08:00"
   },
   {
    "id": "e7118ed468fe",
@@ -5941,72 +6128,6 @@
    "comments": "https://news.ycombinator.com/item?id=50596133",
    "date": "2026-11-22T12:04+08:00",
    "first_seen": "2026-11-23T09:02+08:00"
-  },
-  {
-   "id": "bfd1a10b08c9",
-   "title": "Muru",
-   "link": "https://simonwillison.net/2026/Nov/21/muru/",
-   "summary": "Muru Graham Dumpleton started mod_wsgi 20 years ago, and has been thinking about the ideal way to serve Python web applications in production ever since. Muru is his new, AI-assisted Rust server that aims to provide the best possible tools for running ASGI and WSGI Python apps both in development and production. As he did with wrapture , he's been publishing an extraordinarily detailed account of the project as he works on it - as part of his development process. Here's everything he's…",
-   "source": "Simon Willison",
-   "topic": "AI 工具",
-   "comments": null,
-   "date": "2026-11-22T07:56+08:00",
-   "first_seen": "2026-11-22T09:03+08:00"
-  },
-  {
-   "id": "0f3790d718f0",
-   "title": "Inkling-2-Mini in 5.4 GB Memory",
-   "link": "https://github.com/ShinMegamiBoson/lookatmyquant",
-   "summary": "Hacker News 热度:348 分,91 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50591853",
-   "date": "2026-11-22T02:02+08:00",
-   "first_seen": "2026-11-22T09:03+08:00"
-  },
-  {
-   "id": "e5d1a1e0941b",
-   "title": "Lean verification of the Riemann Hypothesis",
-   "link": "https://leanprover-community.github.io/blog/posts/riemann-hypothesis/",
-   "summary": "Hacker News 热度:820 分,662 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50589618",
-   "date": "2026-11-21T22:36+08:00",
-   "first_seen": "2026-11-22T09:03+08:00"
-  },
-  {
-   "id": "d588edeb67e6",
-   "title": "Detonating a pile of lead azide",
-   "link": "https://www.science.org/content/blog-post/detonating-huge-pile-lead-azide-really",
-   "summary": "Hacker News 热度:515 分,345 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50588982",
-   "date": "2026-11-21T21:23+08:00",
-   "first_seen": "2026-11-22T09:03+08:00"
-  },
-  {
-   "id": "411dbf6effed",
-   "title": "My monitor was cutting my download speed by 75%",
-   "link": "https://blog.tymscar.com/posts/studiodisplayethernet/",
-   "summary": "Hacker News 热度:482 分,231 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50587875",
-   "date": "2026-11-21T18:36+08:00",
-   "first_seen": "2026-11-22T09:03+08:00"
-  },
-  {
-   "id": "b6144f452438",
-   "title": "Spacecraft reaches Mercury on second-ever mission to enter its orbit",
-   "link": "https://www.theguardian.com/science/2026/nov/20/spacecraft-mercury-second-ever-mission-orbit-bepicolombo",
-   "summary": "Hacker News 热度:295 分,92 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50587439",
-   "date": "2026-11-21T17:14+08:00",
-   "first_seen": "2026-11-24T08:58+08:00"
   },
   {
    "id": "f96bcdfa0e97",

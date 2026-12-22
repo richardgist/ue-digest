@@ -2,7 +2,7 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
 <title>每日精选</title><link>https://richardgist.github.io/ue-digest/picks/</link>
 <description>每天一批有用的输入:效率方法、好用的工具、前沿信息(科技 / AI / 游戏开发 / 图形 / 编程)</description><language>zh-CN</language>
-<lastBuildDate>Mon, 21 Dec 2026 09:30:45 +0800</lastBuildDate>
+<lastBuildDate>Tue, 22 Dec 2026 08:59:02 +0800</lastBuildDate>
 <atom:link href="https://richardgist.github.io/ue-digest/picks/feed.xml" rel="self" type="application/rss+xml"/>
 <item><title>每日精选 2026-12-21(5 条)</title><link>https://richardgist.github.io/ue-digest/picks/2026-12-21.html</link><guid isPermaLink="true">https://richardgist.github.io/ue-digest/picks/2026-12-21.html</guid><pubDate>Mon, 21 Dec 2026 09:00:00 +0800</pubDate><description>&lt;ul&gt;&lt;li&gt;[前沿] &lt;a href=&quot;https://github.com/mrdoob/three.js/pull/36036&quot;&gt;Three.js PR #36036：新增 WebGPU 综合场景 webgpu_demo_hall，自适应步长体积光 + 半分辨率深度感知上采样将 Haze GPU 耗时削减 78%&lt;/a&gt;(GitHub (mrdoob/three.js))&lt;br&gt;【解决什么问题】
 在浏览器 WebGPU 场景中同时开启体积光（光束与水汽）、实时反射、焦散与间接光照时，体积光步进往往成为帧率瓶颈——在 PR 初版中，仅开启 `VolumeNodeMaterial` 光束就让 M2 Pro 帧率从 60 FPS 掉到约 30 FPS，Haze 通道耗时接近 Bloom 的 15 倍。

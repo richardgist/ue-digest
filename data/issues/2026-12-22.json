@@ -1,0 +1,84 @@
+{
+  "date": "2026-12-22",
+  "items": [
+    {
+      "title": "论坛：UE 5.8–5.9 的 AnimBank 风动植被每重建一次渲染状态，SequenceTransformBuffer 就翻倍（448→896→1792 MiB），第四次重建时崩溃或 GPU 挂起——原因是 UnregisterAnimBank 释放时用错了长度，改一行即可",
+      "url": "https://forums.unrealengine.com/t/ue-5-8-5-9-animbank-wind-buffer-leak-and-crash-on-render-state-rebuild/2885751",
+      "source": "Epic 开发者社区论坛",
+      "published": "2026-12-21",
+      "ue_version": "UE 5.8–5.9（报告者在原版 5.8.3 上复现，在 5.8.3 源码构建上验证修复；Windows / Linux）",
+      "summary": "【解决什么问题】\n使用 AnimBank 做风动的 Nanite 蒙皮植被，平时运行时显存是稳定的，但只要渲染状态被拆掉再重建，存放动画骨骼变换的 GPU 缓冲就会翻倍，而且永远不缩小，最后显存耗尽。切换画质或全局光照档位、切换关卡、植被流送都会触发重建，所以问题会在正常游玩中慢慢累积，却很难在一次短测试里发现。\n\n【应用场景】\n适用于 UE 5.8 和 5.9 中，用 UInstancedSkinnedMeshComponent 加 UAnimBankData 变换提供者驱动风动的 Nanite 蒙皮植被，尤其是 bank 数量多的大场景。报告者的关卡有 124 个 bank，每个 8 条序列。原文在 Windows（D3D12）和 Linux（Vulkan）上复现，没有测移动端。不用 AnimBank 风的项目不受影响。修复需要改引擎源码并自行编译，启动器二进制版无法直接改。\n\n【技术要点】\n以下数据由报告者 ExcellentArm3163 用控制台命令 rhi.DumpResourceMemory 5 Name=AnimBank.SequenceTransformBuffer 测得：\n1）不重建渲染状态时缓冲稳定：Linux 上一次经过 21 个停靠点的飞行保持 448 MiB，Windows 上运行 18 分钟保持 449 MB。\n2）用 r.AnimBank.GPU 0、等几秒、再 r.AnimBank.GPU 1 来重建全部渲染状态（效果等同于改画质或 GI 档位）后，缓冲依次变为 448 MiB → 896 MiB → 1792 MiB。\n3）原版 5.8.3 在 Linux/Vulkan 上第四次重建时崩溃：SIGSEGV，读取地址 0x0000000000000000，调用栈经过 VulkanRHI::FVulkanResourceHeap::EvictOne 和 FMemoryManager::ReleaseFreedPages。Windows/D3D12 上同样翻倍（0.94 → 1.88 GB），随后在一张 8 GB 显卡上 GPU 挂起。\n4）出错位置在 Engine/Source/Runtime/Renderer/Private/Skinning/AnimBankTransformProvider.cpp 的 FAnimBankTransformProvider::UnregisterAnimBank（5.8.3 第 218 行，5.9.0 第 219 行）：SequenceTransformAllocator.Free(Sequence->BufferAllocation.Offset, Mapping->BufferAllocation.Count)。\n5）修复是把第二个参数换成序列自己的长度：SequenceTransformAllocator.Free(Sequence->BufferAllocation.Offset, Sequence->BufferAllocation.Count)。报告者在 5.8.3 源码构建上测试，连续 6 次重建后缓冲仍是 448 MiB，没有崩溃。\n6）报告者认为旧帖「[UE 5.8.2][DynamicWind] GPU DEVICE_HUNG when changing GI scalability with a DynamicWind Transform Provider active」很可能是同一个 bug，只是当时只报告了症状。\n\n【怎么工作的】\n1）AnimBank 把每条动画序列的骨骼变换放进一块共用的 GPU 缓冲，由一个分配器负责分配和回收。\n2）渲染状态销毁时，引擎调用 UnregisterAnimBank，本应按这条序列实际占用的长度把空间还给分配器，之后重新注册时再拿回同样大小的空间。\n3）但代码传入的是 Mapping 的数量，也就是这个 bank 的骨骼数，而不是这条序列自己的长度，所以序列的空间绝大部分没有被归还。\n4）还有第二个隐患：如果同一轮循环里 mapping 的引用计数已经降到 0，它已经从 MappingRegistry 中移除，局部的 Mapping 指向的是已销毁的对象，这时读到的数量来自已释放的内存。\n5）这块缓冲按 2 的幂向上扩容，所以每次重建丢失的空间表现为缓冲体积翻倍。\n6）改成按序列自己的 Count 释放后，注销时空间完整归还，重新注册时复用原空间，缓冲大小保持不变。",
+      "try_points": [
+        "项目里有 AnimBank 风动植被时，在切换画质或 GI 档位前后各执行一次 rhi.DumpResourceMemory 5 Name=AnimBank.SequenceTransformBuffer，看缓冲是否翻倍。",
+        "自编译引擎的团队可对照 AnimBankTransformProvider.cpp 中 UnregisterAnimBank 的 Free 调用，把 Mapping->BufferAllocation.Count 改为 Sequence->BufferAllocation.Count，再连续重建多次确认大小不变。"
+      ],
+      "topics": [
+        "渲染"
+      ]
+    },
+    {
+      "title": "论坛：UE 5.9 加载地图后，使用 World Position Offset 的网格不写速度，TSR 下留下拖影——代理创建时只判断一次是否使用 WPO，之后不再更新；临时办法是 r.Velocity.ForceOutput=1",
+      "url": "https://forums.unrealengine.com/t/ue-5-9-wpo-meshes-write-no-velocity-after-map-load-causing-tsr-ghosting/2885669",
+      "source": "Epic 开发者社区论坛",
+      "published": "2026-12-21",
+      "ue_version": "UE 5.9（启动器二进制版，Windows，DX12 / SM6）",
+      "summary": "【解决什么问题】\n材质用 World Position Offset 做风动的网格，在 TSR 下会拖出残影，编辑器和打包版本都有。它和之前收录的「Nanite 体素簇写错速度」不是同一个问题：这里关掉 Nanite 植被也会出现，而且只要执行一次会重建渲染状态的命令，拖影就消失，直到下次加载地图又回来。\n\n【应用场景】\n适用于 UE 5.9、开启 TSR（r.AntiAliasingMethod=4）、并且有风动 WPO 材质的项目，普通静态网格 actor 和植被都会中招。报告者注明还没有在空白工程里测试。不用 TSR、或材质没有 WPO 的情况不适用。\n\n【技术要点】\n以下来自报告者 AycaAvc 的帖子：\n1）复现步骤：放一个带风动 WPO 材质的静态网格，重启编辑器并打开地图，不运行任何控制台命令，就能看到拖影。\n2）运行 r.Velocity.EnableVertexDeformation 2（报告者说填什么值都一样）后拖影消失；重新加载地图后又出现。\n3）报告者在 5.9 源码中看到，FPrimitiveSceneProxy 的构造函数（PrimitiveSceneProxy.cpp 约第 568–627 行）只检查一次是否有材质使用 WPO，据此设置 bHasWorldPositionOffsetVelocity，之后不再更新。\n4）这个检查通过 UMaterialInterface::IsUsingWorldPositionOffset_Concurrent 读取游戏线程的 shader map。报告者推测代理创建时 shader map 还没准备好，检查返回 false，代理就一直不写 WPO 速度；这一点他们说明没有用调试器确认。\n5）已排除的原因：换一个风动材质仍然出现；不是 foliage/HISM 特有；WPO Disable Distance 为 0；设 r.Nanite.Foliage=False 仍然出现；项目没有设置 velocity 相关的 cvar。\n6）临时办法：在 DefaultEngine.ini 中设置 r.Velocity.ForceOutput=1。\n\n【怎么工作的】\n1）TSR 依靠速度缓冲判断每个像素上一帧在哪里，再把历史帧对齐到当前帧。\n2）物体如果只靠 WPO 在顶点着色器里移动，它的变换矩阵并没有变，所以必须额外写出 WPO 造成的速度，TSR 才知道这些顶点动了。\n3）引擎用 bHasWorldPositionOffsetVelocity 决定这个物体要不要写这段速度，而这个标志只在渲染代理刚创建时，根据材质判断一次。\n4）如果判断时材质的 shader map 还没就绪，结果就是「没有使用 WPO」，标志保持 false。材质之后编译完成，标志也不会被重新计算。\n5）于是速度缓冲里没有这些顶点的运动，TSR 把正在摆动的部分当成静止的，把前后帧叠在一起，形成拖影。\n6）任何会重建渲染状态的命令都会重新创建代理，这时 shader map 已经就绪，判断结果正确，拖影消失。重新加载地图又回到最初的时序，问题重现。r.Velocity.ForceOutput=1 强制输出速度，绕开了这个标志。",
+      "try_points": [
+        "升级到 UE 5.9 后，如果风动植被或摆动物体在刚进地图时出现 TSR 拖影，先执行一条会重建渲染状态的命令，看拖影是否消失、重载地图后是否回来，用来判断是不是这个问题。",
+        "暂时无法改引擎时，可在 DefaultEngine.ini 中设置 r.Velocity.ForceOutput=1，并确认它对项目其他速度相关效果没有副作用。"
+      ],
+      "topics": [
+        "渲染"
+      ]
+    },
+    {
+      "title": "插件：Material Permutation Reducer（UE 5.8 编辑器插件）找出材质实例里重复默认值、落在死分支的静态开关覆盖和多余的 usage flag——作者的演示库中，推荐修复清掉 150 个覆盖后，shader map 从 67 个降到 28 个，编译的着色器从 1,386 个降到 582 个",
+      "url": "https://forums.unrealengine.com/t/released-material-permutation-reducer-find-and-remove-the-shaders-nobody-needs-ue-5-8-editor-plugin/2885893",
+      "source": "Epic 开发者社区论坛",
+      "published": "2026-12-21",
+      "ue_version": "UE 5.8（Windows / Linux / Mac，仅编辑器）",
+      "summary": "【解决什么问题】\n材质实例会悄悄增加着色器数量。实例把某个静态开关设成它本来就会继承的值，仍然会得到一份自己的 shader map；覆盖一个它所在分支根本用不到的开关，也一样。一个没人需要的 usage flag，会让每个排列、每种顶点工厂再编译一遍。这些在编辑器里都看不见，表现出来就是 cook 变慢、DDC 变大、着色器编译时间变长。\n\n【应用场景】\n适用于 UE 5.8、材质实例很多、cook 或着色器编译耗时明显的项目，可在 Windows、Linux、Mac 编辑器中使用，插件只在编辑器中运行。材质属性层和地形层权重会被统计，但工具不会修改它们。要注意：无损清理减少的是 cook 和编译时间；发布包里的着色器体积只有通过删除 usage flag 和把静态开关改成动态才会变小，因为代码完全相同的着色器引擎本来就会去重。\n\n【技术要点】\n以下数字来自作者 PixelMath 的发布帖，演示库包含 3 个主材质、236 个实例：\n1）推荐修复清掉 150 个覆盖后，shader map 从 67 个降到 28 个，编译的着色器从 1,386 个降到 582 个，去重后的 unique shaders 保持 522 个不变。\n2）着色器数量来自 Unreal 自己针对当前着色器平台的 shader type 枚举，统计时不需要真正编译；一次只统计一个着色器平台。\n3）无损清理针对多余、过期和落在死分支里的静态覆盖。应用时，工具会翻译该实例修改前后的材质代码，也会翻译继承这个值的每个子实例，只有结果逐字节相同才保留修改。\n4）usage flag 会列出它增加了多少个着色器，以及引用它的资产是否需要它，分为 Used / Possible / Unused。决定材质基础顶点工厂的那个 flag 不会被列为可删除。\n5）静态开关按成本排序，显示改成动态后能合并多少。转换会把它替换成精确的 Lerp(False, True, Scalar)，alpha 只能是 0 或 1，并先在临时副本上编译。这一项默认不勾选，因为改成动态后两条分支都会在 GPU 上执行。\n6）勾选任何一项都不会改资产，只显示修改后的结果；Apply checked 把所有勾选项作为一步撤销执行并重新分析，按下 Save 之前不会保存（支持从版本控制签出）。另有 CI commandlet（分析、用 -VerifyOnly 审计、或对列出的实例应用）、Python / Blueprint API、HTML/CSV/JSON 报告和可选的 MCP 工具集。插件在 Fab 上发布。\n\n【怎么工作的】\n1）静态开关的每一种取值组合都会生成一个 shader map。材质实例即使写入的是默认值，也会被当成一种新组合，单独生成一份。\n2）工具把选中材质的 shader map 画成图：每个 map 一根柱，标出造成它的静态取值，柱子长度代表使用它的实例数量，并标出重复默认值或落在死分支里的覆盖，这样能直接看出每个 shader map 为什么存在。\n3）删除一个覆盖之前，工具比较修改前后翻译出来的材质代码，包括所有继承这个值的子实例，只有完全一致才删除，所以画面不会变。\n4）usage flag 决定要不要为某种用途或顶点工厂编译整套排列。如果没有任何引用资产需要它，删掉它就能少编译一批着色器。\n5）把静态开关改成动态，可以让多个 shader map 合并成一个，但运行时两条分支都要计算，所以由使用者自己判断值不值得。",
+      "try_points": [
+        "材质实例很多的项目，可以先只做分析或用 CI commandlet 的 -VerifyOnly，看有多少覆盖重复了默认值或落在死分支里，再决定是否应用。",
+        "考虑把静态开关改成动态之前，先看它列出的合并收益，并评估两条分支都在 GPU 上执行的代价，尤其是移动端。"
+      ],
+      "topics": [
+        "渲染",
+        "移动端"
+      ]
+    },
+    {
+      "title": "Web 游戏实测：BrowserGaming 让 11 款 WebGPU 游戏各启动两次——首次启动画面停顿合计 1.8 到 110 秒，着色器缓存后再启动为 0 到 7.8 秒；Mac 上真正起作用的是 macOS 的 Metal 着色器缓存，清空浏览器缓存不会让首次启动重现",
+      "url": "https://browsergaming.com/guides/webgpu-shader-compilation-stutter/",
+      "source": "BrowserGaming",
+      "published": "2026-12-10（超出最近三天，放宽到两周内收录）",
+      "ue_version": "WebGPU / Three.js r186–r188（桌面 Chrome，macOS）",
+      "direction": "游戏开发",
+      "summary": "【解决什么问题】\nWebGPU 游戏第一次在玩家电脑上绘制某一类物体时，要在本机编译着色器，这段时间画面会停住。开发者自己的电脑早已编译过，看不到新玩家遇到的首次启动卡顿；在 Mac 上，新建浏览器配置文件、开无痕窗口或清空浏览器缓存，也不会让首次启动重现，所以很容易误以为已经优化好了。\n\n【应用场景】\n适用于浏览器里运行的 WebGPU 游戏，尤其是 Three.js 这类会创建大量渲染管线的项目，用来判断加载卡顿是否来自着色器编译，以及怎样复现新玩家的首次启动。测量只在一台 M4 MacBook Air（macOS 27.2.1）、Chrome 159、1280×720 窗口下进行，每款游戏每种启动各一次。关于 Windows、Linux 和手机上缓存在哪里，作者引用了其他来源的说明，没有亲自测试。\n\n【技术要点】\n以下数据由 BrowserGaming 于 2026-12-10 测得：\n1）11 款游戏首次启动时，画面停顿合计 1.8 到 110 秒，中间那款为 6.7 秒；着色器保留后再启动为 0 到 7.8 秒，中间值为 1.6 秒，11 款全部变短。\n2）这 11 款游戏各自创建了 35 到 455 条管线。Getsumen Express（three.js r187）用普通调用创建 455 条、Async 调用 0 条，首次停顿 109.8 秒（最长单次 70.8 秒），缓存后为 4.0 秒。\n3）用普通调用创建管线最多的三款（455、172、118 条）首次停顿最长；用普通调用不超过 21 条的四款，首次停顿都低于 6 秒，尽管它们总共创建了 35 到 247 条管线。Rage Garage 的 206 条管线首次由 Chrome 图形进程花了 9.4 秒准备，画面合计只停了 3.0 秒，因为它主要使用 Async 调用。\n4）停顿的定义：从游戏第一帧完成之后，持续至少十分之一秒、已提交的帧仍在等待绘制，或者页面完全没有执行动画回调的时段。\n5）Getsumen Express 的四种启动：什么都没保留时 109.8 秒；两个缓存都在时 4.0 秒；空配置文件、只剩 macOS 缓存时 4.1 秒；只留 Chrome 缓存、不让 Chrome 使用 macOS 缓存时 126.6 秒。作者的测试页在同一帧用普通调用创建 40 条管线，三种情况分别为 1,822 ms、144 ms 和 26 ms。\n6）Chrome 自己的缓存目录叫 DawnWebGPUCache，Chrome 159 代码中的默认上限是 6 MB。在 Mac 上，Dawn 在这里保存的是翻译成 Metal Shading Language 的结果，编译仍要交给 macOS；Windows 的 Direct3D 12 路径保存的是已编译的着色器。\n7）大部分停顿发生在开始游玩之前。10 款有开始按钮的游戏中，按下按钮之后的首次停顿只有 0.1 到 1.7 秒，其余都停在加载或标题画面。\n\n【怎么工作的】\n1）WebGPU 绘制之前要先创建渲染管线，里面包含这一类绘制所用的顶点和片元着色器以及绘制状态。游戏里每一种不同的绘制组合都需要一条。\n2）在 Mac 上，Chrome 使用的 Dawn 先把游戏的 WGSL 着色器翻译成 Metal Shading Language，再交给 macOS 编译，然后让 macOS 构建管线。后两步占了大部分时间；作者的测试页上，翻译大约只占二十分之一。\n3）createRenderPipeline() 会立刻返回，但编译在当前流程中完成，之后提交的绘制都要等它结束，画面因此停住。createRenderPipelineAsync() 返回一个 promise，编译放到后台任务中，绘制可以继续，所以主要使用 Async 的游戏停顿更短。\n4）编译结果在 Mac 上由 macOS 保存在用户缓存目录下，以 Chrome 辅助进程命名的文件夹中，所有 Chrome 配置文件共用，所以换配置文件或清空浏览器缓存都不会让它消失。\n5）要复现新玩家的首次启动，需要完全退出 Chrome，再删除 macOS 的这个 Metal 缓存；或者用启动参数 --enable-dawn-features=disable_symbol_renaming，让着色器保留游戏原本的名字，使它对缓存来说是新的。\n6）作者给出的做法：在加载画面期间预编译，Three.js 可用 renderer.compileAsync(scene, camera)；优先用 Async 方式创建管线；减少不同着色器的数量。Three.js 论坛上有开发者发现调用 compileAsync 后，开始的几秒环顾四周仍会卡，后来的办法是在游戏开始前，把所有物体设为可见并关闭剔除，完整渲染一次。",
+      "try_points": [
+        "在 Mac 上测试网页游戏的首次加载时，不要用新配置文件或清缓存来模拟新玩家；完全退出 Chrome 后删除 macOS 的 Metal 着色器缓存，才能看到真正的首次启动。",
+        "把着色器编译尽量放到加载画面里完成，创建管线时优先使用异步方式，并检查游戏里是否存在大量只用一次的着色器变体。"
+      ],
+      "topics": [
+        "渲染"
+      ]
+    },
+    {
+      "title": "Three.js r188 发布：环境光和半球光开始给 PBR 材质加镜面反射，标准材质改用多次反弹环境光遮蔽，LightProbe 停止参与光照；LOD 新增交叉淡入淡出，旧的 WebGL 后处理通道被移除",
+      "url": "https://github.com/mrdoob/three.js/releases/tag/r188",
+      "source": "GitHub（mrdoob/three.js）",
+      "published": "2026-12-21",
+      "ue_version": "Three.js r188（WebGL / WebGPU，浏览器）",
+      "direction": "游戏开发",
+      "summary": "【解决什么问题】\nThree.js r188 改了几处光照和遮蔽的计算方式，升级后原有场景的画面可能变样：没有环境贴图时金属发黑、亮面和金属面上的环境光遮蔽偏重、LightProbe 不再起作用。同时，旧的 WebGL 后处理通道被移除，依赖它们的网页游戏升级后会直接报错。提前知道这些变化，可以在升级时有针对性地检查画面，而不是事后逐个排查。\n\n【应用场景】\n适用于用 Three.js 做的浏览器游戏和 3D 页面，从 r187 升级到 r188 时需要对照检查。使用 MeshStandardMaterial 或 MeshPhysicalMaterial、用 AmbientLight 或 HemisphereLight 补光、使用 LightProbe，或者使用旧 EffectComposer 后处理通道的项目受影响最大。没有用到这些功能的项目影响较小。\n\n【技术要点】\n以下来自 r188 发布说明和官方迁移指南（187 → 188）；原文没有给出性能数字：\n1）AmbientLight 和 HemisphereLight 现在也会给 MeshStandardMaterial 和 MeshPhysicalMaterial 加上镜面反射。没有环境贴图时，金属不再渲染成黑色，粗糙表面在掠射角下会更亮。如果场景同时用环境贴图和这类灯光补光，补光现在也会产生反射，迁移指南建议考虑降低它的 intensity。\n2）MeshStandardMaterial 和 MeshPhysicalMaterial 改用多次反弹环境光遮蔽，所有 AO 来源在亮面和金属面上的遮蔽都会明显变弱。用屏幕空间 AO 补偿时，可以提高 GTAONode 的 scale 或 SSAONode 的 intensity；用 aoMap 补偿时，重新烘焙或把贴图调暗。迁移指南提醒不要把 aoMapIntensity 调到 1 以上，它的范围是 [0,1]，更高的值会在遮蔽很重的区域产生瑕疵。\n3）LightProbe 已弃用，不再参与光照，LightProbeGenerator 和 LightProbeHelper 也已弃用。替代方案是 Scene.environment，或 LightProbeGrid（WebGLRenderer 下用 LightProbeGridWebGL）。1x1x1 的网格相当于旧的 LightProbe，但它只照亮网格范围内的表面，所以要把尺寸调到覆盖需要照亮的区域。\n4）其他光照变化：环境辐照度并入 irradiance，iblIrradiance 被移除；间接镜面辐照度改为乘以多次散射；HemisphereLight 的反射改用 GGX 预过滤；MeshPhysicalMaterial 的清漆层从漫反射遮蔽改为镜面遮蔽。\n5）LOD 新增 transition，以及 TSL 的 lodTransition / lodDither，用来在不同细节层级之间交叉淡入淡出。\n6）被移除的旧通道包括 TAARenderPass（迁移指南建议改用 SSAARenderPass）、GTAOPass、SAOPass、SSAOPass、SSRPass、Water2、ProgressiveLightMap 等；其中 AO 相关通道建议改用配合 WebGPURenderer 的 GTAONode 或 SSAONode，ProgressiveLightMap 建议改用配合 WebGPURenderer 的 ProgressiveLightMapGPU.js。\n7）与性能相关的改动包括：阴影通道中双面透明物体只渲染一次；WebGPU 阴影通道保留相机的 LOD 层级；骨骼矩阵每帧只上传一次；compileAsync() 被重写，并且不再开启新的一帧；首次使用之后避免重复查找 WebGPU 管线。\n\n【怎么工作的】\n1）以前 AmbientLight 和 HemisphereLight 只贡献漫反射，金属主要靠环境贴图提供反射，所以没有环境贴图时金属看起来是黑的。r188 让这两类灯也参与镜面反射，金属因此能看到高光；代价是原本只当补光用的灯也会让反射变亮。\n2）普通的环境光遮蔽按比例压暗间接光，多次反弹的做法会考虑光线在缝隙里多次反射后仍有一部分能量回来，所以亮面和金属面上的遮蔽变浅，需要重新调整 AO 强度。\n3）LightProbe 用球谐函数表示一个位置的环境光。r188 停止使用它，改由 LightProbeGrid 提供局部的烘焙辐照度；网格有空间范围，超出范围的表面不会被照亮。\n4）LOD 切换时，物体会从一级细节直接换成另一级，容易看出跳变。交叉淡入淡出在切换区间内同时显示两级，并用抖动的方式过渡，让跳变更不明显。\n5）旧的后处理通道被移除，意味着继续使用 EffectComposer 这套旧写法的项目需要迁移到新的节点式后处理，或者固定在 r187。",
+      "try_points": [
+        "升级到 r188 前，先截取几个代表性场景，升级后对比金属、亮面 AO 和使用 LightProbe 的区域，再按迁移指南调整补光强度和 AO 强度。",
+        "检查项目是否还在用 TAARenderPass、SSAOPass、GTAOPass、Water2 等已移除的通道，需要的话改为节点式后处理。",
+        "远处物体切换 LOD 时有明显跳变的场景，可以试试 LOD 新增的 transition 和 lodDither。"
+      ],
+      "topics": [
+        "渲染"
+      ]
+    }
+  ]
+}
