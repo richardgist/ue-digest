@@ -2,7 +2,7 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
 <title>每日精选</title><link>https://richardgist.github.io/ue-digest/picks/</link>
 <description>每天一批有用的输入:效率方法、好用的工具、前沿信息(科技 / AI / 游戏开发 / 图形 / 编程)</description><language>zh-CN</language>
-<lastBuildDate>Tue, 22 Dec 2026 09:33:13 +0800</lastBuildDate>
+<lastBuildDate>Wed, 23 Dec 2026 09:02:16 +0800</lastBuildDate>
 <atom:link href="https://richardgist.github.io/ue-digest/picks/feed.xml" rel="self" type="application/rss+xml"/>
 <item><title>每日精选 2026-12-22(5 条)</title><link>https://richardgist.github.io/ue-digest/picks/2026-12-22.html</link><guid isPermaLink="true">https://richardgist.github.io/ue-digest/picks/2026-12-22.html</guid><pubDate>Tue, 22 Dec 2026 09:00:00 +0800</pubDate><description>&lt;ul&gt;&lt;li&gt;[前沿] &lt;a href=&quot;https://github.com/NVIDIA-RTX/Whitepapers/tree/main/blogs_demos/forest_blog&quot;&gt;NVIDIA 开源森林光追 Demo「Into the Woods」：25 km²、6000 万株独立风动植物，OMM + Mega Geometry 让 LOD 资产、实例与加速结构内存缩小 8 倍，PTLAS 局部重建减少 25% 帧时间&lt;/a&gt;(GitHub (NVIDIA-RTX/Whitepapers) / NVIDIA)&lt;br&gt;【解决什么问题】
 实时路径追踪一片会随风摆动的大森林时，光栅化可以在顶点着色器里对共享几何做形变，而光追没有顶点着色器阶段，所有形变后的几何和加速结构都必须在追踪前就准备好；如果把植物拆成可刚体摆动的部件，6000 万株植物在全细节下约需 160 亿个实例。传统 TLAS 即使只有一个实例变化也要整体更新，远景植物停止动画后仍要参与这部分开销。
