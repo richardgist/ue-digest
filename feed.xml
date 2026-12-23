@@ -2,7 +2,7 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
 <title>UE 日报阅读站</title><link>https://richardgist.github.io/ue-digest/</link>
 <description>每日筛选 Unreal Engine 渲染 / HLOD / 移动端优化资料</description><language>zh-CN</language>
-<lastBuildDate>Wed, 23 Dec 2026 09:35:38 +0800</lastBuildDate>
+<lastBuildDate>Wed, 23 Dec 2026 10:00:32 +0800</lastBuildDate>
 <atom:link href="https://richardgist.github.io/ue-digest/feed.xml" rel="self" type="application/rss+xml"/>
 <item><title>第 2026-12-23 期(5 条)</title><link>https://richardgist.github.io/ue-digest/issues/2026-12-23.html</link><guid isPermaLink="true">https://richardgist.github.io/ue-digest/issues/2026-12-23.html</guid><pubDate>Wed, 23 Dec 2026 08:42:00 +0800</pubDate><description>&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://speedrun.ci/en/blog/last-week-in-unreal-dec-14-20-2026&quot;&gt;源码分析：ue6-main 移动端渲染补齐 TSR、GTAO 与首个 Lumen GI MVP，附 Galaxy S25/A17/S26 Ultra 真机实测数据及 r.ShadowQuality 档位变动预警&lt;/a&gt;(SpeedrunCI（Last Week in Unreal 周报） · ue6-main（2026-12-14 至 12-20 提交，含 5.9/5.8.4 参考）)&lt;br&gt;【解决什么问题】
 长期以来 UE 移动端渲染管线与桌面端割裂，缺少高质量时域超分、低漏光环境光遮蔽和实时全局光照，团队往往要靠移动端 TAA（画面偏糊）或接第三方超分（如 Arm ASR），或者自己维护一套独立的移动端光照方案。同时，Android Vulkan 单线程录制命令在复杂场景下容易把 RHI 线程顶成瓶颈。这一周的 ue6-main 提交把三项桌面级特性下放到移动端可选路径，并优化了 Android 多线程 Vulkan 录制；另外还改了移动端 r.ShadowQuality 的档位映射，如果不留意，旧配置里的阴影滤波质量会悄悄降级。

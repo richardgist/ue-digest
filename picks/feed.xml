@@ -2,7 +2,7 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
 <title>每日精选</title><link>https://richardgist.github.io/ue-digest/picks/</link>
 <description>每天一批有用的输入:效率方法、好用的工具、前沿信息(科技 / AI / 游戏开发 / 图形 / 编程)</description><language>zh-CN</language>
-<lastBuildDate>Wed, 23 Dec 2026 09:35:38 +0800</lastBuildDate>
+<lastBuildDate>Wed, 23 Dec 2026 10:00:32 +0800</lastBuildDate>
 <atom:link href="https://richardgist.github.io/ue-digest/picks/feed.xml" rel="self" type="application/rss+xml"/>
 <item><title>每日精选 2026-12-23(5 条)</title><link>https://richardgist.github.io/ue-digest/picks/2026-12-23.html</link><guid isPermaLink="true">https://richardgist.github.io/ue-digest/picks/2026-12-23.html</guid><pubDate>Wed, 23 Dec 2026 09:00:00 +0800</pubDate><description>&lt;ul&gt;&lt;li&gt;[前沿] &lt;a href=&quot;https://tympanus.net/codrops/2026/12/22/the-spark/&quot;&gt;Building The Spark：用 WebGPU Compute + TSL 重构可组合浏览器粒子系统，多发射器共享池与 GPU 子发射器实战&lt;/a&gt;(Codrops)&lt;br&gt;【解决什么问题】
 浏览器 3D 交互作品里同时常驻几十个粒子系统（且为了无卡顿切场需要提前预热下一幕）时，传统 WebGL 做法靠纹理乒乓存储状态、GLSL 字符串拼接模块，不仅难以复用，而且每多一个发射器就要多编译一套管线；若粒子死亡还要回传 CPU 触发二级特效，更会直接拖慢 GPU。

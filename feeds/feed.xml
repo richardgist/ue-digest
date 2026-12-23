@@ -2,7 +2,7 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
 <title>订阅源</title><link>https://richardgist.github.io/ue-digest/feeds/</link>
 <description>聚合图形渲染 / 游戏开发 / AI 工具方向的外部 RSS/Atom 订阅源,按时间线排列</description><language>en</language>
-<lastBuildDate>Wed, 23 Dec 2026 09:35:38 +0800</lastBuildDate>
+<lastBuildDate>Wed, 23 Dec 2026 10:00:32 +0800</lastBuildDate>
 <atom:link href="https://richardgist.github.io/ue-digest/feeds/feed.xml" rel="self" type="application/rss+xml"/>
 <item><title>datasette-export-database 0.3a3</title><link>https://simonwillison.net/2026/Dec/22/datasette-export-database/</link><guid isPermaLink="true">https://simonwillison.net/2026/Dec/22/datasette-export-database/</guid><pubDate>Wed, 23 Dec 2026 07:57:00 +0800</pubDate><category>AI 工具</category><source url="https://richardgist.github.io/ue-digest/feeds/feed.xml">Simon Willison</source><description>Release: datasette-export-database 0.3a3 Fixed a bug where exporting a database with a malicious filename could trigger code execution. #8 Spotted by Claude Opus 5.6 while I was integrating this plugin into another project.</description></item>
 <item><title>llm-anthropic 0.32</title><link>https://simonwillison.net/2026/Dec/22/llm-anthropic/</link><guid isPermaLink="true">https://simonwillison.net/2026/Dec/22/llm-anthropic/</guid><pubDate>Wed, 23 Dec 2026 07:53:00 +0800</pubDate><category>AI 工具</category><source url="https://richardgist.github.io/ue-digest/feeds/feed.xml">Simon Willison</source><description>Release: llm-anthropic 0.32 Added models claude-opus-5.6 and claude-sonnet-5.6 #110 Tags: llm , anthropic , claude</description></item>
