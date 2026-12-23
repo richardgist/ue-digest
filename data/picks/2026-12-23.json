@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-23",
+  "items": [
+    {
+      "title": "Building The Spark：用 WebGPU Compute + TSL 重构可组合浏览器粒子系统，多发射器共享池与 GPU 子发射器实战",
+      "url": "https://tympanus.net/codrops/2026/12/22/the-spark/",
+      "source": "Codrops",
+      "published": "2026-12-22",
+      "category": "前沿",
+      "direction": "图形渲染",
+      "summary": "【解决什么问题】\n浏览器 3D 交互作品里同时常驻几十个粒子系统（且为了无卡顿切场需要提前预热下一幕）时，传统 WebGL 做法靠纹理乒乓存储状态、GLSL 字符串拼接模块，不仅难以复用，而且每多一个发射器就要多编译一套管线；若粒子死亡还要回传 CPU 触发二级特效，更会直接拖慢 GPU。\n\n【应用场景】\nWebGPU / Three.js（TSL）3D 网页游戏、交互叙事短片、移动端重特效场景（多喷口尾烟、水滴落海溅起浪环、水面同步倒影、光标流体交互）。\n\n【技术要点】\n- Compute + Storage Buffer 替代纹理乒乓：粒子位置、速度、旋转、生命周期全部驻留 Storage Buffer，每帧按 life → velocity → position → rotation 顺序在单次 `compute()` 里跑完；每个模块不再是 GLSL 字符串，而是按优先级注册的 TSL 函数（0 生成初始化、50 每帧设定、100 叠加外力、150–200 约束）。\n- 材质模块化复用：基于 TSL 重写 `ModularMaterial`，粒子与场景网格共享同一套材质模块，逐粒子着色直接读取生命周期进度、速度、随机值与尺寸。\n- 一池多发射器（`share` + `emitterPerParticle`）：3 架飞机共 5 个喷口的尾烟/蒸汽共用同类型粒子池，burst 时把发射器矩阵写入对应槽位，一次 dispatch 推动所有喷口；作者在手机端实测，开场前需编译的 compute shader 数量从 115 个降到 83 个。\n- 全 GPU 子发射器：父系统在粒子满足死亡条件（如水滴落海）时写入 GPU 事件缓冲（`EventsOnDeath`），子系统在自己的生成 Pass 里直接读取事件缓冲生成浪环（`EmissionEvents`），零 CPU 回读停顿。\n- 一份模拟、多视角渲染（`ParticleView`）：湖面倒影不重复跑模拟，只挂一个读取同一缓冲区的 `ParticleView` 做翻转实例化绘制，保证倒影与本体粒子完全一致。\n\n【怎么工作的】\n每个 `<ParticleSystem>` 在帧渲染前按优先级把挂载的 TSL 模块串成链式 compute pass 更新 Storage Buffer；共享池通过名称暴露给场景里的任意发射器写入发射矩阵与死亡事件，而渲染端只需用实例化绘制（或附加 `ParticleView`）直接读取该缓冲区即可。\n\n注：本文为作者 Ethan Chiu 对其 WebGPU 交互短片《The Spark》的架构复盘；“115 → 83 个 compute shader”来自作者手机端测试，文章内附多个分项在线 Demo，本站已核实原文但未逐一打开 Demo 实测帧率。",
+      "why_useful": "把 WebGPU Compute + TSL 粒子系统落地到“30 套特效同时在线、兼顾手机端编译耗时”的工程方案，共享池、GPU 子发射器和零重复模拟倒影都能直接抄进 Web 3D 游戏。",
+      "try_it": "打开原文中第 3–6 节对应的独立 Demo（如共享池 engine-smoke、GPU 子发射器 splash、多视角视图），对照文中的 TSL 模块优先级表在 Three.js WebGPU 项目里拆分自己的粒子模拟与渲染视图。"
+    },
+    {
+      "title": "Real-Time Path Tracing on Mac：D5 引擎如何用 CppSL、Wavefront 管线与 MetalFX 在 Apple Silicon 落地实时路径追踪",
+      "url": "https://www.d5render.com/posts/real-time-path-tracing-on-mac",
+      "source": "D5 Render 工程博客",
+      "published": "2026-12-17",
+      "category": "前沿",
+      "direction": "图形渲染",
+      "summary": "【解决什么问题】\n把原本面向 Windows / DirectX 12 桌面独显的实时路径追踪管线搬到 Mac（Apple Silicon + Metal）时，直接翻译着色器并不可行：单一大内核路径追踪会迅速撑爆 Apple GPU 的寄存器并频繁回落到统一内存，且跨平台维护两套着色器极易导致材质表现不一致，长时间交互还会触发发热降频。\n\n【应用场景】\n跨平台（DX12 / Metal）实时光追渲染器架构设计、Apple Silicon GPU 管线适配、低采样（1 SPP）实时预览与交互式降噪重建。\n\n【技术要点】\n- 自研 CppSL 中间层：用统一的光照与材质源码经中间表示（IR）分别编译为原生 DirectX 12 与 Metal 着色器，既保证两端材质物理一致，又能分别做平台级优化。\n- Wavefront 分阶段路径追踪：把庞大的单内核拆成多个阶段以降低单次寄存器占用，并结合辐射缓存提前终止已获得足够间接光的路径，只把需要继续弹射的路径送入下一阶段，同时精简阶段间传递数据以压缩统一内存带宽压力。\n- 低采样成像组合：在 Mac 上调整直接光自适应采样与多重重要性采样（MIS）权重，用更新后的 SHARC 辐射缓存跨多弹射复用间接光计算；随后通过多层引导降噪 + MetalFX 超分，在每帧 1 SPP（关闭时间累积、最多 5 次弹射、MetalFX Balanced）下维持玻璃/石材细节。\n- 持续交互热控：针对长时编辑调整统一内存占用、GPU 资源驻留时长与单帧工作量，降低热节流影响。\n- 厂商自测数据（1080p，玻璃/水景/卧室三场景）：M4 为 8–44 FPS，M4 Pro 为 14–63 FPS，M5 Pro 为 27–91 FPS（需 Apple M3 及以上芯片、macOS Tahoe 26 及以上）。\n\n【怎么工作的】\n共享光照/材质逻辑先由 CppSL 编成原生 Metal 着色器；运行时每帧以 Wavefront 流水线分阶段追踪光线，命中 SHARC 缓存可覆盖间接光的路径即提前退出，剩余路径继续弹射；最后以低 SPP 结果送入多层引导降噪和 MetalFX 重建高分辨率画面。\n\n注：⚠️ 本文为 D5 官方工程博客，带有自家产品 D5 Lite for SketchUp（Mac 版）的推广属性；文中 1080p 帧率范围、与 3DMark Solar Bay 的对比以及去噪对比图均由厂商提供，本站未做独立实测。",
+      "why_useful": "罕见地公开拆解了商业实时路径追踪引擎适配 Apple Silicon（寄存器压力、Wavefront 拆分、SHARC 缓存与 MetalFX 组合）的核心取舍。",
+      "try_it": "如果你在做跨平台渲染或 Apple Silicon Metal 优化，重点对照文中 Wavefront 分阶段提前终止与 SHARC 间接光复用思路，评估自家 Megakernel 在 Apple GPU 上的寄存器溢出情况。"
+    },
+    {
+      "title": "Browser Game Engine Benchmark：5,654 款在线网页游戏实测统计——Three.js 45 秒留存居首，Godot/Unity WASM 在移动端掉队",
+      "url": "https://foundplay.io/research/browser-game-engine-benchmark",
+      "source": "Foundplay",
+      "published": "2026-12-22",
+      "category": "效率",
+      "direction": "游戏开发",
+      "summary": "【解决什么问题】\n做 Web 游戏选技术栈时，开发者常在“原生 JS/Three.js”与“Godot/Unity 导出 Web”之间犹豫，但很少看到大规模线上真实分发数据来回答：不同引擎在手机端可用率和前 45 秒留存上到底差多少。\n\n【应用场景】\nWeb 2D/3D 小游戏与跨端即时试玩（Instant Play）立项选型、首屏加载与移动端兼容优化。\n\n【技术要点】\n- 覆盖 5,654 款 Foundplay 线上原创网页游戏（数据更新至 2026-12-22）：\n  · Vanilla JS / HTML5 Canvas（4,545 款）：手机兼容率最高（63.3%），45 秒中位留存 61.8%（n=530）。\n  · Three.js（751 款）：主导 3D 网页分发，45 秒中位留存最高（68.3%，n=211），手机兼容率 45.9%，Instant Play 嵌入率 35.8%。\n  · Phaser（77 款）：手机兼容率 53.2%，45 秒中位留存 50.0%（n=12）。\n  · Godot Web（134 款）：手机兼容率仅 17.9%，45 秒中位留存 54.2%（n=14）。\n  · Unity WebGL（111 款）：手机兼容率仅 16.2%，45 秒中位留存 47.6%（n=11）。\n  · Babylon.js（11 款）：手机兼容率 18.2%，45 秒中位留存 46.8%（n=6）。\n- 掉队根因与实操建议：重型 WASM 冷启动进度条会直接拉高前 15 秒流失；Godot 默认多线程导出依赖 Cross-Origin Isolation（COOP/COEP）请求头，在第三方 iframe 和 Safari 里容易失败，建议改用 Godot 4.3+ 单线程 Web 导出 + Brotli 压缩；Unity WebGL 需裁剪无用包、开启 Brotli，并在测好触控后关掉默认的移动端警告条。\n\n【怎么工作的】\nFoundplay 的自动爬虫扫描各公开游戏页面的 HTML 与打包脚本特征（如 Three.js、Godot、UnityLoader、Phaser、PixiJS、Babylon.js 等）识别引擎，无法识别第三方运行时特征的归入 Vanilla JS / HTML5 Canvas，再与平台记录的手机适配标记及 45 秒停留计时统计汇总。\n\n注：本文明确说明这是单一平台的**观测统计**而非随机对照实验（引擎选择与品类、包体和团队经验相关）；其中 Godot（n=14）、Unity（n=11）、Phaser（n=12）和 Babylon.js（n=6）的留存计时样本偏小，只宜作方向参考。",
+      "why_useful": "做 Web 游戏选型前看一眼这份 5,654 款线上游戏的真实数据，能立刻避开“直接拿重型 WASM 导出赌移动端流量”的坑，并拿到 Godot/Unity Web 导出的减损清单。",
+      "try_it": "若现有项目用 Godot Web 或 Unity WebGL，对照文末建议立刻检查三项：是否开启 Brotli、Godot 是否切到单线程导出以避开 COOP/COEP iframe 限制、Unity 是否已关闭默认移动端警告横幅。"
+    },
+    {
+      "title": "WebGPU vs WebGL2 真实 3D 网页游戏迁移复盘：原生省 1.3–1.5 ms、4 倍像素省 9.93 ms，但要付 2.7 MB 转译器与 6 类 WGSL 坑",
+      "url": "https://csarko.sh/research/webgpu-vs-webgl2",
+      "source": "Cyrus Sarkosh",
+      "published": "2026-12-16",
+      "category": "效率",
+      "direction": "游戏开发",
+      "summary": "【解决什么问题】\n很多教程把 WebGPU 宣传成 WebGL2 的“免费加速升级”，但在真实 3D 网页游戏里，切换 API 究竟在哪些帧瓶颈下有效、哪些情况下完全没用、以及迁移过程中有哪些引擎与着色器暗坑，缺乏透明的实机账本。\n\n【应用场景】\n基于 Babylon.js / Three.js 的中重度 3D 网页游戏评估是否引入 WebGPU、排查 GLSL→WGSL 迁移报错与冷启动劣化。\n\n【技术要点】\n- 实机性能账本（Babylon.js 9.18 游戏 *Day Hike*，最重视角 222–229 Draw Call、WebGL2 单帧 24.2 ms，测于 Apple M4 + Chrome 153）：仅切换渲染后端到 WebGPU，原生分辨率每帧快 1.3–1.5 ms；4 倍像素（9.7 Mpx）下快 9.93 ms（收益随像素数而非 Draw Call 数放大，作者坦承具体根因尚未用 per-pass GPU 时间戳归因）；用 Compute Shader 做草地剔除额外省约 1 ms，但快速转身会漏草，对比后续上线的 CPU 过滤方案净收益仅约 0.17 ms。\n- 隐藏代价：保留 GLSL 源码走 Babylon WebGPU 需要下发 glslang + twgsl 两个 WASM 转译器及加载器，合计 2.74 MB（gzip 后 913 KB），且在主线程同步转译，导致空缓存冷启动从 1.1 s 涨到 1.37 s。\n- 6 类真实着色器/绑定迁移坑：① 非一致控制流里调 `textureSample` 被 WGSL 拒绝；② 辅助函数传 `sampler2D` 参数被拒（改宏解决）；③ 局部变量名 `macro` 撞 WGSL 保留字；④ 17 个 stage 间变量超默认上限 16；⑤ 效果关闭时未绑定纹理，WebGL2 放行但 WebGPU 报错；⑥ 漏导入 WebGPU 专用动态纹理扩展。另有深度范围（0..1 vs -1..1）、Y 轴朝向与 `vec3<f32>` 16 字节对齐差异。\n- 引擎侧缺陷：Babylon 9.18 管线缓存的顶点布局哈希漏掉了 byte offset，导致共享缓冲不同偏移的两个网格错用同一管线；glslang/twgsl 两个经典脚本加载器共用全局 `var Module`，并行加载时 19 次有 18 次启动失败，改成串行加载才修复。\n\n【怎么工作的】\nWebGL2 是全局状态机，每次 draw 都要按当前绑定状态即时校验；WebGPU 则把着色器、混合/深度/剔除状态和顶点布局提前固化为不可变 Pipeline 对象，创建时一次性校验，并原生提供 Compute Shader。但受限于硬件与浏览器覆盖（多数 Linux、Windows on Arm 及 Linux/Android Firefox 仍默认关闭），线上游戏依然必须保留 WebGL2 回退路径。\n\n注：原文初版发表于 2026-09-27、更新于 2026-12-16；全部性能与冷启动数据均来自作者在 Apple M4 + Chrome 153 上的实测，本站未在本机复现。",
+      "why_useful": "把 WebGPU 迁移从“概念科普”拉回真实 3D 网页游戏账本：给齐了收益边界、2.7 MB 转译器成本和 6 个几乎必踩的 WGSL/引擎坑。",
+      "try_it": "若正在给 Babylon.js 或自研 Web 3D 引擎加 WebGPU 路径，先按文中 4.6 节的 6 条清单扫一遍现有自定义 GLSL，并检查 glslang/twgsl 加载脚本是否被并行加载。"
+    },
+    {
+      "title": "Sakana Code + Fugu Max v2：Apache 2.0 开源可扩展编码 Agent 框架（支持 WASM 中间件）与多模型编排底座",
+      "url": "https://sakana.ai/sakana-code-release/",
+      "source": "Sakana AI",
+      "published": "2026-12-15",
+      "category": "工具",
+      "direction": "AI 工具",
+      "summary": "【解决什么问题】\n现有闭源 CLI/桌面编码 Agent 的上下文管理、工具编排和系统提示词大多是黑盒，开发者很难按团队流程替换控制循环或注入自定义策略；同时，全链路只用单一旗舰大模型跑复杂工程任务，单任务成本居高不下。\n\n【应用场景】\n日常代码修改与终端自动化、希望自定制 Agent 控制循环/提示词/中间件的工程团队、以及本地文档/数据表格分析出报告。\n\n【技术要点】\n- 开源可扩展 Harness（Sakana Code）：核心引擎与 CLI 以 Apache 2.0 协议开源（提供 macOS 桌面端以及 macOS/Linux CLI）；控制循环、工具集、中间件和 UI 都可按插件替换，系统提示词以模板形式放在内置中间件里可直接查看改写，甚至支持用 WebAssembly 编写自定义中间件跑在 harness 内部。\n- 不仅限于写代码：可读取本地文档、数据集和电子表格生成带引用与图表的分析报告，并支持仅授权 Google Drive 里的单个文件作为上下文，无需交出整个网盘权限。\n- 多模型编排底座（Fugu Max v2）：默认配套模型，端到端训练把子任务动态调度给不同开源/闭源/定制模型，并具备响应中途异常自动重路由能力；API 定价为每百万 token 输入 $1.00 / 输出 $4.50 / 缓存输入 $0.10。\n- 厂商公布评测（按 OpenRouterBench / Artificial Analysis 协议）：DeepSWE 85.0%（$0.56/任务）、Terminal-Bench 4.0 72.2%（xhigh，$1.53/任务）；在多基准 Agent 对比中，Sakana Code + Fugu Max v2 在 xhigh 档平均解决率 75.4%（$0.57/任务），固定同一底座模型 GPT-6.2 Sol 时 Sakana Code 的解决率也高于 Codex。\n\n【怎么工作的】\nSakana Code 作为外层执行框架负责读写文件、调用终端、管理上下文与插件化中间件（含 WASM 扩展），向用户展示改动预览并在确认后执行命令；内层默认调用 Fugu Max v2 编排模型，把复杂步骤拆解并路由到最合适的子模型，执行轨迹反过来再用于改进模型与框架本身。\n\n注：⚠️ 本文为 Sakana AI 官方发布与产品推介；Fugu Max v2 成绩为官方自跑 3 次均值，对比模型成绩引自 OpenRouter、Artificial Analysis 和 Zapier 等第三方公开榜单（各榜单运行环境并不完全一致），本站未独立安装试用或复测基准。",
+      "why_useful": "把编码 Agent 的控制循环、提示词和 WASM 中间件彻底开放成可插拔的 Apache 2.0 框架，既能直接当主力 CLI 用，也适合二次开发定制团队自己的 Agent 工作流。",
+      "try_it": "访问 https://sakana.ai/code/ 获取开源仓库与 CLI，先查看内置中间件里的系统提示词模板，评估用它替换或扩展现有编码工作流的可行性。"
+    }
+  ]
+}

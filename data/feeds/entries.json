@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T09:02+08:00",
+ "updated": "2026-12-23T09:35+08:00",
  "keep_days": 30,
  "status": {
   "Unreal Engine 官方": {
@@ -8,7 +8,7 @@
    "ok": true,
    "error": null,
    "title": "Unreal Engine - News, Developer Interviews, Spotlights, Tech Blogs",
-   "checked": "2026-12-23T09:02+08:00",
+   "checked": "2026-12-23T09:35+08:00",
    "last_new": 0
   },
   "NVIDIA Technical Blog": {
@@ -17,7 +17,7 @@
    "ok": true,
    "error": null,
    "title": "NVIDIA Technical Blog",
-   "checked": "2026-12-23T09:02+08:00",
+   "checked": "2026-12-23T09:35+08:00",
    "last_new": 0
   },
   "AMD GPUOpen": {
@@ -26,7 +26,7 @@
    "ok": true,
    "error": null,
    "title": "AMD GPUOpen",
-   "checked": "2026-12-23T09:02+08:00",
+   "checked": "2026-12-23T09:35+08:00",
    "last_new": 0
   },
   "Jendrik Illner(Graphics Programming Weekly)": {
@@ -35,7 +35,7 @@
    "ok": true,
    "error": null,
    "title": "Jendrik Illner - 3D Programmer on Jendrik Illner - 3D Programmer",
-   "checked": "2026-12-23T09:02+08:00",
+   "checked": "2026-12-23T09:35+08:00",
    "last_new": 0
   },
   "Aras Pranckevičius": {
@@ -44,7 +44,7 @@
    "ok": true,
    "error": null,
    "title": "Aras' website",
-   "checked": "2026-12-23T09:02+08:00",
+   "checked": "2026-12-23T09:35+08:00",
    "last_new": 0
   },
   "Tom Looman(UE 性能与渲染)": {
@@ -53,7 +53,7 @@
    "ok": true,
    "error": null,
    "title": "Tom Looman",
-   "checked": "2026-12-23T09:02+08:00",
+   "checked": "2026-12-23T09:35+08:00",
    "last_new": 0
   },
   "Unity Blog": {
@@ -62,8 +62,8 @@
    "ok": true,
    "error": null,
    "title": "Unity Blog RSS Feed",
-   "checked": "2026-12-23T09:02+08:00",
-   "last_new": 2
+   "checked": "2026-12-23T09:35+08:00",
+   "last_new": 0
   },
   "Game Developer": {
    "url": "https://www.gamedeveloper.com/rss.xml",
@@ -71,7 +71,7 @@
    "ok": false,
    "error": "HTTPError: HTTP Error 403: Forbidden",
    "title": "gamedeveloper",
-   "checked": "2026-12-23T09:02+08:00",
+   "checked": "2026-12-23T09:35+08:00",
    "last_new": 0
   },
   "Godot Engine": {
@@ -80,7 +80,7 @@
    "ok": true,
    "error": null,
    "title": "Godot Engine Official",
-   "checked": "2026-12-23T09:02+08:00",
+   "checked": "2026-12-23T09:35+08:00",
    "last_new": 0
   },
   "Simon Willison": {
@@ -89,8 +89,8 @@
    "ok": true,
    "error": null,
    "title": "Simon Willison's Weblog",
-   "checked": "2026-12-23T09:02+08:00",
-   "last_new": 4
+   "checked": "2026-12-23T09:35+08:00",
+   "last_new": 0
   },
   "Hacker News 首页(250 分以上)": {
    "url": "https://hnrss.org/frontpage?points=250",
@@ -98,8 +98,8 @@
    "ok": true,
    "error": null,
    "title": "Hacker News: Front Page",
-   "checked": "2026-12-23T09:02+08:00",
-   "last_new": 10
+   "checked": "2026-12-23T09:35+08:00",
+   "last_new": 0
   },
   "Hugging Face Blog": {
    "url": "https://huggingface.co/blog/feed.xml",
@@ -107,7 +107,7 @@
    "ok": true,
    "error": null,
    "title": "Hugging Face - Blog",
-   "checked": "2026-12-23T09:02+08:00",
+   "checked": "2026-12-23T09:35+08:00",
    "last_new": 0
   }
  },
@@ -149,7 +149,7 @@
    "id": "36155afb863c",
    "title": "The Blood programming language",
    "link": "https://github.com/anomalyco/blood",
-   "summary": "Hacker News 热度:298 分,147 条评论",
+   "summary": "Hacker News 热度:313 分,159 条评论",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=51013015",
@@ -160,7 +160,7 @@
    "id": "8eb1633f835a",
    "title": "OpenRouter Introduces \"Verified ZDR\"",
    "link": "https://openrouter.ai/blog/announcements/verified-zdr/",
-   "summary": "Hacker News 热度:326 分,141 条评论",
+   "summary": "Hacker News 热度:333 分,151 条评论",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=51012951",
@@ -171,7 +171,7 @@
    "id": "bf4135c4b00f",
    "title": "Starship Caught",
    "link": "https://www.space.com/news/live/spacex-starship-flight-16-live-updates-december-22-2026-starship-launch-double-landing-attempt",
-   "summary": "https://www.bbc.com/news/live/c6y9948vyq7xt https://www.cnn.com/2026/12/21/science/live-news/spacex-star... Starship Flight 16 - https://news.ycombinator.com/item?id=50997451 (135 comments) Comments URL: https://news.ycombinator.com/item?id=51012156 Points: 939 # Comments: 532",
+   "summary": "https://www.bbc.com/news/live/c6y9948vyq7xt https://www.cnn.com/2026/12/21/science/live-news/spacex-star... Starship Flight 16 - https://news.ycombinator.com/item?id=50997451 (135 comments) Comments URL: https://news.ycombinator.com/item?id=51012156 Points: 983 # Comments: 554",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=51012156",
@@ -204,7 +204,7 @@
    "id": "5b1c7656bf21",
    "title": "Mistral Discovery: Frontier AI in the hands of scientists",
    "link": "https://mistral.ai/news/mistral-discovery/",
-   "summary": "Hacker News 热度:1271 分,257 条评论",
+   "summary": "Hacker News 热度:1288 分,260 条评论",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=51008586",
@@ -215,7 +215,7 @@
    "id": "63ce10548512",
    "title": "Endometriosis: A cancer-like phenomenon",
    "link": "https://www.intechopen.com/chapters/1241764",
-   "summary": "Hacker News 热度:484 分,160 条评论",
+   "summary": "Hacker News 热度:489 分,163 条评论",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=51006911",
@@ -226,7 +226,7 @@
    "id": "588bd8c68e1c",
    "title": "Linux on Apple Silicon M1-M6",
    "link": "https://aurorasilicon.org/",
-   "summary": "https://aurorasilicon.org/blog/aurora-beta/ Comments URL: https://news.ycombinator.com/item?id=51006486 Points: 733 # Comments: 628",
+   "summary": "https://aurorasilicon.org/blog/aurora-beta/ Comments URL: https://news.ycombinator.com/item?id=51006486 Points: 752 # Comments: 631",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=51006486",
@@ -237,7 +237,7 @@
    "id": "444e8358c710",
    "title": "Bosch launches official heat pump APIs for local and remote access",
    "link": "https://developer.bosch-homecomfortgroup.com/",
-   "summary": "Hacker News 热度:464 分,245 条评论",
+   "summary": "Hacker News 热度:468 分,245 条评论",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=51005157",
@@ -292,7 +292,7 @@
    "id": "33e460bcfac2",
    "title": "New York governor vetoes threat to the open web",
    "link": "https://www.eff.org/deeplinks/2026/12/victory-ny-gov-hochul-vetoes-threat-open-web",
-   "summary": "See also https://blog.archive.org/2026/12/21/internet-archive-welcome... Comments URL: https://news.ycombinator.com/item?id=50998293 Points: 267 # Comments: 57",
+   "summary": "See also https://blog.archive.org/2026/12/21/internet-archive-welcome... Comments URL: https://news.ycombinator.com/item?id=50998293 Points: 285 # Comments: 67",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=50998293",
@@ -6161,17 +6161,6 @@
    "comments": null,
    "date": "2026-11-23T12:00+08:00",
    "first_seen": "2026-11-26T08:59+08:00"
-  },
-  {
-   "id": "c9cb73e7d082",
-   "title": "Free alternative TV network built from the Internet Archive's forgotten videos",
-   "link": "https://spelunkr.tv",
-   "summary": "Hacker News 热度:941 分,161 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50606192",
-   "date": "2026-11-23T09:13+08:00",
-   "first_seen": "2026-11-24T08:58+08:00"
   },
   {
    "id": "eb55933acdf9",
