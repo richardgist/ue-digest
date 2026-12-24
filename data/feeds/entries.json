@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T09:35+08:00",
+ "updated": "2026-12-24T08:55+08:00",
  "keep_days": 30,
  "status": {
   "Unreal Engine 官方": {
@@ -8,7 +8,7 @@
    "ok": true,
    "error": null,
    "title": "Unreal Engine - News, Developer Interviews, Spotlights, Tech Blogs",
-   "checked": "2026-12-23T09:35+08:00",
+   "checked": "2026-12-24T08:55+08:00",
    "last_new": 0
   },
   "NVIDIA Technical Blog": {
@@ -17,7 +17,7 @@
    "ok": true,
    "error": null,
    "title": "NVIDIA Technical Blog",
-   "checked": "2026-12-23T09:35+08:00",
+   "checked": "2026-12-24T08:55+08:00",
    "last_new": 0
   },
   "AMD GPUOpen": {
@@ -26,7 +26,7 @@
    "ok": true,
    "error": null,
    "title": "AMD GPUOpen",
-   "checked": "2026-12-23T09:35+08:00",
+   "checked": "2026-12-24T08:55+08:00",
    "last_new": 0
   },
   "Jendrik Illner(Graphics Programming Weekly)": {
@@ -35,7 +35,7 @@
    "ok": true,
    "error": null,
    "title": "Jendrik Illner - 3D Programmer on Jendrik Illner - 3D Programmer",
-   "checked": "2026-12-23T09:35+08:00",
+   "checked": "2026-12-24T08:55+08:00",
    "last_new": 0
   },
   "Aras Pranckevičius": {
@@ -44,7 +44,7 @@
    "ok": true,
    "error": null,
    "title": "Aras' website",
-   "checked": "2026-12-23T09:35+08:00",
+   "checked": "2026-12-24T08:55+08:00",
    "last_new": 0
   },
   "Tom Looman(UE 性能与渲染)": {
@@ -53,7 +53,7 @@
    "ok": true,
    "error": null,
    "title": "Tom Looman",
-   "checked": "2026-12-23T09:35+08:00",
+   "checked": "2026-12-24T08:55+08:00",
    "last_new": 0
   },
   "Unity Blog": {
@@ -62,7 +62,7 @@
    "ok": true,
    "error": null,
    "title": "Unity Blog RSS Feed",
-   "checked": "2026-12-23T09:35+08:00",
+   "checked": "2026-12-24T08:55+08:00",
    "last_new": 0
   },
   "Game Developer": {
@@ -71,7 +71,7 @@
    "ok": false,
    "error": "HTTPError: HTTP Error 403: Forbidden",
    "title": "gamedeveloper",
-   "checked": "2026-12-23T09:35+08:00",
+   "checked": "2026-12-24T08:55+08:00",
    "last_new": 0
   },
   "Godot Engine": {
@@ -80,8 +80,8 @@
    "ok": true,
    "error": null,
    "title": "Godot Engine Official",
-   "checked": "2026-12-23T09:35+08:00",
-   "last_new": 0
+   "checked": "2026-12-24T08:55+08:00",
+   "last_new": 1
   },
   "Simon Willison": {
    "url": "https://simonwillison.net/atom/everything/",
@@ -89,16 +89,16 @@
    "ok": true,
    "error": null,
    "title": "Simon Willison's Weblog",
-   "checked": "2026-12-23T09:35+08:00",
-   "last_new": 0
+   "checked": "2026-12-24T08:55+08:00",
+   "last_new": 3
   },
   "Hacker News 首页(250 分以上)": {
    "url": "https://hnrss.org/frontpage?points=250",
    "topic": "AI 工具",
-   "ok": true,
-   "error": null,
+   "ok": false,
+   "error": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1029)>",
    "title": "Hacker News: Front Page",
-   "checked": "2026-12-23T09:35+08:00",
+   "checked": "2026-12-24T08:55+08:00",
    "last_new": 0
   },
   "Hugging Face Blog": {
@@ -107,11 +107,55 @@
    "ok": true,
    "error": null,
    "title": "Hugging Face - Blog",
-   "checked": "2026-12-23T09:35+08:00",
+   "checked": "2026-12-24T08:55+08:00",
    "last_new": 0
   }
  },
  "entries": [
+  {
+   "id": "580cdb98d94d",
+   "title": "Datasette Edit (Datasette Advent Day 23)",
+   "link": "https://simonwillison.net/2026/Dec/23/datasette-edit/",
+   "summary": "Datasette Edit (Datasette Advent Day 23) Datasette Edit (at edit.datasette.io ) provides a new way to use Datasette that's designed to help create, modify, and clean SQLite database files. Datasette Edit evolved from Datasette Lite - Datasette in your browser using WebAssembly and Pyodide - but with the new goal of supporting private file manipulation using editing tools that run entirely in your browser. Datasette Edit can optionally provide AI-powered exploration and cleaning operations…",
+   "source": "Simon Willison",
+   "topic": "AI 工具",
+   "comments": null,
+   "date": "2026-12-24T07:55+08:00",
+   "first_seen": "2026-12-24T08:55+08:00"
+  },
+  {
+   "id": "13b07e735df0",
+   "title": "Dev snapshot: Godot 4.9 dev 1",
+   "link": "https://godotengine.org/article/dev-snapshot-godot-4-9-dev-1/",
+   "summary": "One last gift before the holidays!",
+   "source": "Godot Engine",
+   "topic": "游戏开发",
+   "comments": null,
+   "date": "2026-12-23T20:00+08:00",
+   "first_seen": "2026-12-24T08:55+08:00"
+  },
+  {
+   "id": "ce76716df546",
+   "title": "Quoting Boris Cherny",
+   "link": "https://simonwillison.net/2026/Dec/23/boris-cherny/",
+   "summary": "When Claude Code launched in February 2025, Claude wrote a low single-digit percentage of the code merged at Anthropic. Fifteen months later, it wrote more than 80%. Today it’s nearly 100% , and I haven’t written a line by hand in over a year. [...] When I started the Claude Code team, we built six-month roadmaps to plot the course for where the product is going. Our first roadmap took 4-6 months to complete; the one after took 2-3 months; then one month; we have since given up on long-term…",
+   "source": "Simon Willison",
+   "topic": "AI 工具",
+   "comments": null,
+   "date": "2026-12-23T18:29+08:00",
+   "first_seen": "2026-12-24T08:55+08:00"
+  },
+  {
+   "id": "35d17066e42f",
+   "title": "Using OpenTelemetry Traces in Datasette to fix slow SQL (Datasette Advent Day 22)",
+   "link": "https://simonwillison.net/2026/Dec/22/opentelemetry-traces/",
+   "summary": "Using OpenTelemetry Traces in Datasette to fix slow SQL (Datasette Advent Day 22) Alex Garcia added OpenTelemetry support to Datasette earlier this year. In today's Datasette Advent video he uses it to track down a slow SQL query in a dashboard built on 7 million flights, then fixes it with indexes. The video features these plugins, all created by Alex: datasette-otel-viewer for debugging traces locally datasette-otel-otlp-exporter for sending them to OTLP endpoints datasette-otel-file-exporter…",
+   "source": "Simon Willison",
+   "topic": "AI 工具",
+   "comments": null,
+   "date": "2026-12-23T07:58+08:00",
+   "first_seen": "2026-12-24T08:55+08:00"
+  },
   {
    "id": "03fb1a74a93e",
    "title": "datasette-export-database 0.3a3",
@@ -5985,171 +6029,6 @@
    "comments": null,
    "date": "2026-11-24T11:45+08:00",
    "first_seen": "2026-11-25T08:55+08:00"
-  },
-  {
-   "id": "cdec678a208e",
-   "title": "Is your data telling you the whole story?",
-   "link": "https://unity.com/blog/data-fragmentation-ua-monetization-unity-vector",
-   "summary": "Data fragmentation hides the full player picture. See what it costs UA and monetization teams and which MMP, GA and IAP signals to connect to Unity Vector.",
-   "source": "Unity Blog",
-   "topic": "游戏开发",
-   "comments": null,
-   "date": "2026-11-24T08:00+08:00",
-   "first_seen": "2026-11-25T08:55+08:00"
-  },
-  {
-   "id": "81ecb89c5dca",
-   "title": "How Unimora is inspiring the next generation of aged care professionals through VR, built with Unity",
-   "link": "https://unity.com/blog/unimora-vr-care-careers",
-   "summary": "Unimora, built with Unity, lets students experience both sides of aged care in VR to inspire care careers. A Unity for Humanity 2026 Honourable Mention.",
-   "source": "Unity Blog",
-   "topic": "游戏开发",
-   "comments": null,
-   "date": "2026-11-24T08:00+08:00",
-   "first_seen": "2026-11-25T08:55+08:00"
-  },
-  {
-   "id": "3ed4671f6622",
-   "title": "GLM-5.4: Toward Generalized Coding with Our First Loop Transformer",
-   "link": "https://simonwillison.net/2026/Nov/23/glm-54/",
-   "summary": "GLM-5.4: Toward Generalized Coding with Our First Loop Transformer GLM 5.4 is now available from Chinese AI lab Z.ai. It's their first model to use a looped transformer architecture, which they describe like this: In a standard Transformer, each layer runs once per forward pass. In a Loop Transformer, a group of weight-shared layers runs for multiple iterations, refining the hidden states from the previous pass. This gives us a deeper network without increasing the parameter count. This is the…",
-   "source": "Simon Willison",
-   "topic": "AI 工具",
-   "comments": null,
-   "date": "2026-11-24T07:40+08:00",
-   "first_seen": "2026-11-24T08:58+08:00"
-  },
-  {
-   "id": "ca05e7a652db",
-   "title": "Ladybird's first alpha release",
-   "link": "https://simonwillison.net/2026/Nov/23/ladybird/",
-   "summary": "Ladybird is an astonishingly ambitious project: a new browser, in 2026, with its own implementation of most of the key components - HTML parsing, CSS engine, layout, JavaScript, even WebAssembly. It still uses a few external components - things like HarfBuzz for text shaping, Skia for 2D graphics, ffmpeg for video, and SQLite for the things you do with SQLite. Everything else is part of Ladybird, or code brought in from Ladybird's even more ambitious predecessor project SerenityOS . This…",
-   "source": "Simon Willison",
-   "topic": "AI 工具",
-   "comments": null,
-   "date": "2026-11-24T05:46+08:00",
-   "first_seen": "2026-11-24T08:58+08:00"
-  },
-  {
-   "id": "a3ad8f115795",
-   "title": "Accelerating Direct Sparse Solvers for Computational Engineering with NVIDIA cuDSS 1.0",
-   "link": "https://developer.nvidia.com/blog/accelerating-direct-sparse-solvers-for-computational-engineering-with-nvidia-cudss-1-0/",
-   "summary": "Sparse linear systems are at the core of nearly every engineering and scientific simulation, from structural mechanics and computational fluid dynamics to...",
-   "source": "NVIDIA Technical Blog",
-   "topic": "图形渲染",
-   "comments": null,
-   "date": "2026-11-24T03:59+08:00",
-   "first_seen": "2026-11-24T08:58+08:00"
-  },
-  {
-   "id": "277e19bbb043",
-   "title": "Per Arm's request, this site will be discontinued on 4 December 2026 :(",
-   "link": "https://arm.jonpalmisc.com/",
-   "summary": "Hacker News 热度:834 分,167 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50617499",
-   "date": "2026-11-24T03:17+08:00",
-   "first_seen": "2026-11-24T08:58+08:00"
-  },
-  {
-   "id": "f942eb41ae40",
-   "title": "Apple removed my open-source app from EU App Stores after 9 years",
-   "link": "https://github.com/glushchenko/fsnotes/discussions/2056",
-   "summary": "Hacker News 热度:511 分,110 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50616933",
-   "date": "2026-11-24T02:48+08:00",
-   "first_seen": "2026-11-24T08:58+08:00"
-  },
-  {
-   "id": "cc43133d3e40",
-   "title": "RoboTrack: Point tracking for real-world robotic manipulation",
-   "link": "https://huggingface.co/blog/allenai/robotrack",
-   "summary": "",
-   "source": "Hugging Face Blog",
-   "topic": "AI 工具",
-   "comments": null,
-   "date": "2026-11-24T01:20+08:00",
-   "first_seen": "2026-11-24T08:58+08:00"
-  },
-  {
-   "id": "545935d111eb",
-   "title": "Kagi Mail (public beta)",
-   "link": "https://blog.kagi.com/kagi-mail-public-beta",
-   "summary": "Hacker News 热度:354 分,267 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50615481",
-   "date": "2026-11-24T01:17+08:00",
-   "first_seen": "2026-11-24T08:58+08:00"
-  },
-  {
-   "id": "2d68086781c8",
-   "title": "Get Started with GPU-Accelerated DuckDB Analytics Using the Sirius Core Extension",
-   "link": "https://developer.nvidia.com/blog/get-started-with-gpu-accelerated-duckdb-analytics-using-the-sirius-core-extension/",
-   "summary": "As datasets grow, analytical queries can take longer to run, slowing down data exploration, pipelines, and applications. For developers using DuckDB, reducing...",
-   "source": "NVIDIA Technical Blog",
-   "topic": "图形渲染",
-   "comments": null,
-   "date": "2026-11-24T01:09+08:00",
-   "first_seen": "2026-11-24T08:58+08:00"
-  },
-  {
-   "id": "bccf72c112d7",
-   "title": "Dario is hyping the dangers so OSS models are illegal and he stays in control",
-   "link": "https://twitter.com/ylecun/status/2124550037912920090",
-   "summary": "Hacker News 热度:1128 分,631 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50615308",
-   "date": "2026-11-24T01:07+08:00",
-   "first_seen": "2026-11-24T08:58+08:00"
-  },
-  {
-   "id": "46c7ac1f777c",
-   "title": "Ladybird is now in alpha",
-   "link": "https://ladybird.org/posts/alpha/",
-   "summary": "Hacker News 热度:1414 分,330 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50614249",
-   "date": "2026-11-24T00:13+08:00",
-   "first_seen": "2026-11-24T08:58+08:00"
-  },
-  {
-   "id": "e885858411c9",
-   "title": "Nvidia Reinstates Jensen Huang as CEO",
-   "link": "https://www.cnbc.com/2026/11/23/nvidia-jensen-huang-ceo.html",
-   "summary": "https://nvidianews.nvidia.com/news/nvidia-board-reinstates-j... https://www.cnbc.com/2026/11/23/nvidia-jensen-huang-congress... Comments URL: https://news.ycombinator.com/item?id=50611576 Points: 2073 # Comments: 3125",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50611576",
-   "date": "2026-11-23T22:00+08:00",
-   "first_seen": "2026-11-24T08:58+08:00"
-  },
-  {
-   "id": "3035c6afb7d8",
-   "title": "Nospeaker ─ Make your MacBook's trackpad talk using its haptic motor",
-   "link": "https://github.com/os6/nospeaker",
-   "summary": "https://x.com/codycollier/status/2124505859883716918 Comments URL: https://news.ycombinator.com/item?id=50610318 Points: 276 # Comments: 162",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50610318",
-   "date": "2026-11-23T19:31+08:00",
-   "first_seen": "2026-11-24T08:58+08:00"
-  },
-  {
-   "id": "0db9893a313d",
-   "title": "GLM-5.4: Toward generalized coding with our first loop transformer",
-   "link": "https://z.ai/blog/glm-5.4",
-   "summary": "Hacker News 热度:1049 分,345 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50609685",
-   "date": "2026-11-23T18:06+08:00",
-   "first_seen": "2026-11-24T08:58+08:00"
   },
   {
    "id": "2f41f4603e47",

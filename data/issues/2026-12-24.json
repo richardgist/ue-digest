@@ -1,0 +1,68 @@
+{
+  "date": "2026-12-24",
+  "items": [
+    {
+      "title": "GitHub 开源分支与基准：UE 5.9 移动端解锁 Nanite + 实时 Lumen GI + 28 盏硬件光追 MegaLights，附 18 台真机实测与近 50% 内存/包体瘦身方案",
+      "url": "https://github.com/call-me-sensei-app/unreal-engine/blob/low-spec-android-2021/docs/MOBILE_NANITE_LUMEN_MEGALIGHTS_BENCHMARKS.md",
+      "source": "GitHub（call-me-sensei-app/unreal-engine）",
+      "published": "约 2026-12",
+      "ue_version": "UE 5.9（独立移动端优化分支，遵循 UE EULA）",
+      "summary": "【解决什么问题】\n原生 UE 5.9 在手机端跑桌面级特性（Nanite、Lumen、MegaLights）会卡在四道坎上：Android Vulkan SM5 未开放 MegaLights 编译且 DXC 在 cs_6_2 下拒绝 RayQuery；移动端常缺 TypedUAVLoad 且 Adreno 按 Wave64 调度导致 50% 空转；Metal 的 Transient Resource Allocator 存在初始化顺序 Bug 导致显存无法复用；再加上默认打包体积和进程内存动辄超标，4 GB 内存的旧机直接触发 Jetsam/LMK 闪退。该分支在不牺牲画质一致性的前提下，从编译器、RHI、着色器到打包裁剪做了一整套移动端改造，并给出 18 台真机的逐轮实测对照。\n\n【应用场景】\n适用于研发跨平台（含中高端手机）或重度移动端 3D 游戏、想评估“移动端到底该先开 Lumen 还是先开 Nanite”、以及需要压降 UE 5.9 Android/iOS 包体与进程内存的引擎/渲染团队。分支里的 `MobileParityBench` 11 档画质排列矩阵可直接用来制定分机型画质档位。不适用场景：这是第三方独立维护的 UE 5.9 源码分支（仍受 Epic UE EULA 约束，非官方维护），不可直接当作官方稳定版无脑升级；且部分优化依赖其配套的 Clang 24 + `libAngeloSpirvOpt` 工具链，项目引入前需评估自建引擎源码与 CI 维护成本。\n\n【技术要点】\n以下数据全部来自该仓库作者在 Apple M5 Max（1468×746）与 BrowserStack 物理真机上的实测报告：\n1）Lumen vs Nanite 性价比结论（M5 Max 11 档画质对照 Desktop Epic 参考图）：Lumen GI 贡献了 90% 以上的观感跃升——仅开 Lumen（`lumen_only`）相对 Epic 全开的 PSNR 为 28.54 dB（MAE 2.79），而仅开 Nanite 不开 Lumen（`nanite_only`）仅 9.05 dB（MAE 75.13）。自定义移动端低配 Lumen（`T1`：GI@1 Irradiance Field Gather 48/8、Atlas 1024、GlobalSDF 128、关 MeshSDF/ShortRangeAO/Lumen 反射、用 CSM + TSR 100%）就能把误差砍半以上（MAE 75.53 → 28.76），在 M5 Max 上相对干净延迟基线仅增 +1.72 ms GPU（4.74 ms vs 3.02 ms）。\n2）Round 4 包体与内存瘦身（`Test` + ThinLTO + `MobileHighEnd` 裁剪，画质与基线对比 PSNR 52.58 dB、99.84% 像素误差 ≤ ±2/255）：Android 独立 APK 327.89 → 181.79 MiB（-44.6%，相对未裁剪 Dev -55.5%），`libUnreal.so` 192.42 → 97.08 MiB（-49.55%），`VULKAN_SM5_ANDROID` 着色器 98.91 → 63.53 MiB（-35.8%）；iOS 含 SM6+SM5+ES3.1 三套着色器的 `.ipa` 238.40 → 167.35 MiB（-29.8%），剥离后 Mach-O 191.62 → 96.79 MiB（-49.5%）。\n3）真机帧率与内存收益（作者 BrowserStack 真机实测）：Galaxy S25（Adreno 830）各档位进程内存普遍下降 43.0%–49.3%（`T7_FullEpic` 从 1,040 MB 降至 604.6 MB，18.5 分钟热稳定测试 0 崩溃）；4 GB 内存的 iPhone 13 在 `T2R`（Lumen GI + 反射）从 22.6 FPS / 1,086 MB 提升到 33.6 FPS / 912.1 MB（+48.7% FPS，距 2,087 MB Jetsam 红线留出超 1.1 GB 余量）；iPhone 16 同档从 36.7 FPS / 1,570 MB 提升至满帧 60.1 FPS / 1,034.2 MB（+63.8% FPS）。此外作者在 28 盏动态投影灯 MegaLights 场景中测得 iPhone 17 Pro 开齐 Nanite+Lumen+MegaLights 达 46.3 FPS，低配安卓（Moto G71 / Nova 11 SE）可在同一包体下自动回退 GLES 3.1 跑 53–60 FPS。\n\n【怎么工作的】\n改造分四条线推进：第一，打通移动端 MegaLights：在 `RenderUtils.cpp` 放开 `VULKAN_SM5_ANDROID` 编译，在 `SpirVShaderCompiler.inl` 中遇到内联光追时把 DXC ShaderModel 升到 6.5 并开 `scalar_block_layout`；针对无 TypedUAVLoad 的移动 GPU，用只写 UAV 加全屏加法混合 Pass 替代原地读写，空间降噪启用 fp16（并把 `HairStrandsVisibilityUtils.ush` 里的常量从 1000000 钳制到 65504 防半精度溢出）；同时修掉 Adreno Wave64 下按 32 线程分组造成的 2 倍过派发，并将移动端无用的桌面变体从 1,024 裁到 128。\n第二，修显存复用与 VSM 池：Round 6 修掉了 UE 5.9 `FMetalDynamicRHI::Init()` 先读后设 `GRHISupportsTransientResourceAliasing` 的初始化顺序 Bug，让 iOS 端真正用上 16 MiB 紧凑临时堆做纹理别名复用；在移动端设 `r.Shadow.Virtual.Cache.StaticSeparate=0`，把静态与动态 VSM 物理页合成单池，直接砍掉 50% VSM 显存并省去合并 Pass（画质对比 53.83 dB）。\n第三，编译器与二进制瘦身：用 ThinLTO + `--icf=all`、冷模块 `-Oz/-Os`、剥离 unwind 表（保留 ARM64 帧指针栈回溯）、移除调试层与 90+ 冗余插件，再配合 `libAngeloSpirvOpt` 在 cook 阶段压减 8.16% SPIR-V 指令词，把带宽和内存占用一起打下来——带宽减半又顺带拉高了移动 GPU 帧率。",
+      "try_points": [
+        "参考报告中的 T1 自定义移动端 Lumen 低配组合（GI@1 IFG 48/8 + Atlas 1024 + GlobalSDF 128 + CSM + 关 MeshSDF/Lumen 反射），先在项目里验证 Lumen vs Nanite 的画质投入产出比",
+        "排查自家 UE 5.9 iOS 项目是否踩中 FMetalDynamicRHI::Init() 的 TransientResourceAliasing 初始化顺序 Bug，并评估移动端单池 VSM（r.Shadow.Virtual.Cache.StaticSeparate=0）的显存收益"
+      ],
+      "topics": [
+        "移动端",
+        "渲染"
+      ]
+    },
+    {
+      "title": "论坛排障：UE 5.8.4 茂密蒙皮 Nanite 植被（1,500 棵树 + 动态风）下 VSM 树荫剧烈闪烁——定量排除 TAA/Lumen/体素化，确认动态阴影占比 70%",
+      "url": "https://forums.unrealengine.com/t/how-should-shadows-work-in-a-dense-forest-of-skinned-nanite-foliage-ue-5-8-vsm-dynamic-wind/2886636",
+      "source": "Epic 开发者社区论坛",
+      "published": "2026-12-23",
+      "ue_version": "UE 5.8.4",
+      "summary": "【解决什么问题】\n在 UE 5.8.4 里用 Procedural Vegetation Editor（PVE）做出的高精度蒙皮 Nanite 森林一旦开启较强动态风，林下树干和地面上的光斑就会疯狂乱跑、整片森林像在闪烁。很多团队遇到这类画面抖动会本能去调 TSR/DLAA、关 Lumen 或怀疑 Nanite 体素化失真，折腾半天却不见效。作者通过固定时间步长的帧间亮度变化量化测试，逐项剥离变量，把真正元凶锁定在蒙皮植被的动态 VSM 阴影上。\n\n【应用场景】\n适用于在 UE 5.8+ 中使用 Nanite Foliage（Instanced Skinned Mesh Component + PVE 蒙皮植被组装体）配合强动态风与 Virtual Shadow Maps（VSM）制作森林场景的渲染工程师和场景 TA，可作为排查林下阴影闪烁的标准化归因流程与风险预警。不适用场景：该帖是社区排障与求助帖，截至 2026-12-24 尚未给出官方根治补丁，如果你只用静态风或低幅度 WPO、或者不用 VSM，未必会复现同等程度的闪烁。\n\n【技术要点】\n以下测试环境与定量排查数据均来自发帖作者 Dangetsu-PK 在 UE 5.8.4 中的实测：\n1）测试场景：单个 Instanced Skinned Mesh Component 放 1,500 棵树；每棵树为 PVE 生成的 Nanite Assembly（高 24 m、120 万三角形、405 根骨骼、不透明实体叶片、无 Mask、无 WPO、Shape Preservation = Voxelize）；动态风 WindSpeed=6、WindAmplitude=5；单方向光（Source Angle 1°）+ VSM（`r.Shadow.Virtual.SMRT.RayLengthScaleDirectional 6`）+ 硬件光追 Lumen + DLSS 4.5（8.9.0，DLAA 模式；切 TSR 现象相同只是略糊）。\n2）定量归因结果（按固定时间步长测帧间亮度归一化抖动）：\n- 关掉 `DynamicShadows` 显示开关：闪烁直接下降约 70%（确认阴影是主因）；\n- 把时间放慢 40 倍让每帧充分收敛后再比对相隔 33 ms 的两帧：帧间差异反而比实时运行更大（排除抗锯齿/时域积累不足，证明光照本身每帧都在剧变）；\n- 关掉 Lumen：闪烁仅变化约 7%，调 Screen Probe / Screen Trace / 时域参数变化都在 5% 以内甚至更差（排除 Lumen）；\n- 去掉体素化重做树模型：闪烁一样（排除 Nanite 植被体素化）；\n- 把摇摆树木的 `Shadow Cache Invalidation Behavior` 设为 `Static`：无可见改善；\n- 换成 PVE 插件自带的官方样例树森林跑同样风速：闪烁甚至更严重（排除自家资产问题）。\n\n【怎么工作的】\n这个排障方法的价值在于把“肉眼觉得画面在闪”拆成可验证的对照实验：先用 40 倍慢放区分“时域超分/抗锯齿没收敛”还是“物理光照结果本身在跳变”——如果慢放后相邻 33 ms 帧差异更大，说明实时模式下 TSR/DLAA 反而是在帮你糊掉一部分真实阴影跳变，调 AA 治标不治本；接着依次开关 `DynamicShadows`、Lumen、体素化、VSM 缓存失效行为，并拿官方样例资产做交叉对照，迅速排除了 4 条最容易白费工夫的排查路线，将问题边界收窄到“高频骨骼摆动的实体细碎叶片在 VSM + SMRT 长光线步进下的阴影高频变化”，提醒团队在立项选型强风蒙皮 Nanite 森林时提前验证阴影稳定性或设计降级方案。",
+      "try_points": [
+        "遇到森林/植被画面闪烁时，复用作者的“40 倍慢放测 33 ms 帧间亮度差 + 逐项关 DynamicShadows / Lumen”流程，避免在 AA 和 Lumen 参数上盲调",
+        "如果项目准备在 UE 5.8 用 PVE 蒙皮 Nanite 植被配强动态风，先拿官方样例树加 VSM 实测林下光斑稳定性，再定风幅与阴影方案"
+      ],
+      "topics": [
+        "渲染"
+      ]
+    },
+    {
+      "title": "WebGPU 虚拟几何体流式引擎 webgpu-virtual-mesh：不用流式服务器，靠静态文件 + HTTP Range 请求在浏览器实时渲染 1.07 亿三角形场景",
+      "url": "https://webgpu.com/stories/webgpu-virtualized-geometry-streaming/",
+      "source": "WebGL / WebGPU（webgpu.com）",
+      "published": "2026-12-23",
+      "ue_version": "WebGPU（浏览器端 / Apache 2.0，C++ 离线分簇工具 + Web Worker）",
+      "direction": "游戏开发",
+      "summary": "【解决什么问题】\n想把类似 UE Nanite 的虚拟几何体（上亿三角形高模按需流式加载与 LOD 细化）搬进浏览器，传统做法往往要维护一台专门的流式后端服务器来响应视锥裁剪和按块下发，运维成本高、部署重。而如果直接把大文件丢到普通静态托管上用浏览器发 HTTP Range 字节区间请求，Chromium 的缓存锁又会把指向同一 URL 的多个 Range 请求强制排队串行化，吞吐量暴跌。Eric Florenzano 开源的 `webgpu-virtual-mesh` 用纯静态文件布局和一个极简 URL 技巧，把整套 6,654 行流式服务器代码直接删掉了。\n\n【应用场景】\n适用于需要在浏览器里展示超大体量 3D 场景、高精度扫描模型（如数字孪生、博物馆文物展示、开放世界网页游戏静态地形与雕像）且希望直接挂在普通 CDN / 对象存储（S3、Cloudflare R2 等）上零后端运维的 WebGPU 团队。其中“空间局部性打包 + `?r=start-end` 绕过 Chromium Range 缓存锁”的模式不绑定该引擎，任何做网页大资产流式加载的项目都能直接抄作业。不适用场景：移动端兼容尚不成熟（文中提到截至 2026-12-18 Android 端如 Pixel 11 Pro 仍有缺三角形的未闭环 Issue）；未发布到 npm 需从源码构建；默认参数假设场景尺度在几十米级别，用于头部扫描等小物体时需手动改 5 项尺度相关配置。\n\n【技术要点】\n以下数据分别来自 WebGL.com 在 M3 Max 上的实测与作者 Eric Florenzano 在 AMD Radeon 8060S 上的基准对比：\n1）Sun Canyon 演示场景（WebGL.com M3 Max 实测）：场景总计 1.0748 亿三角形；最终定格画面仅实际流式下载了 10.8 MB、绘制 386 万三角形；稳定约 120 FPS，在广角山谷尚未加载完时最低掉到 111 FPS。镜头拉近雕像时，雕像增加 60,962 个三角形，但因视野变窄外围峡谷被裁掉 1,224,907 个，整帧总绘制量反而从 320.78 万降到 204.39 万。\n2）静态文件 vs 专门调优过 53 轮的流式服务器（作者 Radeon 8060S 实测）：\n- 飞越三个场景的总流量：服务器 64.4 MB vs 静态文件 60.7 MB（静态文件反而更省）；\n- 模拟 4G 下镜头瞬移后的等待耗时：小场景服务器 543 ms vs 静态文件 503 ms；两个更大场景服务器 434 / 483 ms vs 静态文件 526 / 573 ms（大场景多等约 90 ms，换取删掉整套 6,654 行服务器代码）；\n- 并发度：在 URL 上附加 `?r=start-end` 后，Chromium 允许 20–24 个 Range 请求同时并发。\n3）工程说明：项目采用 Apache 2.0 协议，离线 C++ 打包工具接受 `.obj` 模型；作者标称的 787 FPS 是单次 GPU 耗时换算值，并非屏幕实际刷新率。\n\n【怎么工作的】\n第一步（离线构建层级簇）：C++ 工具把原始 `.obj` 切成每簇约 128 个三角形的微簇，并逐层生成更粗的 LOD，同时锁住相邻簇的边界顶点，保证左右两块用不同精细度时不会裂出缝隙。\n第二步（屏幕像素误差选 LOD）：运行时对每个簇计算几何简化误差投影到屏幕上的像素数——设定 1 像素为阈值，远看雕像衣褶差不到 1 像素就用粗簇，拉近超过 1 像素就切换更细的簇，同时做视锥裁剪（按 `F` 冻结视角再拖镜头，能看到画面外整座峡谷根本没加载）。\n第三步（静态文件并发流式读取）：离线打包时把空间上挨着的簇紧邻排布在同一文件里，并切成可独立解压的小块；浏览器算出缺哪些字节区间后，向普通静态托管发 HTTP Range 请求，并在 URL 末尾拼上 `?r=start-end` 骗过 Chromium 缓存把每段当成独立资源，从而解除串行锁跑满 20–24 路并发，回包交给后台 Web Worker 解压再上传 GPU。",
+      "try_points": [
+        "在自有 WebGL/WebGPU 项目的流式资产（地形块、纹理图集、二进制网格）请求中，测试给 HTTP Range 请求加上 `?r=start-end` 查询参数以解除 Chromium 同 URL 缓存串行等待",
+        "打开 Sun Canyon 演示按 `2` 观察 128 三角形分簇着色、按 `F` 冻结视锥观察实际裁剪范围，评估静态 CDN 分块流式方案替代自建流式服务的可行性"
+      ],
+      "topics": [
+        "渲染"
+      ]
+    },
+    {
+      "title": "Three.js WebGPU 优化：不透明阴影 Pass 精简 RenderObject.getGeometryCacheKey()，避免仅因法线/UV 差异重复编译相同 WGSL（构建耗时 4.5→0.9 ms）",
+      "url": "https://discourse.threejs.org/t/webgpu-reusing-opaque-shadow-builds-across-different-geometry-layouts/99646",
+      "source": "Three.js 官方论坛",
+      "published": "2026-12-23",
+      "ue_version": "Three.js WebGPURenderer（dev 分支 9ef46f59）",
+      "direction": "游戏开发",
+      "summary": "【解决什么问题】\n在 Three.js 的 `WebGPURenderer` 中，即便两个投射方向光阴影的物体共用同一个不透明材质，只要其中一个模型缺了 UV、法线、顶点色、uv1 或切线等任意属性，引擎就会在阴影 Pass 里为它们分别跑一遍 NodeBuilder 构建流程。实际上默认不透明阴影 Pass 只需要顶点 `position` 就能算出深度，最终产出的 WGSL 着色器代码一模一样，但冗余的节点构建和首帧编译会白白拖慢网页游戏的加载与首帧启动速度。\n\n【应用场景】\n适用于使用 Three.js `WebGPURenderer` 且场景里有大量来自不同建模流程/外部资产库（顶点属性布局不统一：有的带顶点色、有的带切线、有的带第二套 UV）的不透明投射阴影模型的 Web 3D 游戏和可视化应用。不适用场景：该改动目前是论坛征求意见阶段的补丁（非已合入正式版特性），且对开启了实例化（instancing）、蒙皮（skinning）、形变目标（morph targets）、置换（displacement）、Alpha Test、遮罩（masks）或自定义阴影变换的物体不会走精简路径，仍保持原有完整缓存键。\n\n【技术要点】\n以下实测数据来自补丁作者 rezonx3m 在 AMD Radeon 780M、Three.js dev 分支（提交 `9ef46f59`）上的 9 轮重复测试（场景为 64 个立方体，覆盖 `normal`、`color`、`uv1`、`tangent` 共 16 种顶点属性组合）：\n- 阴影 Pass 的 NodeBuilder 构建次数：从 16 次降到 1 次（前后两种版本最终生成的唯一着色器对数量都是 1 对，印证原来 15 次纯属白干）；\n- 阴影构建器内部 CPU 中位耗时：从 4.5 ms 降到 0.9 ms；\n- `compileAsync` + 首帧渲染 + GPU 完成的端到端中位耗时：从 53.7 ms 降到 48.1 ms；\n- 正确性验证：作者另建了一个同时包含 Alpha Test、实例化、形变、置换、遮罩和自定义位置投射体的回归测试场景，渲染出的阴影接收像素完全一致。\n\n【怎么工作的】\n`WebGPURenderer` 判断两个渲染对象能否复用同一份节点构建结果，靠的是 `RenderObject.getGeometryCacheKey()` 生成的几何体布局键。旧实现把几何体上挂载的所有顶点属性名都拼进键里，因此“有 UV 的盒子”和“删掉 UV 的盒子”在阴影 Pass 里会算出不同的缓存键，各走一遍节点图遍历与 WGSL 生成。该补丁在生成阴影 Pass 的几何体缓存键时加了一层白名单判断：确认材质和物体属于默认不透明阴影路径（无蒙皮、实例化、形变、置换、透明裁剪、遮罩和自定义阴影位置节点）时，缓存键只保留 `position` 布局，从而让 16 种不同顶点属性的模型在阴影 Pass 里直接命中同一份构建缓存。",
+      "try_points": [
+        "在现有 Three.js WebGPU 项目里挂上 `renderer.debug.onNodeBuilderCreated` 并过滤 shadow pass，统计场景首帧到底因为顶点属性不统一多跑了多少次重复阴影构建",
+        "在美术导出管线里尽量统一同类不透明静态网格的顶点属性，或跟踪该社区补丁的后续 PR 进展以直接降低首帧编译卡顿"
+      ],
+      "topics": [
+        "渲染"
+      ]
+    }
+  ]
+}
