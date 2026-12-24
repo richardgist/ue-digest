@@ -2,7 +2,7 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
 <title>UE 日报阅读站</title><link>https://richardgist.github.io/ue-digest/</link>
 <description>每日筛选 Unreal Engine 渲染 / HLOD / 移动端优化资料</description><language>zh-CN</language>
-<lastBuildDate>Thu, 24 Dec 2026 08:55:54 +0800</lastBuildDate>
+<lastBuildDate>Thu, 24 Dec 2026 09:28:26 +0800</lastBuildDate>
 <atom:link href="https://richardgist.github.io/ue-digest/feed.xml" rel="self" type="application/rss+xml"/>
 <item><title>第 2026-12-24 期(4 条)</title><link>https://richardgist.github.io/ue-digest/issues/2026-12-24.html</link><guid isPermaLink="true">https://richardgist.github.io/ue-digest/issues/2026-12-24.html</guid><pubDate>Thu, 24 Dec 2026 08:42:00 +0800</pubDate><description>&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://github.com/call-me-sensei-app/unreal-engine/blob/low-spec-android-2021/docs/MOBILE_NANITE_LUMEN_MEGALIGHTS_BENCHMARKS.md&quot;&gt;GitHub 开源分支与基准：UE 5.9 移动端解锁 Nanite + 实时 Lumen GI + 28 盏硬件光追 MegaLights，附 18 台真机实测与近 50% 内存/包体瘦身方案&lt;/a&gt;(GitHub（call-me-sensei-app/unreal-engine） · UE 5.9（独立移动端优化分支，遵循 UE EULA）)&lt;br&gt;【解决什么问题】
 原生 UE 5.9 在手机端跑桌面级特性（Nanite、Lumen、MegaLights）会卡在四道坎上：Android Vulkan SM5 未开放 MegaLights 编译且 DXC 在 cs_6_2 下拒绝 RayQuery；移动端常缺 TypedUAVLoad 且 Adreno 按 Wave64 调度导致 50% 空转；Metal 的 Transient Resource Allocator 存在初始化顺序 Bug 导致显存无法复用；再加上默认打包体积和进程内存动辄超标，4 GB 内存的旧机直接触发 Jetsam/LMK 闪退。该分支在不牺牲画质一致性的前提下，从编译器、RHI、着色器到打包裁剪做了一整套移动端改造，并给出 18 台真机的逐轮实测对照。

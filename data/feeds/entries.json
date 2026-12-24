@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T08:55+08:00",
+ "updated": "2026-12-24T09:28+08:00",
  "keep_days": 30,
  "status": {
   "Unreal Engine 官方": {
@@ -8,7 +8,7 @@
    "ok": true,
    "error": null,
    "title": "Unreal Engine - News, Developer Interviews, Spotlights, Tech Blogs",
-   "checked": "2026-12-24T08:55+08:00",
+   "checked": "2026-12-24T09:28+08:00",
    "last_new": 0
   },
   "NVIDIA Technical Blog": {
@@ -17,7 +17,7 @@
    "ok": true,
    "error": null,
    "title": "NVIDIA Technical Blog",
-   "checked": "2026-12-24T08:55+08:00",
+   "checked": "2026-12-24T09:28+08:00",
    "last_new": 0
   },
   "AMD GPUOpen": {
@@ -26,7 +26,7 @@
    "ok": true,
    "error": null,
    "title": "AMD GPUOpen",
-   "checked": "2026-12-24T08:55+08:00",
+   "checked": "2026-12-24T09:28+08:00",
    "last_new": 0
   },
   "Jendrik Illner(Graphics Programming Weekly)": {
@@ -35,7 +35,7 @@
    "ok": true,
    "error": null,
    "title": "Jendrik Illner - 3D Programmer on Jendrik Illner - 3D Programmer",
-   "checked": "2026-12-24T08:55+08:00",
+   "checked": "2026-12-24T09:28+08:00",
    "last_new": 0
   },
   "Aras Pranckevičius": {
@@ -44,7 +44,7 @@
    "ok": true,
    "error": null,
    "title": "Aras' website",
-   "checked": "2026-12-24T08:55+08:00",
+   "checked": "2026-12-24T09:28+08:00",
    "last_new": 0
   },
   "Tom Looman(UE 性能与渲染)": {
@@ -53,7 +53,7 @@
    "ok": true,
    "error": null,
    "title": "Tom Looman",
-   "checked": "2026-12-24T08:55+08:00",
+   "checked": "2026-12-24T09:28+08:00",
    "last_new": 0
   },
   "Unity Blog": {
@@ -62,7 +62,7 @@
    "ok": true,
    "error": null,
    "title": "Unity Blog RSS Feed",
-   "checked": "2026-12-24T08:55+08:00",
+   "checked": "2026-12-24T09:28+08:00",
    "last_new": 0
   },
   "Game Developer": {
@@ -71,7 +71,7 @@
    "ok": false,
    "error": "HTTPError: HTTP Error 403: Forbidden",
    "title": "gamedeveloper",
-   "checked": "2026-12-24T08:55+08:00",
+   "checked": "2026-12-24T09:28+08:00",
    "last_new": 0
   },
   "Godot Engine": {
@@ -80,8 +80,8 @@
    "ok": true,
    "error": null,
    "title": "Godot Engine Official",
-   "checked": "2026-12-24T08:55+08:00",
-   "last_new": 1
+   "checked": "2026-12-24T09:28+08:00",
+   "last_new": 0
   },
   "Simon Willison": {
    "url": "https://simonwillison.net/atom/everything/",
@@ -89,17 +89,17 @@
    "ok": true,
    "error": null,
    "title": "Simon Willison's Weblog",
-   "checked": "2026-12-24T08:55+08:00",
-   "last_new": 3
+   "checked": "2026-12-24T09:28+08:00",
+   "last_new": 0
   },
   "Hacker News 首页(250 分以上)": {
    "url": "https://hnrss.org/frontpage?points=250",
    "topic": "AI 工具",
-   "ok": false,
-   "error": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1029)>",
+   "ok": true,
+   "error": null,
    "title": "Hacker News: Front Page",
-   "checked": "2026-12-24T08:55+08:00",
-   "last_new": 0
+   "checked": "2026-12-24T09:28+08:00",
+   "last_new": 8
   },
   "Hugging Face Blog": {
    "url": "https://huggingface.co/blog/feed.xml",
@@ -107,7 +107,7 @@
    "ok": true,
    "error": null,
    "title": "Hugging Face - Blog",
-   "checked": "2026-12-24T08:55+08:00",
+   "checked": "2026-12-24T09:28+08:00",
    "last_new": 0
   }
  },
@@ -122,6 +122,61 @@
    "comments": null,
    "date": "2026-12-24T07:55+08:00",
    "first_seen": "2026-12-24T08:55+08:00"
+  },
+  {
+   "id": "adb590903310",
+   "title": "Tell HN: OpenAI is nerfing their models too, even with Daybreak",
+   "link": "https://news.ycombinator.com/item?id=51027707",
+   "summary": "Today I have been doing a fun, Christmas-themed mini CTF: https://rootkit.zone/challenges/ Separately, I have Daybreak Blue access, and thought I'd test to see if the Anthropic enshittification is contagious. tl;dr it is. Even with Daybreak enabled, 6.1-Sol refused to break the XOR \"encryption\" in challenge 2. To be clear, XOR encryption is not encryption, and it is trivial to defeat: https://cryptopals.com/sets/1/challenges/6 To test it further I pointed it at the binary for challenge 3, which…",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=51027707",
+   "date": "2026-12-24T03:26+08:00",
+   "first_seen": "2026-12-24T09:28+08:00"
+  },
+  {
+   "id": "1687bec8b935",
+   "title": "Show HN: Tracking HN sentiment on AI labs and their models",
+   "link": "https://www.adriankrebs.ch/hn-lab-sentiment/",
+   "summary": "Hacker News 热度:338 分,163 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=51026332",
+   "date": "2026-12-24T01:46+08:00",
+   "first_seen": "2026-12-24T09:28+08:00"
+  },
+  {
+   "id": "5e65840bd2ea",
+   "title": "Shellvetica",
+   "link": "https://eieio.games/shellvetica/",
+   "summary": "Hacker News 热度:927 分,129 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=51025885",
+   "date": "2026-12-24T01:13+08:00",
+   "first_seen": "2026-12-24T09:28+08:00"
+  },
+  {
+   "id": "d7b2a8416ffc",
+   "title": "Beating optimized CUDA with ordinary Rust",
+   "link": "https://www.vectorware.com/blog/beating-cuda-with-ordinary-rust/",
+   "summary": "Hacker News 热度:296 分,121 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=51025260",
+   "date": "2026-12-24T00:29+08:00",
+   "first_seen": "2026-12-24T09:28+08:00"
+  },
+  {
+   "id": "9864b7bb0c22",
+   "title": "Show HN: Inferrax – Rust and Metal 4.1 LLM engine running 95B MoE in 23 GiB",
+   "link": "https://github.com/erfanzar/inferrex",
+   "summary": "Hacker News 热度:297 分,89 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=51022963",
+   "date": "2026-12-23T21:43+08:00",
+   "first_seen": "2026-12-24T09:28+08:00"
   },
   {
    "id": "13b07e735df0",
@@ -144,6 +199,28 @@
    "comments": null,
    "date": "2026-12-23T18:29+08:00",
    "first_seen": "2026-12-24T08:55+08:00"
+  },
+  {
+   "id": "6fae9dba8238",
+   "title": "Baldur's Gate II",
+   "link": "https://www.filfre.net/2026/12/baldurs-gate-ii/",
+   "summary": "Hacker News 热度:333 分,171 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=51019482",
+   "date": "2026-12-23T15:10+08:00",
+   "first_seen": "2026-12-24T09:28+08:00"
+  },
+  {
+   "id": "2782f41ae178",
+   "title": "Moonshot Kimi 3.2 Flash",
+   "link": "https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart",
+   "summary": "Hacker News 热度:480 分,166 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=51019176",
+   "date": "2026-12-23T14:27+08:00",
+   "first_seen": "2026-12-24T09:28+08:00"
   },
   {
    "id": "35d17066e42f",
@@ -287,6 +364,17 @@
    "comments": "https://news.ycombinator.com/item?id=51005157",
    "date": "2026-12-22T19:36+08:00",
    "first_seen": "2026-12-23T09:02+08:00"
+  },
+  {
+   "id": "a760121dd553",
+   "title": "We are entering the software singularity",
+   "link": "https://borischerny.com/ai/2026/12/21/software-singularity.html",
+   "summary": "Hacker News 热度:383 分,521 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=50999769",
+   "date": "2026-12-22T08:22+08:00",
+   "first_seen": "2026-12-24T09:28+08:00"
   },
   {
    "id": "9481087ef1f6",
