@@ -2,7 +2,7 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
 <title>每日精选</title><link>https://richardgist.github.io/ue-digest/picks/</link>
 <description>每天一批有用的输入:效率方法、好用的工具、前沿信息(科技 / AI / 游戏开发 / 图形 / 编程)</description><language>zh-CN</language>
-<lastBuildDate>Thu, 24 Dec 2026 09:28:26 +0800</lastBuildDate>
+<lastBuildDate>Fri, 25 Dec 2026 09:02:40 +0800</lastBuildDate>
 <atom:link href="https://richardgist.github.io/ue-digest/picks/feed.xml" rel="self" type="application/rss+xml"/>
 <item><title>每日精选 2026-12-24(5 条)</title><link>https://richardgist.github.io/ue-digest/picks/2026-12-24.html</link><guid isPermaLink="true">https://richardgist.github.io/ue-digest/picks/2026-12-24.html</guid><pubDate>Thu, 24 Dec 2026 09:00:00 +0800</pubDate><description>&lt;ul&gt;&lt;li&gt;[前沿] &lt;a href=&quot;https://webgpu.com/stories/webgpu-virtualized-geometry-streaming/&quot;&gt;webgpu-virtual-mesh：无需流式服务器，用 HTTP Range 请求在浏览器实时流式渲染 1.07 亿三角形&lt;/a&gt;(WebGL / WebGPU (webgpu.com))&lt;br&gt;【解决什么问题】
 把 Unreal Engine Nanite 级别的亿级三角形场景搬进浏览器时，全量下载会撑爆带宽和显存，而自建流式服务器又带来运维成本与复杂代码。Eric Florenzano 开源的 webgpu-virtual-mesh（Apache 2.0）验证了另一条路：把模型切块后直接放在普通静态文件托管上，让浏览器按视口需求只拉取可见精度对应的字节区间。
