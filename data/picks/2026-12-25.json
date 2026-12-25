@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-25",
+  "items": [
+    {
+      "title": "Three.js r188 发布：原生引入 TSL LOD 抖动淡入淡出过渡、WebGPU 阴影 LOD 一致性与 BatchedMesh 性能优化",
+      "url": "https://github.com/mrdoob/three.js/releases/tag/r188",
+      "source": "GitHub (mrdoob/three.js)",
+      "published": "2026-12-21",
+      "category": "工具",
+      "direction": "图形渲染",
+      "summary": "【解决什么问题】\n在浏览器 3D 游戏与大场景渲染中，传统 LOD 切换容易出现明显的模型“跳变（popping）”以及阴影与相机 LOD 层级不一致导致的影斑闪烁；同时 WebGPU 管线查找、BatchedMesh 实例管理与半精度顶点缓冲也长期存在开销和兼容性痛点。Three.js r188 在 LOD 平滑过渡、WebGPU 渲染器与底层几何批处理上给出了一揽子原生改进。\n\n【应用场景】\n基于 Three.js + WebGPU/TSL 构建的网页 3D 游戏、开放大场景漫游、需要大量合批实例化网格（BatchedMesh）与稳定阴影表现的 Web 实时渲染项目。\n\n【技术要点】\n- LOD 平滑过渡：`LOD` 新增 `transition` 属性，并在 TSL 中加入 `lodTransition` / `lodDither` 实现跨层级抖动淡入淡出（#35956、#35564）；同时将 LOD 距离改为测算到包围球表面（#35560），并在 `MeshletDrawingPipeline` 中加入 `impostorBlendNode` 与 LOD 过渡支持（#36026）。\n- 阴影与 WebGPU 优化：`WebGPURenderer` 在阴影 pass 中保持与相机一致的 LOD 层级（#35770），避免首次使用后的冗余 WebGPU 管线查找（#35944）；双面透明物体在阴影 pass 仅渲染一次（#35444）；嵌套渲染可共享阴影贴图（#35559）。\n- 批处理与射线检测：`BatchedMesh` 改用最小堆（min-heap）管理可用实例 ID（#35038）、修复已删除实例的处理（#35845），并在 `raycast()` 中优先执行包围球测试以提前剔除（#35962）。\n- 材质与平台能力：`MeshStandardMaterial` 改用多反弹环境光遮蔽（#35586），`MeshPhysicalMaterial` 的 clearcoat 改用高光遮蔽（#35575），`HemisphereLight` 反射采用 GGX 预过滤（#35612）；`Float16BufferAttribute` 直接使用原生 `Float16Array`（#35507）；`HTMLTexture` 跟进 Chromium 155+ HTML-in-Canvas API 变更（#34732）；移除了 `LightProbe` 的渲染器/着色器支持并弃用相关类（#35615，升级需对照官方迁移指南）。\n\n【它是怎么工作的】\n当相机接近 LOD 切换阈值时，`LOD.transition` 计算当前处于过渡区间内的混合权重，交给 TSL 的 `lodTransition`/`lodDither` 节点在片元阶段按屏幕空间抖动模式交叉丢弃相邻两级网格的像素，从而在不引入半透明排序开销的前提下消除跳变；阴影 pass 则直接复用相机侧选定的 LOD 级别，保证主视图与阴影几何轮廓同步。",
+      "why_useful": "直接补齐了 Web 3D 场景里最显眼的 LOD 跳变与阴影 LOD 错位问题，且 BatchedMesh 与 WebGPU 管线缓存优化对网页游戏帧率友好。",
+      "try_it": "在现有 Three.js WebGPU 项目中升级到 r188（先核对官方 187→188 Migration Guide 中 LightProbe 等破坏性变更），为大场景 LOD 节点开启 transition 并配合 TSL lodDither 测试切换观感。"
+    },
+    {
+      "title": "WebGPU 跨芯片内核选型实战：llama.cpp 与 Hugging Face 如何避免“NVIDIA 快 13%、Apple M2 慢 8%”",
+      "url": "https://webgpu.com/stories/webgpu-kernels-llama-cpp/",
+      "source": "WebGL / WebGPU (webgpu.com)",
+      "published": "2026-12-22",
+      "category": "效率",
+      "direction": "图形渲染",
+      "summary": "【解决什么问题】\nWebGPU 虽然提供统一着色器接口，但同一份 Compute Shader 在不同 GPU 架构上的表现可能截然相反：llama.cpp 一次利用小整数乘加指令的改动让 NVIDIA Tesla V100（项目自带基准工具，非浏览器实测）提速约 13%，却因 Apple Metal 缺少该指令导致 M2 上 5 个测试模型全线变慢（约慢 8%）。文章整理了 2026 Google Web AI Summit 上 llama.cpp 与 Hugging Face 的两套跨硬件内核选型方案。\n\n【应用场景】\n编写跨桌面/移动端浏览器运行的 WebGPU Compute Shader、本地 WebGPU 推理引擎或需要做跨厂商（NVIDIA/AMD/Intel/Apple）GPU 性能调优的图形与 AI 工程团队。\n\n【技术要点】\n- 硬编码厂商规则会迅速过时：llama.cpp 最初按厂商将 NVIDIA/AMD/Intel 路由至整数指令路径、其余走通用路径；但到 11 月通用路径优化后，在 RTX 5060 Ti 的 5 项测试中有 4 项反超，截至 12 月中旬代码仍把它路由到旧路径。\n- llama.cpp 的折中调优路线（UC Santa Cruz 团队）：在 4 块代表性 GPU 上搜索工作组划分参数，找到一组在各卡都表现不错的折中配置，使某矩阵内核平均达峰率从 59.1% 提升至 79.5%（最不适配的 GPU 仍仅 44.2%）；同时按特性（而非品牌）分流——浏览器支持 subgroups 时用小组归约，否则退回 shared memory。论文覆盖 8 厂商 16 款设备，浏览器端生成速度比 WebLLM/Transformers.js 快 54%–69%，但 prompt 阶段慢 21%–51%。\n- Hugging Face 的多内核+Agent 搜索路线（Joshua Lochner 团队）：内核库覆盖 200+ 算子，仅矩阵乘就维护 50+ 版本；由编码 Agent 提出候选实现，必须通过数值对齐、单测、静默机器复测与多卡验证才合入；并通过 Fleet 页面向社区借用约 1 分钟 GPU 跑基准，演讲时已覆盖 136 种 GPU。\n- 调度不仅看芯片还看问题规模：在 M4 Max 上某卷积内核随任务增大变快，直到中间累加值溢出最快片上内存后单次开销暴涨 8 倍，此时需切换另一内核。\n- 基准局限提示（原文明确）：Hugging Face 公开基准仅测量纯 GPU 执行耗时，未包含着色器编译、数据上传与结果回读；真实产品应以端到端首字/下一字延迟为准。\n\n【它是怎么工作的】\n生产环境同时保留多份内核及显式调度规则：先按能力探测（如是否支持 subgroups）和输入张量规模（行数、内存占用阈值）选型，再针对已验证的特定硬件叠加分流规则并记录原因以便硬件或驱动更新后及时清理；同时在静默环境下对照参考输出做回归计时，避免后台负载制造“虚假加速”。",
+      "why_useful": "对写 WebGPU Compute Shader（无论是物理/粒子/后处理还是端侧 AI）的开发者给出了可落地的跨 GPU 调优方法论，避免盲目按 GPU 品牌写死分支。",
+      "try_it": "审查自己项目里按 GPU 厂商写死的 WebGPU/Shader 分支，改为优先检测 subgroups 等特性标志与任务规模阈值，并在空闲环境下做端到端（含编译与读写）对比基准。"
+    },
+    {
+      "title": "Godot 4.9 dev 1 发布：新建项目默认启用独立渲染线程，重叠渲染与下一帧逻辑以缓解 CPU 瓶颈",
+      "url": "https://godotengine.org/article/dev-snapshot-godot-4-9-dev-1/",
+      "source": "Godot Engine 官方博客",
+      "published": "2026-12-23",
+      "category": "前沿",
+      "direction": "游戏开发",
+      "summary": "【解决什么问题】\n单线程渲染模式下，当前帧的渲染提交会阻塞下一帧的物理与脚本执行，CPU 密集型游戏容易掉帧。Godot 自 3.1 起就提供独立渲染线程选项，但此前稳定性不足一直默认关闭。Godot 4.9 dev 1（2026 年最后一个开发快照，144 位贡献者提交 329 项修复）开始在新项目中默认启用独立渲染线程，并补齐一批编辑器效率特性。\n\n【应用场景】\n受限于主线程 CPU 负载的 2D/3D Godot 游戏、需要大规模场景摆放 3D 物件的关卡制作，以及在浏览器 Web 编辑器或移动/XR 端试探下一代 Godot 工作流的开发者。\n\n【技术要点】\n- 默认启用独立渲染线程（GH-126034）：仅对新建项目默认生效，现有项目不会自动改动（可在项目设置手动开启）；官方评估已稳定到可大规模测试，但仍在 GH-126031 跟踪若干已知问题，提示如遇帧不稳或卡死需提报。\n- 多节点 3D 碰撞吸附（GH-106794）：将 Godot 4.4 引入的 3D 碰撞吸附扩展至同时操作多个选中节点，提升关卡批量布景效率。\n- 编辑器体验升级：`PopupMenu` 搜索新增匹配子串高亮（GH-124745，通用 GUI 控件均受益）；Script 与 Game 标签页支持停靠到底部面板（GH-126200）；`AnimationPlayer` 引入可动态调整关联容器大小的 `ResizableScrollBar`（GH-114289）。\n- 其他实用改进：`TileMapLayerEditor` 性能优化（GH-97091）、GDScript LSP 支持内联颜色预览（GH-122991）、着色器右键直接新建材质（GH-117613）、`AudioStreamSynchronized` 调音量爆音修复（GH-106979），并同步提供 Web/XR/Android 编辑器试用。\n\n【它是怎么工作的】\n启用独立渲染线程后，引擎将主线程的渲染命令提交与后端渲染线程解耦：当渲染线程仍在处理当前帧绘制时，主线程即可提前推进下一帧的物理步进与脚本逻辑，通过流水线并行掩盖 CPU 侧单帧等待时间；代价是跨线程同步复杂度更高，因此官方先在新项目默认开启并通过 4.9 开发周期收集边界回归。",
+      "why_useful": "独立渲染线程默认化是 Godot CPU 性能的重要拐点，提前在 dev 1 实测能确认项目是否存在线程安全或帧同步回归。",
+      "try_it": "在副本分支或 Godot 4.9 dev 1 的 Web 编辑器里新建测试项目体验独立渲染线程与多节点 3D 碰撞吸附，老项目可先对照 GH-126031 已知问题清单再决定是否手动开启。"
+    },
+    {
+      "title": "为什么浏览器 AI 应用总把同一个模型下两遍？解析存储分区、WebLLM 2.0 断点续聊与跨源共享提案",
+      "url": "https://webgpu.com/stories/browser-ai-model-caching/",
+      "source": "WebGL / WebGPU (webgpu.com)",
+      "published": "2026-12-24",
+      "category": "前沿",
+      "direction": "AI 工具",
+      "summary": "【解决什么问题】\n越来越多 AI 应用与网页游戏尝试在浏览器端本地跑模型，但用户常遇到同一份几十 MB 到数 GB 的权重被重复下载、标签页崩溃后长回复重头再算的问题。文章结合实测与 2026 Web AI Summit 三场分享，拆解了浏览器缓存分区机制及三种工程解法。\n\n【应用场景】\n基于 WebGPU / WebLLM / Transformers.js 开发浏览器端 AI 能力、网页游戏内置本地推理模型，或需要在第三方平台（如 Hugging Face Spaces）与独立站点同时分发 Web 应用的团队。\n\n【技术要点】\n- 重复下载的根因（作者实测）：在 Chrome 中先于 Hugging Face 嵌入页打开 NanoDreamer（首次下载 50,226,647 字节），同页复访命中缓存（0 请求），但转到独立域名打开同一应用时又重新下载了 50,226,647 字节。原因在于 Chrome/Firefox/Safari 为防止计时侧信道探测用户访问史，按“地址栏顶级站点 + 应用源”双重分区存储。\n- 缩小首包（Utku Coban）：NanoDreamer 将 StyleGAN2 负责精细细节的层减半、保留场景结构层，压至 24.8M 参数（<50 MB），但代价是无法接收文本提示词（支持文本的 NanoDiffuser 约 400 MB）。\n- 断点续聊与检查点（WebLLM 2.0，Akaash Raghunathan Parthasarathy）：纯文本对话逐 token 落盘，刷新后可接着生成；配合模型状态检查点，900 token 恢复测试中比逐 token 重放提速约 1/3（Qwen3）和 43%–46%（Llama 3）。\n- 跨源共享提案（Cross-Origin Storage，Thomas Steiner 等）：按内容指纹请求已缓存权重，公共共享仅限广泛使用的公开模型列表且拒绝与未命中表现完全一致以防隐私泄露；目前尚无浏览器内置，仅可通过扩展与 WebLLM/Transformers.js 实验开关试用，Mozilla 与 WebKit 均未正式表态（有 Mozilla 贡献者表示认同问题但对当前方案不满）。\n\n【它是怎么工作的】\n在标准落地前，浏览器仍按顶级站点隔离 Cache/OPFS，因此同源复访可复用权重、跨站嵌入则必然二次拉取；WebLLM 2.0 在本地存储层同步持久化已生成 token 与推理中间状态检查点，页面重载时直接加载检查点跳过前缀重算；Cross-Origin Storage 提案则试图用内容哈希寻址 + 白名单/授权域机制，在不暴露用户浏览历史的前提下让多个站点复用同一份字节完全一致的模型文件。",
+      "why_useful": "给所有准备在浏览器里塞本地 AI 模型的开发者提了醒：现阶段最直接的优化就是收敛主入口域名、别让用户在嵌入页和独立站来回切，并善用 WebLLM 2.0 的断点检查点。",
+      "try_it": "在 Chrome DevTools Network 面板（取消勾选 Disable cache）分别通过嵌入页与独立域名打开自己的 WebGPU/AI 应用，核查模型权重是否触发二次下载；使用 WebLLM 的纯文本项目可开启 resumable chats 与检查点实测恢复耗时。"
+    },
+    {
+      "title": "Leaf：在终端里与 Claude Code / Codex / Cursor 并排协作的文档阅读、3D 预览与 Plan/Diff 审阅工具",
+      "url": "https://tympanus.net/codrops/discover/leaf/",
+      "source": "Codrops Discover",
+      "published": "原文未标注",
+      "category": "工具",
+      "direction": "AI 工具",
+      "summary": "【解决什么问题】\n用终端里的 Coding Agent（Claude Code、Codex、Cursor 等）开发时，看论文/PDF、审阅 Agent 的改前计划、对照长 diff、查本地数据库或预览 3D 资产往往要在多个窗口之间反复切换，且难以把精确选中的上下文喂给 Agent。Deepanshu Mishra 开源的终端应用 Leaf 把阅读、审阅与 Agent 交互放进了同一个分屏工作区。\n\n【应用场景】\n习惯在 tmux / Ghostty / Rex 等终端环境使用 Claude Code、Codex 或 Cursor，同时需要频繁读论文、审代码计划/PR、查 SQLite/PostgreSQL 或快速看 3D 模型线框的开发者。\n\n【技术要点】\n- 多格式终端阅读与 3D 预览：`leaf open` 支持 PDF、EPUB、Markdown、Word/PPT、网页、arXiv 论文、图片与 3D 模型；Markdown 保存即刷新并内联渲染表格、数学公式与 Mermaid；在 Linux 或 macOS 13+ 配合支持 Kitty 图形协议的终端（如 Ghostty）可旋转 3D 模型并切换线框。\n- 深度对接 Coding Agent：`leaf agent setup` 安装 skills 与 plan hooks 后，支持在 Rex、tmux 或 Herdr 里与 Claude Code、Codex、Cursor 并排运行；按 `@` 可把当前选中的论文段落、代码行或表格区域直接发给指定 Agent 提问；编码前可对 Agent 的 Plan 逐行/逐块批注并按 `S` 一次打包发回。\n- Git/PR 与数据工具集成：`leaf diff --branch` 支持双栏/单栏分支对比并可把单行评论一键发给 Agent（Ctrl+Enter）或 GitHub（Ctrl+G）；内置 `leaf git`、`leaf pr`（支持 GitHub/GitLab 及只读 Forgejo）、SQLite/PostgreSQL 只读 SQL 抽屉（默认校验 TLS）与 CSV/TSV 编辑。\n- macOS 专属扩展：`leaf design` 提供基于 `.leaf` 文件的 HTML/CSS 画板；`leaf sim` 可在分屏内嵌入 iOS/Android 模拟器，让 Agent 通过 `leaf sim snapshot` 读取无障碍树并执行点击/滚动/输入。\n- 跨平台与安全提示：免费开源，支持 macOS 11+、Linux（glibc 2.35+）、Windows 10+；原文明确提醒社区扩展可访问本地文件与网络，安装前必须核对作者与来源。\n\n【它是怎么工作的】\nLeaf 作为终端 TUI 客户端运行在分屏复用器（tmux/Rex/Herdr）的相邻窗格中，借助终端图形协议（如 Kitty graphics）完成富媒体与 3D 渲染，并通过 `leaf agent setup` 注入的 hooks/skills 与跨窗格消息路由，把用户在文档、计划书、diff 或模拟器快照上的精准批注打包为上下文直接送入目标 Coding Agent 的下一轮输入。",
+      "why_useful": "把“读资料—审 Plan—看 Diff—回传上下文给 Agent”整条高频链路收进终端分屏，且原生支持 3D 模型线框预览，很契合图形与工具链开发者。",
+      "try_it": "在支持 Kitty 图形协议的终端（如 Ghostty）安装 Leaf，先试 `leaf open` 打开一篇 arXiv 论文或本地 3D 模型，再跑 `leaf agent setup` 在 tmux 里和 Claude Code/Codex 并排审一次改动计划。"
+    }
+  ]
+}

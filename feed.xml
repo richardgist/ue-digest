@@ -2,7 +2,7 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
 <title>UE 日报阅读站</title><link>https://richardgist.github.io/ue-digest/</link>
 <description>每日筛选 Unreal Engine 渲染 / HLOD / 移动端优化资料</description><language>zh-CN</language>
-<lastBuildDate>Fri, 25 Dec 2026 09:02:40 +0800</lastBuildDate>
+<lastBuildDate>Fri, 25 Dec 2026 09:32:39 +0800</lastBuildDate>
 <atom:link href="https://richardgist.github.io/ue-digest/feed.xml" rel="self" type="application/rss+xml"/>
 <item><title>第 2026-12-25 期(5 条)</title><link>https://richardgist.github.io/ue-digest/issues/2026-12-25.html</link><guid isPermaLink="true">https://richardgist.github.io/ue-digest/issues/2026-12-25.html</guid><pubDate>Fri, 25 Dec 2026 08:42:00 +0800</pubDate><description>&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://forums.unrealengine.com/t/ue-5-9-0-quest-3-lightmapped-meshes-flash-between-lightmaps-with-head-motion-mobile-gpu-scene-regression-from-5-8-4/2887361&quot;&gt;论坛深度排障：UE 5.9.0 在 Quest 3（Android Vulkan ES3.1 + 移动端 GPU Scene）下烘焙光照网格随头部移动闪烁——定位到 5.9 重写 BuildBatchedPrimitiveData.usf 批量写入管线后的回归&lt;/a&gt;(Epic 开发者社区论坛（Issues &amp;amp; Bug Reporting） · UE 5.9.0（Launcher 版，相对 5.8.4 回归）)&lt;br&gt;【解决什么问题】
 同一工程在 UE 5.8.4 上打包到 Meta Quest 3（Android Vulkan ES3.1、移动端前向渲染、Multiview、MSAA 4x、移动端 GPU Scene）画面完全稳定，升级到 UE 5.9.0 后，带 CPU Lightmass 烘焙光照贴图的静态网格与 ISM（Instanced Static Mesh）在头部轻微晃动时会整块在两套不同的烘焙明暗/阴影之间剧烈闪烁。关掉预计算光照（ShowFlag.GlobalIllumination 0）后闪烁立即消失，说明某个 Draw Call 读错了光照贴图条目（LightMapCoordinateScaleBias / ShadowMapCoordinateScaleBias），串读到了别的 Primitive 或其他 LOD 的数据。

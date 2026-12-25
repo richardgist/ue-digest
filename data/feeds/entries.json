@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T09:02+08:00",
+ "updated": "2026-12-25T09:32+08:00",
  "keep_days": 30,
  "status": {
   "Unreal Engine 官方": {
@@ -8,7 +8,7 @@
    "ok": true,
    "error": null,
    "title": "Unreal Engine - News, Developer Interviews, Spotlights, Tech Blogs",
-   "checked": "2026-12-25T09:02+08:00",
+   "checked": "2026-12-25T09:32+08:00",
    "last_new": 0
   },
   "NVIDIA Technical Blog": {
@@ -17,7 +17,7 @@
    "ok": true,
    "error": null,
    "title": "NVIDIA Technical Blog",
-   "checked": "2026-12-25T09:02+08:00",
+   "checked": "2026-12-25T09:32+08:00",
    "last_new": 0
   },
   "AMD GPUOpen": {
@@ -26,7 +26,7 @@
    "ok": true,
    "error": null,
    "title": "AMD GPUOpen",
-   "checked": "2026-12-25T09:02+08:00",
+   "checked": "2026-12-25T09:32+08:00",
    "last_new": 0
   },
   "Jendrik Illner(Graphics Programming Weekly)": {
@@ -35,7 +35,7 @@
    "ok": true,
    "error": null,
    "title": "Jendrik Illner - 3D Programmer on Jendrik Illner - 3D Programmer",
-   "checked": "2026-12-25T09:02+08:00",
+   "checked": "2026-12-25T09:32+08:00",
    "last_new": 0
   },
   "Aras Pranckevičius": {
@@ -44,7 +44,7 @@
    "ok": true,
    "error": null,
    "title": "Aras' website",
-   "checked": "2026-12-25T09:02+08:00",
+   "checked": "2026-12-25T09:32+08:00",
    "last_new": 0
   },
   "Tom Looman(UE 性能与渲染)": {
@@ -53,7 +53,7 @@
    "ok": true,
    "error": null,
    "title": "Tom Looman",
-   "checked": "2026-12-25T09:02+08:00",
+   "checked": "2026-12-25T09:32+08:00",
    "last_new": 0
   },
   "Unity Blog": {
@@ -62,7 +62,7 @@
    "ok": true,
    "error": null,
    "title": "Unity Blog RSS Feed",
-   "checked": "2026-12-25T09:02+08:00",
+   "checked": "2026-12-25T09:32+08:00",
    "last_new": 0
   },
   "Game Developer": {
@@ -71,7 +71,7 @@
    "ok": false,
    "error": "HTTPError: HTTP Error 403: Forbidden",
    "title": "gamedeveloper",
-   "checked": "2026-12-25T09:02+08:00",
+   "checked": "2026-12-25T09:32+08:00",
    "last_new": 0
   },
   "Godot Engine": {
@@ -80,7 +80,7 @@
    "ok": true,
    "error": null,
    "title": "Godot Engine Official",
-   "checked": "2026-12-25T09:02+08:00",
+   "checked": "2026-12-25T09:32+08:00",
    "last_new": 0
   },
   "Simon Willison": {
@@ -89,8 +89,8 @@
    "ok": true,
    "error": null,
    "title": "Simon Willison's Weblog",
-   "checked": "2026-12-25T09:02+08:00",
-   "last_new": 1
+   "checked": "2026-12-25T09:32+08:00",
+   "last_new": 0
   },
   "Hacker News 首页(250 分以上)": {
    "url": "https://hnrss.org/frontpage?points=250",
@@ -98,8 +98,8 @@
    "ok": true,
    "error": null,
    "title": "Hacker News: Front Page",
-   "checked": "2026-12-25T09:02+08:00",
-   "last_new": 7
+   "checked": "2026-12-25T09:32+08:00",
+   "last_new": 0
   },
   "Hugging Face Blog": {
    "url": "https://huggingface.co/blog/feed.xml",
@@ -107,7 +107,7 @@
    "ok": true,
    "error": null,
    "title": "Hugging Face - Blog",
-   "checked": "2026-12-25T09:02+08:00",
+   "checked": "2026-12-25T09:32+08:00",
    "last_new": 0
   }
  },
@@ -127,7 +127,7 @@
    "id": "3f756a89b428",
    "title": "Backdoor in upstream anacron since Dec 2025",
    "link": "https://www.openwall.com/lists/oss-security/2026/12/24/12",
-   "summary": "Hacker News 热度:273 分,58 条评论",
+   "summary": "Hacker News 热度:290 分,67 条评论",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=51041924",
@@ -149,7 +149,7 @@
    "id": "ab5b0007e29b",
    "title": "An Arm Hackintosh with a Metal driver for AMD RDNA3 GPUs",
    "link": "https://www.jeffgeerling.com/blog/2026/thelio-astra-hackintosh-with-amd-gpu/",
-   "summary": "Hacker News 热度:399 分,193 条评论",
+   "summary": "Hacker News 热度:406 分,196 条评论",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=51039008",
@@ -160,7 +160,7 @@
    "id": "970477074c57",
    "title": "Jensen Huang says Nvidia will now be a frontier AI model company",
    "link": "https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda",
-   "summary": "Hacker News 热度:1071 分,651 条评论",
+   "summary": "Hacker News 热度:1078 分,654 条评论",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=51036170",
@@ -171,7 +171,7 @@
    "id": "7b447d9f3021",
    "title": "Dutch court orders Meta to halt sales of smart glasses in the Netherlands",
    "link": "https://www.reuters.com/world/dutch-court-orders-meta-halt-sales-smart-glasses-netherlands-2026-12-24/",
-   "summary": "https://www.thefirewall.eu/en/articles/offlimits-en-the-fire... Comments URL: https://news.ycombinator.com/item?id=51036098 Points: 653 # Comments: 1006",
+   "summary": "https://www.thefirewall.eu/en/articles/offlimits-en-the-fire... Comments URL: https://news.ycombinator.com/item?id=51036098 Points: 666 # Comments: 1013",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=51036098",
@@ -204,7 +204,7 @@
    "id": "4d1113ab7d8e",
    "title": "Open-source AI backers are organizing for a Washington fight",
    "link": "https://www.semafor.com/article/12/23/2026/open-source-ai-backers-are-organizing-for-a-washington-fight",
-   "summary": "Hacker News 热度:934 分,344 条评论",
+   "summary": "Hacker News 热度:965 分,355 条评论",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=51027595",
@@ -226,7 +226,7 @@
    "id": "5e65840bd2ea",
    "title": "Shellvetica",
    "link": "https://eieio.games/shellvetica/",
-   "summary": "Hacker News 热度:1337 分,164 条评论",
+   "summary": "Hacker News 热度:1340 分,164 条评论",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=51025885",
