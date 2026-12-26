@@ -2,7 +2,7 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
 <title>每日精选</title><link>https://richardgist.github.io/ue-digest/picks/</link>
 <description>每天一批有用的输入:效率方法、好用的工具、前沿信息(科技 / AI / 游戏开发 / 图形 / 编程)</description><language>zh-CN</language>
-<lastBuildDate>Fri, 25 Dec 2026 09:32:39 +0800</lastBuildDate>
+<lastBuildDate>Sat, 26 Dec 2026 09:03:18 +0800</lastBuildDate>
 <atom:link href="https://richardgist.github.io/ue-digest/picks/feed.xml" rel="self" type="application/rss+xml"/>
 <item><title>每日精选 2026-12-25(5 条)</title><link>https://richardgist.github.io/ue-digest/picks/2026-12-25.html</link><guid isPermaLink="true">https://richardgist.github.io/ue-digest/picks/2026-12-25.html</guid><pubDate>Fri, 25 Dec 2026 09:00:00 +0800</pubDate><description>&lt;ul&gt;&lt;li&gt;[工具] &lt;a href=&quot;https://github.com/mrdoob/three.js/releases/tag/r188&quot;&gt;Three.js r188 发布：原生引入 TSL LOD 抖动淡入淡出过渡、WebGPU 阴影 LOD 一致性与 BatchedMesh 性能优化&lt;/a&gt;(GitHub (mrdoob/three.js))&lt;br&gt;【解决什么问题】
 在浏览器 3D 游戏与大场景渲染中，传统 LOD 切换容易出现明显的模型“跳变（popping）”以及阴影与相机 LOD 层级不一致导致的影斑闪烁；同时 WebGPU 管线查找、BatchedMesh 实例管理与半精度顶点缓冲也长期存在开销和兼容性痛点。Three.js r188 在 LOD 平滑过渡、WebGPU 渲染器与底层几何批处理上给出了一揽子原生改进。
