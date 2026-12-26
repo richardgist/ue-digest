@@ -2,7 +2,7 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
 <title>UE 日报阅读站</title><link>https://richardgist.github.io/ue-digest/</link>
 <description>每日筛选 Unreal Engine 渲染 / HLOD / 移动端优化资料</description><language>zh-CN</language>
-<lastBuildDate>Sat, 26 Dec 2026 09:03:18 +0800</lastBuildDate>
+<lastBuildDate>Sat, 26 Dec 2026 09:34:47 +0800</lastBuildDate>
 <atom:link href="https://richardgist.github.io/ue-digest/feed.xml" rel="self" type="application/rss+xml"/>
 <item><title>第 2026-12-26 期(5 条)</title><link>https://richardgist.github.io/ue-digest/issues/2026-12-26.html</link><guid isPermaLink="true">https://richardgist.github.io/ue-digest/issues/2026-12-26.html</guid><pubDate>Sat, 26 Dec 2026 08:42:00 +0800</pubDate><description>&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://devcol.net/blog/2026-12-26-pseudo-loading-screen-wait-texture-streaming-lumen-settle-camera-cut&quot;&gt;技术博客：加载画面在角色出现后再等 0.35 秒就关掉，首屏却是低清贴图、草晚一两秒才出现、Lumen 还是灰的——改成等流送和资源编译真正结束，再渲染满 30 帧，并用相机切换丢掉上一张地图的曝光&lt;/a&gt;(DevCol 开发日志（PSEUDO） · UE5（原文未标注具体小版本）)&lt;br&gt;【解决什么问题】
 PSEUDO 的加载画面由 Game Instance 子系统负责盖住地图切换。旧规则是：本地玩家角色出现后，再等 0.35 秒就淡出。纸面上看等待够了，但玩家仍会先看到坏掉的第一眼：岩石是扁平的低分辨率 mip，大约持续 0.9 秒；草和植被在淡出后 +1.2 到 +1.5 秒才突然出现；开头几帧发灰，因为 Lumen 还没收敛。从主菜单新游戏硬加载进开场地图时，症状换成曝光和光照在前半秒里慢慢爬上来。
