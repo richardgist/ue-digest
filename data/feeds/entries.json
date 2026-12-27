@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T09:34+08:00",
+ "updated": "2026-12-27T09:06+08:00",
  "keep_days": 30,
  "status": {
   "Unreal Engine 官方": {
@@ -8,7 +8,7 @@
    "ok": true,
    "error": null,
    "title": "Unreal Engine - News, Developer Interviews, Spotlights, Tech Blogs",
-   "checked": "2026-12-26T09:34+08:00",
+   "checked": "2026-12-27T09:06+08:00",
    "last_new": 0
   },
   "NVIDIA Technical Blog": {
@@ -17,7 +17,7 @@
    "ok": true,
    "error": null,
    "title": "NVIDIA Technical Blog",
-   "checked": "2026-12-26T09:34+08:00",
+   "checked": "2026-12-27T09:06+08:00",
    "last_new": 0
   },
   "AMD GPUOpen": {
@@ -26,7 +26,7 @@
    "ok": true,
    "error": null,
    "title": "AMD GPUOpen",
-   "checked": "2026-12-26T09:34+08:00",
+   "checked": "2026-12-27T09:06+08:00",
    "last_new": 0
   },
   "Jendrik Illner(Graphics Programming Weekly)": {
@@ -35,7 +35,7 @@
    "ok": true,
    "error": null,
    "title": "Jendrik Illner - 3D Programmer on Jendrik Illner - 3D Programmer",
-   "checked": "2026-12-26T09:34+08:00",
+   "checked": "2026-12-27T09:06+08:00",
    "last_new": 0
   },
   "Aras Pranckevičius": {
@@ -44,7 +44,7 @@
    "ok": true,
    "error": null,
    "title": "Aras' website",
-   "checked": "2026-12-26T09:34+08:00",
+   "checked": "2026-12-27T09:06+08:00",
    "last_new": 0
   },
   "Tom Looman(UE 性能与渲染)": {
@@ -53,7 +53,7 @@
    "ok": true,
    "error": null,
    "title": "Tom Looman",
-   "checked": "2026-12-26T09:34+08:00",
+   "checked": "2026-12-27T09:06+08:00",
    "last_new": 0
   },
   "Unity Blog": {
@@ -62,7 +62,7 @@
    "ok": true,
    "error": null,
    "title": "Unity Blog RSS Feed",
-   "checked": "2026-12-26T09:34+08:00",
+   "checked": "2026-12-27T09:06+08:00",
    "last_new": 0
   },
   "Game Developer": {
@@ -71,7 +71,7 @@
    "ok": false,
    "error": "HTTPError: HTTP Error 403: Forbidden",
    "title": "gamedeveloper",
-   "checked": "2026-12-26T09:34+08:00",
+   "checked": "2026-12-27T09:06+08:00",
    "last_new": 0
   },
   "Godot Engine": {
@@ -80,7 +80,7 @@
    "ok": true,
    "error": null,
    "title": "Godot Engine Official",
-   "checked": "2026-12-26T09:34+08:00",
+   "checked": "2026-12-27T09:06+08:00",
    "last_new": 0
   },
   "Simon Willison": {
@@ -89,16 +89,16 @@
    "ok": true,
    "error": null,
    "title": "Simon Willison's Weblog",
-   "checked": "2026-12-26T09:34+08:00",
-   "last_new": 0
+   "checked": "2026-12-27T09:06+08:00",
+   "last_new": 2
   },
   "Hacker News 首页(250 分以上)": {
    "url": "https://hnrss.org/frontpage?points=250",
    "topic": "AI 工具",
-   "ok": false,
-   "error": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1029)>",
+   "ok": true,
+   "error": null,
    "title": "Hacker News: Front Page",
-   "checked": "2026-12-26T09:34+08:00",
+   "checked": "2026-12-27T09:06+08:00",
    "last_new": 5
   },
   "Hugging Face Blog": {
@@ -107,11 +107,77 @@
    "ok": true,
    "error": null,
    "title": "Hugging Face - Blog",
-   "checked": "2026-12-26T09:34+08:00",
+   "checked": "2026-12-27T09:06+08:00",
    "last_new": 0
   }
  },
  "entries": [
+  {
+   "id": "cf53333a6b8b",
+   "title": "Frontier AI arrives in laptop-sized open models approximately 11 months later",
+   "link": "https://epoch.ai/data-insights/laptop-open-models-eci-gap",
+   "summary": "Hacker News 热度:755 分,321 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=51062875",
+   "date": "2026-12-27T00:19+08:00",
+   "first_seen": "2026-12-27T09:06+08:00"
+  },
+  {
+   "id": "3edbe5c549e1",
+   "title": "If using Opus 5.6, check your projects and skills with a different provider",
+   "link": "https://www.reddit.com/r/claude/comments/1ytw0ew/warning_if_you_have_been_using_opus_56_check_your/",
+   "summary": "Hacker News 热度:511 分,258 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=51062162",
+   "date": "2026-12-26T23:33+08:00",
+   "first_seen": "2026-12-27T09:06+08:00"
+  },
+  {
+   "id": "1834577136e1",
+   "title": "Tell HN: Everyone is building something and no one is using anything",
+   "link": "https://news.ycombinator.com/item?id=51061881",
+   "summary": "We have a serious supply and demand problem in software right now. There are thousands of amazing non \"fire and forget slop\" projects being released every single day but no one is actually installing and using any of it. Every person that is part of a niche community or used to be the audience is now spending all their time building their own thing for their community of users to also not try because they are all building their own things. All this code needs direction we are drowning in it and…",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=51061881",
+   "date": "2026-12-26T23:10+08:00",
+   "first_seen": "2026-12-27T09:06+08:00"
+  },
+  {
+   "id": "4a5d5e71f932",
+   "title": "The bitter lesson of biology: Compute doesn’t always win",
+   "link": "https://aaronfeller.substack.com/p/the-bitter-lesson-of-biology",
+   "summary": "Hacker News 热度:251 分,298 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=51061657",
+   "date": "2026-12-26T22:51+08:00",
+   "first_seen": "2026-12-27T09:06+08:00"
+  },
+  {
+   "id": "1e5368fcda31",
+   "title": "Simpler, Faster, Alternative to Nix",
+   "link": "https://namios.dev/",
+   "summary": "Hacker News 热度:318 分,163 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=51060641",
+   "date": "2026-12-26T21:08+08:00",
+   "first_seen": "2026-12-27T09:06+08:00"
+  },
+  {
+   "id": "249a4e868a54",
+   "title": "Quoting Sholto Douglas, Anthropic",
+   "link": "https://simonwillison.net/2026/Dec/26/sholto-douglas/",
+   "summary": "5.6 is spiky - it is the smartest model available, but it is also too paranoid about rules, laws and guardrails. This obsession is the single greatest thing holding back our internal productivity (see pic 2 ) - we are making progress, but haven't fixed the issue yet. To get the most out of it, you need to regularly clean out the rules it makes for itself, and get it to check that it isn't over-complying with some random constraint you mentioned in passing. — Sholto Douglas, Anthropic , in…",
+   "source": "Simon Willison",
+   "topic": "AI 工具",
+   "comments": null,
+   "date": "2026-12-26T13:10+08:00",
+   "first_seen": "2026-12-27T09:06+08:00"
+  },
   {
    "id": "d53769808f9a",
    "title": "Freenet 1.0",
@@ -188,6 +254,17 @@
    "comments": null,
    "date": "2026-12-25T19:31+08:00",
    "first_seen": "2026-12-26T09:03+08:00"
+  },
+  {
+   "id": "b64f7929bee8",
+   "title": "datasette-sparklines 0.1",
+   "link": "https://simonwillison.net/2026/Dec/25/datasette-sparklines/",
+   "summary": "Release: datasette-sparklines 0.1 The plugin I built while recording this video . Tags: datasette",
+   "source": "Simon Willison",
+   "topic": "AI 工具",
+   "comments": null,
+   "date": "2026-12-25T16:57+08:00",
+   "first_seen": "2026-12-27T09:06+08:00"
   },
   {
    "id": "2798b29d405d",
@@ -5734,182 +5811,6 @@
    "first_seen": "2026-11-28T09:00+08:00"
   },
   {
-   "id": "f859d5295819",
-   "title": "datasette-mcp 0.4",
-   "link": "https://simonwillison.net/2026/Nov/27/datasette-mcp/",
-   "summary": "Release: datasette-mcp 0.4 Fixed for compatibility with Datasette 1.0a44 . Tags: model-context-protocol , datasette",
-   "source": "Simon Willison",
-   "topic": "AI 工具",
-   "comments": null,
-   "date": "2026-11-27T08:26+08:00",
-   "first_seen": "2026-11-28T09:00+08:00"
-  },
-  {
-   "id": "c1d113f52f2a",
-   "title": "Taking Trainium3 to the Track: Generating Videos with LTX-2.5",
-   "link": "https://huggingface.co/blog/video-trainium3",
-   "summary": "",
-   "source": "Hugging Face Blog",
-   "topic": "AI 工具",
-   "comments": null,
-   "date": "2026-11-27T08:00+08:00",
-   "first_seen": "2026-11-28T09:00+08:00"
-  },
-  {
-   "id": "7a1125318dfe",
-   "title": "From first campaign to ROAS: your step-by-step guide to user acquisition with Unity Ads",
-   "link": "https://unity.com/from-first-campaign-to-roas-your-step-by-step-guide-to-user-acquisition-with-unity-ads",
-   "summary": "Step-by-step guide to user acquisition (UA) with Unity Ads: set up a campaign, build playable ads, and analyze ROAS in a free video series and ebook.",
-   "source": "Unity Blog",
-   "topic": "游戏开发",
-   "comments": null,
-   "date": "2026-11-27T08:00+08:00",
-   "first_seen": "2026-11-29T09:00+08:00"
-  },
-  {
-   "id": "146e9115bbbf",
-   "title": "From first campaign to ROAS: your step-by-step guide to user acquisition with Unity Ads",
-   "link": "https://unity.com/blog/from-first-campaign-to-roas-your-step-by-step-guide-to-user-acquisition-with-unity-ads",
-   "summary": "Step-by-step guide to user acquisition (UA) with Unity Ads: set up a campaign, build playable ads, and analyze ROAS in a free video series and ebook.",
-   "source": "Unity Blog",
-   "topic": "游戏开发",
-   "comments": null,
-   "date": "2026-11-27T08:00+08:00",
-   "first_seen": "2026-12-01T08:57+08:00"
-  },
-  {
-   "id": "b39aca2571fd",
-   "title": "AI made self-hosting fun again",
-   "link": "https://janlukas.blog/posts/ai-self-hosting",
-   "summary": "Hacker News 热度:295 分,157 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50660180",
-   "date": "2026-11-27T05:47+08:00",
-   "first_seen": "2026-11-27T09:13+08:00"
-  },
-  {
-   "id": "5f86746955ec",
-   "title": "YouTube Ad Punisher – Auto-reloads YouTube pages when an ad plays",
-   "link": "https://github.com/antonpictures/youtube-punisher",
-   "summary": "Hacker News 热度:264 分,335 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50657530",
-   "date": "2026-11-27T01:36+08:00",
-   "first_seen": "2026-11-27T09:13+08:00"
-  },
-  {
-   "id": "a1d60a2f72d2",
-   "title": "AMD-specific fork of llama.cpp",
-   "link": "https://devnull.land/amd-specific-llama-cpp",
-   "summary": "Hacker News 热度:282 分,70 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50657265",
-   "date": "2026-11-27T01:11+08:00",
-   "first_seen": "2026-11-27T09:13+08:00"
-  },
-  {
-   "id": "8a10cb0979b9",
-   "title": "Quoting Jack Despain Zhou",
-   "link": "https://simonwillison.net/2026/Nov/26/jack-despain-zhou/",
-   "summary": "Among the many already existing effects of AI has been a great de-individualization. I open a YouTube video, and I hear Claude. I sit in a conference presentation, and I hear Claude. I open my email inbox, and I find pitches and articles from ostensibly serious people with ostensibly serious credentials attached to ostensibly serious institutions who want to publish things attached to their reputations and mine, and I see Claude . — Jack Despain Zhou , Spitting in the Face of Glaude Tags…",
-   "source": "Simon Willison",
-   "topic": "AI 工具",
-   "comments": null,
-   "date": "2026-11-26T23:09+08:00",
-   "first_seen": "2026-11-27T09:13+08:00"
-  },
-  {
-   "id": "3ce6fc188820",
-   "title": "Tell HN: Happy Thanksgiving",
-   "link": "https://news.ycombinator.com/item?id=50655664",
-   "summary": "Hopefully it’s a great day spent with your friends and family. And if it’s not, make it a great day anyway! Comments URL: https://news.ycombinator.com/item?id=50655664 Points: 597 # Comments: 136",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50655664",
-   "date": "2026-11-26T22:26+08:00",
-   "first_seen": "2026-11-27T09:13+08:00"
-  },
-  {
-   "id": "9ca4b3ecf982",
-   "title": "Nextcloud Office Desktop app",
-   "link": "https://nextcloud.com/blog/euro-office-comes-to-your-desktop-with-the-nextcloud-office-desktop-app/",
-   "summary": "Hacker News 热度:396 分,203 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50654289",
-   "date": "2026-11-26T19:50+08:00",
-   "first_seen": "2026-11-27T09:13+08:00"
-  },
-  {
-   "id": "49da20359108",
-   "title": "Introducing the llama.cpp benchmark dashboard for AMD Ryzen and Radeon",
-   "link": "https://huggingface.co/blog/ggml-org/llamacpp-amd-bench",
-   "summary": "",
-   "source": "Hugging Face Blog",
-   "topic": "AI 工具",
-   "comments": null,
-   "date": "2026-11-26T19:37+08:00",
-   "first_seen": "2026-11-27T09:13+08:00"
-  },
-  {
-   "id": "7ab53e7a2641",
-   "title": "Intel One Mono font (2023)",
-   "link": "https://github.com/intel/intel-one-mono",
-   "summary": "Hacker News 热度:462 分,238 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50653667",
-   "date": "2026-11-26T18:11+08:00",
-   "first_seen": "2026-11-27T09:13+08:00"
-  },
-  {
-   "id": "d6e3540513d1",
-   "title": "OpenAI may be in cost control mode",
-   "link": "https://micjm.com/blog/openai-is-in-cost-control-mode/",
-   "summary": "Hacker News 热度:272 分,263 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50652527",
-   "date": "2026-11-26T15:33+08:00",
-   "first_seen": "2026-11-27T09:13+08:00"
-  },
-  {
-   "id": "a7a5da90cc7d",
-   "title": "sqlite3_rsync: Database Remote-Copy Tool For SQLite",
-   "link": "https://simonwillison.net/2026/Nov/26/sqlite3-rsync/",
-   "summary": "sqlite3_rsync: Database Remote-Copy Tool For SQLite This additional SQLite tool has been around for a while now - it was added as \"experimental\" in SQLite 3.47.0 in October 2024 and enhanced in SQLite 3.50.0 in May 2025 . It was only today that I understood one of its most attractive characteristics. Normally, if you want to grab a snapshot copy of a SQLite database, you need to use either the backup API or VACUUM INTO . In both cases you need enough disk space to create a duplicate copy of…",
-   "source": "Simon Willison",
-   "topic": "AI 工具",
-   "comments": null,
-   "date": "2026-11-26T14:08+08:00",
-   "first_seen": "2026-11-27T09:13+08:00"
-  },
-  {
-   "id": "51ee2a8f0bf5",
-   "title": "The New York Times warns photographers not to update Photoshop over AI features",
-   "link": "https://simonwillison.net/2026/Nov/26/hn-50651685/",
-   "summary": "My comment on The New York Times warns photographers not to update Photoshop over AI features — Hacker News. I had a NYT photographer take my picture at my home earlier this year (for a story about Moltbook, oddly enough). At one point I asked if they could fix things up if I had a stain on my shirt and they said absolutely not - they present photographs as they were taken, with cropping and balancing applied but no edits beyond that. He did spend a bunch of time trying to find the best…",
-   "source": "Simon Willison",
-   "topic": "AI 工具",
-   "comments": null,
-   "date": "2026-11-26T13:08+08:00",
-   "first_seen": "2026-11-27T09:13+08:00"
-  },
-  {
-   "id": "5905285b7b66",
-   "title": "Building on Nemotron 3.5 Parse: Open Data, Fine-Tuning, and Faster Inference",
-   "link": "https://huggingface.co/blog/nvidia/building-on-nemotron-35-parse-open-data-fine-tunin",
-   "summary": "",
-   "source": "Hugging Face Blog",
-   "topic": "AI 工具",
-   "comments": null,
-   "date": "2026-11-26T13:05+08:00",
-   "first_seen": "2026-11-27T09:13+08:00"
-  },
-  {
    "id": "0708833830a8",
    "title": "Ray tracing large, dynamic worlds with RT-MLAS",
    "link": "https://gpuopen.com/learn/amd-rt-mlas-vulkan/",
@@ -6204,17 +6105,6 @@
    "topic": "游戏开发",
    "comments": null,
    "date": "2026-10-28T20:00+08:00",
-   "first_seen": "2026-10-29T09:02+08:00"
-  },
-  {
-   "id": "8c4f0904be0a",
-   "title": "October’s Epic learning content: Mobile development in Unreal Engine",
-   "link": "https://www.unrealengine.com/learning/octobers-epic-learning-content-mobile-development-in-unreal-engine",
-   "summary": "This month’s free learning content puts mobile development in Unreal Engine in the spotlight. Learn how to get started, optimize performance, and ship your game. Plus, find out how to create realistic characters for cross-platform experiences, and much more.",
-   "source": "Unreal Engine 官方",
-   "topic": "图形渲染",
-   "comments": null,
-   "date": "2026-10-28T08:00+08:00",
    "first_seen": "2026-10-29T09:02+08:00"
   }
  ]

@@ -2,7 +2,7 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
 <title>每日精选</title><link>https://richardgist.github.io/ue-digest/picks/</link>
 <description>每天一批有用的输入:效率方法、好用的工具、前沿信息(科技 / AI / 游戏开发 / 图形 / 编程)</description><language>zh-CN</language>
-<lastBuildDate>Sat, 26 Dec 2026 09:34:47 +0800</lastBuildDate>
+<lastBuildDate>Sun, 27 Dec 2026 09:06:24 +0800</lastBuildDate>
 <atom:link href="https://richardgist.github.io/ue-digest/picks/feed.xml" rel="self" type="application/rss+xml"/>
 <item><title>每日精选 2026-12-26(5 条)</title><link>https://richardgist.github.io/ue-digest/picks/2026-12-26.html</link><guid isPermaLink="true">https://richardgist.github.io/ue-digest/picks/2026-12-26.html</guid><pubDate>Sat, 26 Dec 2026 09:00:00 +0800</pubDate><description>&lt;ul&gt;&lt;li&gt;[前沿] &lt;a href=&quot;https://webgpu.com/stories/webgpu-path-tracing-isometric-rpg/&quot;&gt;等距路径追踪 RPG：把正交相机的平移对齐到整像素，行走时最多 256 帧的累积光照还能继续用；一转身就要重来&lt;/a&gt;(WebGL / WebGPU)&lt;br&gt;【解决什么问题】
 实时路径追踪每帧只能打很少的光线，画面要靠最多 256 帧的累积才干净。相机一动，旧帧就对不齐。开源 WebGPU 引擎 iso-rpg-engine 里，走路时画面仍然干净，按 Q 转身时草地却会变成噪点，要几秒才恢复。文章解释的就是这个差别。
