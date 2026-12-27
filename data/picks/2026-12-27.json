@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-27",
+  "items": [
+    {
+      "title": "Crater：开源 Rust 三角网格布尔与修复库，支持 CPU 与 wgpu 跨平台 GPU/WebGPU 运行",
+      "url": "https://tympanus.net/codrops/discover/crater/",
+      "source": "Codrops",
+      "published": "2026-12-26",
+      "category": "工具",
+      "direction": "图形渲染",
+      "summary": "【解决什么问题】\n三角网格的布尔运算（并、差、交）在浮点误差下容易产生裂缝或退化面，且传统库要么只能跑在 CPU、要么绑定特定厂商的 GPU API。Crater（crate 名 crater-mesh，MIT 许可）用精确几何谓词替代手动调公差，在 CPU、桌面 GPU 与浏览器 WebGPU 之间提供统一的网格布尔、修复与减面能力。\n\n【应用场景】\n游戏关卡或可破坏物体的实时/离线网格切割、浏览器端 3D 资产轻量编辑与格式转换、3D 打印前模型水密化修复、以及仿真里的射线/最近点/碰撞查询。\n\n【技术要点】\n- 精确谓词与水密保证：只要两个输入网格本身水密且不自交，布尔结果同样保持水密，无需手动调容差；浏览器工具里对开放模型会先要求修复再切割。\n- 三种执行模式：支持纯 CPU（附带诊断信息与面来源追踪）、GPU→CPU（算完回读供导出或物理使用）和纯 GPU（结果留在显存直接渲染，需共用引擎的 gpu.device() / gpu.queue()）。GPU 模式基于 wgpu，通吃 Metal、Vulkan、DirectX 12 和 WebGPU，不依赖 NVIDIA 显卡。\n- 项目方基准数据（未独立复测）：Windows 11 + RTX 4090 上对 2,682,304 三角形网格用固定切割器做减法，中位数耗时 CPU 12.8 ms、GPU→CPU 36.3 ms、GPU 9.28 ms（复用已预处理网格）；若每次移动切割器穿过百万三角形，Apple M1 Max 上 CPU 与 GPU 均需 80–230 ms。浏览器编辑器（Mac Chromium）中猫模型实时拖拽切割更新显示 4.2 ms，默认减面把 13,268 三角形压到 3,318 耗时 66 ms。\n- 边界与格式：库本体读写 STL/OBJ/PLY，仅处理三角网格，不覆盖 STEP/NURBS 等参数曲面；配套网页转换器支持 STL/3MF/GLB/FBX/Blender 导入与 STL/3MF/GLB/USDZ 导出，但只保留几何与对象名，不保留颜色、贴图和动画。\n\n【它是怎么工作的】\n在布尔阶段用精确几何谓词判定交线与内外归属，避免浮点舍入破坏拓扑；在 GPU 模式下将几何计算卸载到 wgpu 计算管线，小网格因 GPU 启动固定开销往往反而是 CPU 更快，大网格则可通过保留在显存避免回传瓶颈。除布尔外，库还提供表面修洞/去重/法线朝外、切片轮廓、LOD 生成、曲率与沿边测地距离查询。",
+      "why_useful": "MIT 开源且直接基于 wgpu 跨桌面与浏览器，既能查实测开销对比（含移动切割器与小网格的真实代价），也能直接拿来做工具链或浏览器端 3D 网格处理。",
+      "try_it": "打开文中对应的 crater.uverse.dev 浏览器编辑器，拖入一个本地 GLB/STL 模型实测 Repair、Simplify 与实时布尔切割；若用 Rust（需 1.93+），可跑仓库里的 gpu_boolean 示例在本地对比 CPU 与 GPU 耗时。"
+    },
+    {
+      "title": "Google 开源 VROOOM：Rust + Cranelift 编写的 64 位软件 Vulkan 1.4 驱动（支持宽波前 SIMD 与 Android）",
+      "url": "https://github.com/google/vrooom",
+      "source": "GitHub (google/vrooom)",
+      "published": "原文未标注",
+      "category": "前沿",
+      "direction": "图形渲染",
+      "summary": "【解决什么问题】\n在无 GPU 的 CI 服务器、安全沙箱或需要纯 CPU 跑现代图形/计算管线的环境里，现有软件 Vulkan 驱动（如 Lavapipe）在内存安全、有界内存控制和不可信着色器隔离上存在负担。Google 开源的 VROOOM（Vulkan Rust Out-of-Order Machine，Apache 2.0 许可）用 Rust 实现 64 位软件 Vulkan 1.4 ICD，把内存有界与无 OOM 崩溃作为核心设计目标。\n\n【应用场景】\n无独立显卡环境下的 Vulkan 1.0–1.4 自动化测试与 CI（支持 VK_EXT_headless_surface）、浏览器/Chromium ANGLE 或 Android 18 SP-HAL 软件回退渲染、以及运行不可信 SPIR-V 着色器时的沙箱化软件执行。\n\n【技术要点】\n- 规格驱动代码生成：基于官方 Khronos 子模块生成 C-ABI 绑定、ICD v7 分发表、panic 安全跳板、vkCmd* token 操作码和 SPIR-V 语法表；仓库已提交预生成绑定，普通编译无需拉取子模块。\n- 宽波前 SIMD + Cranelift JIT：支持逻辑波前宽度 W ∈ {4, 16, 64}（对应 1×quad、4×4 半块或 8×8 整块），由 Cranelift 降级到 128-bit F32X4/I32X4 向量，并支持可变计算子组（4/8/16/32/64）、整数点积、4× MSAA、16 视口、几何着色器、BC1–BC7/ASTC/ETC2 以及 VK_KHR_ray_query / 加速结构。\n- 有界分配与无序多核调度：热路径采用预分配对象池、无锁环形队列、64 GiB 堆 / 16 GiB 分配上限与内容寻址（SHA-256）的 W^X JIT 缓存池，内存不足时显式返回 VK_ERROR_OUT_OF_HOST_MEMORY 而非进程崩溃；命令处理器线程搭配 SuperTileScheduler（支持最高 8K 渲染目标）和带 64 KiB LDS 的计算单元做多核并行与自适应背压。\n- 平台与现状说明：支持 Linux Wayland/X11/Headless 与 Android 18 SP-HAL（vulkan.vrooom.so），可选编译 --features hardened（BDA/纹理/循环燃料沙箱）与 --features perfetto 追踪；项目目前为活跃设计 v0.5，尚未完成 Khronos CTS 正式认证，驱动如实上报 conformanceVersion 为 0.0.0.0，未附独立帧率对比数据。\n\n【它是怎么工作的】\n应用通过标准 Vulkan Loader（Linux 下设置 VK_DRIVER_FILES，Android 下设 ro.hardware.vulkan=vrooom）加载 libvulkan_vrooom.so。API 调用被编码进 64 字节对齐的命令 token 链，由每设备独立的命令处理器线程分发给固定规模工作线程池；SPIR-V 着色器和采样器经 Cranelift JIT 编译为宽波前 SIMD 机器码并按 SHA-256 缓存复用，光栅化与计算任务通过 SuperTileScheduler 和 fearless_simd 内核在多核 CPU 上乱序并行完成。",
+      "why_useful": "把 Rust 内存安全、Cranelift JIT、宽波前软件光栅化与 Vulkan 1.4（含光追查询与沙箱模式）完整摊在同一个开源仓库里，既是无 GPU CI 的新选项，也是极佳的现代软件渲染器架构参考。",
+      "try_it": "在装有 Rust、clang 与 vulkan-tools 的 Linux 机器上克隆仓库，运行 cargo build --workspace --release，按 README 生成 vrooom_icd_release.json 后执行 VK_DRIVER_FILES=$PWD/vrooom_icd_release.json vulkaninfo --summary 验证。"
+    },
+    {
+      "title": "Phaser v4.3.0 \"Arrakis\" 发布：内置 World3D 游戏对象、WebGL SDF 矢量绘制与全面性能提速",
+      "url": "https://phaser.io/news/2026/12/phaser-v4-3-0-arrakis-released",
+      "source": "Phaser 官方博客",
+      "published": "2026-12-10",
+      "category": "工具",
+      "direction": "游戏开发",
+      "summary": "【解决什么问题】\nWeb 2D 游戏想加入轻量 3D 场景通常得额外引入 Three.js 并处理双上下文合成；而传统 Graphics/Shape 把每个圆、圆角矩形都三角化成数百个三角形，既费顶点又容易在缩放或 Render Texture 中出现锯齿。Phaser 4.3.0 一次性补齐轻量 3D 嵌入、SDF 矢量渲染与渲染/物理热点瓶颈，并合并 32 项新特性、34 项变更与 175 项修复（发布时清零全部历史未关 GitHub Issue）。\n\n【应用场景】\n基于浏览器的 2D/伪 3D 混合小游戏、复古 32 位主机风格 3D 关卡、需要高清晰度无锯齿矢量 UI/弹幕图形的 Web 游戏，以及大量精灵受光或高密度 2D 碰撞场景。\n\n【技术要点】\n- World3D 游戏对象：独立渲染到带深度缓冲的纹理再作为普通对象合入 2D 场景，支持缩放、着色与滤镜；内置基础几何、高度图地形、旋转/挤出造型、GPU 粒子、广告牌动画及 Tiled 瓦片地图一键转 3D 关卡。同形状同贴图自动合批为单次实例化 Draw Call，静止网格不重复上传；开启 setTiledLights 后屏幕分块光照支持同屏 255 盏灯（官方测 1600×1200 下 100 盏灯 3.0 ms，不开为 7.3 ms，只画 8 盏为 2.9 ms）。\n- WebGL SDF Graphics/Shapes：圆、椭圆、圆弧、圆角矩形、单线段不再拆成几百三角形，而是 1 个四边形（2 三角形）由片元着色器按有向距离场求像素覆盖。官方测 1000 个描边圆从 9.22 ms / 25 Draw Call / 398,000 三角形降到 0.08 ms / 1 Draw Call / 2,000 三角形（Apple M6 Chromium 整帧从 11.7 ms 降到 1.4 ms），且支持线性/径向渐变。\n- 性能与 GC 改进（仓库新增 scripts/perf 26 项压测）：2000 刚体 Arcade Group 自碰撞改用动态树，从 29.85 ms 降到 0.92 ms；4000 张受光图片（12 盏灯）JS 端从 38.08 ms 降到 0.69 ms（M6 Chromium 整帧从 34.3 ms 降到 8.6 ms）；1000 填充路径每帧垃圾从 24.5 MB 降到 0.2 MB。\n- 限制与兼容提醒：World3D 仅支持 WebGL 且不含内置 3D 物理（通过 body/setTransform 对接 Crashcat 等外部库）；SDF 依赖片元着色器高精度浮点，不支持的设备会回退三角化，且会改变既有项目画面观感（可设 render.sdfShapes: false 切回旧模式）。文中性能数字均来自官方基准，未独立复测。\n\n【它是怎么工作的】\nWorld3D 将 3D 场景离屏绘制到带深度的 Render Target 后交回 2D 场景树合成，同时把动态光源按屏幕瓦片索引裁剪，让每像素只计算覆盖当前瓦片的光源；SDF 绘制则把几何细分工作从 CPU 顶点生成转移到片元着色器的解析距离公式，大幅削减顶点数、Draw Call 与每帧临时对象分配。",
+      "why_useful": "对做 Web 游戏的团队而言，单引擎内就能同时拿到无锯齿 SDF UI、大幅降 GC 的 2D 管线和可与 2D 无缝混合的轻量 3D，升级收益非常直观。",
+      "try_it": "直接打开 Phaser 4.3.0 发布页里内嵌的 World3D 交互示例与「Ten Thousand Circles」对比演示（点击可切换旧三角化与新 SDF 模式）；已有项目升级后如需对比或回退，在配置里加 render: { sdfShapes: false }。"
+    },
+    {
+      "title": "在浏览器用 WebGPU 7 秒微调小模型：2,000 行 TypeScript 跑通 LoRA 反向传播实测",
+      "url": "https://webgpu.com/stories/webgpu-lora-fine-tuning/",
+      "source": "WebGL / WebGPU (webgpu.com)",
+      "published": "2026-12-21",
+      "category": "效率",
+      "direction": "AI 工具",
+      "summary": "【解决什么问题】\n以往微调语言模型需要配置 Python/CUDA 环境并上传数据到远端 GPU，门槛高且难以直观理解 LoRA 到底改了什么、能学到什么。Hugging Face 工程师 Joshua Lochner 发布的浏览器端交互式指南，展示了如何零安装、纯本地在 Chrome 里完成 LoRA 训练，并由 webgpu.com 实测了它的能力边界。\n\n【应用场景】\n快速原型验证特定输出格式（如文本转 JSON 记录）或固定语气风格、隐私敏感数据的端侧轻量定制、以及团队内部直观演示 LoRA 秩（rank）与参数量的关系。\n\n【技术要点】\n- 极轻量训练配置：底模为 149 MB 的 Liquid AI LFM2.5-230M（2.3 亿参数，全部冻结），默认仅训练 344,064 个 LoRA 参数（占原模型 0.15%），通过低秩分解把 1024×1024 矩阵更新压缩为两块窄矩阵（rank=4 时仅 8,192 参数）。\n- 零框架 WebGPU 反向传播：不依赖现有 ML 框架，仅用约 2,000 行 TypeScript 调用 20 个 Hugging Face 早期预览版 WebGPU 内核实现前向与反向传播。文章在 M3 Max Chrome 上实测每步触发 1,426 次内核调用、耗时约 0.07 秒，不到 7 秒即可完成约 30 条样本的训练。\n- 实测边界（非常重要）：12 步即可把人物简介稳定转成姓名/年龄/职业/城市 JSON，但面对训练集未覆盖的问题（如「地球上最大的动物是什么」），模型会强行硬填模板输出荒谬字段（城市填成 New York）。结论是几秒 LoRA 只能教会「表达习惯/格式」，不会注入新事实，且样本里必须包含「拒答/留空」反例。\n- 导出与限制：训练完可下载约 1.4 MB 的 PEFT 兼容 zip 并在 Python 中加载（需严格使用页面给出的 4-bit 准备版权重加载代码；文章注明未实测该 Python 步骤）。WebGPU 内核库仍处早期预览，且 LFM2.5-230M 许可不覆盖年营收 1,000 万美元以上企业的商业用途。\n\n【它是怎么工作的】\n页面加载 4-bit 准备版 LFM2.5-230M 权重到浏览器 GPU 显存后，冻结主干权重，只为线性层挂载两个小尺寸低秩矩阵（A、B）。每个训练步在本地通过 WebGPU 计算着色器完成前向推理、损失求导与梯度更新，全程数据不离开浏览器，结束后仅把低秩适配权重打包导出。",
+      "why_useful": "不仅证明了纯浏览器 WebGPU 已能跑通小模型反向传播，更用具体反例讲清了轻量 LoRA「擅长改格式、不擅长学知识、必须加负样本」的实战坑。",
+      "try_it": "在桌面 Chrome（开启 WebGPU）打开指南页面，准备约 30 条自己的业务格式样本（务必加入几条应返回空值或拒答的样本），观察不同 rank 下训练耗时与泛化表现。"
+    },
+    {
+      "title": "单机 5 天从零训练 10 亿参数文生图底模：DiffSynth-Studio 公开渐进分辨率与两阶段缓存方案",
+      "url": "https://huggingface.co/blog/kelseye/train-text-to-image-from-scratch",
+      "source": "Hugging Face Blog",
+      "published": "2026-12-22",
+      "category": "前沿",
+      "direction": "AI 工具",
+      "summary": "【解决什么问题】\n2022 年 Stable Diffusion 从零训练动用了 256 张 A100、15 万 GPU 小时（约 60 万美元），使中小团队几乎无法参与文生图基座训练。DiffSynth-Studio 团队在 Hugging Face 博客公开了一套精简的 10 亿参数 DiT（AAADiT）训练配方与完整代码，展示如何用单台等效 8×A100 在 5 天内跑完从零预训练。\n\n【应用场景】\n游戏美术/垂直风格可控生成底座的自主预训练、高校或中小团队研究 DiT 架构与渐进训练策略、以及需要完全避开公共抓取图版权风险的合成数据训练管线。\n\n【技术要点】\n- 精简架构（AAADiT，1B 参数）：直接复用 FLUX.2-klein-4B 的文本编码器与 VAE，DiT 主体仅 20 层 ParallelBlock——把 Attention 与 MLP 的输入/输出线性投影合并以提升并行度，配合 RMSNorm 防数值爆炸，并用 RoPE 把时间步与空间位置统一编码进 1D 序列。\n- 两阶段拆分消除 IO 瓶颈：低分辨率训练速度极快，实时跑文本编码器+VAE 会把 GPU 拖死在数据加载上。方案拆成两步：data_process.py 先把文本与图像 Embedding 离线算完缓存到高速硬盘，train.py 再专心在缓存上跑加噪、预测与反向传播。\n- 渐进分辨率训练（等效 8×A100，总计 5 天）：按 128（文本长 64、单卡 bs 256、lr 1e-3）→ 256（64→256、bs 128→64、lr 1e-4）→ 512（256、bs 32、lr 1e-4→1e-5）分 5 天逐级放大，初期 8 卡全局 batch size 达 2048，每 10–20 分钟即可扫完 100 万张图。\n- 数据与未验证项说明：100 万张训练图由 Qwen3.8-27B 扩写提示词 + Z-Image-Turbo 合成以规避版权，但作者未直接开源全量数据集（仅提供 ModelScope 样例集与复现脚本）；模型权重已开源为 AAAImageModel，代码位于 DiffSynth-Studio 的 examples/train_from_scratch。原文称硬件成本压至 Stable Diffusion 的 1% 以内，但未给出 FID/GenEval 等独立定量评测，生成质量上限仍依赖更大数据集与算力。\n\n【它是怎么工作的】\n先用冻结的外部文本编码器和 VAE 将百万级图文对预先编码为紧凑的隐空间张量并落盘；训练时 DiT 直接读取隐空间特征，拼接图像块序列与文本序列，在低分辨率高频迭代中快速建立图文语义对齐，随后逐步放开分辨率与文本长度继承前置阶段能力，大幅压缩总体训练 GPU 小时数。",
+      "why_useful": "代码和架构都非常干净（核心 DiT 不到百行 PyTorch），「离线缓存 Embedding + 渐进分辨率」的工程套路对任何自训多模态/资产生成模型都有直接参考价值。",
+      "try_it": "查看 DiffSynth-Studio 仓库的 examples/train_from_scratch 目录，按博客命令下载 diffsynth_example_dataset 样例数据，或直接拉取 ModelScope 上的 AAAImageModel 跑 test.py 检验 1B 底模的实际出图水平。"
+    }
+  ]
+}

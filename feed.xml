@@ -2,7 +2,7 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
 <title>UE 日报阅读站</title><link>https://richardgist.github.io/ue-digest/</link>
 <description>每日筛选 Unreal Engine 渲染 / HLOD / 移动端优化资料</description><language>zh-CN</language>
-<lastBuildDate>Sun, 27 Dec 2026 09:06:23 +0800</lastBuildDate>
+<lastBuildDate>Sun, 27 Dec 2026 09:35:54 +0800</lastBuildDate>
 <atom:link href="https://richardgist.github.io/ue-digest/feed.xml" rel="self" type="application/rss+xml"/>
 <item><title>第 2026-12-27 期(4 条)</title><link>https://richardgist.github.io/ue-digest/issues/2026-12-27.html</link><guid isPermaLink="true">https://richardgist.github.io/ue-digest/issues/2026-12-27.html</guid><pubDate>Sun, 27 Dec 2026 08:42:00 +0800</pubDate><description>&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://github.com/call-me-sensei-app/unreal-engine/releases/tag/5.9.0-opt-v1.4.0&quot;&gt;开源分支：UE 5.9.0-opt-v1.4.0 加入不依赖厂商 SDK 的 Universal Super Resolution 升频，并让 Windows 游戏线程和渲染线程退出混合架构的节能停放&lt;/a&gt;(GitHub：call-me-sensei-app/unreal-engine（Hyperbond 维护的 UE 5.9 分支） · 基于 Unreal Engine 5.9.0 的独立分支 5.9.0-opt-v1.4.0；不是 Epic 官方版本)&lt;br&gt;【解决什么问题】
 降低内部渲染分辨率再升频，是移动端和中低端设备省 GPU 时间的常用办法。问题是高质量升频经常绑在厂商方案上：Apple MetalFX、NVIDIA DLSS、AMD FSR、Intel XeSS。没有对应 SDK、或者跑在 OpenGL ES 3.1 上的设备，就没有一条统一的升频路径。这个分支在 2026-12-26 发布的 5.9.0-opt-v1.4.0 里加入 Universal Super Resolution（USR）插件，用纯 HLSL/USF 的 FP16 计算着色器做升频，发布说明写明零厂商 SDK 依赖。
