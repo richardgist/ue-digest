@@ -2,7 +2,7 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
 <title>UE 日报阅读站</title><link>https://richardgist.github.io/ue-digest/</link>
 <description>每日筛选 Unreal Engine 渲染 / HLOD / 移动端优化资料</description><language>zh-CN</language>
-<lastBuildDate>Mon, 28 Dec 2026 09:04:56 +0800</lastBuildDate>
+<lastBuildDate>Mon, 28 Dec 2026 09:31:08 +0800</lastBuildDate>
 <atom:link href="https://richardgist.github.io/ue-digest/feed.xml" rel="self" type="application/rss+xml"/>
 <item><title>第 2026-12-28 期(5 条)</title><link>https://richardgist.github.io/ue-digest/issues/2026-12-28.html</link><guid isPermaLink="true">https://richardgist.github.io/ue-digest/issues/2026-12-28.html</guid><pubDate>Mon, 28 Dec 2026 08:42:00 +0800</pubDate><description>&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://forums.unrealengine.com/t/movie-render-graph-gpu-instanced-metahuman-crowd-animation-stutters-because-skinning-is-evaluated-with-estimated-wall-clock-time/2888751&quot;&gt;论坛：UE 5.9 Movie Render Graph 渲染 GPU 实例化 MetaHuman 人群时动画卡顿——AnimSequenceTransformProvider 读到了墙上时钟估算值而非固定帧步长&lt;/a&gt;(Epic 开发者社区论坛（Issues &amp;amp; Bug Reporting） · UE 5.9.0（5.9.0-61469031+++UE5+Release-5.9，Windows 10 D3D12 SM6）；其他版本与旧版 Movie Render Queue 原文未测)&lt;br&gt;【解决什么问题】
 用 Movie Render Graph（MRG）离线出片时，如果场景里有 MetaHuman Crowd（MetaHumanCrowd 插件）人群，近处用 HighResSpawnedActor（动画蓝图驱动）的角色动作很丝滑，但远处切到 GPU 实例化表示（SkinnedMeshInstance，例如超过 VisibleLODDistance[1] = 1000 cm）的人群却一顿一顿的，帧与帧之间步幅忽大忽小。离线渲染原本应该严格按输出帧率（比如每帧 1/24 秒）推进，但 GPU 实例化蒙皮却按两次渲染之间真实流逝的墙上时钟（wall-clock time）推进，导致导出视频里远景人群明显卡顿。

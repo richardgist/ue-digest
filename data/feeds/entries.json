@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T09:04+08:00",
+ "updated": "2026-12-28T09:30+08:00",
  "keep_days": 30,
  "status": {
   "Unreal Engine 官方": {
@@ -8,7 +8,7 @@
    "ok": true,
    "error": null,
    "title": "Unreal Engine - News, Developer Interviews, Spotlights, Tech Blogs",
-   "checked": "2026-12-28T09:04+08:00",
+   "checked": "2026-12-28T09:30+08:00",
    "last_new": 0
   },
   "NVIDIA Technical Blog": {
@@ -17,7 +17,7 @@
    "ok": true,
    "error": null,
    "title": "NVIDIA Technical Blog",
-   "checked": "2026-12-28T09:04+08:00",
+   "checked": "2026-12-28T09:30+08:00",
    "last_new": 0
   },
   "AMD GPUOpen": {
@@ -26,7 +26,7 @@
    "ok": true,
    "error": null,
    "title": "AMD GPUOpen",
-   "checked": "2026-12-28T09:04+08:00",
+   "checked": "2026-12-28T09:30+08:00",
    "last_new": 0
   },
   "Jendrik Illner(Graphics Programming Weekly)": {
@@ -35,7 +35,7 @@
    "ok": true,
    "error": null,
    "title": "Jendrik Illner - 3D Programmer on Jendrik Illner - 3D Programmer",
-   "checked": "2026-12-28T09:04+08:00",
+   "checked": "2026-12-28T09:30+08:00",
    "last_new": 0
   },
   "Aras Pranckevičius": {
@@ -44,7 +44,7 @@
    "ok": true,
    "error": null,
    "title": "Aras' website",
-   "checked": "2026-12-28T09:04+08:00",
+   "checked": "2026-12-28T09:30+08:00",
    "last_new": 0
   },
   "Tom Looman(UE 性能与渲染)": {
@@ -53,7 +53,7 @@
    "ok": true,
    "error": null,
    "title": "Tom Looman",
-   "checked": "2026-12-28T09:04+08:00",
+   "checked": "2026-12-28T09:30+08:00",
    "last_new": 0
   },
   "Unity Blog": {
@@ -62,7 +62,7 @@
    "ok": true,
    "error": null,
    "title": "Unity Blog RSS Feed",
-   "checked": "2026-12-28T09:04+08:00",
+   "checked": "2026-12-28T09:30+08:00",
    "last_new": 0
   },
   "Game Developer": {
@@ -71,7 +71,7 @@
    "ok": false,
    "error": "HTTPError: HTTP Error 403: Forbidden",
    "title": "gamedeveloper",
-   "checked": "2026-12-28T09:04+08:00",
+   "checked": "2026-12-28T09:30+08:00",
    "last_new": 0
   },
   "Godot Engine": {
@@ -80,7 +80,7 @@
    "ok": true,
    "error": null,
    "title": "Godot Engine Official",
-   "checked": "2026-12-28T09:04+08:00",
+   "checked": "2026-12-28T09:30+08:00",
    "last_new": 0
   },
   "Simon Willison": {
@@ -89,8 +89,8 @@
    "ok": true,
    "error": null,
    "title": "Simon Willison's Weblog",
-   "checked": "2026-12-28T09:04+08:00",
-   "last_new": 3
+   "checked": "2026-12-28T09:30+08:00",
+   "last_new": 0
   },
   "Hacker News 首页(250 分以上)": {
    "url": "https://hnrss.org/frontpage?points=250",
@@ -98,8 +98,8 @@
    "ok": true,
    "error": null,
    "title": "Hacker News: Front Page",
-   "checked": "2026-12-28T09:04+08:00",
-   "last_new": 13
+   "checked": "2026-12-28T09:30+08:00",
+   "last_new": 0
   },
   "Hugging Face Blog": {
    "url": "https://huggingface.co/blog/feed.xml",
@@ -107,7 +107,7 @@
    "ok": true,
    "error": null,
    "title": "Hugging Face - Blog",
-   "checked": "2026-12-28T09:04+08:00",
+   "checked": "2026-12-28T09:30+08:00",
    "last_new": 0
   }
  },
@@ -116,7 +116,7 @@
    "id": "a9eadf613886",
    "title": "New stool test detects 90% of colorectal cancer cases",
    "link": "https://www.sciencedaily.com/releases/2026/12/261220230524.htm",
-   "summary": "Hacker News 热度:254 分,92 条评论",
+   "summary": "Hacker News 热度:273 分,96 条评论",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=51076855",
@@ -127,7 +127,7 @@
    "id": "d7ddf41fd9f3",
    "title": "JSON Huang: an algorithm for parsing JSON on GPUs",
    "link": "http://chunkofcoal.com/posts/gpu-json/",
-   "summary": "Hacker News 热度:445 分,86 条评论",
+   "summary": "Hacker News 热度:456 分,86 条评论",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=51075712",
@@ -136,9 +136,9 @@
   },
   {
    "id": "576bb5c577db",
-   "title": "Pulling Up the Ladder, Locking Down the Future",
+   "title": "Pulling up the ladder, locking down the future",
    "link": "https://joshstrange.com/2026/12/27/pulling-up-the-ladder-locking-down-the-future/",
-   "summary": "Hacker News 热度:963 分,446 条评论",
+   "summary": "Hacker News 热度:1018 分,465 条评论",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=51074546",
@@ -149,7 +149,7 @@
    "id": "6c655ec330b8",
    "title": "Tinyapps.org: catalog of <1.44MB software for Windows and Mac",
    "link": "https://tinyapps.org/",
-   "summary": "Hacker News 热度:320 分,61 条评论",
+   "summary": "Hacker News 热度:325 分,66 条评论",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=51073734",
@@ -160,7 +160,7 @@
    "id": "02c38fd5448e",
    "title": "Nvidia's AI chips use 6–9% of world EUV capacity, up from 1% in 2023",
    "link": "https://epoch.ai/data-insights/nvidia-euv-capacity-share",
-   "summary": "Hacker News 热度:345 分,274 条评论",
+   "summary": "Hacker News 热度:351 分,280 条评论",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=51073598",
@@ -204,7 +204,7 @@
    "id": "fffcb6366aa8",
    "title": "New Collision Attacks on SHA-512",
    "link": "https://eprint.iacr.org/2026/3595",
-   "summary": "Hacker News 热度:541 分,169 条评论",
+   "summary": "Hacker News 热度:548 分,170 条评论",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=51072633",
@@ -215,7 +215,7 @@
    "id": "f31515ee24ce",
    "title": "He was one of the world’s most wanted men, so he bought a west African country",
    "link": "https://pulitzercenter.org/stories/he-was-one-worlds-most-wanted-men-so-he-bought-west-african-country",
-   "summary": "https://www.economist.com/interactive/1843/2026/09/18/cocain... Comments URL: https://news.ycombinator.com/item?id=51072509 Points: 299 # Comments: 152",
+   "summary": "https://www.economist.com/interactive/1843/2026/09/18/cocain... Comments URL: https://news.ycombinator.com/item?id=51072509 Points: 304 # Comments: 159",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=51072509",
@@ -226,7 +226,7 @@
    "id": "99cdbab123be",
    "title": "Asahi Linux Progress Linux 7.4",
    "link": "https://asahilinux.org/2026/12/progress-report-7-4/",
-   "summary": "Hacker News 热度:446 分,179 条评论",
+   "summary": "Hacker News 热度:452 分,181 条评论",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=51072336",
@@ -259,7 +259,7 @@
    "id": "6f356673147e",
    "title": "Dav1d 1.6.0 Concorde",
    "link": "https://jbkempf.com/blog/2026/dav1d-1.6.0/",
-   "summary": "Hacker News 热度:257 分,53 条评论",
+   "summary": "Hacker News 热度:259 分,53 条评论",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=51071146",
@@ -270,7 +270,7 @@
    "id": "5aac327ef18d",
    "title": "Filling arbitrary shapes with non-overlapping procedural floral patterns",
    "link": "https://www.media.mit.edu/projects/non-overlapping-floral-patterns/overview/",
-   "summary": "Hacker News 热度:589 分,46 条评论",
+   "summary": "Hacker News 热度:593 分,46 条评论",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=51065904",
@@ -512,7 +512,7 @@
    "id": "c186449eef5a",
    "title": "I spent 4 days trying to fake a human mouse",
    "link": "https://sylvestre.dev/blog/human-mouse-movement",
-   "summary": "Hacker News 热度:344 分,97 条评论",
+   "summary": "Hacker News 热度:344 分,99 条评论",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=51035710",
