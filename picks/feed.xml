@@ -2,7 +2,7 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
 <title>每日精选</title><link>https://richardgist.github.io/ue-digest/picks/</link>
 <description>每天一批有用的输入:效率方法、好用的工具、前沿信息(科技 / AI / 游戏开发 / 图形 / 编程)</description><language>zh-CN</language>
-<lastBuildDate>Sun, 27 Dec 2026 09:35:54 +0800</lastBuildDate>
+<lastBuildDate>Mon, 28 Dec 2026 09:04:56 +0800</lastBuildDate>
 <atom:link href="https://richardgist.github.io/ue-digest/picks/feed.xml" rel="self" type="application/rss+xml"/>
 <item><title>每日精选 2026-12-27(5 条)</title><link>https://richardgist.github.io/ue-digest/picks/2026-12-27.html</link><guid isPermaLink="true">https://richardgist.github.io/ue-digest/picks/2026-12-27.html</guid><pubDate>Sun, 27 Dec 2026 09:00:00 +0800</pubDate><description>&lt;ul&gt;&lt;li&gt;[工具] &lt;a href=&quot;https://tympanus.net/codrops/discover/crater/&quot;&gt;Crater：开源 Rust 三角网格布尔与修复库，支持 CPU 与 wgpu 跨平台 GPU/WebGPU 运行&lt;/a&gt;(Codrops)&lt;br&gt;【解决什么问题】
 三角网格的布尔运算（并、差、交）在浮点误差下容易产生裂缝或退化面，且传统库要么只能跑在 CPU、要么绑定特定厂商的 GPU API。Crater（crate 名 crater-mesh，MIT 许可）用精确几何谓词替代手动调公差，在 CPU、桌面 GPU 与浏览器 WebGPU 之间提供统一的网格布尔、修复与减面能力。

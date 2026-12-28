@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T09:35+08:00",
+ "updated": "2026-12-28T09:04+08:00",
  "keep_days": 30,
  "status": {
   "Unreal Engine 官方": {
@@ -8,7 +8,7 @@
    "ok": true,
    "error": null,
    "title": "Unreal Engine - News, Developer Interviews, Spotlights, Tech Blogs",
-   "checked": "2026-12-27T09:35+08:00",
+   "checked": "2026-12-28T09:04+08:00",
    "last_new": 0
   },
   "NVIDIA Technical Blog": {
@@ -17,7 +17,7 @@
    "ok": true,
    "error": null,
    "title": "NVIDIA Technical Blog",
-   "checked": "2026-12-27T09:35+08:00",
+   "checked": "2026-12-28T09:04+08:00",
    "last_new": 0
   },
   "AMD GPUOpen": {
@@ -26,7 +26,7 @@
    "ok": true,
    "error": null,
    "title": "AMD GPUOpen",
-   "checked": "2026-12-27T09:35+08:00",
+   "checked": "2026-12-28T09:04+08:00",
    "last_new": 0
   },
   "Jendrik Illner(Graphics Programming Weekly)": {
@@ -35,7 +35,7 @@
    "ok": true,
    "error": null,
    "title": "Jendrik Illner - 3D Programmer on Jendrik Illner - 3D Programmer",
-   "checked": "2026-12-27T09:35+08:00",
+   "checked": "2026-12-28T09:04+08:00",
    "last_new": 0
   },
   "Aras Pranckevičius": {
@@ -44,7 +44,7 @@
    "ok": true,
    "error": null,
    "title": "Aras' website",
-   "checked": "2026-12-27T09:35+08:00",
+   "checked": "2026-12-28T09:04+08:00",
    "last_new": 0
   },
   "Tom Looman(UE 性能与渲染)": {
@@ -53,7 +53,7 @@
    "ok": true,
    "error": null,
    "title": "Tom Looman",
-   "checked": "2026-12-27T09:35+08:00",
+   "checked": "2026-12-28T09:04+08:00",
    "last_new": 0
   },
   "Unity Blog": {
@@ -62,7 +62,7 @@
    "ok": true,
    "error": null,
    "title": "Unity Blog RSS Feed",
-   "checked": "2026-12-27T09:35+08:00",
+   "checked": "2026-12-28T09:04+08:00",
    "last_new": 0
   },
   "Game Developer": {
@@ -71,7 +71,7 @@
    "ok": false,
    "error": "HTTPError: HTTP Error 403: Forbidden",
    "title": "gamedeveloper",
-   "checked": "2026-12-27T09:35+08:00",
+   "checked": "2026-12-28T09:04+08:00",
    "last_new": 0
   },
   "Godot Engine": {
@@ -80,7 +80,7 @@
    "ok": true,
    "error": null,
    "title": "Godot Engine Official",
-   "checked": "2026-12-27T09:35+08:00",
+   "checked": "2026-12-28T09:04+08:00",
    "last_new": 0
   },
   "Simon Willison": {
@@ -89,8 +89,8 @@
    "ok": true,
    "error": null,
    "title": "Simon Willison's Weblog",
-   "checked": "2026-12-27T09:35+08:00",
-   "last_new": 0
+   "checked": "2026-12-28T09:04+08:00",
+   "last_new": 3
   },
   "Hacker News 首页(250 分以上)": {
    "url": "https://hnrss.org/frontpage?points=250",
@@ -98,8 +98,8 @@
    "ok": true,
    "error": null,
    "title": "Hacker News: Front Page",
-   "checked": "2026-12-27T09:35+08:00",
-   "last_new": 1
+   "checked": "2026-12-28T09:04+08:00",
+   "last_new": 13
   },
   "Hugging Face Blog": {
    "url": "https://huggingface.co/blog/feed.xml",
@@ -107,11 +107,176 @@
    "ok": true,
    "error": null,
    "title": "Hugging Face - Blog",
-   "checked": "2026-12-27T09:35+08:00",
+   "checked": "2026-12-28T09:04+08:00",
    "last_new": 0
   }
  },
  "entries": [
+  {
+   "id": "a9eadf613886",
+   "title": "New stool test detects 90% of colorectal cancer cases",
+   "link": "https://www.sciencedaily.com/releases/2026/12/261220230524.htm",
+   "summary": "Hacker News 热度:254 分,92 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=51076855",
+   "date": "2026-12-28T02:46+08:00",
+   "first_seen": "2026-12-28T09:04+08:00"
+  },
+  {
+   "id": "d7ddf41fd9f3",
+   "title": "JSON Huang: an algorithm for parsing JSON on GPUs",
+   "link": "http://chunkofcoal.com/posts/gpu-json/",
+   "summary": "Hacker News 热度:445 分,86 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=51075712",
+   "date": "2026-12-28T00:51+08:00",
+   "first_seen": "2026-12-28T09:04+08:00"
+  },
+  {
+   "id": "576bb5c577db",
+   "title": "Pulling Up the Ladder, Locking Down the Future",
+   "link": "https://joshstrange.com/2026/12/27/pulling-up-the-ladder-locking-down-the-future/",
+   "summary": "Hacker News 热度:963 分,446 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=51074546",
+   "date": "2026-12-27T23:02+08:00",
+   "first_seen": "2026-12-28T09:04+08:00"
+  },
+  {
+   "id": "6c655ec330b8",
+   "title": "Tinyapps.org: catalog of <1.44MB software for Windows and Mac",
+   "link": "https://tinyapps.org/",
+   "summary": "Hacker News 热度:320 分,61 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=51073734",
+   "date": "2026-12-27T21:45+08:00",
+   "first_seen": "2026-12-28T09:04+08:00"
+  },
+  {
+   "id": "02c38fd5448e",
+   "title": "Nvidia's AI chips use 6–9% of world EUV capacity, up from 1% in 2023",
+   "link": "https://epoch.ai/data-insights/nvidia-euv-capacity-share",
+   "summary": "Hacker News 热度:345 分,274 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=51073598",
+   "date": "2026-12-27T21:29+08:00",
+   "first_seen": "2026-12-28T09:04+08:00"
+  },
+  {
+   "id": "133519964fc9",
+   "title": "Ask HN: What is your favorite deep, elegant, or beautiful explanation?",
+   "link": "https://news.ycombinator.com/item?id=51073273",
+   "summary": "Intro: Every once in a while, you encounter an explanation that fundamentally changes how you see something. A seemingly complicated phenomenon suddenly makes sense, several unrelated observations fall into place, or something you've taken for granted becomes profoundly interesting. It could be an explanation from mathematics, physics, biology, computer science, economics, human behaviour or any other discipline. What's your favourite explanation of this kind? What makes it particularly…",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=51073273",
+   "date": "2026-12-27T20:48+08:00",
+   "first_seen": "2026-12-28T09:04+08:00"
+  },
+  {
+   "id": "dab4133c70da",
+   "title": "Publishing Git repos with a static site generator",
+   "link": "https://simonwillison.net/2026/Dec/27/git-repos-static/",
+   "summary": "Publishing Git repos with a static site generator Lovely piece of work by Alex Chan, who migrated their public projects from GitHub to their own static hosting by taking advantage of Git's \" dumb protocol \", which supports serving a read-only copy of a repository using static file served over HTTP. Via Lobste.rs Tags: git , open-source",
+   "source": "Simon Willison",
+   "topic": "AI 工具",
+   "comments": null,
+   "date": "2026-12-27T20:25+08:00",
+   "first_seen": "2026-12-28T09:04+08:00"
+  },
+  {
+   "id": "6395153d4bb2",
+   "title": "Endings and Beginnings",
+   "link": "https://simonwillison.net/2026/Dec/27/endings-and-beginnings/",
+   "summary": "Endings and Beginnings Armin Ronacher's end-of-year review of the current state of agentic engineering and what needs to come next. There's a lot to think about in this one. I share Armin's concern that the people who have opted out of this new world are the people who's voices and experience are most needed to help guide us all in the right direction: Many of the people I worked with, learned from and spent time with have made the opposite choice. To many of my former colleagues I have lost…",
+   "source": "Simon Willison",
+   "topic": "AI 工具",
+   "comments": null,
+   "date": "2026-12-27T19:54+08:00",
+   "first_seen": "2026-12-28T09:04+08:00"
+  },
+  {
+   "id": "fffcb6366aa8",
+   "title": "New Collision Attacks on SHA-512",
+   "link": "https://eprint.iacr.org/2026/3595",
+   "summary": "Hacker News 热度:541 分,169 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=51072633",
+   "date": "2026-12-27T19:10+08:00",
+   "first_seen": "2026-12-28T09:04+08:00"
+  },
+  {
+   "id": "f31515ee24ce",
+   "title": "He was one of the world’s most wanted men, so he bought a west African country",
+   "link": "https://pulitzercenter.org/stories/he-was-one-worlds-most-wanted-men-so-he-bought-west-african-country",
+   "summary": "https://www.economist.com/interactive/1843/2026/09/18/cocain... Comments URL: https://news.ycombinator.com/item?id=51072509 Points: 299 # Comments: 152",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=51072509",
+   "date": "2026-12-27T18:48+08:00",
+   "first_seen": "2026-12-28T09:04+08:00"
+  },
+  {
+   "id": "99cdbab123be",
+   "title": "Asahi Linux Progress Linux 7.4",
+   "link": "https://asahilinux.org/2026/12/progress-report-7-4/",
+   "summary": "Hacker News 热度:446 分,179 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=51072336",
+   "date": "2026-12-27T18:13+08:00",
+   "first_seen": "2026-12-28T09:04+08:00"
+  },
+  {
+   "id": "7ce385f2fde5",
+   "title": "You Can't Force People to Fix Things: An Interview with Colin Percival",
+   "link": "https://simonwillison.net/2026/Dec/27/hn-51072289/",
+   "summary": "My comment on You Can't Force People to Fix Things: An Interview with Colin Percival — Hacker News. Since I started leaning hard into coding agents, I have noticed that my tolerance for technical debt has gone WAY down. It used to be that taking on technical debt was a development time trade off: the whole point of accumulating it was for a short term advantage in exchange for paying it down later on. Now, telling an agent to \"restructure that method into a new class, then update the tests and…",
+   "source": "Simon Willison",
+   "topic": "AI 工具",
+   "comments": null,
+   "date": "2026-12-27T18:05+08:00",
+   "first_seen": "2026-12-28T09:04+08:00"
+  },
+  {
+   "id": "7535a2731ac3",
+   "title": "Japan's word of the year is 'gyurareru', a term for losing your job to AI",
+   "link": "https://www.nippon.com/en/articles/-/58275",
+   "summary": "Hacker News 热度:504 分,249 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=51072023",
+   "date": "2026-12-27T17:16+08:00",
+   "first_seen": "2026-12-28T09:04+08:00"
+  },
+  {
+   "id": "6f356673147e",
+   "title": "Dav1d 1.6.0 Concorde",
+   "link": "https://jbkempf.com/blog/2026/dav1d-1.6.0/",
+   "summary": "Hacker News 热度:257 分,53 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=51071146",
+   "date": "2026-12-27T14:48+08:00",
+   "first_seen": "2026-12-28T09:04+08:00"
+  },
+  {
+   "id": "5aac327ef18d",
+   "title": "Filling arbitrary shapes with non-overlapping procedural floral patterns",
+   "link": "https://www.media.mit.edu/projects/non-overlapping-floral-patterns/overview/",
+   "summary": "Hacker News 热度:589 分,46 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=51065904",
+   "date": "2026-12-27T04:01+08:00",
+   "first_seen": "2026-12-28T09:04+08:00"
+  },
   {
    "id": "cf53333a6b8b",
    "title": "Frontier AI arrives in laptop-sized open models approximately 11 months later",
@@ -342,6 +507,17 @@
    "comments": "https://news.ycombinator.com/item?id=51036098",
    "date": "2026-12-24T19:23+08:00",
    "first_seen": "2026-12-25T09:02+08:00"
+  },
+  {
+   "id": "c186449eef5a",
+   "title": "I spent 4 days trying to fake a human mouse",
+   "link": "https://sylvestre.dev/blog/human-mouse-movement",
+   "summary": "Hacker News 热度:344 分,97 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=51035710",
+   "date": "2026-12-24T18:27+08:00",
+   "first_seen": "2026-12-28T09:04+08:00"
   },
   {
    "id": "580cdb98d94d",
@@ -5734,61 +5910,6 @@
    "first_seen": "2026-11-30T08:57+08:00"
   },
   {
-   "id": "73359b8ba723",
-   "title": "datasette-charts 0.4a0",
-   "link": "https://simonwillison.net/2026/Nov/27/datasette-charts/",
-   "summary": "Release: datasette-charts 0.4a0 The new datasette-charts plugin has its own plugin hook to allow other plugins to define new chart types, but I hadn't actually used it for anything yet. I had Claude Opus 5.5 build an experimental plugins just to try out the hook and it came up with a bunch of friction points in the design. This release addresses those, which should make building additional chart plugins a whole lot more ergonomic. I've also added a website for the plugin, at charts.datasette.io…",
-   "source": "Simon Willison",
-   "topic": "AI 工具",
-   "comments": null,
-   "date": "2026-11-28T07:57+08:00",
-   "first_seen": "2026-11-28T09:00+08:00"
-  },
-  {
-   "id": "cac03f51ed98",
-   "title": "States sue SpaceX to stop Grok from generating child sex images, revenge porn",
-   "link": "https://www.oag.state.va.us/media-center/news-releases/jay-jones/3162-attorneys-general-jones-and-rayfield-file-suit-against-spacex-parent-company-of-x-xai-and-grok-over-creation-and-promotion-of-child-exploitation-and-non-consensual-images-on-platform",
-   "summary": "Hacker News 热度:259 分,138 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50670855",
-   "date": "2026-11-28T03:42+08:00",
-   "first_seen": "2026-11-28T09:28+08:00"
-  },
-  {
-   "id": "a7448e8ca3ea",
-   "title": "Michael Nielsen took down his book on neural nets",
-   "link": "https://neuralnetworksanddeeplearning.com/",
-   "summary": "Hacker News 热度:375 分,251 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50670757",
-   "date": "2026-11-28T03:31+08:00",
-   "first_seen": "2026-11-28T09:00+08:00"
-  },
-  {
-   "id": "1a0c89de1b7b",
-   "title": "Credit card skimming scripts using WebRTC found on popular shopping sites",
-   "link": "https://www.infohawk.com/news/2026-11-27-black-friday-webrtc-skimmer",
-   "summary": "Hacker News 热度:417 分,220 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50668145",
-   "date": "2026-11-27T23:40+08:00",
-   "first_seen": "2026-11-28T09:00+08:00"
-  },
-  {
-   "id": "b557815ccb9b",
-   "title": "Show HN: bouncemarket – a live prediction market game for a bouncing ball",
-   "link": "https://bouncemarket.minhanhday.com/",
-   "summary": "a ball will fall. trade on where it lands. I made this game! Some technical details: The entire drop of the ball is simulated server-side, then streamed to each client as server-sent events with a small buffer. Every drop is deterministic from its starting position, so rounds can be replayed exactly for later analysis, but tiny variations in starting position can change the ultimate outcome. There's some AI traders to keep the market moving, but they drop out in any round that has more than…",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50667726",
-   "date": "2026-11-27T23:01+08:00",
-   "first_seen": "2026-11-28T09:00+08:00"
-  },
-  {
    "id": "c207484994d0",
    "title": "Release candidate: Godot 4.8 RC 1",
    "link": "https://godotengine.org/article/release-candidate-godot-4-8-rc-1/",
@@ -5797,28 +5918,6 @@
    "topic": "游戏开发",
    "comments": null,
    "date": "2026-11-27T20:00+08:00",
-   "first_seen": "2026-11-28T09:00+08:00"
-  },
-  {
-   "id": "3a7e91bf126c",
-   "title": "The Math Behind Counter-Strike Surfing",
-   "link": "https://healeycodes.com/the-math-behind-counter-strike-surfing",
-   "summary": "Hacker News 热度:286 分,47 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50665337",
-   "date": "2026-11-27T18:47+08:00",
-   "first_seen": "2026-11-30T08:57+08:00"
-  },
-  {
-   "id": "37ebed4a37d0",
-   "title": "Claude sabotaging ML research tasks?",
-   "link": "https://twitter.com/RealAstropulse/status/2126119408997466389",
-   "summary": "Hacker News 热度:587 分,283 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50664325",
-   "date": "2026-11-27T16:28+08:00",
    "first_seen": "2026-11-28T09:00+08:00"
   },
   {
@@ -6084,39 +6183,6 @@
    "comments": null,
    "date": "2026-10-29T20:00+08:00",
    "first_seen": "2026-10-30T08:57+08:00"
-  },
-  {
-   "id": "3868e405419f",
-   "title": "UE devs can now choose to train AI Models on their projects",
-   "link": "https://www.unrealengine.com/ue-devs-can-now-choose-to-train-ai-models-on-their-projects",
-   "summary": "We’ve updated the Unreal Engine End User License Agreement (EULA) so developers can choose to train AI models on their Unreal Engine and MetaHuman projects.",
-   "source": "Unreal Engine 官方",
-   "topic": "图形渲染",
-   "comments": null,
-   "date": "2026-10-29T08:00+08:00",
-   "first_seen": "2026-10-31T09:00+08:00"
-  },
-  {
-   "id": "5e594fc62d46",
-   "title": "AMD FSR SDK 2.4 Brings ML Upscaling to RX 6000 Series and Ryzen APUs",
-   "link": "https://gpuopen.com/learn/amd-fsr-sdk-2-4-rx-6000-ryzen-apus/",
-   "summary": "AMD FSR™ \"Redstone\" SDK 2.4 brings ML-based FSR Upscaling 4.1.2 to AMD Radeon™ RX 6000 Series GPUs and select AMD Ryzen processors, adds Vulkan® support, and updates FSR Frame Generation with improved frame pacing on AMD Radeon RX 9000 Series GPUs.",
-   "source": "AMD GPUOpen",
-   "topic": "图形渲染",
-   "comments": null,
-   "date": "2026-10-28T21:00+08:00",
-   "first_seen": "2026-10-29T09:02+08:00"
-  },
-  {
-   "id": "bb254786372b",
-   "title": "Ready for XREAL AURA",
-   "link": "https://godotengine.org/article/godot-xreal-aura-launch/",
-   "summary": "Godot is part of the launch lineup for XREAL AURA",
-   "source": "Godot Engine",
-   "topic": "游戏开发",
-   "comments": null,
-   "date": "2026-10-28T20:00+08:00",
-   "first_seen": "2026-10-29T09:02+08:00"
   }
  ]
 }
