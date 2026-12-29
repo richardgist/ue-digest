@@ -2,7 +2,7 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
 <title>每日精选</title><link>https://richardgist.github.io/ue-digest/picks/</link>
 <description>每天一批有用的输入:效率方法、好用的工具、前沿信息(科技 / AI / 游戏开发 / 图形 / 编程)</description><language>zh-CN</language>
-<lastBuildDate>Mon, 28 Dec 2026 09:31:08 +0800</lastBuildDate>
+<lastBuildDate>Tue, 29 Dec 2026 08:58:17 +0800</lastBuildDate>
 <atom:link href="https://richardgist.github.io/ue-digest/picks/feed.xml" rel="self" type="application/rss+xml"/>
 <item><title>每日精选 2026-12-28(5 条)</title><link>https://richardgist.github.io/ue-digest/picks/2026-12-28.html</link><guid isPermaLink="true">https://richardgist.github.io/ue-digest/picks/2026-12-28.html</guid><pubDate>Mon, 28 Dec 2026 09:00:00 +0800</pubDate><description>&lt;ul&gt;&lt;li&gt;[效率] &lt;a href=&quot;https://webgpu.com/stories/webgpu-forest-rendering-impostors/&quot;&gt;WebGPU 森林渲染三级 LOD 实测：不用光追硬件，浏览器如何逼近 400 万棵树的光追画质&lt;/a&gt;(WebGL / WebGPU (webgpu.com))&lt;br&gt;【解决什么问题】
 在浏览器 WebGPU 环境中无法直接调用桌面 RTX 显卡的硬件光追单元，却要渲染数百万棵树的大尺度森林并尽量贴近桌面光追版（SmartImposter）的画质与实时帧率。本文拆解了作者 SamG-Coder 用 Rust + WebGPU 重建森林的工程方案，并用逐像素误差量化了每项技术的画质收益。
