@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-29",
+  "items": [
+    {
+      "title": "Diffusers.js：Hugging Face 把图像、视频与音乐扩散模型搬进浏览器 WebGPU",
+      "url": "https://webgpu.com/stories/diffusers-js-webgpu-image-generation/",
+      "source": "WebGL / WebGPU (webgpu.com)",
+      "published": "2026-12-26",
+      "category": "工具",
+      "direction": "AI 工具",
+      "summary": "【解决什么问题】\n过去要在浏览器里跑图像、视频或音频生成模型，通常需要先把权重转换成专用格式，或依赖云端推理接口和 API Key。Hugging Face 于 2026 年 12 月 15 日推出预览版 Diffusers.js（Apache 2.0 协议），直接基于 WebGPU 在本地显卡运行 8 个模型家族，并直接读取 Hugging Face Hub 上现有的 safetensors、GGUF 和 MLX 文件，免去格式转换，提示词与生成过程不离开本机。\n\n【应用场景】\n适合用户会反复回访的浏览器端本地 AI 创作工具、离线/隐私敏感的素材生成原型（如游戏概念图、贴图超分、短片或配乐草稿）。不适合一次性访问的普通网页：模型首次下载体积极大（如 Bonsai Image 3.9 GB、Wan 2.1 1.3B 6.7 GB、ACE-Step 1.5 XL Turbo 10.8 GB、FLUX.3 Klein 13.1 GB），下载后会缓存在浏览器中供后续复用。此外各模型许可证不同（Bonsai Image 与 Wan 为 Apache 2.0，Kandinsky 与 ACE-Step 为 MIT，DreamLite、Ideogram 与 CausVid 插件为非商业许可），商用前需逐一核对。\n\n【技术要点】\n- API 贴近 Python 版 Diffusers（使用 DiffusionPipeline.from_pretrained），并提供 DiffusionPipeline.checkAvailability(model) 在下载前检测当前浏览器和显卡是否支持该模型；支持 enable_model_cpu_offload() 将模型分块驻留显存以缓解大模型的显存压力（浏览器目前无法直接查询可用显存）。\n- 种子与 Python CPU 端保持一致，Hugging Face 在上架白名单前会对比浏览器与 Python 的同种子输出；限制在于只有官方列表内的 checkpoint 才能加载，即便同架构也不支持随意替换。\n- 性能与厂商基准说明：Hugging Face 公布在 M4 Max 上单步耗时（Qwen-Image 2.1 为 5.77s vs PyTorch 6.56s；FLUX.3 Klein 为 3.56s vs 4.20s；DreamLite 为 276ms vs 280ms；Wan 2.1 + CausVid 33 帧均为 6.63s；Bonsai Image 4 步 × 2.76s 约 11 秒出 1024×1024 图，未含加载与编解码）。但上述数据开启了 Chrome Dawn 的实验性标志 enable-unsafe-webgpu，普通访客默认未开启且官方未说明关闭后的降速幅度。\n- 第三方复测：webgpu.com 在 M3 Max + Chrome 151（关闭实验标志、模型已加载）下实测 Bonsai Image 生成 512×512 图像耗时 7–20 秒（常见约 12 秒）。本次未做本地实测。\n\n【它是怎么工作的】\n底层调用 Hugging Face 维护的 WebGPU Shader 内核库（已从 10 月的 207 个扩展到 257 个），在浏览器中直接加载 Hub 权重并在本地 GPU 上逐步去噪完成扩散推理，同时借助浏览器缓存持久化数 GB 权重文件；目前仍为预览版，API 可能变动，生产测试建议锁定精确版本号。",
+      "why_useful": "把 WebGPU 端侧多模态生成做到了免转格式、免后端的可用阶段，同时原文把实验标志差异、下载体积和模型授权坑都摊开讲清了。",
+      "try_it": "npm 安装 @huggingface/diffusers，先用体积较小且支持商用的 prism-ml/bonsai-image-ternary-4B-mlx-2bit，调用前先跑 DiffusionPipeline.checkAvailability(model)，并在关闭 enable-unsafe-webgpu 的普通浏览器上实测生成耗时。"
+    },
+    {
+      "title": "claymation：用 Three.js 代码和 Agent Skill 雕出可实时交互的定格黏土风 3D 场景与 Web 小游戏",
+      "url": "https://github.com/fournarin/claymation",
+      "source": "GitHub (fournarin/claymation)",
+      "published": "原文未标注",
+      "category": "工具",
+      "direction": "游戏开发",
+      "summary": "【解决什么问题】\n用 AI 视频模型生成定格黏土风短片时，改一个小细节往往要重新抽卡、首尾循环容易跳帧，而且产出只是死视频文件，无法在网页里实时交互。claymation 是一套面向 Three.js 与 Coding Agent 的纯代码黏土 3D 套件：所有模型用代码生成，不依赖外部 3D 资源包，也不调用视频生成 AI，既能直接嵌入网页运行或做 Web 小游戏，也能离线渲染成视频或导出 GLB。\n\n【应用场景】\n适合 Web 3D 互动落地页、产品 Hero 动效、节日贺卡、3D 标题字效，以及轻量级黏土风 Web 小游戏（仓库自带可试玩的青蛙跳荷叶小游戏 Pad Hop 与浏览器手绘生黏土演示）。不适合人群、写实人脸或大城市航拍镜头，且复杂场景在首帧雕刻阶段需要数秒初始化，手部与人脸也较难做好。\n\n【技术要点】\n- 内置 Coding Agent Skill（支持 Claude Code、Codex、Cursor 等），输入一句话场景描述，Agent 会自行编写建形、布光与动画代码并出片；作者公开的评测记录显示单个场景耗时 3–21 分钟（含失败案例）。\n- 网页端极轻量：通过 importmap 或 npm 引入，整套场景（含 Three.js）下载约 210 KB 即可在浏览器实时雕刻运行，支持透明背景（clear: true）、视口外暂停与响应系统减少动态偏好（prefers-reduced-motion），也提供 React/Vue 接入示例。\n- CLI 渲染命令 npx claymation scene.js 支持导出 --mp4、--webp、--gif、4K 静帧（--still 0.5 --size 4k）以及用于 Blender 的 --glb。\n- 版本与环境限制：无头 CLI 渲染依赖 Node 22.20+、ffmpeg 以及 three.js 0.162（作者说明 0.162 是最后一个支持无浏览器/无屏幕渲染的版本，且 npm 12 需先手动批准并 rebuild gl 原生绑定）；在网页里运行则兼容更新版本（作者实测到 Three.js r188）。本次未本地运行验证。\n\n【它是怎么工作的】\n开发者或 Agent 调用 kit.sd（如球体、胶囊、椭球）与 kit.op.blend 等 SDF（有向距离场）造型原语，在代码里生成基础平滑形体后叠加凸起、拇指压痕与融合接缝，再配上带指纹质感的蜡质黏土材质、纸质背景上的暖光灯和微距镜头；动画回调固定以每秒 12 帧（12 poses/sec）步进，每帧轻微扰动表面细节，模拟真实定格黏土被手触碰的质感。",
+      "why_useful": "把“程序化 SDF 建模 + Three.js 轻量化 Web 交互 + Coding Agent Skill”串成一条极轻的 3D 资产与 Web 小游戏生产管线，修改一行代码即可精准可控迭代。",
+      "try_it": "可直接打开在线页 https://fournarin.github.io/claymation/ 手绘体验或试玩 Pad Hop；想让 Coding Agent 使用可运行 npx skills add fournarin/claymation，或在项目里 npm install claymation three@0.162.0。"
+    },
+    {
+      "title": "PlayCanvas Engine v2.25.0：人群动画分频 LOD、首帧并行着色器预编译与 Web 3D 减包指南",
+      "url": "https://forum.playcanvas.com/t/engine-v2-25-0/42997",
+      "source": "PlayCanvas Forum",
+      "published": "2026-12-17",
+      "category": "效率",
+      "direction": "游戏开发",
+      "summary": "【解决什么问题】\nWeb 3D 游戏上线时最常踩的几个工程痛点——首帧加载因着色器编译卡顿、大量角色同屏动画算力超标、引擎与模型包体过大、以及 WebXR / Web Audio 跨端排错困难——往往缺少成体系的官方范例与文档。PlayCanvas 在 v2.25.0（当前为 Editor RC 版，计划于 2027 年 1 月 4 日或之后升为默认版本）集中补齐了 13 个工程示例与 21 篇用户手册。\n\n【应用场景】\n面向使用 PlayCanvas 或自研 WebGL/WebGPU 引擎开发浏览器 3D 游戏、互动展厅与 WebXR 应用的团队，可直接参考其加载优化、动画降频、光照探针烘焙和音频/XR 工程化落地方式。\n\n【技术要点】\n- 首帧卡顿治理（Shader Precompilation）：支持在首帧渲染前并行预编译场景内多个 StandardMaterial 变体的着色器与渲染管线，并向外抛出进度事件以驱动加载进度条，避免进入场景后的长首帧与运行期编译抖动。\n- 人群动画优化（Crowd 示例）：同屏大量骨骼动画角色在视锥体之外直接跳过动画求值，远距离角色则降低动画求值频率，用分级更新换取帧率余量。\n- 间接光与资源压缩：新增 Probe Volumes 示例与手册，支持运行时将间接光烘焙到探针网格以同时照亮静态与动态物体，并可在多套烘焙预设间切换；新增 Compressed Meshes 对比同模型在未压缩、Draco 与 meshopt 下的文件大小与顶点数/三角面数，辅助选型。\n- 包体瘦身（Bundle Size and Tree Shaking）：通过 AppBase 按需注册组件系统与资源处理器，让打包工具通过 Tree Shaking 剔除未使用的引擎模块。\n- WebXR 与 Web Audio 完整手册：覆盖 XR 性能调优（利用注视点渲染 foveation、分辨率与刷新率把超预算场景拉回帧预算）、无头显仿真测试（IWER / Immersive Web Emulator）、Safari 等无 WebXR 浏览器的第三方 WebAR 方案，以及音频解码内存占用、音频雪碧图、3D 空间音效与浏览器自动播放解锁策略。本次未本地实测 RC 版本。\n\n【它是怎么工作的】\nPlayCanvas 将原本隐式触发的运行时初始化（如首次绘制时才编译材质着色器、全量注册引擎模块）改为显式可控的管线阶段：加载期先并行预热着色器并汇报进度，构建期按 AppBase 显式注册表裁剪引擎代码，运行期则结合视锥剔除/距离分频更新动画与探针体积光照，降低 Web 端首屏与稳态开销。",
+      "why_useful": "把 Web 3D 游戏最核心的“首帧编译卡顿、人群动画开销、Draco/meshopt 压缩、Tree Shaking 减包”全部做成了可直接对照的示例与手册，即便用 Three.js 或自研引擎也值得照抄思路。",
+      "try_it": "在 PlayCanvas Editor 中切到 v2.25.0 RC 测试现有项目，或直接查阅本帖列出的 Shader Precompilation、Crowd、Probe Volumes 与 Bundle Size and Tree Shaking 官方示例与手册。"
+    },
+    {
+      "title": "JSON Huang（Part 1）：如何用 Map、幺半群与前缀扫描把串行 JSON 解析搬上 GPU 并行执行",
+      "url": "http://chunkofcoal.com/posts/gpu-json/",
+      "source": "chunkofcoal.com",
+      "published": "2026-12-27",
+      "category": "前沿",
+      "direction": "图形渲染",
+      "summary": "【解决什么问题】\nGPU 擅长像素级这类“天然并行”的 SIMT 计算，但像 JSON 解析这样每个字节的语义都依赖前面全部字节的问题（例如一个逗号到底在不在字符串内、前面的引号有没有被反斜杠转义），表面上看必须从左到右串行处理。本文以“判断每个字节是否处于字符串内”为切入点，系统演示如何用代数结构（幺半群 Monoid）和并行前缀扫描（Prefix Scan）把看似串行的状态机拆解为全 GPU 并行计算。\n\n【应用场景】\n不仅适用于 GPU 端高速数据解析，更是图形渲染与 GPU Compute Shader 中处理“看似有前后依赖”问题（如并行流压缩、词法/结构扫描、层级括号匹配、指令流预处理）的通用并行算法范式。注：作者明确说明本篇只讲算法与 Rust 库 pleasant 的实现，针对 simdjson 的吞吐量与能效基准测试尚未发布，计划放在后续文章中，文中关于“有望超过 simdjson”属作者自述、尚未证实。\n\n【技术要点】\n- Brent–Kung 并行前缀扫描：先通过上扫（up-sweep）规约树合并相邻区间结果，再通过下扫（down-sweep）回传前缀，在 O(n) 总工作量（工作高效）与 O(log n) 并行深度下完成原本串行的累加。\n- 从加法推广到幺半群（Monoid）：前缀扫描并不依赖“加法”，只要求二元运算满足结合律且存在单位元（不必满足交换律，只要保持输入顺序即可）。\n- 3 状态有限状态机与函数复合：判断 JSON 字符串只需 3 个状态 S = {outside, inside, escaped}，每个字节映射为一个 3 元素查找表表示的状态转移函数 f_b: S → S（仅区分引号、反斜杠与其他字节三类）；多字节序列的整体效果就是转移函数的复合（满足结合律、单位元为恒等函数 id），从而构成幺半群。\n- 只需三步 GPU 流水线：并行 map 把每字节转为转移函数 → 对转移函数做 exclusive_prefix_scan（复合运算）→ 再做一次 map 将每个位置的前缀复合函数作用于初始状态 outside，即可同时解出所有字节的精确字符串状态（即便反斜杠与被转义引号分属不同子树也能正确合并）。\n\n【它是怎么工作的】\n算法牺牲少量每线程冗余计算（为每个字节同时枚举 3 种可能输入状态的跳转结果），换取完全消除线程间左右等待；随后利用 GPU 工作组与共享内存执行 Brent–Kung 树状前缀扫描，把连续字节的转移函数在 O(log n) 轮内两两复合，最后用初始状态 outside 查表还原每个字节的真实状态。文中代码使用作者自研的 Rust GPU 计算图库 pleasant 编写，本次未本地编译运行。",
+      "why_useful": "把 GPU 并行编程里最难啃却最通用的“状态机转幺半群 + Brent–Kung 前缀扫描”讲得清晰透彻，写 Compute Shader 处理复杂依赖数据时可以直接套用这套建模思路。",
+      "try_it": "打开原文可交互查看 Brent–Kung 树中父子节点转移函数如何复合；有兴趣动手可参考文中基于 Rust 库 pleasant 的三步管线（map → exclusive_prefix_scan → map）在 WGSL/CUDA 中复现该状态机扫描。"
+    },
+    {
+      "title": "Painter's GS：借鉴画家算法的多层残差学习框架，无需增加训练迭代提升 3DGS 重建质量",
+      "url": "https://radiancefields.com/papers/painters-gs-progressive-residual-learning-for-gaussian-splatting",
+      "source": "Radiance Fields (论文摘要)",
+      "published": "2026-12-24",
+      "category": "前沿",
+      "direction": "图形渲染",
+      "summary": "【解决什么问题】\n标准 3D Gaussian Splatting（3DGS）通常用单一一组高斯原语拟合整个场景，容易在视角相关外观、高频精细纹理以及整图的全局亮度与色彩上留下残差误差。作者（Jongyoon Kim, Hyunbae Kim, Jungdam Won）提出 Painter's GS，一种可叠加在任意 3DGS 主干上的多层渐进残差学习框架，在不增加额外训练迭代次数的前提下持续提升重建质量。\n\n【应用场景】\n面向 3DGS 新视角合成、数字资产高保真重建与渲染质量调优研究，适合作为现有 3DGS 变体的即插即用增强层，尤其针对细节丢失或色调/视角相关误差明显的场景。注：本次打开的 Radiance Fields 页面仅收录了论文摘要与 PDF 链接入口，未展示具体数据集指标、显存/帧率开销或开源代码链接，相关“在多个基准上达到 SOTA 且不增加训练迭代”的结论均来自作者摘要自述，本次未查阅全文 PDF 或本地复现。\n\n【技术要点】\n- 灵感源自画家算法（Painter's Algorithm）：将场景按由粗到细的结构拆分为多层，每一层维护各自独立的一组 3D 高斯，而非把所有细节塞进同一层优化。\n- 分 Pass 渲染 + 图像空间合成：每一层高斯在独立渲染 Pass 中光栅化，再在图像空间进行合成，从而避免新加入的细化层被前面已有层遮挡，使其可以专注拟合前序层的残差误差。\n- 残差色彩校正模块：引入基于 MLP 的颜色校正模块，并采用以零为中心的 Sigmoid 激活函数（zero-centered sigmoid），专门用于有效学习正负双向残差。\n- 误差驱动初始化：通过误差驱动的高斯初始化策略（error-driven Gaussian initialization）在残差显著区域针对性放置新层高斯，提升渐进细化效率。\n\n【它是怎么工作的】\n框架先由基础层重建场景的粗粒度结构，再逐层叠加独立的高斯集合；训练与渲染时各层分别走独立光栅化 Pass 并在图像空间叠加合成，利用误差驱动初始化定位前序层欠拟合区域，配合零中心 Sigmoid 的 MLP 颜色校正模块输出残差补偿，从而在不额外拉长总迭代步数的情况下适配多种 3DGS 主干方法。",
+      "why_useful": "用“独立分层 Pass + 图像空间残差合成”绕开了单层 3DGS 互相遮挡导致细节难拟合的瓶颈，思路简洁且宣称可兼容不同 3DGS 主干，值得关注实时辐射场渲染的同学跟踪其全文与性能代价。",
+      "try_it": "打开原文页面点击 PDF URL 获取论文全文，重点核对分层多 Pass 带来的额外渲染耗时、显存占用及具体数据集 PSNR/SSIM 对比，再决定是否接入现有 3DGS 管线。"
+    }
+  ]
+}

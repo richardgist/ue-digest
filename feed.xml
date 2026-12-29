@@ -2,7 +2,7 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
 <title>UE 日报阅读站</title><link>https://richardgist.github.io/ue-digest/</link>
 <description>每日筛选 Unreal Engine 渲染 / HLOD / 移动端优化资料</description><language>zh-CN</language>
-<lastBuildDate>Tue, 29 Dec 2026 08:58:17 +0800</lastBuildDate>
+<lastBuildDate>Tue, 29 Dec 2026 09:34:36 +0800</lastBuildDate>
 <atom:link href="https://richardgist.github.io/ue-digest/feed.xml" rel="self" type="application/rss+xml"/>
 <item><title>第 2026-12-29 期(5 条)</title><link>https://richardgist.github.io/ue-digest/issues/2026-12-29.html</link><guid isPermaLink="true">https://richardgist.github.io/ue-digest/issues/2026-12-29.html</guid><pubDate>Tue, 29 Dec 2026 08:42:00 +0800</pubDate><description>&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://dev.epicgames.com/community/learning/tutorials/XvG5J/unreal-engine-world-partition-streaming-hitches-in-unreal-was-passiert-wenn-eine-zelle-ladt-und-wie-du-sie-behebst&quot;&gt;Epic 开发者社区教程：UE 5.8 World Partition 流送卡顿排障——为什么时间分片拦不住单帧 100 ms 尖峰（含 CVar 默认值、HLOD 网格与 Insights 排查）&lt;/a&gt;(Epic 开发者社区教程（PixelMath / Epic_AutoTranslator） · UE 5.8（按 5.8 引擎源码核验；页面标注最后更新 2026-12-23）)&lt;br&gt;【解决什么问题】
 在开放世界地图中移动时，明明 Unreal Engine 对 Level Streaming 做了每帧时间分片（Time-Slicing），但每隔几百米仍会出现单帧 80–100 ms 的明显卡顿，或者出现加载缓慢、远处物体延迟弹出、逼近细胞边界时整帧冻结。核心痛点在于：引擎只会在“批次之间”检查超时，且单个组件永远不会被拆分，只要某个 ISM/HISM、植被或地形碰撞组件太大，就会在单帧内把 Game Thread 直接打爆。
