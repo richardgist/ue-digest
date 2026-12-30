@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T09:34+08:00",
+ "updated": "2026-12-30T09:02+08:00",
  "keep_days": 30,
  "status": {
   "Unreal Engine 官方": {
@@ -8,7 +8,7 @@
    "ok": true,
    "error": null,
    "title": "Unreal Engine - News, Developer Interviews, Spotlights, Tech Blogs",
-   "checked": "2026-12-29T09:34+08:00",
+   "checked": "2026-12-30T09:02+08:00",
    "last_new": 0
   },
   "NVIDIA Technical Blog": {
@@ -17,7 +17,7 @@
    "ok": true,
    "error": null,
    "title": "NVIDIA Technical Blog",
-   "checked": "2026-12-29T09:34+08:00",
+   "checked": "2026-12-30T09:02+08:00",
    "last_new": 0
   },
   "AMD GPUOpen": {
@@ -26,7 +26,7 @@
    "ok": true,
    "error": null,
    "title": "AMD GPUOpen",
-   "checked": "2026-12-29T09:34+08:00",
+   "checked": "2026-12-30T09:02+08:00",
    "last_new": 0
   },
   "Jendrik Illner(Graphics Programming Weekly)": {
@@ -35,7 +35,7 @@
    "ok": true,
    "error": null,
    "title": "Jendrik Illner - 3D Programmer on Jendrik Illner - 3D Programmer",
-   "checked": "2026-12-29T09:34+08:00",
+   "checked": "2026-12-30T09:02+08:00",
    "last_new": 0
   },
   "Aras Pranckevičius": {
@@ -44,7 +44,7 @@
    "ok": true,
    "error": null,
    "title": "Aras' website",
-   "checked": "2026-12-29T09:34+08:00",
+   "checked": "2026-12-30T09:02+08:00",
    "last_new": 0
   },
   "Tom Looman(UE 性能与渲染)": {
@@ -53,7 +53,7 @@
    "ok": true,
    "error": null,
    "title": "Tom Looman",
-   "checked": "2026-12-29T09:34+08:00",
+   "checked": "2026-12-30T09:02+08:00",
    "last_new": 0
   },
   "Unity Blog": {
@@ -62,8 +62,8 @@
    "ok": true,
    "error": null,
    "title": "Unity Blog RSS Feed",
-   "checked": "2026-12-29T09:34+08:00",
-   "last_new": 0
+   "checked": "2026-12-30T09:02+08:00",
+   "last_new": 1
   },
   "Game Developer": {
    "url": "https://www.gamedeveloper.com/rss.xml",
@@ -71,7 +71,7 @@
    "ok": false,
    "error": "HTTPError: HTTP Error 403: Forbidden",
    "title": "gamedeveloper",
-   "checked": "2026-12-29T09:34+08:00",
+   "checked": "2026-12-30T09:02+08:00",
    "last_new": 0
   },
   "Godot Engine": {
@@ -80,7 +80,7 @@
    "ok": true,
    "error": null,
    "title": "Godot Engine Official",
-   "checked": "2026-12-29T09:34+08:00",
+   "checked": "2026-12-30T09:02+08:00",
    "last_new": 0
   },
   "Simon Willison": {
@@ -89,8 +89,8 @@
    "ok": true,
    "error": null,
    "title": "Simon Willison's Weblog",
-   "checked": "2026-12-29T09:34+08:00",
-   "last_new": 0
+   "checked": "2026-12-30T09:02+08:00",
+   "last_new": 1
   },
   "Hacker News 首页(250 分以上)": {
    "url": "https://hnrss.org/frontpage?points=250",
@@ -98,8 +98,8 @@
    "ok": true,
    "error": null,
    "title": "Hacker News: Front Page",
-   "checked": "2026-12-29T09:34+08:00",
-   "last_new": 0
+   "checked": "2026-12-30T09:02+08:00",
+   "last_new": 7
   },
   "Hugging Face Blog": {
    "url": "https://huggingface.co/blog/feed.xml",
@@ -107,11 +107,110 @@
    "ok": true,
    "error": null,
    "title": "Hugging Face - Blog",
-   "checked": "2026-12-29T09:34+08:00",
+   "checked": "2026-12-30T09:02+08:00",
    "last_new": 0
   }
  },
  "entries": [
+  {
+   "id": "d327142ed028",
+   "title": "Ask HN: Best short but information dense books?",
+   "link": "https://news.ycombinator.com/item?id=51109767",
+   "summary": "For example one I came across that I found really great is called The Machinery of Life It basically explains how proteins are made and lots of different cellular machinery/processes in about 150 pages with a bunch of visualizations Any other books like this where it’s information dense but short and not just a textbook? To put it like karpathy, a high “eurekas per second” Comments URL: https://news.ycombinator.com/item?id=51109767 Points: 256 # Comments: 209",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=51109767",
+   "date": "2026-12-30T04:50+08:00",
+   "first_seen": "2026-12-30T09:02+08:00"
+  },
+  {
+   "id": "f96c321f730c",
+   "title": "Datasette video advent calendar retrospective",
+   "link": "https://simonwillison.net/2026/Dec/29/advent-calendar-retrospective/",
+   "summary": "From December 1st to 25th I published a short daily video illustrating one of the features that we added to the Datasette ecosystem of tools over the course of 2026. I recorded 22 of these videos and Alex Garcia made the other 3. Here's a retrospective on the Datasette advent calendar project. Project goals Big feature launches Alex Garcia's video contributions Recording and editing the videos Using coding agents to edit video Building the annotated transcripts Recovering a crashed Descript…",
+   "source": "Simon Willison",
+   "topic": "AI 工具",
+   "comments": null,
+   "date": "2026-12-30T04:24+08:00",
+   "first_seen": "2026-12-30T09:02+08:00"
+  },
+  {
+   "id": "754ffe805856",
+   "title": "A 26-year-old glibc bug that gives you root without a password",
+   "link": "https://wakefield.co/research/glibc-local-privilege-escalation",
+   "summary": "Hacker News 热度:668 分,241 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=51109070",
+   "date": "2026-12-30T04:01+08:00",
+   "first_seen": "2026-12-30T09:02+08:00"
+  },
+  {
+   "id": "6d0299dbe17a",
+   "title": "Europe's Electricity, Live",
+   "link": "https://380kv.eu/",
+   "summary": "Hacker News 热度:567 分,236 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=51106419",
+   "date": "2026-12-30T00:56+08:00",
+   "first_seen": "2026-12-30T09:02+08:00"
+  },
+  {
+   "id": "eb16cf658a02",
+   "title": "Marlin-4B, 2.6 GB model beating Mistral 24B and Gemma 12B at 115T/s",
+   "link": "https://github.com/simeronAI/marlin",
+   "summary": "Hacker News 热度:437 分,113 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=51105330",
+   "date": "2026-12-29T23:45+08:00",
+   "first_seen": "2026-12-30T09:02+08:00"
+  },
+  {
+   "id": "5395d4df8417",
+   "title": "1700 rave tapes uploaded to the Internet Archive",
+   "link": "https://boingboing.net/2026/12/27/1700-rave-tapes-uploaded-to-the-internet-archive.html",
+   "summary": "Hacker News 热度:343 分,109 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=51104263",
+   "date": "2026-12-29T22:34+08:00",
+   "first_seen": "2026-12-30T09:02+08:00"
+  },
+  {
+   "id": "a3ac1c0010e1",
+   "title": "Unauthorized exfiltration from a testing environment",
+   "link": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+   "summary": "https://www.theguardian.com/technology/2026/dec/29/google-sa... https://www.nytimes.com/2026/12/29/technology/google-attacke... Comments URL: https://news.ycombinator.com/item?id=51104011 Points: 1508 # Comments: 747",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=51104011",
+   "date": "2026-12-29T22:16+08:00",
+   "first_seen": "2026-12-30T09:02+08:00"
+  },
+  {
+   "id": "0960459ad277",
+   "title": "Langlands reciprocity for GL_n over number fields and Grand Riemann Hypothesis",
+   "link": "https://github.com/constantterm/gln",
+   "summary": "https://www.scientificamerican.com/article/was-maths-grand-u... Comments URL: https://news.ycombinator.com/item?id=51102377 Points: 288 # Comments: 200",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=51102377",
+   "date": "2026-12-29T19:58+08:00",
+   "first_seen": "2026-12-30T09:02+08:00"
+  },
+  {
+   "id": "58a84a8e9a41",
+   "title": "How Jesse, a fiction writer, built his story as a game with Unity Spark",
+   "link": "https://unity.com/blog/jesse-mourning-light-game-unity-spark",
+   "summary": "Jesse, a senior technical product manager at Unity, built Mourning Light with Unity Spark in the gaps of a busy life: parking lots and school runs.",
+   "source": "Unity Blog",
+   "topic": "游戏开发",
+   "comments": null,
+   "date": "2026-12-29T08:00+08:00",
+   "first_seen": "2026-12-30T09:02+08:00"
+  },
   {
    "id": "eca08f1f21c1",
    "title": "Fraude – Anthropic Wall of Shame",
@@ -5853,94 +5952,6 @@
    "comments": null,
    "date": "2026-11-30T08:00+08:00",
    "first_seen": "2026-12-01T08:57+08:00"
-  },
-  {
-   "id": "a2fef70a586d",
-   "title": "Simulating the invisible: How Outsight uses Unity to prove LiDAR sensor placement before installation",
-   "link": "https://unity.com/blog/outsight-unity-lidar-simulation",
-   "summary": "See how Outsight uses Unity to test LiDAR sensor placement in virtual airports before installation, and how SHIFT Simulator works.",
-   "source": "Unity Blog",
-   "topic": "游戏开发",
-   "comments": null,
-   "date": "2026-11-30T08:00+08:00",
-   "first_seen": "2026-12-01T08:57+08:00"
-  },
-  {
-   "id": "54ecffd44c07",
-   "title": "Lenny's Podcast: Coding is solved—now what do we do?",
-   "link": "https://simonwillison.net/2026/Nov/29/lennys-podcast/",
-   "summary": "I made my second appearance on Lenny Rachitsky's podcast this morning (recorded on the 16th of November), a follow-up to our conversation back in April . We talked about what has changed in software engineering over the past twelve months thanks to widespread adoption of coding agents. At one point Lenny asked me if I think we will continue to need experienced engineers, and I said: There are so many skills here around understanding what's possible to build, what's a good idea to build, what…",
-   "source": "Simon Willison",
-   "topic": "AI 工具",
-   "comments": null,
-   "date": "2026-11-30T07:58+08:00",
-   "first_seen": "2026-11-30T08:57+08:00"
-  },
-  {
-   "id": "e092c2a5d3f5",
-   "title": "sqlite-utils 4.2.2",
-   "link": "https://simonwillison.net/2026/Nov/29/sqlite-utils/",
-   "summary": "Release: sqlite-utils 4.2.2 A pretty sizable bugfix release for sqlite-utils , featuring contributions from Sanidhya Saluja, Caldera, Ilya Khalafi, Syed Ahnaf Raza, Pengyi Peng, Agustin Saiz, Yewan Moon, Zihan Dai, Tanbir Hossain Ramim, Peter Olkhovets, and LucioLiu. Tags: sqlite-utils , sqlite",
-   "source": "Simon Willison",
-   "topic": "AI 工具",
-   "comments": null,
-   "date": "2026-11-30T06:28+08:00",
-   "first_seen": "2026-11-30T08:57+08:00"
-  },
-  {
-   "id": "b5fca64eb7e3",
-   "title": "Why I can't sell you a €1 email inbox",
-   "link": "https://www.jannis.io/why-i-cant-sell-you-a-eur1-email-inbox/",
-   "summary": "Hacker News 热度:656 分,314 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50690685",
-   "date": "2026-11-30T02:35+08:00",
-   "first_seen": "2026-11-30T08:57+08:00"
-  },
-  {
-   "id": "27ccb8ae5b5f",
-   "title": "If you want failover to work well, use it often",
-   "link": "https://bencane.com/posts/2026-11-25-failover-often/",
-   "summary": "Hacker News 热度:286 分,74 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50689816",
-   "date": "2026-11-30T01:02+08:00",
-   "first_seen": "2026-11-30T08:57+08:00"
-  },
-  {
-   "id": "eef39360a6b6",
-   "title": "Nvidia Seeded Pirated Books and Shared Them with Adobe, Authors Allege",
-   "link": "https://torrentfreak.com/nvidia-seeded-pirated-books-and-shared-them-with-adobe-authors-allege/",
-   "summary": "Hacker News 热度:298 分,81 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50689389",
-   "date": "2026-11-30T00:24+08:00",
-   "first_seen": "2026-11-30T08:57+08:00"
-  },
-  {
-   "id": "407f76a9fb1c",
-   "title": "Your family should have a shared two-factor authentication code",
-   "link": "https://shkspr.mobi/blog/2026/11/your-family-should-have-a-shared-two-factor-authentication-code/",
-   "summary": "Hacker News 热度:341 分,118 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50687538",
-   "date": "2026-11-29T21:02+08:00",
-   "first_seen": "2026-11-30T08:57+08:00"
-  },
-  {
-   "id": "9350759a071f",
-   "title": "Google Antigravity ACP using \"custom-agent\" consumes 4x quota per token",
-   "link": "https://github.com/google-antigravity/antigravity-cli/issues/1890",
-   "summary": "Hacker News 热度:593 分,294 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50686688",
-   "date": "2026-11-29T18:46+08:00",
-   "first_seen": "2026-11-30T08:57+08:00"
   },
   {
    "id": "c207484994d0",

@@ -2,7 +2,7 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
 <title>每日精选</title><link>https://richardgist.github.io/ue-digest/picks/</link>
 <description>每天一批有用的输入:效率方法、好用的工具、前沿信息(科技 / AI / 游戏开发 / 图形 / 编程)</description><language>zh-CN</language>
-<lastBuildDate>Tue, 29 Dec 2026 09:34:36 +0800</lastBuildDate>
+<lastBuildDate>Wed, 30 Dec 2026 09:02:34 +0800</lastBuildDate>
 <atom:link href="https://richardgist.github.io/ue-digest/picks/feed.xml" rel="self" type="application/rss+xml"/>
 <item><title>每日精选 2026-12-29(5 条)</title><link>https://richardgist.github.io/ue-digest/picks/2026-12-29.html</link><guid isPermaLink="true">https://richardgist.github.io/ue-digest/picks/2026-12-29.html</guid><pubDate>Tue, 29 Dec 2026 09:00:00 +0800</pubDate><description>&lt;ul&gt;&lt;li&gt;[工具] &lt;a href=&quot;https://webgpu.com/stories/diffusers-js-webgpu-image-generation/&quot;&gt;Diffusers.js：Hugging Face 把图像、视频与音乐扩散模型搬进浏览器 WebGPU&lt;/a&gt;(WebGL / WebGPU (webgpu.com))&lt;br&gt;【解决什么问题】
 过去要在浏览器里跑图像、视频或音频生成模型，通常需要先把权重转换成专用格式，或依赖云端推理接口和 API Key。Hugging Face 于 2026 年 12 月 15 日推出预览版 Diffusers.js（Apache 2.0 协议），直接基于 WebGPU 在本地显卡运行 8 个模型家族，并直接读取 Hugging Face Hub 上现有的 safetensors、GGUF 和 MLX 文件，免去格式转换，提示词与生成过程不离开本机。
