@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T09:02+08:00",
+ "updated": "2026-12-30T09:30+08:00",
  "keep_days": 30,
  "status": {
   "Unreal Engine 官方": {
@@ -8,7 +8,7 @@
    "ok": true,
    "error": null,
    "title": "Unreal Engine - News, Developer Interviews, Spotlights, Tech Blogs",
-   "checked": "2026-12-30T09:02+08:00",
+   "checked": "2026-12-30T09:30+08:00",
    "last_new": 0
   },
   "NVIDIA Technical Blog": {
@@ -17,7 +17,7 @@
    "ok": true,
    "error": null,
    "title": "NVIDIA Technical Blog",
-   "checked": "2026-12-30T09:02+08:00",
+   "checked": "2026-12-30T09:30+08:00",
    "last_new": 0
   },
   "AMD GPUOpen": {
@@ -26,7 +26,7 @@
    "ok": true,
    "error": null,
    "title": "AMD GPUOpen",
-   "checked": "2026-12-30T09:02+08:00",
+   "checked": "2026-12-30T09:30+08:00",
    "last_new": 0
   },
   "Jendrik Illner(Graphics Programming Weekly)": {
@@ -35,7 +35,7 @@
    "ok": true,
    "error": null,
    "title": "Jendrik Illner - 3D Programmer on Jendrik Illner - 3D Programmer",
-   "checked": "2026-12-30T09:02+08:00",
+   "checked": "2026-12-30T09:30+08:00",
    "last_new": 0
   },
   "Aras Pranckevičius": {
@@ -44,7 +44,7 @@
    "ok": true,
    "error": null,
    "title": "Aras' website",
-   "checked": "2026-12-30T09:02+08:00",
+   "checked": "2026-12-30T09:30+08:00",
    "last_new": 0
   },
   "Tom Looman(UE 性能与渲染)": {
@@ -53,7 +53,7 @@
    "ok": true,
    "error": null,
    "title": "Tom Looman",
-   "checked": "2026-12-30T09:02+08:00",
+   "checked": "2026-12-30T09:30+08:00",
    "last_new": 0
   },
   "Unity Blog": {
@@ -62,8 +62,8 @@
    "ok": true,
    "error": null,
    "title": "Unity Blog RSS Feed",
-   "checked": "2026-12-30T09:02+08:00",
-   "last_new": 1
+   "checked": "2026-12-30T09:30+08:00",
+   "last_new": 0
   },
   "Game Developer": {
    "url": "https://www.gamedeveloper.com/rss.xml",
@@ -71,7 +71,7 @@
    "ok": false,
    "error": "HTTPError: HTTP Error 403: Forbidden",
    "title": "gamedeveloper",
-   "checked": "2026-12-30T09:02+08:00",
+   "checked": "2026-12-30T09:30+08:00",
    "last_new": 0
   },
   "Godot Engine": {
@@ -80,7 +80,7 @@
    "ok": true,
    "error": null,
    "title": "Godot Engine Official",
-   "checked": "2026-12-30T09:02+08:00",
+   "checked": "2026-12-30T09:30+08:00",
    "last_new": 0
   },
   "Simon Willison": {
@@ -89,8 +89,8 @@
    "ok": true,
    "error": null,
    "title": "Simon Willison's Weblog",
-   "checked": "2026-12-30T09:02+08:00",
-   "last_new": 1
+   "checked": "2026-12-30T09:30+08:00",
+   "last_new": 2
   },
   "Hacker News 首页(250 分以上)": {
    "url": "https://hnrss.org/frontpage?points=250",
@@ -98,8 +98,8 @@
    "ok": true,
    "error": null,
    "title": "Hacker News: Front Page",
-   "checked": "2026-12-30T09:02+08:00",
-   "last_new": 7
+   "checked": "2026-12-30T09:30+08:00",
+   "last_new": 1
   },
   "Hugging Face Blog": {
    "url": "https://huggingface.co/blog/feed.xml",
@@ -107,16 +107,49 @@
    "ok": true,
    "error": null,
    "title": "Hugging Face - Blog",
-   "checked": "2026-12-30T09:02+08:00",
+   "checked": "2026-12-30T09:30+08:00",
    "last_new": 0
   }
  },
  "entries": [
   {
+   "id": "32eb9b22f977",
+   "title": "Jarvis",
+   "link": "https://simonwillison.net/2026/Dec/30/jarvis/",
+   "summary": "Using OpenAI's Skydive to voice control Bambu Studio on my Mac, describing a simple 3D object out loud which it then models and sends to the printer , is the most Tony Stark Jarvis experience I've ever had. Tags: generative-ai , openai , 3d-printing , ai , llms",
+   "source": "Simon Willison",
+   "topic": "AI 工具",
+   "comments": null,
+   "date": "2026-12-30T09:28+08:00",
+   "first_seen": "2026-12-30T09:30+08:00"
+  },
+  {
+   "id": "015eb7c2abb2",
+   "title": "Quoting Amos Wenger",
+   "link": "https://simonwillison.net/2026/Dec/30/amos-wenger/",
+   "summary": "I did enjoy writing code by hand, just like I enjoyed arguing over the merits of zero-based indexing over one-based indexing, in my twenties. Your mileage may vary: you’re entitled to your own deeply held convictions no matter your age. For me, it feels like I’ve graduated to a new level of agency. I never wanted to be a software engineer, or an artisanal coder. As a kid? I wanted to be an inventor . — Amos Wenger Tags: ai-assisted-programming , llms , ai , generative-ai",
+   "source": "Simon Willison",
+   "topic": "AI 工具",
+   "comments": null,
+   "date": "2026-12-30T09:19+08:00",
+   "first_seen": "2026-12-30T09:30+08:00"
+  },
+  {
+   "id": "57704aa3d94a",
+   "title": "Why is everyone making the same game?",
+   "link": "https://hkattelu.com/blog/why-is-everyone-making-the-same-game/",
+   "summary": "Hacker News 热度:265 分,181 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=51110905",
+   "date": "2026-12-30T06:09+08:00",
+   "first_seen": "2026-12-30T09:30+08:00"
+  },
+  {
    "id": "d327142ed028",
    "title": "Ask HN: Best short but information dense books?",
    "link": "https://news.ycombinator.com/item?id=51109767",
-   "summary": "For example one I came across that I found really great is called The Machinery of Life It basically explains how proteins are made and lots of different cellular machinery/processes in about 150 pages with a bunch of visualizations Any other books like this where it’s information dense but short and not just a textbook? To put it like karpathy, a high “eurekas per second” Comments URL: https://news.ycombinator.com/item?id=51109767 Points: 256 # Comments: 209",
+   "summary": "For example one I came across that I found really great is called The Machinery of Life It basically explains how proteins are made and lots of different cellular machinery/processes in about 150 pages with a bunch of visualizations Any other books like this where it’s information dense but short and not just a textbook? To put it like karpathy, a high “eurekas per second” Comments URL: https://news.ycombinator.com/item?id=51109767 Points: 276 # Comments: 227",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=51109767",
@@ -138,7 +171,7 @@
    "id": "754ffe805856",
    "title": "A 26-year-old glibc bug that gives you root without a password",
    "link": "https://wakefield.co/research/glibc-local-privilege-escalation",
-   "summary": "Hacker News 热度:668 分,241 条评论",
+   "summary": "Hacker News 热度:703 分,267 条评论",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=51109070",
@@ -149,7 +182,7 @@
    "id": "6d0299dbe17a",
    "title": "Europe's Electricity, Live",
    "link": "https://380kv.eu/",
-   "summary": "Hacker News 热度:567 分,236 条评论",
+   "summary": "Hacker News 热度:579 分,238 条评论",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=51106419",
@@ -160,7 +193,7 @@
    "id": "eb16cf658a02",
    "title": "Marlin-4B, 2.6 GB model beating Mistral 24B and Gemma 12B at 115T/s",
    "link": "https://github.com/simeronAI/marlin",
-   "summary": "Hacker News 热度:437 分,113 条评论",
+   "summary": "Hacker News 热度:445 分,115 条评论",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=51105330",
@@ -171,7 +204,7 @@
    "id": "5395d4df8417",
    "title": "1700 rave tapes uploaded to the Internet Archive",
    "link": "https://boingboing.net/2026/12/27/1700-rave-tapes-uploaded-to-the-internet-archive.html",
-   "summary": "Hacker News 热度:343 分,109 条评论",
+   "summary": "Hacker News 热度:354 分,111 条评论",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=51104263",
@@ -182,7 +215,7 @@
    "id": "a3ac1c0010e1",
    "title": "Unauthorized exfiltration from a testing environment",
    "link": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
-   "summary": "https://www.theguardian.com/technology/2026/dec/29/google-sa... https://www.nytimes.com/2026/12/29/technology/google-attacke... Comments URL: https://news.ycombinator.com/item?id=51104011 Points: 1508 # Comments: 747",
+   "summary": "https://www.theguardian.com/technology/2026/dec/29/google-sa... https://www.nytimes.com/2026/12/29/technology/google-attacke... Comments URL: https://news.ycombinator.com/item?id=51104011 Points: 1522 # Comments: 752",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=51104011",
@@ -193,7 +226,7 @@
    "id": "0960459ad277",
    "title": "Langlands reciprocity for GL_n over number fields and Grand Riemann Hypothesis",
    "link": "https://github.com/constantterm/gln",
-   "summary": "https://www.scientificamerican.com/article/was-maths-grand-u... Comments URL: https://news.ycombinator.com/item?id=51102377 Points: 288 # Comments: 200",
+   "summary": "https://www.scientificamerican.com/article/was-maths-grand-u... Comments URL: https://news.ycombinator.com/item?id=51102377 Points: 292 # Comments: 201",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=51102377",

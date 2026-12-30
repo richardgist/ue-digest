@@ -2,7 +2,7 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
 <title>UE 日报阅读站</title><link>https://richardgist.github.io/ue-digest/</link>
 <description>每日筛选 Unreal Engine 渲染 / HLOD / 移动端优化资料</description><language>zh-CN</language>
-<lastBuildDate>Wed, 30 Dec 2026 09:02:34 +0800</lastBuildDate>
+<lastBuildDate>Wed, 30 Dec 2026 09:30:44 +0800</lastBuildDate>
 <atom:link href="https://richardgist.github.io/ue-digest/feed.xml" rel="self" type="application/rss+xml"/>
 <item><title>第 2026-12-30 期(5 条)</title><link>https://richardgist.github.io/ue-digest/issues/2026-12-30.html</link><guid isPermaLink="true">https://richardgist.github.io/ue-digest/issues/2026-12-30.html</guid><pubDate>Wed, 30 Dec 2026 08:42:00 +0800</pubDate><description>&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://dev.epicgames.com/community/learning/tutorials/4Vzdk/unreal-engine-nanite-and-lumen-per-mesh-in-unreal-which-meshes-should-be-nanite-and-what-lumen-can-t-see&quot;&gt;Epic 开发者社区教程：UE 5.8 逐网格 Nanite 与 Lumen 排障——哪些网格该开 Nanite、Lumen 卡片为何变粉以及距离场隐藏上限&lt;/a&gt;(Epic 开发者社区教程（PixelMath） · UE 5.8（按 5.8 引擎源码核验；页面标注最后更新 2026-12-23）)&lt;br&gt;【解决什么问题】
 很多项目虽然在项目设置里打开了 Nanite 和 Lumen，却频繁遇到三类怪象：一是一栋高模建筑仅仅因为带了一块玻璃材质槽，整栋楼就悄悄退化回传统渲染；二是远处的树冠越走越稀疏、风吹植被在远处依然吃掉大量 GPU；三是复杂桁架或建筑在 Lumen Surface Cache 视图里大片发粉、反射发黑，拉高 Max Lumen Mesh Cards 或 Distance Field Resolution Scale 却完全无效。痛点在于 Nanite 和 Lumen 的实际开销与可见性并不是“全局开关”，而是按单个静态网格和组件参数逐一决定的。
