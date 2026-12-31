@@ -2,7 +2,7 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
 <title>UE 日报阅读站</title><link>https://richardgist.github.io/ue-digest/</link>
 <description>每日筛选 Unreal Engine 渲染 / HLOD / 移动端优化资料</description><language>zh-CN</language>
-<lastBuildDate>Thu, 31 Dec 2026 08:58:08 +0800</lastBuildDate>
+<lastBuildDate>Thu, 31 Dec 2026 09:36:19 +0800</lastBuildDate>
 <atom:link href="https://richardgist.github.io/ue-digest/feed.xml" rel="self" type="application/rss+xml"/>
 <item><title>第 2026-12-31 期(5 条)</title><link>https://richardgist.github.io/ue-digest/issues/2026-12-31.html</link><guid isPermaLink="true">https://richardgist.github.io/ue-digest/issues/2026-12-31.html</guid><pubDate>Thu, 31 Dec 2026 08:42:00 +0800</pubDate><description>&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://forums.unrealengine.com/t/ue-5-9-rendering-mac-a-bundled-pso-cache-crashes-a-packaged-game-at-launch-because-the-cache-file-doesnt-store-depthstencilaccess-and-metalrhi-then-builds-depth-writing-psos-with-no-depth-format/2891185&quot;&gt;Epic 论坛（含复现代码与源码定位）：UE 5.9 Mac 打包启用内置 PSO 缓存后启动数帧即崩溃——缓存未保存 DepthStencilAccess 导致 Metal 永久拉黑该着色器对&lt;/a&gt;(Epic Developer Community Forums · UE 5.9.0 (CL 61469031, Mac / SF_METAL_SM6))&lt;br&gt;【解决什么问题】
 在 Mac（SF_METAL_SM6）上打包并随包携带预录制 PSO 缓存（.spc），同时开启 r.Metal.EnablePSOFileCacheWhenPrecachingActive=1 时，游戏在启动后第 6–7 帧就会以“Shader compilation failures are Fatal”直接崩溃；关闭该选项则完全不崩。问题根源在于 UE 5.9 的 PSO 文件缓存漏存了 DepthStencilAccess，导致 MetalRHI 在预热阶段把需要写深度的着色器编成了无深度格式的无效 PSO，进而触发 Metal 驱动对同一着色器对的“进程级永久拒绝”。
