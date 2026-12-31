@@ -2,7 +2,7 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
 <title>每日精选</title><link>https://richardgist.github.io/ue-digest/picks/</link>
 <description>每天一批有用的输入:效率方法、好用的工具、前沿信息(科技 / AI / 游戏开发 / 图形 / 编程)</description><language>zh-CN</language>
-<lastBuildDate>Wed, 30 Dec 2026 09:30:44 +0800</lastBuildDate>
+<lastBuildDate>Thu, 31 Dec 2026 08:58:08 +0800</lastBuildDate>
 <atom:link href="https://richardgist.github.io/ue-digest/picks/feed.xml" rel="self" type="application/rss+xml"/>
 <item><title>每日精选 2026-12-30(5 条)</title><link>https://richardgist.github.io/ue-digest/picks/2026-12-30.html</link><guid isPermaLink="true">https://richardgist.github.io/ue-digest/picks/2026-12-30.html</guid><pubDate>Wed, 30 Dec 2026 09:00:00 +0800</pubDate><description>&lt;ul&gt;&lt;li&gt;[前沿] &lt;a href=&quot;https://arxiv.org/abs/2612.30011&quot;&gt;Flash4DGS：按需激活 4D 球谐外观容量，动态 3DGS 模型缩小 4.8 倍、N3DV 渲染达 3387 FPS&lt;/a&gt;(arXiv (University of Bristol 等))&lt;br&gt;【解决什么问题】
 显式动态 4D 高斯溅射（4DGS）若为每个高斯基元统一分配完整的视角-时间（angular-temporal）球谐基函数，会造成大量存储和计算浪费：论文分析显示，不同高斯对成图的贡献极不均衡（把最常被看到的 30% 高斯退回基础色会导致画质骤降，而对最少被看到的 30% 做同样处理几乎无影响），但仅靠运动量或残差幅度很难在拟合前准确预判哪些高斯真正需要扩展容量。

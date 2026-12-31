@@ -1,0 +1,85 @@
+{
+  "date": "2026-12-31",
+  "items": [
+    {
+      "title": "Epic 论坛（含复现代码与源码定位）：UE 5.9 Mac 打包启用内置 PSO 缓存后启动数帧即崩溃——缓存未保存 DepthStencilAccess 导致 Metal 永久拉黑该着色器对",
+      "url": "https://forums.unrealengine.com/t/ue-5-9-rendering-mac-a-bundled-pso-cache-crashes-a-packaged-game-at-launch-because-the-cache-file-doesnt-store-depthstencilaccess-and-metalrhi-then-builds-depth-writing-psos-with-no-depth-format/2891185",
+      "source": "Epic Developer Community Forums",
+      "published": "2026-12-30",
+      "ue_version": "UE 5.9.0 (CL 61469031, Mac / SF_METAL_SM6)",
+      "topics": [
+        "渲染"
+      ],
+      "summary": "【解决什么问题】\n在 Mac（SF_METAL_SM6）上打包并随包携带预录制 PSO 缓存（.spc），同时开启 r.Metal.EnablePSOFileCacheWhenPrecachingActive=1 时，游戏在启动后第 6–7 帧就会以“Shader compilation failures are Fatal”直接崩溃；关闭该选项则完全不崩。问题根源在于 UE 5.9 的 PSO 文件缓存漏存了 DepthStencilAccess，导致 MetalRHI 在预热阶段把需要写深度的着色器编成了无深度格式的无效 PSO，进而触发 Metal 驱动对同一着色器对的“进程级永久拒绝”。\n\n【应用场景】\n适用于升级到 UE 5.9、面向 macOS（Apple Silicon / Metal SM6）发版、且希望用离线预录制 PSO 文件缓存（-logPSO + ShaderPipelineCacheTools）消除首帧编译卡顿的项目，以及排查 Metal 下“明明描述符 depthAttachmentPixelFormat 正确却仍报 invalid”的疑难崩溃。不适用于未开启该 CVar（默认值为 0）、或仅跑 Windows DX12 / Vulkan 的项目。\n\n【技术要点】\n- 实测环境与复现率（发帖作者 Dwight_Everhart 实测）：Apple M5 Pro、macOS 27.2.1、UE 5.9.0 Launcher 版（CL 61469031）。使用两份不同大小的 PSO 缓存（218 个与 554 个 PSO）各测 3 次，开启缓存时 6/6 次全部在第 6–7 帧崩溃；关闭缓存时 3/3 次均正常启动。\n- 三处源码定位：`PipelineFileCache.h/.cpp` 的图形描述符存了 DepthStencilFormat、DepthStencilFlags 和 Load/Store Action，但没有 DepthStencilAccess 字段；`ShaderPipelineCache.cpp` 约第 1170 行从文件重建初始化器时只设了 DepthStencilTargetFormat，DepthStencilAccess 保持默认值 `DepthNop_StencilNop`；`MetalPipeline.cpp` 第 67 行 `GetMetalPipelineDepthStencilFormat` 在 `!DepthStencilAccess.IsUsingDepthStencil()` 时直接返回 `MTLPixelFormatInvalid`。\n- 独立 Swift/Metal 复现（作者测 3 次全复现）：脱离 UE 仅用一段极简 Swift 代码，先用 `.invalid` 深度格式编译一个写 `[[depth(any)]]` 的片元着色器，再用正确的 `.depth32Float_stencil8` 编同一对着色器，第二次仍会失败；若删掉第一次调用，第二次立刻成功。\n- 临时规避与修复方向：将 `r.Metal.EnablePSOFileCacheWhenPrecachingActive` 保持默认 0（忽略随包缓存）；彻底修复需把 DepthStencilAccess 写入缓存文件并在 `ShaderPipelineCache.cpp` 还原（作者同时指出该字段参与 `FGraphicsPipelineStateInitializer` 的哈希与相等判断，缺省会导致缓存重建出的 PSO 无法命中带深度的实际绘制）。\n\n【怎么工作的】\n1. 第 0 帧预热埋雷：引擎加载随包 `.spc` 文件重建 PSO 时，虽然日志里记录的深度格式（0xb）是对的，但因为缓存没存 DepthStencilAccess，重建出的描述符默认不读写深度。UE 5.9 的 `GetMetalPipelineDepthStencilFormat` 看到“不用深度”就把它改写成 `MTLPixelFormatInvalid`。\n2. Metal 驱动记住失败：当片元着色器本身包含写深度指令时，Metal 编译该 PSO 报“depthAttachmentPixelFormat is not valid and shader writes to depth”。这一步在预热阶段是非致命错误，引擎继续往下跑，但 Metal 驱动在当前进程内会把这对顶点/片元着色器的失败状态缓存下来。\n3. 第 6–7 帧真实绘制引爆：真正渲染画面时，渲染器用完全正确的 `MTLPixelFormatDepth32Float_Stencil8` 请求同一对着色器的 PSO，但 Metal 驱动直接沿用之前的失败结论再次拒绝，引擎随即触发 `HandlePipelineCreationFailure` 致命错误退出。",
+      "try_points": [
+        "准备向 macOS 发布 UE 5.9 包体前，核查 DefaultEngine.ini 是否开启了 r.Metal.EnablePSOFileCacheWhenPrecachingActive=1；在官方补丁落地前保持默认的 0，避免随包 .spc 缓存引发启动必现崩溃。",
+        "若团队维护源码版 UE 5.9 且强依赖 Mac 离线 PSO 缓存，可按文中定位的三处文件（PipelineFileCache.h/.cpp、ShaderPipelineCache.cpp、MetalPipeline.cpp）补全 DepthStencilAccess 的序列化与还原，再用文中附带的 Swift/Metal 测试验证驱动行为。"
+      ]
+    },
+    {
+      "title": "Epic 论坛（含 2.2 KB 修复补丁）：UE 5.9 Wasm/WebGPU 移动端渲染器分屏时两眼共用右相机方向光阴影参数——根因是 Uniform Buffer 更新绕过 RHI 命令列表",
+      "url": "https://forums.unrealengine.com/t/ue-5-9-wasm-webgpu-both-split-screen-views-use-the-right-camera-s-directional-shadow-parameters/2889785",
+      "source": "Epic Developer Community Forums",
+      "published": "2026-12-28",
+      "ue_version": "UE 5.9.0 (CL 61469031, Wasm / WebGPU, Mobile Forward & Mobile Deferred)",
+      "topics": [
+        "渲染",
+        "移动端"
+      ],
+      "summary": "【解决什么问题】\n在 UE 5.9.0 的 Wasm Shipping + WebGPU 打包版本中开启本地左右分屏时，哪怕方向光角度纹丝不动，只要旋转右侧相机，静止的左侧视口里的方向光阴影就会跟着在地板上漂移。该问题在 Mobile Forward 和 Mobile Deferred 两种移动端渲染路径下均必现，且关闭 CSM 缓存（r.Shadow.CSMCaching=0）也无法消除。\n\n【应用场景】\n适用于尝试用 UE 5.9 Wasm/WebGPU 把项目（尤其是移动端渲染管线项目）发到浏览器、且包含多视口渲染（本地分屏、画中画、多相机渲染到纹理）的团队；同样对排查 WebGPU RHI 下“同一帧内复用同一个 Uniform Buffer 被后序更新覆写”的渲染错乱有直接参考价值。不适用于单视口常规 WebGPU 构建或原生 DX12/Vulkan/Metal 平台。\n\n【技术要点】\n- 复现与验证环境（发帖作者 ATomCZ1 实测）：UE 5.9.0 Launcher 版（CL 61469031）、Wasm Shipping、WebGPU、Windows 版 Chrome 159、NVIDIA GeForce RTX 4090；场景为固定旋转的可移动方向光（2 级 CSM），深度图集 8192×2048（每个视口 2 级级联）。\n- GPU 抓帧证据：深度图集中左视口的 2 级级联几乎未变，WebGPU 也确实分别为左右两个视口上传了不同的方向光阴影常量；但实际做方向光着色绘制时，两个视口读到的却是同一份缓冲内容——里面装着右相机的 screen-to-shadow 矩阵（而两视口的 View 常量各自正确）。\n- 根因与修复补丁：问题出在 `FWebGPUDynamicRHI::RHIUpdateUniformBuffer` 直接把更新塞进了 WebGPU 执行器，而此时前一个视口的绘制命令还停留在 RHI 命令列表里排队。作者提供的 2.2 KB 补丁在录制时捕获常量和引用资源，改用 `RHICmdList.EnqueueLambda` 按命令顺序提交更新，且无需关闭 Render Bundles 或就地 Uniform Buffer 更新，已在 Mobile Forward 和 Mobile Deferred 两条路径验证通过。\n\n【怎么工作的】\n1. 移动端渲染器复用同一份场景常量缓冲：`FMobileSceneRenderer::UpdateDirectionalLightUniformBuffers` 按光照通道维护同一个 Scene Uniform Buffer，一帧里先为左视口算好阴影矩阵并更新它、录制左视口绘制，再为右视口重新算阴影矩阵并再次更新它、录制右视口绘制。\n2. 绕过命令列表导致“后来者插队”：在 UE 5.9 的 WebGPU RHI 实现里，`RHIUpdateUniformBuffer` 没有跟着绘制命令一起进 RHI Command List，而是直接推送到 WebGPU 执行端。结果右视口的新阴影矩阵抢在左视口绘制真正执行之前就把缓冲覆写掉了。\n3. 用 EnqueueLambda 恢复时序：补丁把需要写入的常量数据和资源引用在录制当下拷贝捕获，通过 `RHICmdList.EnqueueLambda` 放回命令流里，确保“更新左视口常量 → 左视口绘制 → 更新右视口常量 → 右视口绘制”严格按顺序执行，彻底消除跨视口阴影串扰。",
+      "try_points": [
+        "如果你的 UE 5.9 Wasm/WebGPU 项目存在分屏、小地图或画中画多视口阴影错位，可先对比帖子里的复现 Demo 与修复 Demo，确认是否属于同一类 Uniform Buffer 时序问题。",
+        "源码版项目可直接参考作者思路，检查 WebGPU RHI 中 `RHIUpdateUniformBuffer` 是否与 `RHICmdList` 存在异步抢跑，并用 `RHICmdList.EnqueueLambda` 捕获快照保序。"
+      ]
+    },
+    {
+      "title": "Epic 论坛（UE 5.8 编辑器插件发布）：LOD Advisor——按关卡真实摆放次数与可视距离量化排查浪费最多三角形的静态网格 LOD",
+      "url": "https://forums.unrealengine.com/t/released-lod-advisor-find-the-meshes-whose-lods-waste-the-most-triangles-in-your-maps-ue-5-8-editor-plugin/2891076",
+      "source": "Epic Developer Community Forums",
+      "published": "2026-12-29",
+      "ue_version": "UE 5.8（Windows / Linux 编辑器插件）",
+      "topics": [
+        "渲染",
+        "HLOD"
+      ],
+      "summary": "【解决什么问题】\n传统静态网格的 LOD Screen Size 往往在导入时凭感觉或靠引擎自动值设一次，之后再也没对照过真实关卡。结果常见两类隐形浪费：2 万三角面的沙袋没配 LOD 却沿路摆了一千个，在 200 米外依旧全量渲染；或者树林的 LOD1 要缩到屏幕 1/10 才切换，远景早已看不出细节却仍在画几千面。编辑器原生视图只看单个资产，无法告诉你整张大地图里到底该先修谁。\n\n【应用场景】\n适用于使用传统 Static Mesh LOD（非全 Nanite、移动端/中低端硬件、或混合管线与 World Partition 大世界）的 UE 5.8 项目，用于上线前几何体体检、批量补齐缺失 LOD 及接入 CI 预算门禁。不适用于骨骼网格（插件明确仅分析 Static Mesh），也不替代真机 GPU Profile（其数值为模型估算，需结合真机抓帧复核）。\n\n【技术要点】\n- 覆盖组件类型：扫描关卡中所有静态网格摆放实例，包括 StaticMeshComponent、Instanced Static Mesh（ISM/HISM）、Foliage 与 Spline Mesh Component，并结合各自尺寸与最远可见距离排序（例如摆了 17,000 次的资产优先级高于只摆 1 次的主角道具）。\n- 目标像素阈值与五类问题检出：开发者可按目标分辨率和 FOV 设定单三角形像素阈值（默认档位 4 / 10 / 20 像素，支持自定义），自动标出五类问题——无 LOD、切换过晚、切换过早、永远不会触发的死 LOD、以及几乎没减面的无效 LOD。\n- 工程化与无侵入特性：支持在编辑器后台扫描整张 World Partition 地图；内置 CI Commandlet（带预算门禁）、Python / Blueprint API、HTML/CSV/JSON 报告以及可选的 AI Agent MCP 工具集；纯编辑器插件，不会打进最终游戏包体；支持在临时副本上预览生成后的 LOD 链，一键应用支持单步撤销，点 Save 前不写盘。\n\n【怎么工作的】\n1. 全局摆放采集与加权排序：在后台遍历关卡（含 World Partition 单元），统计每个 Static Mesh 在所有静态、实例化、植被和样条组件中的摆放次数、包围尺寸和可见距离范围，把“高频出现 + 远距离高面数”的真凶排到列表最前。\n2. 屏幕像素密度建模：根据项目设定的分辨率、FOV 和期望三角形屏幕像素尺寸（如 4/10/20 px），推算出每个 LOD 理论上应该在什么距离/屏幕占比切换，再与资产当前的 LOD Screen Size 逐段比对，生成“当前 vs 修复后”的视口和距离-LOD 曲线对照图。\n3. 安全预览与批量落地：勾选要修的资产后，先在临时副本上调用引擎自带的 Mesh Reduction 构建预览链供美术目视验收；确认无误后再统一应用缺失 LOD 生成和切换阈值调整，并可通过 CI Commandlet 把预算检查卡在每日构建流程里。",
+      "try_points": [
+        "即便不装插件，也可以借用这套“按关卡摆放次数 × 可见距离 × 单三角形像素目标（4–20 px）”的审计维度，优先排查项目里高频复用的植被、路边物件和 ISM/SplineMesh 的 LOD 切换阈值。",
+        "UE 5.8 的大世界或非 Nanite 项目可试用其后台 World Partition 扫描与 CI 预算门禁报告，把高浪费网格筛出来后再用 Unreal Insights / GPU Visualizer 做真机前后对比。"
+      ]
+    },
+    {
+      "title": "Web 游戏（Three.js r186 浏览器即玩 3D RTS）：《Blast Radius》——用浮点纹理驱动实例化部件把绘制调用从 1,100 压到 130，并用 WebRTC 无服务器跑 3v3 联机",
+      "url": "https://discourse.threejs.org/t/blast-radius-a-3d-rts-with-online-matches-and-no-game-server-three-js-r186/100007",
+      "source": "Three.js Forum",
+      "published": "2026-12-30",
+      "ue_version": "Web 游戏（Three.js r186 / WebGL2 / WebRTC + Trystero）",
+      "topics": [
+        "渲染"
+      ],
+      "direction": "游戏开发",
+      "summary": "【解决什么问题】\n在浏览器里做 3D 即时战略（RTS）游戏同时面临三座大山：一是成百上千辆带独立炮塔、车轮和旋翼的单位若逐部件提交绘制，WebGL2 的 Draw Call 会瞬间爆表；二是复杂地形着色器占据全屏像素，每帧实时重算会把 GPU 拖垮；三是多人 3v3 联机通常需要维护昂贵的权威游戏服务器，对独立网页游戏成本过高。\n\n【应用场景】\n适用于浏览器 3D RTS、塔防、大规模单位策略或沙盒类 Web 游戏，尤其适合需要同屏渲染大量可动机械单位、超大室外地形、且希望零服务器运维成本实现好友 P2P 联机的项目。不适用于强反作弊要求的竞技网游（无服务器帧同步易受客户端篡改），且作者帖子下已有玩家反馈手机端滚动地图偶发卡住，移动端触控交互仍需专门打磨。\n\n【技术要点】\n- 实机规模与绘制调用压缩（作者 Kushal_Chudiwala 公开数据）：基于 Three.js r186 + WebGL2，支持 4 个阵营、18 个剧情战役关卡与最高 3v3 联机，免账号免下载浏览器即玩（blastradius.aibrandsolutions.in）。通过实例化合批，单位与场景道具的绘制调用从约 1,100 次降到了约 130 次。\n- 单位部件动画方案：每种单位类型整体只用 1 个 InstancedMesh 绘制，但炮塔旋转、车轮滚动和旋翼转动仍可各自独立运动——顶点着色器直接从一张浮点纹理（float texture）读取每个实例各部件的位姿数据。\n- 地形分条增量烘焙：将地形着色器中不随帧变化的静态部分烘焙到 3 张跟随相机移动的纹理里；相机平移时只重新烘焙新露出来的边缘条带（strips），避免整图重算。\n- 无服务器联机架构：没有独立游戏服务器，各浏览器本地运行完整对局模拟，仅通过 WebRTC（借助 Trystero）互发玩家指令，并每 3 秒比对一次状态校验和（checksum）以捕获同步漂移。\n\n【怎么工作的】\n1. 实例化 + 浮点纹理驱动子部件：传统做法为了转炮塔得把底盘和炮塔拆成不同 Mesh，导致 Draw Call 翻倍；这里把同一兵种的底盘、炮塔、轮子合并进单个 InstancedMesh，每帧把所有单位各部件的变换矩阵/角度打包写进一张浮点纹理，GPU 顶点着色器按顶点所属部件编号查表变形，一次 Draw Call 画完整个兵种。\n2. 相机跟随的滚动地形缓存：RTS 视角下地面占屏幕绝大多数像素，但地表混合、坡度等静态光照/材质特征不会每帧变化。程序把这些昂贵计算烘焙进 3 张随相机平移的贴图里，镜头移动时像“卷轴”一样只补烤新进入视野的细长条带，运行时片元着色器直接采样缓存即可。\n3. 确定性指令同步替代游戏服：用 Trystero 基于 WebRTC 在玩家浏览器之间直连，只传体积极小的玩家操作命令（而不是数百个单位的实时坐标），各端独立推演整场战斗，每 3 秒核对一次校验和来及时发现分叉。",
+      "try_points": [
+        "直接打开 blastradius.aibrandsolutions.in 在桌面浏览器试玩战役或遭遇战，观察同屏多单位炮塔转动与镜头拖拽时的地形刷新表现。",
+        "做 WebGL2/Three.js 大数量可动载具或建筑游戏时，可复用“单 InstancedMesh + 浮点纹理传子部件变换”的套路，把上千次 Draw Call 压到百次量级。"
+      ]
+    },
+    {
+      "title": "Web 游戏 / 移动端实战：3D WebGL 2 浏览器赛车《Highvale》冷启动流量从 172 MB 砍到 64 MB（-63%）与手机伪全屏兼容方案",
+      "url": "https://dev.to/oker_j_6e75e2f13f4a93228e/how-i-cut-a-172-mb-3d-webgl-2-browser-car-game-highvale-down-to-64-mb-cold-boot-3oik",
+      "source": "DEV Community",
+      "published": "2026-12-24",
+      "ue_version": "Web 游戏（Three.js / WebGL 2 / 桌面与移动端浏览器）",
+      "topics": [
+        "移动端",
+        "渲染"
+      ],
+      "direction": "游戏开发",
+      "summary": "【解决什么问题】\n一款包含 24 辆超跑的开放场景 3D 浏览器赛车游戏，最初放在 Cloudflare R2 上的首屏冷启动资源高达 172 MB——玩家还没进游戏就要被迫下载全部 14 辆高精超跑 GLB（含未上场的 23.7 MB 宝马 M8 座舱）、3 张 4K HDR 天空和 7 张超大的 4K 漫反射贴图，4G 手机用户基本全在加载页流失；同时 iOS Safari 和微信/Instagram/WhatsApp 等内嵌浏览器不支持 `Element.requestFullscreen()`，导致手机端无法全屏。\n\n【应用场景】\n适用于所有重资产 3D 网页游戏（赛车、展厅、开放世界、多角色换装）以及需要兼顾 4G 移动网络与 iOS/App 内嵌浏览器分发的 Three.js / WebGL 2 项目。不适用于必须在第一帧就同屏展示全部高精度模型且无法用轻量占位模型过渡的纯离线演示。\n\n【技术要点】\n- 冷启动体积实测（作者 oker J 实测）：首屏传输量从约 172 MB 降至约 64 MB（减少约 108 MB，降幅 63%），JS 运行时报错 0 次。\n- 资产拆分与错峰水合参数：全部 24 辆车本身已有轻量合包网格（总共仅约 5 MB）；首屏只拉轻量车队 + 初始车（Porsche 911）+ 默认天气 1 张 HDR 天空（4.1 MB）。其余高精 GLB（总计约 75 MB）在后台按顺序逐个水合，每辆车之间留 350 ms 呼吸间隔以把帧率锁在 60 FPS；另外 2 张 4K HDR 天空（共 8.6 MB）推迟到启动后 900 ms 再拉取。\n- 贴图瘦身数据：7 张 4K 漫反射贴图原本占 30.44 MB，降至 2048 px 并重编码为渐进式 JPEG（q=80）和量化 PNG 后压到 7.33 MB（省下 23.11 MB，降幅 76%），同时移动端 GPU 贴图显存占用减半。\n- 移动端全屏与弱机诊断：检测到不支持标准全屏 API 时，180 ms 后回退为 `100vw × 100dvh` 的 CSS 伪全屏加安全区退出按钮；内置 1 秒本地 WebGL 2 体检工具，检测 GPU 渲染器与 `MAX_TEXTURE_SIZE` 并自动推荐 Eco / High / Ultra 画质档。\n\n【怎么工作的】\n1. 打破 `Promise.all()` 阻塞，改为“轻量壳子先跑 + 后台错峰水合”：不再等全量高精车库下完才进场景，而是用 ~5 MB 轻量车队和单张默认天空立刻完成首帧渲染。进游戏后后台串行下载高精 GLB，并刻意在每个模型解析上传之间插入 350 ms 空档，防止主线程和纹理上传把 60 FPS 打出卡顿尖峰。\n2. 玩家点选时的优先级抢占热替换：如果玩家在后台还没水合完时就切去选 BMW M8 或 Veneno，画面立刻渲染它的轻量占位壳保证零等待，同时把该车高精 GLB 提到最高下载优先级，下完后无缝热替换模型。\n3. 贴图降维 + 视口兜底：把远超手机屏幕像素密度的 4K 贴图降到 2048 px 同步砍掉带宽和显存，并用 `100dvh` 动态视口单位绕过 iOS Safari 地址栏伸缩和内嵌浏览器禁全屏限制。",
+      "try_points": [
+        "给自己的 3D Web 游戏做一次首屏 Network 瀑布图审计：把非初始角色/车辆的 GLB 和非默认天气 HDR 从首屏 `Promise.all` 里拆出去，改成“轻量占位 + 350 ms 错峰后台加载 + 点选抢占热替换”。",
+        "面向手机浏览器发布时，直接补上 `100vw × 100dvh` 伪全屏回退逻辑和基于 `MAX_TEXTURE_SIZE` 的自动画质分级，避免 iOS Safari 和内嵌浏览器用户被全屏按钮或显存溢出劝退。"
+      ]
+    }
+  ]
+}
