@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T09:36+08:00",
+ "updated": "2027-01-01T09:03+08:00",
  "keep_days": 30,
  "status": {
   "Unreal Engine 官方": {
@@ -8,7 +8,7 @@
    "ok": true,
    "error": null,
    "title": "Unreal Engine - News, Developer Interviews, Spotlights, Tech Blogs",
-   "checked": "2026-12-31T09:36+08:00",
+   "checked": "2027-01-01T09:03+08:00",
    "last_new": 0
   },
   "NVIDIA Technical Blog": {
@@ -17,7 +17,7 @@
    "ok": true,
    "error": null,
    "title": "NVIDIA Technical Blog",
-   "checked": "2026-12-31T09:36+08:00",
+   "checked": "2027-01-01T09:03+08:00",
    "last_new": 0
   },
   "AMD GPUOpen": {
@@ -26,7 +26,7 @@
    "ok": true,
    "error": null,
    "title": "AMD GPUOpen",
-   "checked": "2026-12-31T09:36+08:00",
+   "checked": "2027-01-01T09:03+08:00",
    "last_new": 0
   },
   "Jendrik Illner(Graphics Programming Weekly)": {
@@ -35,7 +35,7 @@
    "ok": true,
    "error": null,
    "title": "Jendrik Illner - 3D Programmer on Jendrik Illner - 3D Programmer",
-   "checked": "2026-12-31T09:36+08:00",
+   "checked": "2027-01-01T09:03+08:00",
    "last_new": 0
   },
   "Aras Pranckevičius": {
@@ -44,7 +44,7 @@
    "ok": true,
    "error": null,
    "title": "Aras' website",
-   "checked": "2026-12-31T09:36+08:00",
+   "checked": "2027-01-01T09:03+08:00",
    "last_new": 0
   },
   "Tom Looman(UE 性能与渲染)": {
@@ -53,7 +53,7 @@
    "ok": true,
    "error": null,
    "title": "Tom Looman",
-   "checked": "2026-12-31T09:36+08:00",
+   "checked": "2027-01-01T09:03+08:00",
    "last_new": 0
   },
   "Unity Blog": {
@@ -62,7 +62,7 @@
    "ok": true,
    "error": null,
    "title": "Unity Blog RSS Feed",
-   "checked": "2026-12-31T09:36+08:00",
+   "checked": "2027-01-01T09:03+08:00",
    "last_new": 0
   },
   "Game Developer": {
@@ -71,7 +71,7 @@
    "ok": false,
    "error": "HTTPError: HTTP Error 403: Forbidden",
    "title": "gamedeveloper",
-   "checked": "2026-12-31T09:36+08:00",
+   "checked": "2027-01-01T09:03+08:00",
    "last_new": 0
   },
   "Godot Engine": {
@@ -80,7 +80,7 @@
    "ok": true,
    "error": null,
    "title": "Godot Engine Official",
-   "checked": "2026-12-31T09:36+08:00",
+   "checked": "2027-01-01T09:03+08:00",
    "last_new": 0
   },
   "Simon Willison": {
@@ -89,8 +89,8 @@
    "ok": true,
    "error": null,
    "title": "Simon Willison's Weblog",
-   "checked": "2026-12-31T09:36+08:00",
-   "last_new": 0
+   "checked": "2027-01-01T09:03+08:00",
+   "last_new": 2
   },
   "Hacker News 首页(250 分以上)": {
    "url": "https://hnrss.org/frontpage?points=250",
@@ -98,8 +98,8 @@
    "ok": true,
    "error": null,
    "title": "Hacker News: Front Page",
-   "checked": "2026-12-31T09:36+08:00",
-   "last_new": 0
+   "checked": "2027-01-01T09:03+08:00",
+   "last_new": 7
   },
   "Hugging Face Blog": {
    "url": "https://huggingface.co/blog/feed.xml",
@@ -107,11 +107,110 @@
    "ok": true,
    "error": null,
    "title": "Hugging Face - Blog",
-   "checked": "2026-12-31T09:36+08:00",
-   "last_new": 0
+   "checked": "2027-01-01T09:03+08:00",
+   "last_new": 1
   }
  },
  "entries": [
+  {
+   "id": "2a29cf60f50d",
+   "title": "unkernel",
+   "link": "https://simonwillison.net/2026/Dec/31/unkernel/",
+   "summary": "unkernel unkernel describes itself as \"a real Linux kernel, compiled to WebAssembly\". It's a new project from Pooya Parsa , who has serious open source credentials as maintainer/creator of Nitro , H3 , and UnJS . I've previously experimented with v86 for running Linux in WebAssembly, but that project emulates an entire computer where unkernel offers a smaller and faster mechanism where syscalls are handled directly by the kernel running as native WASM. The project launched in November but is…",
+   "source": "Simon Willison",
+   "topic": "AI 工具",
+   "comments": null,
+   "date": "2027-01-01T07:47+08:00",
+   "first_seen": "2027-01-01T09:03+08:00"
+  },
+  {
+   "id": "5d8903b03713",
+   "title": "Grok 5 and River-1-Base",
+   "link": "https://simonwillison.net/2026/Dec/31/grok-5-river-1/",
+   "summary": "It's the last day of 2026 and two separate labs are rushing out one last model. SpaceX Super Intelligence (they embraced the \"SI\" embarrassment by renaming from SpaceXSI earlier this year - the name switched in their Terms of Service on October 12th ) just announced Grok 5 . Their internal benchmarks rank it highly: On real world SpaceX and Tesla engineering benchmarks, Grok 5 exceeds all publicly available models. Artificial Analysis score it equal to Gemini 4 Neon , just behind OpenAI and…",
+   "source": "Simon Willison",
+   "topic": "AI 工具",
+   "comments": null,
+   "date": "2027-01-01T07:33+08:00",
+   "first_seen": "2027-01-01T09:03+08:00"
+  },
+  {
+   "id": "4212fbb4b032",
+   "title": "Opus 5.6 refuses to engage in jokes about Anthropic or Dario",
+   "link": "https://twitter.com/thdxr/status/2138493207973376212",
+   "summary": "Hacker News 热度:317 分,125 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=51138850",
+   "date": "2027-01-01T05:12+08:00",
+   "first_seen": "2027-01-01T09:03+08:00"
+  },
+  {
+   "id": "c00eb5695dcd",
+   "title": "Grok 5",
+   "link": "https://spacexsi.com/news/grok-5",
+   "summary": "Hacker News 热度:637 分,447 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=51138528",
+   "date": "2027-01-01T04:43+08:00",
+   "first_seen": "2027-01-01T09:03+08:00"
+  },
+  {
+   "id": "bb234a031287",
+   "title": "River-1-Base: 2.66T-parameter open-weight model",
+   "link": "https://river.ai/river-1-base",
+   "summary": "Hacker News 热度:528 分,125 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=51136885",
+   "date": "2027-01-01T02:35+08:00",
+   "first_seen": "2027-01-01T09:03+08:00"
+  },
+  {
+   "id": "f0134dedda73",
+   "title": "Claude Sift Beacon Evidence",
+   "link": "https://github.com/DavidBellamy/claude-sift-beacon-evidence",
+   "summary": "https://x.com/DavidRBellamy/status/2138458339247833340 Claude Desktop sent plaintext chat titles to third-party tracker Sift through a cloaked subdomain : https://www.tomshardware.com/tech-industry/cyber-security/cl... Comments URL: https://news.ycombinator.com/item?id=51134890 Points: 619 # Comments: 532",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=51134890",
+   "date": "2027-01-01T00:22+08:00",
+   "first_seen": "2027-01-01T09:03+08:00"
+  },
+  {
+   "id": "563c814f5637",
+   "title": "ChatGPT Desktop uploads local code with training and analytics off",
+   "link": "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass",
+   "summary": "https://github.com/openai/codex/issues/71902 https://x.com/thsottiaux/status/2138705110570336332 Comments URL: https://news.ycombinator.com/item?id=51133672 Points: 1289 # Comments: 461",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=51133672",
+   "date": "2026-12-31T23:01+08:00",
+   "first_seen": "2027-01-01T09:03+08:00"
+  },
+  {
+   "id": "d870339613f3",
+   "title": "Performance Prompts",
+   "link": "https://www.brendangregg.com/blog//2026-12-29/performance-prompts.html",
+   "summary": "Hacker News 热度:305 分,53 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=51131787",
+   "date": "2026-12-31T20:15+08:00",
+   "first_seen": "2027-01-01T09:03+08:00"
+  },
+  {
+   "id": "03b4ca56fd37",
+   "title": "Tell HN: Happy New Year",
+   "link": "https://news.ycombinator.com/item?id=51130763",
+   "summary": "from sympy import nextprime print(nextprime(2017)) Comments URL: https://news.ycombinator.com/item?id=51130763 Points: 706 # Comments: 245",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=51130763",
+   "date": "2026-12-31T18:11+08:00",
+   "first_seen": "2027-01-01T09:03+08:00"
+  },
   {
    "id": "c893cb795727",
    "title": "RSS is the best social media network/platform/protocol, here's why",
@@ -232,6 +331,17 @@
    "comments": null,
    "date": "2026-12-30T08:00+08:00",
    "first_seen": "2026-12-31T08:57+08:00"
+  },
+  {
+   "id": "2b4060367be5",
+   "title": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
+   "link": "https://huggingface.co/blog/agentic-resource-discovery",
+   "summary": "",
+   "source": "Hugging Face Blog",
+   "topic": "AI 工具",
+   "comments": null,
+   "date": "2026-12-30T08:00+08:00",
+   "first_seen": "2027-01-01T09:03+08:00"
   },
   {
    "id": "57704aa3d94a",
@@ -5514,314 +5624,6 @@
    "first_seen": "2026-12-03T08:55+08:00"
   },
   {
-   "id": "852c17196f30",
-   "title": "How to use Unity Spark: A beginner’s guide",
-   "link": "https://unity.com/blog/how-to-use-unity-spark",
-   "summary": "New to Unity Spark? Learn what the main parts of the screen do and how to go from an empty starter scene to your first playtested video game.",
-   "source": "Unity Blog",
-   "topic": "游戏开发",
-   "comments": null,
-   "date": "2026-12-02T08:00+08:00",
-   "first_seen": "2026-12-03T08:55+08:00"
-  },
-  {
-   "id": "6bc0bb6423a7",
-   "title": "How a web manager (and his corgi) built a game with Unity Spark",
-   "link": "https://unity.com/blog/how-a-web-manager-built-a-video-game-with-unity-spark",
-   "summary": "A web manager with no coding background built Corgi Caretaker with Unity Spark in two days. Here is how the build went, from mechanics to playtests.",
-   "source": "Unity Blog",
-   "topic": "游戏开发",
-   "comments": null,
-   "date": "2026-12-02T08:00+08:00",
-   "first_seen": "2026-12-03T08:55+08:00"
-  },
-  {
-   "id": "034442edf20e",
-   "title": "Voice Code Bench joins the Open ASR Leaderboard",
-   "link": "https://huggingface.co/blog/voice-code-bench",
-   "summary": "",
-   "source": "Hugging Face Blog",
-   "topic": "AI 工具",
-   "comments": null,
-   "date": "2026-12-02T08:00+08:00",
-   "first_seen": "2026-12-03T08:55+08:00"
-  },
-  {
-   "id": "7a291f489d84",
-   "title": "Large CSV imports in Datasette (Datasette Advent Day 1)",
-   "link": "https://simonwillison.net/2026/Dec/1/large-csv-imports-in-datasette-datasette-advent-day-1/",
-   "summary": "Large CSV imports in Datasette (Datasette Advent Day 1) My open source project Datasette has accumulated a lot of new features this year that I haven't done a great job in explaining. I've decided to fix that this December through an advent calendar format: every day up to Christmas I'll be publishing a short video demonstrating a new feature of Datasette or the wider Datasette plugin ecosystem. Today's video covers a feature that I just landed in Datasette 1.0a46 a few hours ago: large CSV…",
-   "source": "Simon Willison",
-   "topic": "AI 工具",
-   "comments": null,
-   "date": "2026-12-02T07:59+08:00",
-   "first_seen": "2026-12-02T08:55+08:00"
-  },
-  {
-   "id": "6383ca6eab66",
-   "title": "datasette 1.0a46",
-   "link": "https://simonwillison.net/2026/Dec/1/datasette-2/",
-   "summary": "Release: datasette 1.0a46 The big new feature in this alpha is large CSV imports, which I demonstrate in the first video in a new advent calendar series that I'm planning on running up to Christmas. Also in this release: row pages now list incoming many-to-one foreign key rows, in a similar format to the new many-to-many feature , e.g. at the bottom of this legislators database page for Alexandria Ocasio-Cortez : Tags: datasette",
-   "source": "Simon Willison",
-   "topic": "AI 工具",
-   "comments": null,
-   "date": "2026-12-02T07:08+08:00",
-   "first_seen": "2026-12-02T08:55+08:00"
-  },
-  {
-   "id": "2bcc8dfb844a",
-   "title": "Warren Buffett has died",
-   "link": "https://www.cnbc.com/2026/12/01/warren-buffett-dies-at-age-96.html",
-   "summary": "https://berkshirehathaway.com/dec0126.pdf https://www.nbcnews.com/business/business-news/warren-buffet... Comments URL: https://news.ycombinator.com/item?id=50722317 Points: 913 # Comments: 358",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50722317",
-   "date": "2026-12-02T07:04+08:00",
-   "first_seen": "2026-12-02T08:55+08:00"
-  },
-  {
-   "id": "b2597c37368d",
-   "title": "ty 1.0",
-   "link": "https://simonwillison.net/2026/Dec/1/ty/",
-   "summary": "ty 1.0 Astral's fast type checker for Python has hit 1.0, and they now \"recommend it for production use\". ty is now the default and most widely-deployed type checker at OpenAI, providing coverage for many millions of lines of critical Python. Internally, migrating to ty resulted in a median 24x speedup and 73% reduction in peak memory usage . It has built-in support for Django provided the django-types package is also installed. Via Hacker News Tags: django , python , openai , astral , ty",
-   "source": "Simon Willison",
-   "topic": "AI 工具",
-   "comments": null,
-   "date": "2026-12-02T05:53+08:00",
-   "first_seen": "2026-12-02T08:55+08:00"
-  },
-  {
-   "id": "8a9c0adfdf54",
-   "title": "Report: Xbox is close to finalizing a sale of Arkane Lyon",
-   "link": "https://www.gamedeveloper.com/business/report-a-mysterious-buyer-is-set-to-acquire-arkane-lyon-from-xbox",
-   "summary": "A report indicates that the deal will allow Arkane to finish Marvel's Blade, which will ship day one on Xbox Game Pass.",
-   "source": "Game Developer",
-   "topic": "游戏开发",
-   "comments": null,
-   "date": "2026-12-02T05:13+08:00",
-   "first_seen": "2026-12-04T08:54+08:00"
-  },
-  {
-   "id": "5ee9a4e43255",
-   "title": "AT Protocol: The Spaces Public Beta is Now Live",
-   "link": "https://simonwillison.net/2026/Dec/1/at-protocol-spaces/",
-   "summary": "AT Protocol: The Spaces Public Beta is Now Live Huge new feature for AT Protocol, the open protocol standard and network used by Bluesky. Up until now everything you publish on AT Protocol has been public (and extensively mirrored across the public network). This new work introduces a model for private and selectively shared data: Spaces expands the open social internet by introducing a way to build applications that let anyone share data with any group of people, rather than the entire public…",
-   "source": "Simon Willison",
-   "topic": "AI 工具",
-   "comments": null,
-   "date": "2026-12-02T04:48+08:00",
-   "first_seen": "2026-12-02T08:55+08:00"
-  },
-  {
-   "id": "c4bf11f46661",
-   "title": "Blizzard establishes a team dedicated to managing older titles",
-   "link": "https://www.gamedeveloper.com/production/blizzard-establishes-a-team-dedicated-to-managing-older-titles",
-   "summary": "As the company moves forward, it is casting an eye to its past with a dedicated team to oversee older titles.",
-   "source": "Game Developer",
-   "topic": "游戏开发",
-   "comments": null,
-   "date": "2026-12-02T04:15+08:00",
-   "first_seen": "2026-12-04T08:54+08:00"
-  },
-  {
-   "id": "9df1f5faa025",
-   "title": "Reduce Decision-Model Latency for Agent Security with NVIDIA Groq 3 LPX",
-   "link": "https://developer.nvidia.com/blog/reduce-decision-model-latency-for-agent-security-with-nvidia-groq-3-lpx/",
-   "summary": "Agentic AI is now doing real work across business functions, from coding agents that have transformed software engineering to agents that conduct deep research,...",
-   "source": "NVIDIA Technical Blog",
-   "topic": "图形渲染",
-   "comments": null,
-   "date": "2026-12-02T03:58+08:00",
-   "first_seen": "2026-12-02T08:55+08:00"
-  },
-  {
-   "id": "c57969d49f40",
-   "title": "NVIDIA Space Computing Platform Expands Computing in Orbit and Accelerates Geospatial Agents",
-   "link": "https://developer.nvidia.com/blog/nvidia-space-computing-platform-expands-computing-in-orbit-and-accelerates-geospatial-agents/",
-   "summary": "The global space economy is projected to reach $1.8 trillion by 2035, according to McKinsey & Company. As space-based applications and services expand,...",
-   "source": "NVIDIA Technical Blog",
-   "topic": "图形渲染",
-   "comments": null,
-   "date": "2026-12-02T03:40+08:00",
-   "first_seen": "2026-12-02T08:55+08:00"
-  },
-  {
-   "id": "985e1ac09c14",
-   "title": "NVIDIA Aerial Sense: Unlocking High-Fidelity Sensing in Cellular Networks",
-   "link": "https://developer.nvidia.com/blog/nvidia-aerial-sense-unlocking-high-fidelity-sensing-in-cellular-networks/",
-   "summary": "Cellular networks continuously exchange radio signals with devices. Those signals also reflect off vehicles, buildings, and moving objects. Integrated sensing...",
-   "source": "NVIDIA Technical Blog",
-   "topic": "图形渲染",
-   "comments": null,
-   "date": "2026-12-02T03:00+08:00",
-   "first_seen": "2026-12-02T08:55+08:00"
-  },
-  {
-   "id": "d39733cbacc8",
-   "title": "Scaling Data Processing for Agentic Workloads with NVIDIA Reference Architecture",
-   "link": "https://developer.nvidia.com/blog/scaling-data-processing-for-agentic-workloads-with-nvidia-reference-architecture/",
-   "summary": "To do useful work, AI agents need access to company knowledge and the tools to act on it. Proprietary data distributed across enterprise applications,...",
-   "source": "NVIDIA Technical Blog",
-   "topic": "图形渲染",
-   "comments": null,
-   "date": "2026-12-02T03:00+08:00",
-   "first_seen": "2026-12-02T08:55+08:00"
-  },
-  {
-   "id": "f7555dc92dc2",
-   "title": "Grand Theft Auto VI soundtrack hits number one on the Billboard top 100, a game industry first",
-   "link": "https://www.gamedeveloper.com/audio/grand-theft-auto-vi-the-album-debuts-at-number-one-on-the-billboard-top-200-the-first-video-game-soundtrack-to-ever-do-so",
-   "summary": "Full of new songs from popular artists, the soundtrack achieves something no other video game album before has done.",
-   "source": "Game Developer",
-   "topic": "游戏开发",
-   "comments": null,
-   "date": "2026-12-02T02:31+08:00",
-   "first_seen": "2026-12-04T08:54+08:00"
-  },
-  {
-   "id": "11c4e45c48d0",
-   "title": "Amazon Ergo: A fast, cost-effective open-weights model",
-   "link": "https://www.aboutamazon.com/amazon-ergo",
-   "summary": "https://techcrunch.com/2026/12/01/amazon-releases-its-first-... https://huggingface.co/Amazon-FMR/Ergo , https://huggingface.co/collections/Amazon-FMR/amazon-ergo Comments URL: https://news.ycombinator.com/item?id=50718402 Points: 931 # Comments: 387",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50718402",
-   "date": "2026-12-02T01:52+08:00",
-   "first_seen": "2026-12-02T08:55+08:00"
-  },
-  {
-   "id": "b4e5c4f591ae",
-   "title": "Michael Caine has died",
-   "link": "https://deadline.com/2026/12/michael-caine-dead-2-1237237066/",
-   "summary": "https://www.bbc.com/news/live/cq99erdvv2v4t https://www.theguardian.com/film/2026/dec/01/michael-caine-a... https://www.nytimes.com/2026/12/01/movies/michael-caine-dead... , https://archive.is/bTKjQ Comments URL: https://news.ycombinator.com/item?id=50717648 Points: 533 # Comments: 160",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50717648",
-   "date": "2026-12-02T01:09+08:00",
-   "first_seen": "2026-12-02T08:55+08:00"
-  },
-  {
-   "id": "6cc4bc8edac0",
-   "title": "Ty 1.0: Fast Python type checker and language server",
-   "link": "https://astral.sh/blog/ty-1.0",
-   "summary": "Hacker News 热度:424 分,106 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50717444",
-   "date": "2026-12-02T00:55+08:00",
-   "first_seen": "2026-12-02T08:55+08:00"
-  },
-  {
-   "id": "59600ede0042",
-   "title": "Claude 5-minute prompt cache vs GPT 30-minute cache: the cost of pauses",
-   "link": "https://www.requesty.ai/blog/claude-5-minute-prompt-cache",
-   "summary": "Hacker News 热度:332 分,143 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50717029",
-   "date": "2026-12-02T00:27+08:00",
-   "first_seen": "2026-12-02T08:55+08:00"
-  },
-  {
-   "id": "18e130668474",
-   "title": "I randomly started caring about coconut water",
-   "link": "https://natewooding.com/blog/how-i-randomly-started-caring-about-coconut-water.html",
-   "summary": "https://natewooding.com/coconut-water-data.html Comments URL: https://news.ycombinator.com/item?id=50716851 Points: 298 # Comments: 197",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50716851",
-   "date": "2026-12-02T00:14+08:00",
-   "first_seen": "2026-12-07T09:05+08:00"
-  },
-  {
-   "id": "7000fbdd463b",
-   "title": "Quoting Josh Dunsterville",
-   "link": "https://simonwillison.net/2026/Dec/1/josh-dunsterville/",
-   "summary": "Grok Build (previously Cursor, not to be confused with the previous Grok Build, now the Grok Build terminal) by SpaceXSI (previously SpaceXAI, previously xAI, aka XAI Corp, owner of X (previously Twitter) by X Corp) by SpaceX — Josh Dunsterville , responding to Cursor is now Grok Build Tags: grok , ai , cursor",
-   "source": "Simon Willison",
-   "topic": "AI 工具",
-   "comments": null,
-   "date": "2026-12-02T00:10+08:00",
-   "first_seen": "2026-12-02T08:55+08:00"
-  },
-  {
-   "id": "61db7d7a9f09",
-   "title": "Valve cancels upcoming Steam Next Fest, promises submission improvements after flood of AI-made games",
-   "link": "https://www.gamedeveloper.com/pc/valve-cancels-february-2027-steam-next-fest-to-make-improvements",
-   "summary": "Valve's problems with Steam overcrowding are pushing the company to cancel February's Steam Next-Fest as it explores solutions.",
-   "source": "Game Developer",
-   "topic": "游戏开发",
-   "comments": null,
-   "date": "2026-12-02T00:01+08:00",
-   "first_seen": "2026-12-04T08:54+08:00"
-  },
-  {
-   "id": "ae6078020893",
-   "title": "How Hot Are Mitochondria?",
-   "link": "https://matthewleighton.substack.com/p/how-hot-are-mitochondria",
-   "summary": "Hacker News 热度:299 分,113 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50716565",
-   "date": "2026-12-01T23:58+08:00",
-   "first_seen": "2026-12-07T09:05+08:00"
-  },
-  {
-   "id": "5e8e8184e374",
-   "title": "Introducing DR Tulu 2: An open deep research agent trained in diverse simulated environments",
-   "link": "https://huggingface.co/blog/allenai/dr-tulu2",
-   "summary": "",
-   "source": "Hugging Face Blog",
-   "topic": "AI 工具",
-   "comments": null,
-   "date": "2026-12-01T23:56+08:00",
-   "first_seen": "2026-12-02T08:55+08:00"
-  },
-  {
-   "id": "76276e19a123",
-   "title": "Harness Engineering Through Configuration: What VAKRA Taught CUGA",
-   "link": "https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra",
-   "summary": "",
-   "source": "Hugging Face Blog",
-   "topic": "AI 工具",
-   "comments": null,
-   "date": "2026-12-01T23:50+08:00",
-   "first_seen": "2026-12-02T08:55+08:00"
-  },
-  {
-   "id": "1a4836281493",
-   "title": "Cryptopocalypse",
-   "link": "https://www.argmin.net/p/cryptopocalypse",
-   "summary": "https://www.fastcompany.com/91650570/chaotic-rollout-anthrop... Comments URL: https://news.ycombinator.com/item?id=50716305 Points: 469 # Comments: 267",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50716305",
-   "date": "2026-12-01T23:37+08:00",
-   "first_seen": "2026-12-02T08:55+08:00"
-  },
-  {
-   "id": "f4924cdb01cb",
-   "title": "Behind DromEd and ShockEd: The tools that made Thief and System Shock",
-   "link": "https://www.gamedeveloper.com/programming/behind-dromed-and-shocked-the-tools-that-made-thief-and-system-shock",
-   "summary": "Designer and programmer Marc LeBlanc explains the history of Looking Glass Studios' DromEd and ShockEd game engines.",
-   "source": "Game Developer",
-   "topic": "游戏开发",
-   "comments": null,
-   "date": "2026-12-01T23:08+08:00",
-   "first_seen": "2026-12-04T08:54+08:00"
-  },
-  {
-   "id": "cf23bbce57c5",
-   "title": "Micromorts – visualizing your chances of dying doing everyday activities",
-   "link": "https://hugo0.com/micromorts",
-   "summary": "Hacker News 热度:299 分,165 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50715275",
-   "date": "2026-12-01T22:13+08:00",
-   "first_seen": "2026-12-02T08:55+08:00"
-  },
-  {
    "id": "9ce9fbdcb526",
    "title": "Godot for Apple Vision Pro",
    "link": "https://godotengine.org/article/godot-apple-vision-pro/",
@@ -5830,28 +5632,6 @@
    "topic": "游戏开发",
    "comments": null,
    "date": "2026-12-01T20:00+08:00",
-   "first_seen": "2026-12-02T08:55+08:00"
-  },
-  {
-   "id": "33e48c806411",
-   "title": "Goals don't work. Rely on your values",
-   "link": "https://adam.ci/train/goals-do-not-work/",
-   "summary": "Hacker News 热度:414 分,163 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50713342",
-   "date": "2026-12-01T19:00+08:00",
-   "first_seen": "2026-12-02T08:55+08:00"
-  },
-  {
-   "id": "1b37f6becede",
-   "title": "C++ needs to catch up",
-   "link": "https://www.vinniefalco.com/p/c-needs-to-catch-up-and-fast",
-   "summary": "Hacker News 热度:313 分,326 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50712143",
-   "date": "2026-12-01T16:18+08:00",
    "first_seen": "2026-12-02T08:55+08:00"
   },
   {
@@ -6128,17 +5908,6 @@
    "comments": null,
    "date": "2026-11-02T23:48+08:00",
    "first_seen": "2026-10-31T09:00+08:00"
-  },
-  {
-   "id": "f655aa0befea",
-   "title": "Graphics Programming weekly - Issue 461 - November 1st, 2026",
-   "link": "https://www.jendrikillner.com/post/graphics-programming-weekly-issue-461/",
-   "summary": "What the 3DGS Literature Left on the Table presents a deep-dive analysis of CUDA optimization remaining in 3D Gaussian Splatting after comparison with current literature techniques details five hardware-level optimizations targeting warp execution, register pressure, L2 cache, and SIMT divergence wayback-archive Revisiting importance sampling explores the theoretical variance bounds of Monte-Carlo importance sampling for sign-changing functions derives the optimal sampling distribution using…",
-   "source": "Jendrik Illner(Graphics Programming Weekly)",
-   "topic": "图形渲染",
-   "comments": null,
-   "date": "2026-11-01T12:00+08:00",
-   "first_seen": "2026-11-07T08:57+08:00"
   }
  ]
 }

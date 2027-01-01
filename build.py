@@ -246,6 +246,38 @@ def find_duplicates(data, days):
     ]
 
 
+def find_cross_duplicates(data, kind, own_dir, other_dir):
+    """拒绝新增内容重复使用另一栏目的链接; UE 日报同时检查本栏目及同期内的重复。"""
+    own_path = own_dir / f'{data["date"]}.json'
+    previous = set()
+    if own_path.exists():
+        old = json.loads(own_path.read_text(encoding="utf-8"))
+        previous = {norm_url(it["url"]) for it in old.get("items", []) if isinstance(it, dict) and isinstance(it.get("url"), str)}
+    seen = {}
+    sources = [(other_dir, "UE 日报" if kind == "picks" else "每日精选")]
+    if kind == "issues":
+        sources.insert(0, (own_dir, "UE 日报"))
+    for directory, label in sources:
+        if not directory.exists():
+            continue
+        for f in sorted(directory.glob("*.json")):
+            if directory == own_dir and f == own_path:
+                continue
+            day = json.loads(f.read_text(encoding="utf-8"))
+            for it in day.get("items", []):
+                seen.setdefault(norm_url(it["url"]), f'{day["date"]} {label}')
+    duplicates = []
+    internal = set()
+    for it in data["items"]:
+        n = norm_url(it["url"])
+        if kind == "issues" and n in internal:
+            duplicates.append((it["title"], it["url"], "本期"))
+        elif n in seen and n not in previous:
+            duplicates.append((it["title"], it["url"], seen[n]))
+        internal.add(n)
+    return duplicates
+
+
 def direction_of(it, kind):
     ex = it.get("direction")
     if ex in DIR_NAMES:

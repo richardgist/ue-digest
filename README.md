@@ -192,9 +192,11 @@ cd /workspace/ue-digest-site && ./refresh_feeds.sh
 
 (`add_issue.py` / `add_pick.py` 本身会重建站点但**不会**抓订阅源;`refresh_feeds.sh` 才会。抓取失败的源只会在输出里报 ✗,不应中断流程;只有输出“0 个源成功”或命令非 0 才需要在给用户的消息里提一句。)
 
+**两个栏目共同的去重规则:** 选题前检查 `data/issues/` 和 `data/picks/` 中的全部内容,包括当天已经发布的另一个栏目。不要再次收录相同文章。`add_issue.py` 和 `add_pick.py` 会自动拒绝两个栏目之间以及各自栏目内已出现过的相同 URL。没有新的合格内容时宁可少发,不要凑数。修订已有一期时,该期原本就有的链接可以保留。
+
 **UE 日报**
 1. 搜索并筛选最多 5 条资料,按 UE 日报格式写成 JSON(`date` 为当天日期),没有值得收录的就不写。
-2. `python3 add_issue.py /tmp/issue.json`
+2. `python3 add_issue.py /tmp/issue.json`(重复会被拒绝,换一条)。
 3. `./refresh_feeds.sh`
 4. `./publish.sh "第 DATE 期"`,等 Pages 更新后确认 `https://richardgist.github.io/ue-digest/issues/DATE.html` 返回 200。
 

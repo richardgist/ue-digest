@@ -33,6 +33,9 @@ def main():
     if dest.exists() and not force:
         sys.exit(f"[错误] {dest.name} 已存在;确认覆盖请加 --force")
     dups = build.find_duplicates(data, build.load_picks())
+    for dup in build.find_cross_duplicates(data, "picks", build.PICKS_DIR, build.ISSUES_DIR):
+        if dup[1] not in {d[1] for d in dups}:
+            dups.append(dup)
     if dups:
         lines = [f"《{t}》{u} 已在 {d} 收录" for t, u, d in dups]
         if not allow_dup:

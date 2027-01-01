@@ -2,7 +2,7 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
 <title>每日精选</title><link>https://richardgist.github.io/ue-digest/picks/</link>
 <description>每天一批有用的输入:效率方法、好用的工具、前沿信息(科技 / AI / 游戏开发 / 图形 / 编程)</description><language>zh-CN</language>
-<lastBuildDate>Thu, 31 Dec 2026 09:36:19 +0800</lastBuildDate>
+<lastBuildDate>Fri, 01 Jan 2027 09:03:28 +0800</lastBuildDate>
 <atom:link href="https://richardgist.github.io/ue-digest/picks/feed.xml" rel="self" type="application/rss+xml"/>
 <item><title>每日精选 2026-12-31(5 条)</title><link>https://richardgist.github.io/ue-digest/picks/2026-12-31.html</link><guid isPermaLink="true">https://richardgist.github.io/ue-digest/picks/2026-12-31.html</guid><pubDate>Thu, 31 Dec 2026 09:00:00 +0800</pubDate><description>&lt;ul&gt;&lt;li&gt;[工具] &lt;a href=&quot;https://vercel.com/blog/building-vgpu-a-webgpu-library-designed-by-and-for-agents&quot;&gt;vgpu：Vercel 开源面向 AI Agent 的 WebGPU 渲染库，支持在无 GPU 沙盒按像素单测着色器&lt;/a&gt;(Vercel Blog (Vercel Labs))&lt;br&gt;【解决什么问题】
 着色器编译通过、运行不报错，但画面画反或反射角度偏移几度时没有任何错误日志；过去用 AI Coding Agent 写着色器，团队成员仍需在本地反复运行、截图并人工反馈。而在常见无 GPU 的 Linux 沙盒里，Agent 根本无法自己渲染并验证视觉输出。
