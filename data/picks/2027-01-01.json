@@ -1,0 +1,60 @@
+{
+  "date": "2027-01-01",
+  "items": [
+    {
+      "title": "Radiance Sweeping：用逐像素方向扫描做与场景、历史帧无关的 2D 全局光照，作者称 3080 Ti 上 4K 低于 6 ms",
+      "url": "https://jason.today/radiance-sweeping-post",
+      "source": "jason.today",
+      "published": "原文未标注",
+      "category": "前沿",
+      "direction": "图形渲染",
+      "summary": "【解决什么问题】\n2D 全局光照如果对每个像素沿很多方向发射线，代价高；Radiance Cascades 一类做法会先建距离场，一次跳过很多像素。作者提出 Radiance Sweeping：回到每次只走一个像素，但把相邻像素已经算过的入射光复用下来，做成可以整列并行的扫描。\n\n【应用场景】\n浏览器里的 2D 光照、可交互涂鸦场景，以及希望灯光、几何和材质每帧都能改、又不依赖上一帧结果的实时全局光照。文中用 WebGPU 和 WGSL 计算着色器实现，并带可交互讲解。页面本身没有标注发布日期；它出现在 2026 年 12 月 27 日的 Graphics Programming Weekly 第 469 期。本次只核对了文章，没有在本地复现性能数字。\n\n【技术要点】\n- 传播规则是 outgoing = emission + transmission × 入射光。从画布边缘的黑色开始，沿列推进；斜向光线在上一列的两个相邻像素之间做线性插值。\n- 把圆周分成 8 个各 45° 的 bin，每个 bin 再分成若干方向。通过翻转左右、交换 x/y，同一套斜率可以覆盖全部方向；各 bin 相互独立，可以一起调度。\n- 方向太少会漏光、出现条带。作者在每一步把当前方向与左右相邻方向按约 1/2、1/4、1/4 混合，示例强度 0.07；bin 边缘的方向滤不到隔壁 bin，于是用半个余弦把采样更密地放在 bin 边缘，并按方向覆盖的角度加权。\n- 作者给出的复杂度：N×N 画面、每个 bin K 个方向时，扫描为 O(N²K) 时间、O(NK) 工作内存；加上画面和每像素保存的光照，峰值内存 O(N²+NK)。作者称在 3080 Ti、3840×2160 上低于 6 ms；亮度保持 4K、颜色降到 1/3 分辨率时低于 3 ms，同样设置在其手机上低于 20 ms。文首演示用了下一篇才会讲的优化。\n- 朴素实现的代价：256×256 时，按列推进要 256 次串行 dispatch，而且每个工作组无法等待相邻工作组写完上一列。作者说优化会放到后续文章。\n\n【它是怎么工作的】\n每个像素不重新走完整条光线，而是读取上一列已经合成好的入射光，按该方向的斜率在两个邻像素间插值，再乘上自身透射并加上自身发光，把结果交给下一列。八个方向组和组内多个方向分别扫描后，再按方向把入射光平均，得到该像素看到的光。场景无关、帧无关，是因为每帧都从当前画面重新扫描，不缓存上一帧的光照。",
+      "why_useful": "把 2D 全局光照拆成可并行的逐列传播，并写清了斜向插值带来的模糊、方向过滤和串行 dispatch 的代价，适合对照 Radiance Cascades 看 WebGPU 实现。",
+      "try_it": "打开文中的交互演示，改方向数和 Filter 强度，看漏光、条带和阴影边缘如何变化；源码链接在文章开头。"
+    },
+    {
+      "title": "Gossamer Beta 0.3：Apple 芯片 Mac 上的原生 3D/4D 高斯泼溅训练，作者称 M1 Max 从照片到成品约 31–62 秒",
+      "url": "https://github.com/Fabric-Project/Gossamer",
+      "source": "GitHub (Fabric-Project/Gossamer)",
+      "published": "2026-12-30",
+      "category": "工具",
+      "direction": "图形渲染",
+      "summary": "【解决什么问题】\n在 Mac 上从照片或视频训练 3D Gaussian splat，通常要另装依赖、先跑相机求解，再导出到查看器。Gossamer 是 Fabric 用 Swift 和 Metal 写的原生 macOS 应用，把找相机、训练和导出放在同一个本地流程里。\n\n【应用场景】\n用 Apple 芯片 Mac 从环绕照片、普通视频或 360° 素材重建可查看的高斯泼溅；也可用多段同步视频做会动的 splat。需要 Apple 芯片和 macOS 15 或更高版本。本次阅读的是仓库 README 和发布列表，没有在 Mac 上安装实测。性能表是作者给出的 Gossamer 0.3、M1 Max 结果。\n\n【技术要点】\n- 输入可以是 JPEG、HEIC 以及 macOS 能读的其他格式，允许尺寸和镜头混用；从视频中挑选 60 到 250 帧较清晰的画面。支持已拼接的等距柱状 360° 照片和视频，并求解鱼眼和超广角镜头，README 写到 200° 以上。\n- 自动估计每张照片的相机位置并校正镜头畸变；也可导入 COLMAP 相机，或把本工具的相机存成 COLMAP 格式。会学习每台相机的曝光、白平衡、暗角和色调曲线，避免把这些写进 splat。\n- 3 段以上同一时刻的视频可做实验性的 4D Gaussian，按声音、时间码或开头画面对齐。另有实验性的 iPhone 采集应用，可用最多两路相机和 LiDAR，并与最多另外 7 台 iPhone 同步。\n- 作者表格：Stump 125 张，找相机 10 秒、训练 31 秒、合计 44 秒，PSNR 28.09 dB；Truck 251 张合计 31 秒，PSNR 27.12 dB；Bonsai 292 张合计 62 秒，PSNR 32.97 dB。训练最多使用 6.2 GB GPU 内存（Stump）。PSNR/SSIM 来自未参与训练的照片。\n- 导出标准 3DGS `.ply`。会动的 splat 导出为 `.trigsbin`。代码为 Apache 2.0，但所用模型权重许可证并不相同：VGGT-μ 权重为 MIT，其图像编码器为 DINOv3 License。\n- 发布列表显示 Beta 0.1 发布于 2026-12-25，Beta 0.3 发布于 2026-12-30。\n\n【它是怎么工作的】\n用户放入照片文件夹或视频，点击 Make Splat。应用先求解相机和镜头，再在本机 Metal 上训练，过程中可暂停并转动预览，并显示哪些照片被采用、哪些被排除。完成后导出 `.ply`。若打开 Hold Out，每 8 张留 1 张不参与训练，用来看新视角的匹配程度。多机位视频则先对齐时间，再训练可播放的动态 splat。",
+      "why_useful": "给 Apple 芯片用户一条本地、少依赖的高斯泼溅训练路径，并公开了相机求解、留出集评估和 4D 输入的限制。",
+      "try_it": "在 Apple 芯片、macOS 15 以上的 Mac 下载已签名版本，用 50 张以上、相邻画面大量重叠的照片点 Make Splat，再导出 .ply。建议打开 Hold Out 看未参与训练的照片。"
+    },
+    {
+      "title": "Three Waterworks v0.4.1：给 Three.js 用的实时水面库，覆盖碎浪、船体浮力、河流洪水和水下折射",
+      "url": "https://github.com/voyager-so/three-waterworks",
+      "source": "GitHub (voyager-so/three-waterworks)",
+      "published": "2026-12-30",
+      "category": "工具",
+      "direction": "游戏开发",
+      "summary": "【解决什么问题】\n浏览器 3D 游戏如果自己拼海洋、海岸碎浪、船体浮力、尾流、河流和水面上下的折射，工作量很大。Three Waterworks 把这些做成面向 Three.js r188 的实时水面库。\n\n【应用场景】\nThree.js 或 React Three Fiber 的网页游戏与交互场景：海滩碎浪、船只航行、河流急流与街道洪水、水池和粒子水体。Codrops 2026 年 12 月 30 日的 Discover 周选介绍过它。本次核对的是 GitHub README，没有在本地跑演示。\n\n【技术要点】\n- 海洋可把长波涌浪与短波涟漪、破碎波峰和风吹泡沫叠在一起，海况和画质档位分开选。海岸可提供网格或高度函数，表现碎浪、随冲流移动的泡沫和湿沙，并用潮汐移动岸线；另有脚本化卷浪，供相机进入浪管。\n- 船体可用浮筒或封闭船体网格采样下方水面，并把运动传给尾流。支持水下光线与折射、水面线上下的分割视角。河流可模拟急流和洪水，泡沫沿流向拉长，并可查询局部水深和流速。\n- 模型按用途分开：createCoast、createOcean、createBluewater（三层 FFT、网格跟随相机）、createRiverField、createBasinField、createParticleField、createSurf。\n- 安装命令为 npm i three@0.188 three-waterworks。模拟依赖 WebGPU；WebGL 2 要走单独的海洋入口，可用 three-waterworks/start 的 startOcean 自动选择。需要 localhost 或 HTTPS。\n- 作者基准：Apple M5 Max 上 28 个场景、1080p High，GPU 帧时间的第 95 百分位为 3.6 到 14.9 ms。README 写明只在 Chrome 和一台 M5 Max 上测量，场景也能在一台较新的 iPhone 上以 High 运行，尚未测试 Android、桌面 Safari 或 Firefox。\n- 许可为 MIT 或 Apache 2.0 二选一。发布列表中 v0.4.1 的时间为 2026-12-30。\n\n【它是怎么工作的】\n在已初始化的 Three.js WebGPURenderer 场景里创建对应水体，每帧调用 step(renderer, dt) 推进模拟，再渲染。离开场景时停止推进并 dispose。React Three Fiber 则用库提供的渲染器创建函数和 Ocean 等组件处理更新与清理。",
+      "why_useful": "网页游戏要做可交互水面时，可以直接按海岸、开阔海、河流或水池选用现成模型，同时能看到 WebGL 2 回退和设备覆盖的限制。",
+      "try_it": "npm i three@0.188 three-waterworks，在支持 WebGPU 的浏览器里用 createOcean，每帧 ocean.step(renderer, dt)。需要 WebGL 2 时改用 startOcean。"
+    },
+    {
+      "title": "Performance Prompts：Brendan Gregg 给出一条用于性能分析的提示词，先列出优化项和预期加速，再按编号让 Agent 改代码",
+      "url": "https://www.brendangregg.com/blog/2026-12-29/performance-prompts.html",
+      "source": "Brendan Gregg",
+      "published": "2026-12-29",
+      "category": "效率",
+      "direction": "AI 工具",
+      "summary": "【解决什么问题】\n性能分析过去常常是工程师花较长时间找原因、写结论，再交给负责代码的人修改。作者把其中一段流程收成可重复使用的提示词，让 AI 先根据 CPU profile 列出候选优化，再按选定项去做测试和提交。\n\n【应用场景】\n用编程 Agent 做生产环境性能排查、优化排序和回归修复的工程师。文章是作者对自己演讲的摘记，不是完整方法手册。本次只核对了这篇博文，没有复现其中的生产效果。\n\n【技术要点】\n- 作者把性能工程分成三个阶段：大约 1960 年代到 2000 年代的性能数学、2000 年代到 2020 年代的性能工具，以及现在围绕提示词、技能和 Agent 的阶段。\n- 他在生产中使用的优化提示词大意是：收集过去一小时的 CPU profile，找出 10 个可优化点；先不要写代码，列出优化项、基于 profile 的预期加速，并按加速排序，同时加一列代价或副作用；搜索并排除别人正在做或刚提交但尚未体现的修复；使用子 Agent。加上“排除别人刚修过的项”，是因为同事几小时前修好、但尚未部署的问题会被反复找出来。\n- 列表出来后，可以说“按 usual way 修第 2、3、7 项”，让 Agent 跑金丝雀、预发和统计测试，结果可以再开 PR。作者说团队可以这样每周修几十个性能问题，但这是他的描述，没有附测量表。\n- 同事 Okay Zed 和 Cyrus Forbes 做了全天运行的系统，用来发现回归并提出修复，仍需人工批准。作者认为下一步是让 AI 自己闭环修复。\n- 作者强调 AI 性能分析听起来聪明，但必须评分。他用数百道性能谜题测试不同分析器能解多少，并说这比预想的难。\n\n【它是怎么工作的】\n先让 Agent 读取一段时间的 CPU profile，只产出带预期收益和副作用的排序清单，并避开已知的重复修复。人选定编号后，再让 Agent 改代码、做对照测试，通过后再准备 PR。分析与修改被拆成两步，避免一上来就改代码。",
+      "why_useful": "提示词把“先量化、再动手”写进了性能优化流程，并明确要求排除重复劳动、给 AI 分析器做评分，适合直接改成自己的排查提示。",
+      "try_it": "对一个有 CPU profile 的服务，先要求 Agent 只输出优化清单、预期加速和副作用，确认后再指定编号修改，并要求它跑测试后再提交。"
+    },
+    {
+      "title": "Agentic Resource Discovery 1.0 与 Banyan：让 Agent 先找到公开数据的变量说明和访问方式，再直接向发布方取数",
+      "url": "https://huggingface.co/blog/agentic-resource-discovery",
+      "source": "Hugging Face Blog",
+      "published": "2026-12-30",
+      "category": "前沿",
+      "direction": "AI 工具",
+      "summary": "【解决什么问题】\nAgent 查找公开数据时，常常不知道哪个发布方有哪个指标、表名和 API 约定，于是反复试错。把大量工具说明塞进上下文也不现实。ARD 1.0 把 MCP 服务器、Agent Skill 和数据集放进同一种可搜索目录；Banyan 用它检索数据源说明，而不是把原始表格复制一份给模型。\n\n【应用场景】\n需要让 Agent 查询 SEC、世界银行、Eurostat、美国人口普查等公开统计，或在组织内同时检索私有目录和公开目录的工具开发者。这是 Hugging Face 的项目介绍，评测数字来自作者自己的测试。本次没有实际接入 MCP 验证。\n\n【技术要点】\n- ARD 1.0 的条目统一为 AI Catalog 条目，使用与发布方绑定的 urn:air 标识、多版本解析，以及记录贡献者身份和来源的 trustManifests。领域可用 JSON-LD 附加字段。注册表至少提供 HTTP POST /search，并可在保留 source 归属的情况下向上游联邦查询。\n- OKF（Open Knowledge Format）用 Markdown 和 frontmatter 描述一个变量测什么、单位、注意事项、来源和查询方式。Banyan 返回这类变量卡片和访问模板，Agent 再请求原始发布方。\n- 文中例子：比较 Apple 2023 年研发支出与西班牙全国研发支出。Banyan 返回 SEC 的 us-gaap:ResearchAndDevelopmentExpense 及世界银行指标说明，Agent 再分别请求 data.sec.gov 和 api.worldbank.org。文中合成结果是 Apple 研发支出 299.15 亿美元，西班牙约为 242 亿美元。\n- 作者称 Banyan 覆盖超过 12.5 万个公共变量。在 18 道多步公开数据题、每个模型 5 次、每种设置 720 次尝试中，加入实时发现后，平均耗时从 130.8 秒降到 45.9 秒（下降 65%），上下文与输出 token 从 41.2k 降到 18.3k（下降 56%），平均推理成本从 4.30 美分降到 2.15 美分（下降 50%），并称所有测试模型的准确率持平或更好。\n- 可以把 huggingface/banyan-okf 同步到本地给编程 Agent 搜索。托管检索方面，作者称 12.5 万以上文档的索引跑在 Hugging Face CPU Space 上，使用 BAAI/bge-small-en-v1.5 和内存中的 float16 向量。MCP 地址为 https://huggingface-banyan-search.hf.space/mcp，文中称不需要 API key。\n\n【它是怎么工作的】\nAgent 先向发现服务搜索问题相关的变量，拿到 OKF 卡片里的概念名、URL 模板和口径注意事项，再按模板向发布方取实时数字并综合回答。目录描述的是数据源，不替代发布方的数据本身。组织内部可以在防火墙后提供带权限的 ARD 端点，再把对外查询联邦到公共注册表。",
+      "why_useful": "它把“数据在哪、字段叫什么、怎么请求”从模型记忆里拆出来，变成可检索的说明，适合减少 Agent 在公开数据接口上的盲目探索。",
+      "try_it": "把 MCP 客户端指向 https://huggingface-banyan-search.hf.space/mcp，问一个需要两个公开数据源对照的问题，看返回的是变量说明还是已经算好的答案。"
+    }
+  ]
+}

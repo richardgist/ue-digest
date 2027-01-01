@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T09:03+08:00",
+ "updated": "2027-01-01T09:27+08:00",
  "keep_days": 30,
  "status": {
   "Unreal Engine 官方": {
@@ -8,7 +8,7 @@
    "ok": true,
    "error": null,
    "title": "Unreal Engine - News, Developer Interviews, Spotlights, Tech Blogs",
-   "checked": "2027-01-01T09:03+08:00",
+   "checked": "2027-01-01T09:27+08:00",
    "last_new": 0
   },
   "NVIDIA Technical Blog": {
@@ -17,7 +17,7 @@
    "ok": true,
    "error": null,
    "title": "NVIDIA Technical Blog",
-   "checked": "2027-01-01T09:03+08:00",
+   "checked": "2027-01-01T09:27+08:00",
    "last_new": 0
   },
   "AMD GPUOpen": {
@@ -26,7 +26,7 @@
    "ok": true,
    "error": null,
    "title": "AMD GPUOpen",
-   "checked": "2027-01-01T09:03+08:00",
+   "checked": "2027-01-01T09:27+08:00",
    "last_new": 0
   },
   "Jendrik Illner(Graphics Programming Weekly)": {
@@ -35,7 +35,7 @@
    "ok": true,
    "error": null,
    "title": "Jendrik Illner - 3D Programmer on Jendrik Illner - 3D Programmer",
-   "checked": "2027-01-01T09:03+08:00",
+   "checked": "2027-01-01T09:27+08:00",
    "last_new": 0
   },
   "Aras Pranckevičius": {
@@ -44,7 +44,7 @@
    "ok": true,
    "error": null,
    "title": "Aras' website",
-   "checked": "2027-01-01T09:03+08:00",
+   "checked": "2027-01-01T09:27+08:00",
    "last_new": 0
   },
   "Tom Looman(UE 性能与渲染)": {
@@ -53,7 +53,7 @@
    "ok": true,
    "error": null,
    "title": "Tom Looman",
-   "checked": "2027-01-01T09:03+08:00",
+   "checked": "2027-01-01T09:27+08:00",
    "last_new": 0
   },
   "Unity Blog": {
@@ -62,7 +62,7 @@
    "ok": true,
    "error": null,
    "title": "Unity Blog RSS Feed",
-   "checked": "2027-01-01T09:03+08:00",
+   "checked": "2027-01-01T09:27+08:00",
    "last_new": 0
   },
   "Game Developer": {
@@ -71,7 +71,7 @@
    "ok": false,
    "error": "HTTPError: HTTP Error 403: Forbidden",
    "title": "gamedeveloper",
-   "checked": "2027-01-01T09:03+08:00",
+   "checked": "2027-01-01T09:27+08:00",
    "last_new": 0
   },
   "Godot Engine": {
@@ -80,7 +80,7 @@
    "ok": true,
    "error": null,
    "title": "Godot Engine Official",
-   "checked": "2027-01-01T09:03+08:00",
+   "checked": "2027-01-01T09:27+08:00",
    "last_new": 0
   },
   "Simon Willison": {
@@ -89,8 +89,8 @@
    "ok": true,
    "error": null,
    "title": "Simon Willison's Weblog",
-   "checked": "2027-01-01T09:03+08:00",
-   "last_new": 2
+   "checked": "2027-01-01T09:27+08:00",
+   "last_new": 0
   },
   "Hacker News 首页(250 分以上)": {
    "url": "https://hnrss.org/frontpage?points=250",
@@ -98,8 +98,8 @@
    "ok": true,
    "error": null,
    "title": "Hacker News: Front Page",
-   "checked": "2027-01-01T09:03+08:00",
-   "last_new": 7
+   "checked": "2027-01-01T09:27+08:00",
+   "last_new": 0
   },
   "Hugging Face Blog": {
    "url": "https://huggingface.co/blog/feed.xml",
@@ -107,8 +107,8 @@
    "ok": true,
    "error": null,
    "title": "Hugging Face - Blog",
-   "checked": "2027-01-01T09:03+08:00",
-   "last_new": 1
+   "checked": "2027-01-01T09:27+08:00",
+   "last_new": 0
   }
  },
  "entries": [
@@ -149,7 +149,7 @@
    "id": "c00eb5695dcd",
    "title": "Grok 5",
    "link": "https://spacexsi.com/news/grok-5",
-   "summary": "Hacker News 热度:637 分,447 条评论",
+   "summary": "Hacker News 热度:672 分,477 条评论",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=51138528",
@@ -160,7 +160,7 @@
    "id": "bb234a031287",
    "title": "River-1-Base: 2.66T-parameter open-weight model",
    "link": "https://river.ai/river-1-base",
-   "summary": "Hacker News 热度:528 分,125 条评论",
+   "summary": "Hacker News 热度:559 分,132 条评论",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=51136885",
@@ -171,7 +171,7 @@
    "id": "f0134dedda73",
    "title": "Claude Sift Beacon Evidence",
    "link": "https://github.com/DavidBellamy/claude-sift-beacon-evidence",
-   "summary": "https://x.com/DavidRBellamy/status/2138458339247833340 Claude Desktop sent plaintext chat titles to third-party tracker Sift through a cloaked subdomain : https://www.tomshardware.com/tech-industry/cyber-security/cl... Comments URL: https://news.ycombinator.com/item?id=51134890 Points: 619 # Comments: 532",
+   "summary": "https://x.com/DavidRBellamy/status/2138458339247833340 Claude Desktop sent plaintext chat titles to third-party tracker Sift through a cloaked subdomain : https://www.tomshardware.com/tech-industry/cyber-security/cl... Comments URL: https://news.ycombinator.com/item?id=51134890 Points: 641 # Comments: 533",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=51134890",
@@ -182,7 +182,7 @@
    "id": "563c814f5637",
    "title": "ChatGPT Desktop uploads local code with training and analytics off",
    "link": "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass",
-   "summary": "https://github.com/openai/codex/issues/71902 https://x.com/thsottiaux/status/2138705110570336332 Comments URL: https://news.ycombinator.com/item?id=51133672 Points: 1289 # Comments: 461",
+   "summary": "https://github.com/openai/codex/issues/71902 https://x.com/thsottiaux/status/2138705110570336332 Comments URL: https://news.ycombinator.com/item?id=51133672 Points: 1302 # Comments: 463",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=51133672",
@@ -193,7 +193,7 @@
    "id": "d870339613f3",
    "title": "Performance Prompts",
    "link": "https://www.brendangregg.com/blog//2026-12-29/performance-prompts.html",
-   "summary": "Hacker News 热度:305 分,53 条评论",
+   "summary": "Hacker News 热度:307 分,54 条评论",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=51131787",
@@ -204,7 +204,7 @@
    "id": "03b4ca56fd37",
    "title": "Tell HN: Happy New Year",
    "link": "https://news.ycombinator.com/item?id=51130763",
-   "summary": "from sympy import nextprime print(nextprime(2017)) Comments URL: https://news.ycombinator.com/item?id=51130763 Points: 706 # Comments: 245",
+   "summary": "from sympy import nextprime print(nextprime(2017)) Comments URL: https://news.ycombinator.com/item?id=51130763 Points: 713 # Comments: 248",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=51130763",

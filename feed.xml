@@ -2,7 +2,7 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
 <title>UE 日报阅读站</title><link>https://richardgist.github.io/ue-digest/</link>
 <description>每日筛选 Unreal Engine 渲染 / HLOD / 移动端优化资料</description><language>zh-CN</language>
-<lastBuildDate>Fri, 01 Jan 2027 09:03:28 +0800</lastBuildDate>
+<lastBuildDate>Fri, 01 Jan 2027 09:27:33 +0800</lastBuildDate>
 <atom:link href="https://richardgist.github.io/ue-digest/feed.xml" rel="self" type="application/rss+xml"/>
 <item><title>第 2027-01-01 期(5 条)</title><link>https://richardgist.github.io/ue-digest/issues/2027-01-01.html</link><guid isPermaLink="true">https://richardgist.github.io/ue-digest/issues/2027-01-01.html</guid><pubDate>Fri, 01 Jan 2027 08:42:00 +0800</pubDate><description>&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://dev.epicgames.com/community/learning/tutorials/5807p/unreal-engine-world-partition-hlods-in-unreal-what-belongs-in-them-how-much-detail-and-how-to-check-yours&quot;&gt;Epic 社区教程：World Partition HLOD 里塞进了远处根本看不见的内容——7 km 开放世界里 97,000 个草实例进了 HLOD，却从未被画出来（620 万三角形）&lt;/a&gt;(Epic Developer Community（PixelMath 社区教程，文末推广自家付费插件 HLOD Advisor） · UE 5.8（作者称行为均对照 5.8 引擎源码核对）)&lt;br&gt;【解决什么问题】
 World Partition 只加载玩家周围加载范围内的格子，范围之外靠预先生成的 HLOD 顶上。问题是默认几乎所有可见的静态网格都会进 HLOD，包括远处小于一个像素的螺栓、关着的房子里的家具、以及在 HLOD 出现之前就已经被剔除的草。这些东西占三角形、贴图和构建时间，玩家在 HLOD 该出现的距离上却看不见。作者举的例子：草在 100 米外被剔除，而很多地图的 HLOD 要到 256 米才开始；如果草被写进实例化 HLOD，它会被存储和加载，但永远不会画出来。在一张 7 km 开放世界地图上，作者统计到 97,000 个这样的草实例，合计 620 万个三角形。
