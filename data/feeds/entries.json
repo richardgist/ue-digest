@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T09:27+08:00",
+ "updated": "2027-01-02T08:57+08:00",
  "keep_days": 30,
  "status": {
   "Unreal Engine 官方": {
@@ -8,7 +8,7 @@
    "ok": true,
    "error": null,
    "title": "Unreal Engine - News, Developer Interviews, Spotlights, Tech Blogs",
-   "checked": "2027-01-01T09:27+08:00",
+   "checked": "2027-01-02T08:57+08:00",
    "last_new": 0
   },
   "NVIDIA Technical Blog": {
@@ -17,7 +17,7 @@
    "ok": true,
    "error": null,
    "title": "NVIDIA Technical Blog",
-   "checked": "2027-01-01T09:27+08:00",
+   "checked": "2027-01-02T08:57+08:00",
    "last_new": 0
   },
   "AMD GPUOpen": {
@@ -26,7 +26,7 @@
    "ok": true,
    "error": null,
    "title": "AMD GPUOpen",
-   "checked": "2027-01-01T09:27+08:00",
+   "checked": "2027-01-02T08:57+08:00",
    "last_new": 0
   },
   "Jendrik Illner(Graphics Programming Weekly)": {
@@ -35,7 +35,7 @@
    "ok": true,
    "error": null,
    "title": "Jendrik Illner - 3D Programmer on Jendrik Illner - 3D Programmer",
-   "checked": "2027-01-01T09:27+08:00",
+   "checked": "2027-01-02T08:57+08:00",
    "last_new": 0
   },
   "Aras Pranckevičius": {
@@ -44,7 +44,7 @@
    "ok": true,
    "error": null,
    "title": "Aras' website",
-   "checked": "2027-01-01T09:27+08:00",
+   "checked": "2027-01-02T08:57+08:00",
    "last_new": 0
   },
   "Tom Looman(UE 性能与渲染)": {
@@ -53,7 +53,7 @@
    "ok": true,
    "error": null,
    "title": "Tom Looman",
-   "checked": "2027-01-01T09:27+08:00",
+   "checked": "2027-01-02T08:57+08:00",
    "last_new": 0
   },
   "Unity Blog": {
@@ -62,7 +62,7 @@
    "ok": true,
    "error": null,
    "title": "Unity Blog RSS Feed",
-   "checked": "2027-01-01T09:27+08:00",
+   "checked": "2027-01-02T08:57+08:00",
    "last_new": 0
   },
   "Game Developer": {
@@ -71,7 +71,7 @@
    "ok": false,
    "error": "HTTPError: HTTP Error 403: Forbidden",
    "title": "gamedeveloper",
-   "checked": "2027-01-01T09:27+08:00",
+   "checked": "2027-01-02T08:57+08:00",
    "last_new": 0
   },
   "Godot Engine": {
@@ -80,7 +80,7 @@
    "ok": true,
    "error": null,
    "title": "Godot Engine Official",
-   "checked": "2027-01-01T09:27+08:00",
+   "checked": "2027-01-02T08:57+08:00",
    "last_new": 0
   },
   "Simon Willison": {
@@ -89,8 +89,8 @@
    "ok": true,
    "error": null,
    "title": "Simon Willison's Weblog",
-   "checked": "2027-01-01T09:27+08:00",
-   "last_new": 0
+   "checked": "2027-01-02T08:57+08:00",
+   "last_new": 1
   },
   "Hacker News 首页(250 分以上)": {
    "url": "https://hnrss.org/frontpage?points=250",
@@ -98,8 +98,8 @@
    "ok": true,
    "error": null,
    "title": "Hacker News: Front Page",
-   "checked": "2027-01-01T09:27+08:00",
-   "last_new": 0
+   "checked": "2027-01-02T08:57+08:00",
+   "last_new": 7
   },
   "Hugging Face Blog": {
    "url": "https://huggingface.co/blog/feed.xml",
@@ -107,11 +107,99 @@
    "ok": true,
    "error": null,
    "title": "Hugging Face - Blog",
-   "checked": "2027-01-01T09:27+08:00",
+   "checked": "2027-01-02T08:57+08:00",
    "last_new": 0
   }
  },
  "entries": [
+  {
+   "id": "c4ff7e36665e",
+   "title": "Tell HN: Travis CI shutting down by July 2027",
+   "link": "https://news.ycombinator.com/item?id=51150413",
+   "summary": "I've been using Travis CI for a while now. Yesterday I got this notification: Dear Customer, First, thank you for your continued support over the years. The Travis CI team has cherished the opportunity to work with our developer community and deliver innovative CI/CD solutions. The competitive landscape has changed significantly, and we have made the difficult decision to discontinue the Travis CI online CI/CD platform. The Travis CI online platform will no longer be available after June 30…",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=51150413",
+   "date": "2027-01-02T02:48+08:00",
+   "first_seen": "2027-01-02T08:57+08:00"
+  },
+  {
+   "id": "455b8ddb5f96",
+   "title": "TRELLIS.3",
+   "link": "https://microsoft.github.io/TRELLIS.3/",
+   "summary": "Hacker News 热度:649 分,220 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=51148915",
+   "date": "2027-01-02T01:06+08:00",
+   "first_seen": "2027-01-02T08:57+08:00"
+  },
+  {
+   "id": "6e7b40c5c828",
+   "title": "Newer Claude seems more willing to implement user tracking",
+   "link": "https://www.lesswrong.com/posts/3YpwxujY8wJmrtRgo/newer-claude-seems-more-willing-to-implement-user-tracking",
+   "summary": "Hacker News 热度:250 分,88 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=51148557",
+   "date": "2027-01-02T00:38+08:00",
+   "first_seen": "2027-01-02T08:57+08:00"
+  },
+  {
+   "id": "36ab0930b2c0",
+   "title": "What if the bottleneck is software demand, not supply?",
+   "link": "https://codemanship.wordpress.com/2027/01/01/what-if-the-bottleneck-is-software-demand-not-supply/",
+   "summary": "Hacker News 热度:457 分,432 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=51147917",
+   "date": "2027-01-01T23:43+08:00",
+   "first_seen": "2027-01-02T08:57+08:00"
+  },
+  {
+   "id": "4a7db4e52fb9",
+   "title": "The frustrations of Show HN in the AI age",
+   "link": "https://timjansen.id/p/feed/post/21",
+   "summary": "Hacker News 热度:278 分,169 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=51147905",
+   "date": "2027-01-01T23:42+08:00",
+   "first_seen": "2027-01-02T08:57+08:00"
+  },
+  {
+   "id": "17ac7d43e59e",
+   "title": "Ask HN: What career will you switch to when AI replaces developers?",
+   "link": "https://news.ycombinator.com/item?id=51146328",
+   "summary": "Last time I posted this, 11 months ago: https://news.ycombinator.com/item?id=46796779 Comments URL: https://news.ycombinator.com/item?id=51146328 Points: 390 # Comments: 823",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=51146328",
+   "date": "2027-01-01T21:04+08:00",
+   "first_seen": "2027-01-02T08:57+08:00"
+  },
+  {
+   "id": "849cb10654c4",
+   "title": "localhost has automatic subdomains",
+   "link": "https://charemza.name/blog/posts/development/tips/subdomains-of-localhost/",
+   "summary": "Hacker News 热度:864 分,196 条评论",
+   "source": "Hacker News 首页(250 分以上)",
+   "topic": "AI 工具",
+   "comments": "https://news.ycombinator.com/item?id=51146184",
+   "date": "2027-01-01T20:46+08:00",
+   "first_seen": "2027-01-02T08:57+08:00"
+  },
+  {
+   "id": "6b70f554c118",
+   "title": "Quoting Ben Collins",
+   "link": "https://simonwillison.net/2027/Jan/1/ben-collins/",
+   "summary": "The best New Years Resolution I ever had was the year when I vowed if an article, song, joke, painting, TV show, movie, or anything moved me in some new or real way, I'd make a real effort to reach out to that person and let them know it made my life better. Many responded. It always made their day. A lot of people assume people making stuff are constantly getting drowned in compliments. It's actually a pretty negative world out there recently! You could really convince somebody to keep going…",
+   "source": "Simon Willison",
+   "topic": "AI 工具",
+   "comments": null,
+   "date": "2027-01-01T09:39+08:00",
+   "first_seen": "2027-01-02T08:57+08:00"
+  },
   {
    "id": "2a29cf60f50d",
    "title": "unkernel",
@@ -160,7 +248,7 @@
    "id": "bb234a031287",
    "title": "River-1-Base: 2.66T-parameter open-weight model",
    "link": "https://river.ai/river-1-base",
-   "summary": "Hacker News 热度:559 分,132 条评论",
+   "summary": "https://x.com/river_ai_inc/status/2138699338805301254 Comments URL: https://news.ycombinator.com/item?id=51136885 Points: 1075 # Comments: 263",
    "source": "Hacker News 首页(250 分以上)",
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=51136885",
@@ -209,6 +297,17 @@
    "topic": "AI 工具",
    "comments": "https://news.ycombinator.com/item?id=51130763",
    "date": "2026-12-31T18:11+08:00",
+   "first_seen": "2027-01-01T09:03+08:00"
+  },
+  {
+   "id": "2b4060367be5",
+   "title": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
+   "link": "https://huggingface.co/blog/agentic-resource-discovery",
+   "summary": "",
+   "source": "Hugging Face Blog",
+   "topic": "AI 工具",
+   "comments": null,
+   "date": "2026-12-31T08:00+08:00",
    "first_seen": "2027-01-01T09:03+08:00"
   },
   {
@@ -331,17 +430,6 @@
    "comments": null,
    "date": "2026-12-30T08:00+08:00",
    "first_seen": "2026-12-31T08:57+08:00"
-  },
-  {
-   "id": "2b4060367be5",
-   "title": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
-   "link": "https://huggingface.co/blog/agentic-resource-discovery",
-   "summary": "",
-   "source": "Hugging Face Blog",
-   "topic": "AI 工具",
-   "comments": null,
-   "date": "2026-12-30T08:00+08:00",
-   "first_seen": "2027-01-01T09:03+08:00"
   },
   {
    "id": "57704aa3d94a",
@@ -5415,83 +5503,6 @@
    "first_seen": "2026-12-04T08:54+08:00"
   },
   {
-   "id": "50ff4b57d126",
-   "title": "Unity and Google Play launch free game developer training in Nigeria, South Africa, and Kenya",
-   "link": "https://unity.com/blog/google-play-unity-program",
-   "summary": "Free Unity Certified Associate training for aspiring game developers in Nigeria, South Africa and Kenya, from Unity and Google Play. Apply by December 13, 2026.",
-   "source": "Unity Blog",
-   "topic": "游戏开发",
-   "comments": null,
-   "date": "2026-12-03T08:00+08:00",
-   "first_seen": "2026-12-04T08:54+08:00"
-  },
-  {
-   "id": "080fa5ee9010",
-   "title": "What happens when AI can test your machine software?",
-   "link": "https://unity.com/blog/ai-plc-testing-unity-digital-twin",
-   "summary": "AI can adjust PLC code. A Unity-based digital twin tests it against modeled machine physics before the real machine exists. See how neexo combines the two.",
-   "source": "Unity Blog",
-   "topic": "游戏开发",
-   "comments": null,
-   "date": "2026-12-03T08:00+08:00",
-   "first_seen": "2026-12-04T08:54+08:00"
-  },
-  {
-   "id": "065862a889d2",
-   "title": "Designing Greak 2: Alliance of the Storms for solo, local, and online co-op",
-   "link": "https://unity.com/blog/greak-2-unity-solo-local-online-co-op",
-   "summary": "Discover how Navegante uses Unity and Photon Fusion to build Greak 2 for solo, local, and online co-op, with shared systems and optimized performance.",
-   "source": "Unity Blog",
-   "topic": "游戏开发",
-   "comments": null,
-   "date": "2026-12-03T08:00+08:00",
-   "first_seen": "2026-12-04T08:54+08:00"
-  },
-  {
-   "id": "280b51e2599d",
-   "title": "Datasette Charts: Datasette Advent Day 2",
-   "link": "https://simonwillison.net/2026/Dec/2/datasette-charts/",
-   "summary": "Datasette Charts: Datasette Advent Day 2 Datasette Charts is a brand new plugin for Datasette, which suggests charts automatically based on the shape of your data. I recorded a new video demo where I take iNaturalist sightings of brown pelicans and explore them using maps, line charts, bar charts, calendar heatmaps and box charts. Tags: visualization , youtube , datasette , datasette-charts",
-   "source": "Simon Willison",
-   "topic": "AI 工具",
-   "comments": null,
-   "date": "2026-12-03T07:59+08:00",
-   "first_seen": "2026-12-03T08:55+08:00"
-  },
-  {
-   "id": "35a4a0c48f0b",
-   "title": "Post Quantum WireGuard, WireGuard v2, ongoing AI discoveries, and so forth",
-   "link": "https://lists.zx2c4.com/pipermail/wireguard/2026-December/009817.html",
-   "summary": "Hacker News 热度:427 分,98 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50736464",
-   "date": "2026-12-03T05:26+08:00",
-   "first_seen": "2026-12-03T08:55+08:00"
-  },
-  {
-   "id": "57fe2960deb8",
-   "title": "Anthropic and OpenAI should release their secret internal models",
-   "link": "https://www.dwarkesh.com/p/no-internal-external-gap",
-   "summary": "Hacker News 热度:512 分,332 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50735572",
-   "date": "2026-12-03T04:28+08:00",
-   "first_seen": "2026-12-03T08:55+08:00"
-  },
-  {
-   "id": "8e188fa8690f",
-   "title": "datasette 1.0a47",
-   "link": "https://simonwillison.net/2026/Dec/2/datasette/",
-   "summary": "Release: datasette 1.0a47 Several neat new features in today's Datasette alpha: Incoming many-to-one rows are now represented on the table page in the same way as many-to-many rows in Datasette 1.046 . You can now re-arrange the order in which columns are shown on the table in a way that mixes the relationship columns with the regular table content. Previously the relationships always came at the end. On desktop, table columns can be dragged relative to each other, rather than having to use a…",
-   "source": "Simon Willison",
-   "topic": "AI 工具",
-   "comments": null,
-   "date": "2026-12-03T04:09+08:00",
-   "first_seen": "2026-12-03T08:55+08:00"
-  },
-  {
    "id": "31db0addea8e",
    "title": "Shader Model 6.10 is now in retail: AMD support for Agility SDK 1.621 and DirectStorage 1.4",
    "link": "https://gpuopen.com/learn/amd-directx12-agility-sdk-december-2026/",
@@ -5500,127 +5511,6 @@
    "topic": "图形渲染",
    "comments": null,
    "date": "2026-12-03T04:00+08:00",
-   "first_seen": "2026-12-03T08:55+08:00"
-  },
-  {
-   "id": "cd5cfcf9bf18",
-   "title": "What to Make of the NSA Advisory",
-   "link": "https://words.filippo.io/nsa-advisory/",
-   "summary": "Hacker News 热度:526 分,155 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50734452",
-   "date": "2026-12-03T03:24+08:00",
-   "first_seen": "2026-12-03T08:55+08:00"
-  },
-  {
-   "id": "9ba68550035d",
-   "title": "Undead Labs links up with Star Wars: Galactic Racer publisher Secret Mode to release State of Decay 3",
-   "link": "https://www.gamedeveloper.com/business/state-of-decay-3-links-up-with-star-wars-galactic-racer-publisher-secret-mode",
-   "summary": "State of Decay 3, the former Xbox Game Studios title, will now be published by Secret Mode with an Early Access launch in March.",
-   "source": "Game Developer",
-   "topic": "游戏开发",
-   "comments": null,
-   "date": "2026-12-03T03:13+08:00",
-   "first_seen": "2026-12-04T08:54+08:00"
-  },
-  {
-   "id": "b75288d7f257",
-   "title": "Boost Protein Expression and Predict Variant Effects with CodonFM 5B",
-   "link": "https://developer.nvidia.com/blog/boost-protein-expression-and-predict-variant-effects-with-codonfm-5b/",
-   "summary": "Different RNA sequences can encode the same protein but produce different amounts, making sequence selection a major challenge for therapeutic RNA design. The...",
-   "source": "NVIDIA Technical Blog",
-   "topic": "图形渲染",
-   "comments": null,
-   "date": "2026-12-03T02:00+08:00",
-   "first_seen": "2026-12-03T08:55+08:00"
-  },
-  {
-   "id": "e44cefc8bfa2",
-   "title": "The end of freelance web development",
-   "link": "https://marcarea.com/weblog/2026/11/04/ai-and-me",
-   "summary": "Hacker News 热度:335 分,295 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50732864",
-   "date": "2026-12-03T02:00+08:00",
-   "first_seen": "2026-12-03T08:55+08:00"
-  },
-  {
-   "id": "fe2c828febf8",
-   "title": "MindsEye developer Build a Rocket Boy reportedly suing YouTuber for alleged sabotage",
-   "link": "https://www.gamedeveloper.com/pc/mindseye-developer-build-a-rocket-boy-reportedly-suing-youtuber-for-alleged-sabotage",
-   "summary": "Update: Build a Rocket Boy silently removes MindsEye content targeting YouTuber the studio is suing.",
-   "source": "Game Developer",
-   "topic": "游戏开发",
-   "comments": null,
-   "date": "2026-12-03T01:07+08:00",
-   "first_seen": "2026-12-04T08:54+08:00"
-  },
-  {
-   "id": "3726a1bcbe28",
-   "title": "Post-Training NVIDIA Nemotron to Increase Accuracy in Your Scientific Domain",
-   "link": "https://developer.nvidia.com/blog/post-training-nvidia-nemotron-to-increase-accuracy-in-your-scientific-domain/",
-   "summary": "Agentic AI is reshaping scientific research and innovation. Researchers communicate complex scientific hypotheses in natural language and let autonomous agents...",
-   "source": "NVIDIA Technical Blog",
-   "topic": "图形渲染",
-   "comments": null,
-   "date": "2026-12-03T01:00+08:00",
-   "first_seen": "2026-11-17T08:51+08:00"
-  },
-  {
-   "id": "aa8d540101d4",
-   "title": "Introducing MolmoWeb 2: Advancing open visual web agents with reinforcement learning",
-   "link": "https://huggingface.co/blog/allenai/molmoweb2",
-   "summary": "",
-   "source": "Hugging Face Blog",
-   "topic": "AI 工具",
-   "comments": null,
-   "date": "2026-12-02T23:59+08:00",
-   "first_seen": "2026-12-03T08:55+08:00"
-  },
-  {
-   "id": "f248a652eb6d",
-   "title": "NSA advises immediate transition to post-quantum cryptography",
-   "link": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/",
-   "summary": "Hacker News 热度:1580 分,859 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50730738",
-   "date": "2026-12-02T23:52+08:00",
-   "first_seen": "2026-12-03T08:55+08:00"
-  },
-  {
-   "id": "89cfb54c0340",
-   "title": "Nvidia partners with SpaceX to launch datacenters into space",
-   "link": "https://www.nextplatform.com/compute/2026/12/02/nvidia-partners-with-spacex-to-launch-datacenters-into-space/5313880",
-   "summary": "Hacker News 热度:305 分,873 条评论",
-   "source": "Hacker News 首页(250 分以上)",
-   "topic": "AI 工具",
-   "comments": "https://news.ycombinator.com/item?id=50730556",
-   "date": "2026-12-02T23:41+08:00",
-   "first_seen": "2026-12-03T08:55+08:00"
-  },
-  {
-   "id": "f7ad6d5d7d37",
-   "title": "Run Low-Latency Quantum Workloads on NVIDIA Groq 3 LPX",
-   "link": "https://developer.nvidia.com/blog/run-low-latency-quantum-workloads-on-nvidia-groq-3-lpx/",
-   "summary": "Designed for low-latency AI inference, the language processing units (LPUs) within NVIDIA Groq 3 LPX offer a new approach to quantum error correction decoding....",
-   "source": "NVIDIA Technical Blog",
-   "topic": "图形渲染",
-   "comments": null,
-   "date": "2026-12-02T23:10+08:00",
-   "first_seen": "2026-12-03T08:55+08:00"
-  },
-  {
-   "id": "d37ae7d73212",
-   "title": "EVA-Bench Goes Multilingual: What English Scores Don't Tell You",
-   "link": "https://huggingface.co/blog/ServiceNow-AI/eva-bench-goes-multilingual",
-   "summary": "",
-   "source": "Hugging Face Blog",
-   "topic": "AI 工具",
-   "comments": null,
-   "date": "2026-12-02T23:06+08:00",
    "first_seen": "2026-12-03T08:55+08:00"
   },
   {
@@ -5886,28 +5776,6 @@
    "comments": null,
    "date": "2026-11-04T02:00+08:00",
    "first_seen": "2026-11-04T09:04+08:00"
-  },
-  {
-   "id": "5c84663b03f7",
-   "title": "NO LAW: Crafting a living, breathing cyber-noir world with UE5",
-   "link": "https://www.unrealengine.com/developer-interviews/no-law-crafting-a-living-breathing-cyber-noir-world-with-ue5",
-   "summary": "Discover how Neon Giant used UE5 to craft NO LAW , a first-person cyber-noir immersive shooter with stunning detail and realism. The studio says this level of polish would have been impossible for a team of their size without Unreal Engine.",
-   "source": "Unreal Engine 官方",
-   "topic": "图形渲染",
-   "comments": null,
-   "date": "2026-11-03T08:00+08:00",
-   "first_seen": "2026-11-04T09:04+08:00"
-  },
-  {
-   "id": "3bf1f8b6e99d",
-   "title": "Rivian brings Ghostbusters universe to Halloween Mode, with real-time visuals in Unreal Engine",
-   "link": "https://www.unrealengine.com/news/rivian-brings-ghostbusters-universe-to-halloween-mode-with-real-time-visuals-in-unreal-engine",
-   "summary": "Who you gonna call? Rivian brings Ghostbusters universe to life with its Halloween Mode, featuring Slimer, Mini-Pufts, and spooky surprises—all powered by real-time 3D graphics created in Unreal Engine 5.",
-   "source": "Unreal Engine 官方",
-   "topic": "图形渲染",
-   "comments": null,
-   "date": "2026-11-02T23:48+08:00",
-   "first_seen": "2026-10-31T09:00+08:00"
   }
  ]
 }

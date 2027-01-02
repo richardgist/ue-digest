@@ -2,7 +2,7 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
 <title>每日精选</title><link>https://richardgist.github.io/ue-digest/picks/</link>
 <description>每天一批有用的输入:效率方法、好用的工具、前沿信息(科技 / AI / 游戏开发 / 图形 / 编程)</description><language>zh-CN</language>
-<lastBuildDate>Fri, 01 Jan 2027 09:27:33 +0800</lastBuildDate>
+<lastBuildDate>Sat, 02 Jan 2027 08:57:19 +0800</lastBuildDate>
 <atom:link href="https://richardgist.github.io/ue-digest/picks/feed.xml" rel="self" type="application/rss+xml"/>
 <item><title>每日精选 2027-01-01(5 条)</title><link>https://richardgist.github.io/ue-digest/picks/2027-01-01.html</link><guid isPermaLink="true">https://richardgist.github.io/ue-digest/picks/2027-01-01.html</guid><pubDate>Fri, 01 Jan 2027 09:00:00 +0800</pubDate><description>&lt;ul&gt;&lt;li&gt;[前沿] &lt;a href=&quot;https://jason.today/radiance-sweeping-post&quot;&gt;Radiance Sweeping：用逐像素方向扫描做与场景、历史帧无关的 2D 全局光照，作者称 3080 Ti 上 4K 低于 6 ms&lt;/a&gt;(jason.today)&lt;br&gt;【解决什么问题】
 2D 全局光照如果对每个像素沿很多方向发射线，代价高；Radiance Cascades 一类做法会先建距离场，一次跳过很多像素。作者提出 Radiance Sweeping：回到每次只走一个像素，但把相邻像素已经算过的入射光复用下来，做成可以整列并行的扫描。

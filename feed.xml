@@ -2,8 +2,111 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
 <title>UE 日报阅读站</title><link>https://richardgist.github.io/ue-digest/</link>
 <description>每日筛选 Unreal Engine 渲染 / HLOD / 移动端优化资料</description><language>zh-CN</language>
-<lastBuildDate>Fri, 01 Jan 2027 09:27:33 +0800</lastBuildDate>
+<lastBuildDate>Sat, 02 Jan 2027 08:57:18 +0800</lastBuildDate>
 <atom:link href="https://richardgist.github.io/ue-digest/feed.xml" rel="self" type="application/rss+xml"/>
+<item><title>第 2027-01-02 期(5 条)</title><link>https://richardgist.github.io/ue-digest/issues/2027-01-02.html</link><guid isPermaLink="true">https://richardgist.github.io/ue-digest/issues/2027-01-02.html</guid><pubDate>Sat, 02 Jan 2027 08:42:00 +0800</pubDate><description>&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://devcol.net/blog/2027-01-01-pseudo-camera-fade-props-by-size-object-type-trace-nanite-pixel-programmable-distance&quot;&gt;技术博客：第三人称镜头被栏杆和箱子顶到角色跟前——按尺寸在关卡加载时把小道具改成可淡出，首张地图 660 个网格里分出 289 个；Masked Nanite 的像素可编程距离限制到 1000 cm 后，NaniteVisBuffer 从 0.70 ms 回到 0.59 ms&lt;/a&gt;(DevCol 开发日志（In Goo Lee / in9，游戏 PSEUDO） · 原文写 UE5，未标注具体小版本)&lt;br&gt;【解决什么问题】
+第三人称动作游戏里，玩家背靠栏杆、箱子或短柱时，弹簧臂会撞上这些小道具，镜头被推到角色跟前。作者在第一张地图测到：镜头从正常距离收到大约 72 cm，角色自身几乎完全淡出（淡出值 0.92），画面只剩一团外套，看不见战斗。项目里原本可以给单个道具手工挂“镜头挡住就淡出”的组件，但走廊两侧的碎石、栏杆和 1 到 2.4 m 高的短柱有几百个，几乎都没被标记。没标记的道具就退回最差的行为：镜头被顶近，角色消失。作者因此改了默认规则：小道具自动淡出，手工组件改成例外。
+
+【应用场景】
+适合第三人称、镜头用弹簧臂、场景里有大量低矮栏杆、箱子、短柱的 UE5 项目，尤其是关卡设计师来不及逐个标记遮挡物的情况。不适合直接套用尺寸阈值的情况：地板、台阶、坡道虽然矮，如果不再挡住镜头，玩家抬头时镜头会沉进地面，所以必须继续阻挡。隐藏在游戏中的网格也不该淡出，它们往往是看不见的墙，淡出后会露出一条看起来仍被堵住的路。实例化网格、层级实例化网格和植被被跳过。运行时生成、又没有挂角色组件的道具不会被分类。作者还没测打包版本。目标点是胶囊中心和头部，只挡住腿的道具仍保持不透明。
+
+【技术要点】
+以下数字都来自作者 In Goo Lee 在 PSEUDO 里的记录。
+- 分类只在关卡 BeginPlay 以及流送关卡加入时做一次，不逐帧运行。第一张地图 660 个网格，一次耗时 1.3 到 1.9 ms。其中 289 个被分成淡出对象。
+- 尺寸用网格自身包围盒乘以世界缩放，并把最接近竖直的那根轴当作“上”，另外两根当作俯视的长和宽，这样倒下的柱子不会因为世界对齐包围盒被判成很高。
+- 作者给出的规则（厘米）：小道具高度 ≤ 300 且长度 ≤ 400 则淡出；柱子宽度 ≤ 150 且高度 ≤ 1500 则淡出；扁平物体高度 &amp;lt; 30，或高度 &amp;lt; 0.35 × 长度，则继续阻挡；其余继续阻挡。阈值放在 UDeveloperSettings 里，可在项目设置中改。
+- 另有角色组件可强制阻挡或强制淡出，用来处理地图边缘、藏东西的墙，或按尺寸本该阻挡、但设计上仍要淡出的大物件。
+- 淡出对象在本地把 Camera 通道改成 Ignore，弹簧臂就能穿过去。这个项目的 Camera 通道只给镜头臂用。专用服务器不创建这个子系统；Listen Server 只为房主镜头分类，每个客户端为自己的镜头分类。测试里一个客户端站在强制淡出的墙边，客户端上这面墙淡到 0.80，服务器上同一面墙仍是 0。
+- 道具忽略 Camera 通道后，按通道做的镜头射线也打不中它。改用对象类型查询：每帧两条线，从镜头到胶囊中心和到头部，再在镜头处做一个半径 12 cm 的球体重叠，处理镜头已经伸进道具的情况。查询次数固定为 3，不随道具数量增加。
+- 淡出沿用更早的做法：自定义原始数据第 0 槽驱动材质抖动，目标 0.8，速度每秒 4，按真实时间。不能抖动的材质曾用 SetHiddenInGame 直接隐藏，会突然消失；后来这些道具都换成了可抖动材质。
+- 为了抖动，材质要变成 Masked。Masked 的 Nanite 网格无论在哪里绘制，都会走更慢的像素可编程光栅化，但淡出只发生在镜头附近。第一版让起始视角的 NaniteVisBuffer 从 0.59 ms 升到 0.70 ms。之后在分类时，给带抖动材质的淡出对象把 NanitePixelProgrammableDistance 设为 1000 cm，给用了抖动材质但从不淡出的网格设为 1 cm，并且只改原本没设过距离的对象。这样 NaniteVisBuffer 回到 0.59 ms。
+- 作者在 1080p、High 画质、同一构建上前后对比：未做淡出时，起始视角 16.39 / 16.43 ms，战斗视角 15.26 / 15.37 ms，起始视角 NaniteVisBuffer 0.59 ms。改成 Masked 但未限制光栅距离时，起始视角 16.52 到 16.61 ms，战斗视角 15.48 到 15.65 ms，NaniteVisBuffer 0.70 ms。最终起始视角 16.54 / 16.49 ms，战斗视角 15.38 / 15.54 ms，NaniteVisBuffer 0.59 ms。起始视角比最初高 0.06 到 0.11 ms，落在作者允许的 0.3 ms 内。
+- 开头那根栏杆处，镜头保持完整的 534 cm，栏杆淡到 0.80，角色淡出保持 0。一块 545 × 520 × 234 cm 的大石头仍把镜头推近到 264 cm，没有淡出，镜头也没有进入网格内部。
+- 另一个坑：测试地图里有一个使用玩家角色类、但由 AI 驱动的同伴。在服务器上这个 pawn 算本地控制，它的镜头组件每帧也跑淡出逻辑，并按自己的视角把道具淡回来。旧的手工标记箱子因此停在 0.20 到 0.28，到不了 0.8。在镜头组件 Tick 里加上 IsPlayerControlled() 之后，箱子到达 0.80。
+
+【怎么工作的】
+1. 关卡开始时扫一遍已放置的静态网格。只有可见、没有在游戏中隐藏、有查询碰撞、会阻挡 Camera 通道、且不属于 pawn 的网格才进入判断。
+2. 按网格局部尺寸判断它是小道具、细柱、扁平地面，还是应该继续挡住镜头的大物体。设计师可以用组件覆盖这个判断。
+3. 被判定为淡出对象的网格，只在本地把 Camera 通道改成 Ignore。弹簧臂不再撞上它，镜头就能停在原来的距离。
+4. 因为通道射线也看不见这些道具，镜头每帧改用对象类型的两条线和一个小球，找出挡在镜头和角色之间、或已经包住镜头的淡出对象。
+5. 找到的对象用自定义原始数据把材质抖到 0.8，玩家仍能看见角色和战斗，道具本身变成半透明的抖动，而不是把镜头推到脸上。
+6. 抖动需要 Masked。Masked Nanite 会提高远处也要走的像素可编程光栅成本，所以用 NanitePixelProgrammableDistance 把这条慢路径限制在镜头附近，避免“什么都没淡出时也更贵”。&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://github.com/call-me-sensei-app/unreal-engine/releases/tag/5.9.0-opt-v2.0.0&quot;&gt;开源分支 5.9.0-opt-v2.0.0：把 UE6 开发分支上的移动端渲染能力回移到 UE 5.9——移动端延迟渲染里的 Lumen GI、默认关闭的移动端 TSR，以及 Apple M5 Max 上 1080p 的对照测量&lt;/a&gt;(GitHub 独立维护分支 call-me-sensei-app/unreal-engine（非 Epic 官方发布） · 基于 UE 5.9 的独立分支 5.9.0-opt-v2.0.0，含从公开 ue6-main 回移的改动)&lt;br&gt;【解决什么问题】
+移动端想要接近桌面的动态全局光照、更稳的抗锯齿和局部光阴影，但桌面那套 SM5/SM6 的完整 Lumen 在手机和移动渲染路径上成本高，很多移动项目只能退回更简单的光照。这个独立分支把公开的 UE6 开发分支里已经出现的移动端渲染改动回移到 UE 5.9，让移动延迟渲染路径也能开实时 Lumen GI，并补上移动端 TSR、移动端 GTAO 等选项。它不是 Epic 官方版本，路线图自己写明与 Epic 无隶属关系。
+
+【应用场景】
+适合已经在用或评估这个 5.9 优化分支、目标是中端手机、移动延迟渲染、并且能接受非官方分支的项目。路线图称移动延迟 Lumen 面向中端和 4 GB 内存手机，并且不依赖桌面 SM5/SM6。不适合直接当成官方 5.9 或已发布 UE6 的功能说明：这些是分支维护者的回移和测量。标签里的对照跑在 Apple M5 Max 上，不是手机真机，不能把 106.6 FPS 理解成手机帧率。移动端 TSR 和移动端 GTAO 默认关闭。风格化卡通 GI 也是可选，默认保持写实结果。
+
+【技术要点】
+数字来自该标签说明和同标签下的 docs/ROADMAP.md，测量者是分支维护者。
+- 标签称这是第一次 UE6 回移发布，相对 v1.9.2 有 34 个提交。
+- 移动延迟渲染的多通道路径加入 Lumen GI，开关为 r.Mobile.Lumen。路线图描述为实时辐照度场采集 GI 加粗糙高光。
+- 移动端 TSR 记为 mTSR，通过 r.Mobile.AntiAliasing 4 打开。路线图写它是移动端 HDR 的单通道时间升频，相对 Arm ASR 的 GPU 时间少 25.7%、内存少 15.7 MiB，比移动端 TAA 更锐，支持 Vulkan、GLES3.1 和 Metal，默认关闭。
+- 移动端 GTAO 记为 mGTAO，r.AmbientOcclusion.Method 1，作为移动端 SSAO 的替代，默认关闭。
+- 标签还写了 Lumen Radiance Cache：全局着色器减少 14.8%，ProbeTraceTileData 缩小到原来的四分之一，并使用 32 桶优先级直方图。
+- 标签中的 1920×1080 Lumen 对照：Apple M5 Max，180 帧稳态，ScreenPercentage=100，AA=0。移动 ES3.1 Lumen GI 为 GPU 3.50 ms、106.6 FPS、渲染目标池 665.9 MB（67 个渲染目标）、着色器 2.32 MB、峰值内存 3,695 MB。桌面 SM6 完整 Lumen（含屏幕探针采集和反射）为 GPU 9.09 ms、40.6 FPS、渲染目标池 1,224.7 MB（158 个渲染目标）、着色器 5.15 MB、峰值内存 4,677 MB。标签给出的对比是 GPU 快 2.60 倍、帧率 2.63 倍、渲染目标池少 558.8 MB（45.6%）、内存少 982 MB、着色器少 55.0%。同一标签也写明：相对没有 Lumen 的移动延迟渲染 1.27 ms，移动 Lumen GI 多 2.23 ms GPU。
+- 同一发布还包含移动端多通道延迟渲染的局部光阴影过滤、缺少单通道立方体贴图层输出时的 3×2 二维阴影图集点光回退，以及 Android Swappy 显示时序修正。这些是路线图列出的已落地项。
+
+【怎么工作的】
+1. 桌面完整 Lumen 依赖较高的特性级别和更大的渲染目标、着色器集合。移动设备往往走 ES3.1 和移动延迟渲染，不能直接承担同一套成本。
+2. 这个分支把移动延迟的多通道渲染接上 Lumen 的辐照度场采集，使动态 GI 可以在移动渲染路径里计算，而不要求桌面 SM5/SM6。
+3. 代价仍然存在：维护者自己的数字显示，打开移动 Lumen GI 后，GPU 时间从无 Lumen 的 1.27 ms 增加到 3.50 ms。它比桌面完整 Lumen 的 9.09 ms 低，但不是免费的。
+4. 移动端 TSR 用单通道时间升频，在更低的内部开销下做抗锯齿和升频；默认关闭，需要显式选择。
+5. 因为测量平台是 Apple M5 Max，判断手机是否划算，还要在目标手机上重测，不能直接搬这组帧率。&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://github.com/call-me-sensei-app/unreal-engine/blob/5.9.0-opt-v2.0.0/docs/ROADMAP.md&quot;&gt;开源分支路线图：World Partition HLOD 在源格子还没流送进来时出现空洞或突然弹出——可选开关 HideForPendingSourceCells 用子 HLOD 回退；编辑器推迟为仍在编译的网格创建碰撞后，991 个 HLOD 的开放世界冷启动从 238 秒降到 20 秒&lt;/a&gt;(GitHub 独立维护分支 call-me-sensei-app/unreal-engine 的公开路线图（非 Epic 官方） · UE 5.9 独立分支 5.9.0-opt-v2.0.0；路线图标注为 UE6 回移)&lt;br&gt;【解决什么问题】
+World Partition 开放世界里，远处用 HLOD 代替尚未加载的源格子。源格子还在流送、真正的 Actor 还没准备好时，HLOD 和源内容的交接可能出现空洞，或者远处代理突然弹出。另一边是编辑器：打开大型开放世界时，如果为仍在编译的 HLOD 网格立刻创建碰撞，冷启动会被拖得很长。路线图把这两件事都列为已落地的 HLOD 修正。
+
+【应用场景】
+适合使用 World Partition HLOD 的开放世界，并且愿意使用这个非官方 5.9 分支的项目。运行时开关和编辑器开关在路线图里都写成 opt-in，也就是默认不改变原行为。不适合把它理解成官方 5.9 已经包含的修复。路线图没有给出运行时空洞的帧时间或出现次数，只说明这个回退用来消除源格子流送期间的 HLOD 弹出或空洞。编辑器数字来自一张含 991 个 HLOD 的开放世界地图，其他项目的冷启动时间不能直接套用。
+
+【技术要点】
+来源是该分支 docs/ROADMAP.md 中 “Open-World World Partition HLOD” 一条，维护者记录。
+- 运行时：可选开关 wp.Runtime.HLOD.HideForPendingSourceCells，加上 IWorldPartitionHLODObject::IsVisible 的子 HLOD 回退。路线图写它用于消除源格子仍在流送进来时的 HLOD 弹出或空洞。对应提交标注为 95b99e45d 和 45fb8fa69。
+- 编辑器：可选开关 wp.Editor.HLOD.DeferEditorCollisionForCompilingMeshes。路线图写它把一张 991 个 HLOD 的开放世界地图的冷启动从 238 秒降到 20 秒。
+- 同一条还列出 UHLODLayer::DoesRequireWarmup() 在 Custom builder 为空时的崩溃修复，以及 UWorldPartitionEditorSpatialHash::ForEachIntersectingActor 的 Cook 崩溃修复。
+- 这些改动包含在 2027-01-02 香港时间发布的 5.9.0-opt-v2.0.0 中。
+
+【怎么工作的】
+1. 远处格子没加载时，玩家看到的是 HLOD 代理。源格子开始流送后，代理和真实内容要交接。
+2. 如果源格子还处于 pending，交接窗口里可能既没有稳定的代理，也没有完整的源内容，远处就会出现空洞，或者代理突然出现、消失。
+3. 路线图给出的做法是打开 wp.Runtime.HLOD.HideForPendingSourceCells，并让 HLOD 对象的可见性判断在这时回退到子 HLOD，让这段等待期间仍有一层可用的远处表示，而不是留下空洞。
+4. 编辑器冷启动的另一条路径是：HLOD 网格还在编译时就创建碰撞，会把打开地图的时间拉长。推迟到网格编译完成后再做编辑器碰撞，路线图记录的那张 991 个 HLOD 地图从 238 秒降到 20 秒。
+5. 两个开关都是可选的，便于先在自己的地图上对比打开前后，而不是默认改变所有项目。&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://github.com/call-me-sensei-app/unreal-engine/releases/tag/5.9.0-opt-v1.9.1&quot;&gt;开源分支 5.9.0-opt-v1.9.1：浏览器里跑 UE 的单线程双 RHI 宿主——压缩后 597.1 KiB，不依赖 SharedArrayBuffer 和 COOP/COEP，WebGPU 不可用时自动退到 WebGL2；维护者在 16 个小游戏上跑了 64 次&lt;/a&gt;(GitHub 独立维护分支 call-me-sensei-app/unreal-engine（非 Epic 官方发布） · UE 5.9 独立分支 5.9.0-opt-v1.9.1，面向 Wasm / 浏览器)&lt;br&gt;【解决什么问题】
+把 Unreal 游戏放到浏览器里，常见障碍是多线程 Wasm 需要 SharedArrayBuffer，而 SharedArrayBuffer 又要求站点配置 COOP/COEP 响应头。很多托管环境、嵌入页面或小游戏站点给不了这些头，引擎就起不来。另外浏览器不一定有 WebGPU，只准备一条渲染后端时，不支持的设备会直接失败。v1.9.1 的标签说明针对的是一个单线程、同时带 WebGPU 和 WebGL2 的宿主运行时。
+
+【应用场景】
+适合想把 UE 5.9 内容发到浏览器、尤其是小游戏或嵌入页面，并且无法设置跨域隔离头的情况。标签把它称为 Floor 0 的 UE59SceneHost，单线程双 RHI。不适合需要完整多线程 UE Web 构建能力的项目：标签同时提到对原有 pthread 的 UE59WebSeed 做了回归，说明单线程宿主和带 pthread 的种子构建是两条路径。它也是非官方分支。标签没有说明这 16 个小游戏的画面复杂度，所以 120 FPS 和 1,804 FPS 不能当成任意 UE 网页游戏的性能。
+
+【技术要点】
+全部来自标签 5.9.0-opt-v1.9.1 的说明，测量者为分支维护者。
+- 单线程双 RHI 运行时压缩后 597.1 KiB（Br-11）。
+- 不使用 SharedArrayBuffer，也不要求 COOP/COEP。
+- 自动选择：先 WebGPU，不行再 WebGL2。
+- 标签列出 6 项 Wasm/RHI 平台修复：FWasmNullPlatformFile；bNoPthread 下的 SleepInfinite，以及 wasm64-nothread 的 BuildThirdParty；RHIResizeViewport 保护；外部视频和 DOM 纹理的零拷贝上传；预乘透明画布合成；内置着色器平台回退。
+- 验证范围：16 个在线小游戏，共 64 次运行。垂直同步下 120 FPS，未封顶的 WebGPU 中位 1,804 FPS，Wasm 堆 32 MiB，错误和警告为 0。
+
+【怎么工作的】
+1. 多线程浏览器构建要把共享内存暴露给页面，浏览器因此要求 COOP/COEP。宿主如果改成单线程，就不需要 SharedArrayBuffer，也就不需要这组响应头。
+2. 同一个宿主里同时放入 WebGPU 和 WebGL2 两条 RHI。启动时先尝试 WebGPU，设备或浏览器不支持时再落到 WebGL2，避免只有一条后端时整页失败。
+3. 平台层补上无文件系统、无 pthread 休眠、视口缩放、外部纹理上传和透明画布合成这些浏览器特有的缺口，否则引擎即使启动，画面或资源也可能不对。
+4. 维护者用 16 个小游戏、64 次运行检查这条路径能起来、能画，并且没有报错。这些帧率是那组小游戏上的结果，只说明这条运行时在该测试里跑通了。&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://forum.babylonjs.com/t/blood-of-babylon-a-webgpu-engine-written-in-blood-100k-moving-boxes-at-about-half-a-millisecond-on-the-gpu/65461&quot;&gt;Web 游戏引擎：Blood of Babylon 用 Blood 语言写的浏览器 WebGPU 引擎——作者自选的 10 万个移动方块场景里，GPU 每帧 0.46–0.52 ms，对照 Babylon.js 9.40 的 0.79–1.70 ms；作者同时说明 CPU 优势主要来自方块运动的 SIMD，而不是引擎自身开销&lt;/a&gt;(Babylon.js 论坛（作者 Pryme8） · 浏览器 WebGPU；游戏逻辑用 Blood 编写。对照为 Babylon Lite 1.27 与 Babylon.js 9.40 的 thin instances)&lt;br&gt;【解决什么问题】
+浏览器 3D 游戏如果每帧都在 JavaScript 里决定可见性、绘制顺序，并更新大量物体，CPU 会先成为瓶颈。作者想做的是一个以速度为规则的 WebGPU 引擎：不用的功能不付钱，并且把“看见什么、画什么、按什么顺序画”放到编译成 WASM 的 Blood 里决定。它借用了 Babylon.js 的场景、相机、网格、实例和材质这些概念，但作者写明没有 Babylon 代码，也不是官方 Babylon 项目。
+
+【应用场景】
+适合愿意用 Blood 而不是 JavaScript 写游戏逻辑、目标是浏览器 WebGPU、并且关心大量实例物体 CPU/GPU 开销的网页游戏。同一份游戏还可以在 Windows 上通过 Vulkan 原生运行。试用命令需要 Node 22.2 或更新版本，以及支持 WebGPU 的浏览器。不适合想直接替换现有 Babylon.js 项目的情况：游戏要用 Blood 写，不是 Babylon 的即插即用替代。目前没有 Gaussian splats、WebXR 和 .babylon 文件。作者说项目还早，只在自己的机器上跑过。
+
+【技术要点】
+数字来自作者 Pryme8 在论坛帖中的表格和说明。场景是作者自己选的：100,000 个移动方块、一盏太阳、有阴影、1280×720、Chrome。机器是作者的一台 RTX 5080。
+- Blood of Babylon：GPU 0.46–0.52 ms，CPU 2.5–3.0 ms。
+- Babylon Lite 1.27，thin instances：GPU 0.84–0.88 ms，CPU 6.1–8.6 ms。
+- Babylon.js 9.40，thin instances：GPU 0.79–1.70 ms，CPU 7.2–7.8 ms。
+- 作者特别提醒：这只是一个场景、一台机器。CPU 上的大部分优势来自移动这些方块的数学，WASM 里的 SIMD 对比普通 JavaScript 循环。如果只看引擎自身那部分 CPU 工作，Babylon.js 实际上更快。对比代码在仓库里，作者请别人检查 Babylon 一侧是否设置不当。
+- 帖中列出的已有能力：带 Draco、meshopt 和 KTX2 的 glTF，蒙皮角色， morph 目标；带清漆、光泽、虹彩和折射的 PBR；视野内最多 1,024 盏灯，阴影，反弹光；天空、天气、云、粒子、会扭曲背后画面的玻璃；文字和 GUI 一次绘制；声音、寻路、描边、调试线和 gizmo。
+- 许可为 Apache 2.0。起步命令：npx blood-of-babylon my-game，然后 npm start。只有开始改引擎或游戏时才需要安装 Blood。
+
+【怎么工作的】
+1. 游戏和引擎决策运行在 Blood 编译出的 WASM 中。它决定哪些物体可见、要画哪些、按什么顺序画。
+2. 这些决定被写成一份扁平的绘制列表，再由一个小的 JavaScript 文件提交给 WebGPU。浏览器侧只负责执行这份列表，而不是每帧用 JS 重新组织场景。
+3. 不用的功能不进入这条路径，所以作者说不为用不到的功能付费。
+4. 在作者的 10 万方块测试里，GPU 时间低于两个 Babylon 对照，CPU 时间也更低。但作者把 CPU 差距主要归因于方块运动计算从 JS 循环换成 WASM SIMD，并承认只比较引擎自身 CPU 工作时 Babylon.js 更快。因此这组数字说明的是这个特定场景和这台 RTX 5080，而不是所有网页游戏都会快一倍。&lt;/li&gt;&lt;/ul&gt;</description></item>
 <item><title>第 2027-01-01 期(5 条)</title><link>https://richardgist.github.io/ue-digest/issues/2027-01-01.html</link><guid isPermaLink="true">https://richardgist.github.io/ue-digest/issues/2027-01-01.html</guid><pubDate>Fri, 01 Jan 2027 08:42:00 +0800</pubDate><description>&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://dev.epicgames.com/community/learning/tutorials/5807p/unreal-engine-world-partition-hlods-in-unreal-what-belongs-in-them-how-much-detail-and-how-to-check-yours&quot;&gt;Epic 社区教程：World Partition HLOD 里塞进了远处根本看不见的内容——7 km 开放世界里 97,000 个草实例进了 HLOD，却从未被画出来（620 万三角形）&lt;/a&gt;(Epic Developer Community（PixelMath 社区教程，文末推广自家付费插件 HLOD Advisor） · UE 5.8（作者称行为均对照 5.8 引擎源码核对）)&lt;br&gt;【解决什么问题】
 World Partition 只加载玩家周围加载范围内的格子，范围之外靠预先生成的 HLOD 顶上。问题是默认几乎所有可见的静态网格都会进 HLOD，包括远处小于一个像素的螺栓、关着的房子里的家具、以及在 HLOD 出现之前就已经被剔除的草。这些东西占三角形、贴图和构建时间，玩家在 HLOD 该出现的距离上却看不见。作者举的例子：草在 100 米外被剔除，而很多地图的 HLOD 要到 256 米才开始；如果草被写进实例化 HLOD，它会被存储和加载，但永远不会画出来。在一张 7 km 开放世界地图上，作者统计到 97,000 个这样的草实例，合计 620 万个三角形。
 
@@ -1501,5 +1604,4 @@ Epic（ThomasC_Epic，2026-11-09）：工程以 WebAssembly + WebGPU 在浏览�
 <item><title>第 2026-12-06 期(2 条)</title><link>https://richardgist.github.io/ue-digest/issues/2026-12-06.html</link><guid isPermaLink="true">https://richardgist.github.io/ue-digest/issues/2026-12-06.html</guid><pubDate>Sun, 06 Dec 2026 08:42:00 +0800</pubDate><description>&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://forums.unrealengine.com/t/use-after-free-race-in-nanite-end-when-the-rdg-async-deleter-runs-it-during-the-next-frame-editor-builds-only/2877148&quot;&gt;论坛：UE 5.8.4 用编辑器二进制跑 -game 时，RDG 异步析构会与下一帧抢 Nanite 编辑器 updater 的任务句柄&lt;/a&gt;(Epic 开发者社区论坛 · UE 5.8.4（Launcher；作者称 5.9 Preview 源码里同一段仍在；平台 Windows 11 / D3D12；仅 WITH_EDITOR）)&lt;br&gt;Artif3x 报告：在编辑器构建里用 UnrealEditor.exe -game 运行含 Nanite 网格的关卡时，前台 worker 可能在 UE::Tasks::Private::FTaskBase::TryRetractAndExecute 处读到无效地址并触发 EXCEPTION_ACCESS_VIOLATION。作者的诊断是：RDG 的异步析构器正在销毁上一帧的 FSceneExtensionsUpdaters，而 Nanite::FEditorSceneExtension::FUpdater::End()（NaniteEditor.cpp:479-494）会等待一个任务句柄；此时渲染线程已进入下一帧的 PostSceneUpdate（NaniteEditor.cpp:651），并把同一句柄重新赋值后释放。对象在 FScene::Update（RendererScene.cpp:5620）分配，在 RenderGraphBuilder.cpp:692 异步删除。该路径只存在于 WITH_EDITOR，打包后的游戏不受影响。作者称 5.9 Preview 源码中仍是同一段代码。这次崩溃大约在 87,000 帧里只见到一次，发生前约 3 秒窗口失焦并打开了暂停菜单，但作者未确定失焦是否相关。变通是 r.Nanite.Editor.DrawLists.AsyncUpdates=0；作者明确写了 r.RDG.ParallelDestruction=0 无法避开。&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://forums.unrealengine.com/t/texture-downscale-editor-ui-omits-switch-ios-android-portableconsole-has-no-effect/2877236&quot;&gt;论坛：UEFN 纹理 Downscale 下拉框里的 PortableConsole 对 Switch 1 无效，需写入原始 Switch 键&lt;/a&gt;(Epic 开发者社区论坛 · UEFN 43.x（原文按该版本在 Switch 1 / iOS / Android 真机上验证）)&lt;br&gt;OohWowow 报告：Texture2D 细节面板里，UTexture::Downscale（FPerPlatformFloat）的按平台覆盖下拉框会给出 PortableConsole 这类平台组名称，但把它设成 8.0 后，Nintendo Switch 1 上的 cook 仍按全分辨率显示，没有缩小。作者随后更正：iOS 和 Android 其实可以在下拉框里选到，缺失的是原始平台键 Switch。通过编辑器 Python / MCP 把 raw 键写入后，在真机上符合预期：例如 (Default=0.0,PerPlatform=((&amp;quot;Switch&amp;quot;,8.0))) 会在 Switch 1 上明显缩小，PC 仍保持全分辨率；&amp;quot;IOS&amp;quot; 和 &amp;quot;Android&amp;quot; 也在真机上验证过。作者称这是避免 Switch 1 和移动端 OOM、同时不降低 PC / 主机画质的高杠杆手段，在他们的一个岛上为 UI 纹理省下约 88 MiB。另外两个静默陷阱：除非 Mip Gen Settings 为 NoMipmaps，否则 Downscale 会被忽略，且对 Texture2DArray 也会被忽略；若缩小后的边长不能被 4 整除，块压缩格式（如 BC7）会静默退回未压缩的 BGRA8，内存不降反升。该报告已建立 FORT-1208459，状态为 Unconfirmed。&lt;/li&gt;&lt;/ul&gt;</description></item>
 <item><title>第 2026-12-05 期(1 条)</title><link>https://richardgist.github.io/ue-digest/issues/2026-12-05.html</link><guid isPermaLink="true">https://richardgist.github.io/ue-digest/issues/2026-12-05.html</guid><pubDate>Sat, 05 Dec 2026 08:42:00 +0800</pubDate><description>&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://real-mrbeam.github.io/2026/11/25/Preemptive-UDIM-Atlases.html&quot;&gt;技术博客：用共享 UDIM 图集把植被、树木、构件各收成一个 Nanite shading bin&lt;/a&gt;(技术博客（Real-MrBeam / Trollheim: Gnomes） · 原文未标注（配套开源工具 README 只写 UE 5）)&lt;br&gt;Trollheim: Gnomes 是一片全 Nanite、经 PCG 大规模实例化的稠密开放世界。作者指出：Nanite 光栅侧几乎不再为实例数付钱，真正要盯的是 bin。光栅 bin 由混合模式、单双面、以及是否需要可编程光栅（WPO、像素深度偏移、Masked 等）决定；shading bin 则是可见性缓冲里的一份独立材质，每份都会变成一次间接计算 dispatch。CPU 必须把所有可能的 shading bin 都发出去，因为它事先不知道 GPU 剔除后哪些是空的——摄像机背后、山体遮住、远处亚像素的 bin 仍有开销。植被最糟：变化本身就是目的，一株植物也常因双面叶片、次表面浆果等拆成多个 bin，地被就可能先到数百。他们的对策是按域（植被、树木、构件等）各做一份支持 UDIM 的 Master Material，从一开始就把纹理写进共享 UDIM 图集，从而把同一域的资产收成一个材质实例、也就是一个 shading bin。选择 UDIM 而不是手工打包图集，是因为每块瓦片保留自己的 0–1 UV（例如 T_Foliage_C.1001.png、.1002.png），导入后 Unreal 会把整套收成一份 Virtual Texture；新增资产只需加瓦片、不必重排已有坐标，且 128×128 的石子可以和 2048×2048 的树皮并排。UDIM 依赖虚拟纹理，作者认为这与 Epic 对 Nanite 项目的建议并不冲突。文中给出图集前后的 shading bin 可视化对照：地被和树木（不含带苔藓的）几乎都收到一个 bin；因为这是制作早期就做的预防，作者没有给出前后帧时间数字。配套的独立工具 UDIM Builder 用配置检出和源文件同步来避免多人改同一套图集互相覆盖，一键导入 Unreal；去掉项目相关部分的版本放在 GitHub。&lt;/li&gt;&lt;/ul&gt;</description></item>
 <item><title>第 2026-12-04 期(4 条)</title><link>https://richardgist.github.io/ue-digest/issues/2026-12-04.html</link><guid isPermaLink="true">https://richardgist.github.io/ue-digest/issues/2026-12-04.html</guid><pubDate>Fri, 04 Dec 2026 08:42:00 +0800</pubDate><description>&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://forums.unrealengine.com/t/nanite-shading-bin-indices-above-16383-are-silently-truncated-causing-unrelated-materials-to-shade-visible-meshes/2876674&quot;&gt;论坛：UE 5.6.1 中 Nanite 着色 bin 编号超过 16383 会被静默截断，网格会套上无关材质&lt;/a&gt;(Epic 开发者社区论坛 · UE 5.6.1（Affects Versions 写 5.6；平台 Windows / DirectX 12）)&lt;br&gt;ynqqqqqq 报告：这是场景级的 Nanite 着色 bin，不是单个网格的材质槽数量。FNaniteShadingPipelines::AllocateBin() 允许 16 位索引，但 NaniteDataDecode.ush 里的 PackShadingMask / UnpackShadingMask 只存、取 14 位，超过 16383 的编号会与更低的有效材质编号发生别名。按作者所述的复现路径，是在已有工程里堆足够多带独立动态材质实例的 Nanite 网格，再载入更多不同材质的 Nanite 网格；独立最小复现尚未验证。RenderDoc 抓到的例子是分配编号 16995、17167、17082 被截成 611、783、698，被别名到的材质有非零 shading dispatch，目标材质的 shading group 为 0，表面出现错误纹理和自发光。切换全屏等操作重建 cached rendering state 后，这些材质会重新拿到 14 位范围内的编号并恢复正常。作者认为 CPU 分配与 GPU 编码的范围应一致，超出时应给出明确诊断，而不是静默套上无关材质。&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://forums.unrealengine.com/t/metal-pf-floatrgba-rgba16float-is-never-reported-as-texturefilterable-although-apple-documents-it-as-filterable-on-every-gpu-family/2876550&quot;&gt;论坛：UE 5.8 在 Metal 上从未把 PF_FloatRGBA 标为 TextureFilterable，Fog Screen Space Scattering 因此无法开启&lt;/a&gt;(Epic 开发者社区论坛 · UE 5.8（平台写 iOS / Mac）)&lt;br&gt;Edenlia 报告：在 Metal 上，UE::PixelFormat::HasCapabilities(PF_FloatRGBA, TextureFilterable) 始终为假，而同一调用在 D3D11、D3D12、Vulkan 和 OpenGL 上为真。作者实测，用双线性采样器去采 RGBA16F 纹理在 Metal 上是可行的，限制来自引擎上报的能力标志，而不是硬件。他们的风场模拟把速度写入 PF_FloatRGBA 的 Texture2DArray，启动时会检查 Texture2D | TextureSample | TextureFilterable | UAV | TypedUAVStore，因此该功能在所有 Mac 和 iPhone 上被判不支持。根因是其他 RHI 会向驱动查询线性过滤能力，Metal 没有对应查询接口；FMetalDynamicRHI 目前只给 PF_R32_FLOAT（且仅在支持 GPUFamilyApple9 时）和 PF_G16R16 手工补上 TextureFilterable。Apple 的 Metal Feature Set Tables 将 RGBA16Float 在 Apple2 到 Apple11 都标为可过滤。受影响的引擎功能包括：FogSeparateComposition.cpp 的 DoesPlatformSupportFSSS() 因该标志缺失而永远无法开启 Fog Screen Space Scattering；MediaTextureResource 的 mip 会退回点采样。作者建议在 RHIInitDefaultPixelFormatCapabilities() 之后按该表补一张格式能力表，32 位浮点再参考 supports32BitFloatFiltering，并称已在 Mac 和 iOS 上对 PF_FloatRGBA 打了本地补丁。&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://www.4gamer.net/games/817/G081722/20261127029/&quot;&gt;4Gamer 访谈：NTE 用自动批处理与 HLOD 压上空视距，并把 Cluster Shading 的 GPU 时间约降 40%&lt;/a&gt;(4Gamer · 原文未标注（文中提到 UE 5.6 引入的 FastGeo Streaming）)&lt;br&gt;这是 Unreal Fest Tokyo 2026 上 Perfect World Games 演讲《NTE：都市规模的マルチプラットフォーム最適化》之后的邮件访谈，发布于 2026-12-02，平台写 PC / PS5 / iOS / Android。相对早前对同一场演讲的报道，这次补充了若干实操细节：为抑制无人机、滑翔机等高空俯瞰时的绘制调用，他们开发了自研自动批处理工具，对建筑和静态物体尽量合批，并使用 HLOD 做多层远景。Cluster Shading 首次引入 GPU Wave Intrinsics 后，称该项 GPU 时间约降 40%，省下的预算用于夜景霓虹、街灯、室内外光源和角色技能发光。天气系统把各时段环境数据预先捕获进环境贴图，运行时再按时间插值，以避免天气切换时的性能波动；点光采用 cluster 剔除，把计算限制在实际受影响的像素。开发团队还对比了 Lumen 与硬件光追：前者更多复用已有光照信息、负载相对稳定，后者每帧重新追踪、随场景光照变化更明显。移动端方面，iOS 的主要难点是内存，部分旧机型会出现难以游玩的情况；Android 则是多厂商 GPU 驱动兼容性。他们定位过 Vulkan 开放世界闪烁：引擎虽已取得显示缓冲索引，但若 GPU 过早开始写入，仍会在显示系统读完前覆盖该缓冲。修复是把等待集中到正确位置，并同时同步“直接拷贝画面”和“带旋转的一次绘制写入”两条路径。移动版 Lumen GI 被列为持续投入的方向，目标是在更广的移动设备上运行 GI 与反射。&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://forums.unrealengine.com/t/set-param-of-localfogvolume-not-working-properly/2876754&quot;&gt;论坛：UE 5.9 里 Blueprint 的 Set Height Fog Offset 会把负值钳到 0&lt;/a&gt;(Epic 开发者社区论坛 · UE 5.9)&lt;br&gt;bPatrik 报告：无法用 Blueprint 把默认 LocalFogVolume 的 Height Fog Offset 设成负值。复现步骤是在关卡里放置 LocalFogVolume，于 Begin Play 对其调用 Set Height Fog Offset，传入 -1.9；预期保持 -1.9，实际变成 0。帖内引用先前讨论的根因：LocalFogVolumeComponent.cpp 里该组件的浮点 setter 都来自同一宏，一律执行 MemberName = FMath::Max(MemberType(0), NewValue)，因此负偏移会被钳成 0，正值可以正常写入。该钳制对密度、衰减一类参数合理，但 Offset 在头文件里的 UIMin 是 -2；细节面板是直接写属性，所以能设到负值。&lt;/li&gt;&lt;/ul&gt;</description></item>
-<item><title>第 2026-12-03 期(4 条)</title><link>https://richardgist.github.io/ue-digest/issues/2026-12-03.html</link><guid isPermaLink="true">https://richardgist.github.io/ue-digest/issues/2026-12-03.html</guid><pubDate>Thu, 03 Dec 2026 08:42:00 +0800</pubDate><description>&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://www.docswell.com/s/EpicGamesJapan/KY83D3-TOONLOOKDEV_UFTOKYO26&quot;&gt;Unreal Fest Tokyo 2026：用 UE 5.4 把 2D 插画角色做成可在 Android 上跑的水彩画风 LookDev&lt;/a&gt;(Unreal Fest Tokyo 2026 / ドクセル（Epic Games Japan） · UE 5.4（开发环境同时列出 KawaiiPhysics 1.17.1）)&lt;br&gt;Hexadrive 的冈本鲤太郎在官方幻灯片里，介绍把现有手机应用《MakeS》的 2D 插画角色，用 UE 5.4 的 Toon 手法做成水彩画风 3D，并重做成可在 Android 上实时显示的 LookDev。事前影像阶段用 Overlay 材质做第二遍描边：法线方向的世界位置偏移、顶点色（红）调粗细、AtlasCurve 与 Fresnel 在内侧加白线，以及按光照方向和 PixelDepth 调颜色与粗细；Noise 节点在定稿后用 BP_BakeTexture 烘焙成纹理以降开销。该阶段还试过 SDF 脸部落影、Triplanar 与 WorldAligned 的影区排线、基于 WorldNormal 的 Sobel 棱线，以及用 Custom 节点实现的 Kuwahara 与放射状色差模糊，但这些被标为「含未使用技法」。面向手机时改用更轻的后处理：用 SceneTexture 邻域采样做 Lens 模糊，用 SceneDepth 做 Fog 模糊，并加上纸边效果；角色按脸/衣服把要素拆成材质函数，背景走运行时虚拟纹理（RVT），再用 Switch 的 IsMobile 分支切换。参数上可在水彩软边与偏动画的硬边、描边式边缘光之间调节，并控制刘海透度和随光源方向变化的发色。现场还播放了在 Android 上跑通的实时画面。&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://forums.unrealengine.com/t/exponential-height-fog-inscattering-color-10x-brighter-in-5-9/2876234&quot;&gt;论坛：UE 5.9 里 Exponential Height Fog 的定向 Inscattering Color 会亮约 10 倍&lt;/a&gt;(Epic 开发者社区论坛 · UE 5.9（报告者在 5.7 / 5.8 设好后再升到 5.9 观察到；平台写 Windows）)&lt;br&gt;3DMoss 在 2026-12-02 报告：在 UE 5.7 或 5.8 里创建 Exponential Height Fog，并设定好定向 Inscattering Color 后，把项目升到 5.9，这项颜色会过曝。预期是升级后不应更亮，实际结果是 Inscattering 正好亮约 10 倍。影响版本写的是 5.9，平台为 Windows。帖内没有给出官方修复或引擎端补丁，也尚未看到 Epic 答复。&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://forums.unrealengine.com/t/5-9-preview-2-use-after-free-of-the-post-process-material-pass-name-with-r-rdg-validation-0-development/2876162&quot;&gt;论坛：UE 5.9 Preview 2 在关闭 RDG Validation 时，后处理材质 Pass 名会发生释放后使用并崩溃&lt;/a&gt;(Epic 开发者社区论坛 · UE 5.9 Preview 2（源码构建，提交 2f66b3f912；作者写 2026-12-01 的 5.9 分支与 ue5-main 仍有同样代码）)&lt;br&gt;Azzure99 报告：Development 构建在关闭渲染图校验（r.RDG.Validation 0）时，后处理材质 Pass 会用临时字符串给自己命名，渲染 Pass 随后读到已释放的内存。打包后的 Win64 Development 游戏会在 FRHICommandList::BeginRenderPass（wcslen）里访问违例。原因是 FRDGEventName 只在 GRDGValidation != 0 时才复制名称；PostProcessMaterial.cpp 在 #if RDG_EVENTS != RDG_EVENTS_STRING_COPY 的 #else 分支（Preview 2 的约 714、941 行）传入 FRDGEventName(*Material-&amp;gt;GetAssetName())，而 GetAssetName() 返回的是按值 FString，表达式结束后即销毁。校验关闭时事件只留悬空指针。Shipping 和 Test 不受影响，因为它们编的是另一侧。作者在自有项目中复现，尚未在全新模板工程里验证，但认为只要视口里有生效的后处理材质就会同样出现。建议改用 RDG_EVENT_NAME(&amp;quot;PostProcessMaterial %s&amp;quot;, *Material-&amp;gt;GetAssetName())，作者尚未用该补丁编过引擎。打包 Development 在关闭校验后，曾在约 99 秒、11 分钟和 2 小时的游玩中各崩一次。&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://www.docswell.com/s/EpicGamesJapan/Z27D81-XGRIDS_UFTOKYO26&quot;&gt;Unreal Fest Tokyo 2026：用 XGRIDS SDK 在 UE 里渲染 3DGS，LCC2 可把数据压到标准 PLY 的约 8%&lt;/a&gt;(Unreal Fest Tokyo 2026 / ドクセル（Epic Games Japan） · 原文未标注)&lt;br&gt;XGRIDS JAPAN 的中村匠与 Arcnel 的板仓亮在官方幻灯片中，介绍从 XGRIDS 设备拍摄到用 SDK / LCC 插件把 3D Gaussian Splatting 送进 Unreal Engine 的流程。插件可本地渲染 LCC、LCC2、PLY、SOG、SPZ；文中称可导入并绘制数十亿 splat，且 LCC2 在不牺牲视觉质量的前提下，能把数据量降到标准 .ply 的最多约 8%。功能上支持用网格表面法线做重光照、3DGS 自阴影，以及 3DGS 与网格的混合绘制（幻灯片用有无混合的对比图说明阴影和反射），并可用扫描数据或 SplatTransform 生成的网格做碰撞。Arcnel 用同一空间对比了两条路径：XGRIDS 经 LCC Studio / LCC2 / LCC 插件，以及 360 度相机经 Postshot / PLY / WallGS Pro。结果是 XGRIDS 一侧招牌文字更清晰；把视点从接近拍摄高度往下移时，XGRIDS 一侧仍能保持形状，360 度相机一侧轮廓会明显垮掉。他们还把车和 3DGS 背景放在同一相机下，用 3DGS 的深度做随距离变化的景深，并让曝光同时作用于前景和背景；文中写用 LCC2 压低背景开销，把更多预算留给车的材质和零件。&lt;/li&gt;&lt;/ul&gt;</description></item>
 </channel></rss>
