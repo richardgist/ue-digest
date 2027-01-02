@@ -2,7 +2,7 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
 <title>UE 日报阅读站</title><link>https://richardgist.github.io/ue-digest/</link>
 <description>每日筛选 Unreal Engine 渲染 / HLOD / 移动端优化资料</description><language>zh-CN</language>
-<lastBuildDate>Sat, 02 Jan 2027 08:57:18 +0800</lastBuildDate>
+<lastBuildDate>Sat, 02 Jan 2027 09:28:11 +0800</lastBuildDate>
 <atom:link href="https://richardgist.github.io/ue-digest/feed.xml" rel="self" type="application/rss+xml"/>
 <item><title>第 2027-01-02 期(5 条)</title><link>https://richardgist.github.io/ue-digest/issues/2027-01-02.html</link><guid isPermaLink="true">https://richardgist.github.io/ue-digest/issues/2027-01-02.html</guid><pubDate>Sat, 02 Jan 2027 08:42:00 +0800</pubDate><description>&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://devcol.net/blog/2027-01-01-pseudo-camera-fade-props-by-size-object-type-trace-nanite-pixel-programmable-distance&quot;&gt;技术博客：第三人称镜头被栏杆和箱子顶到角色跟前——按尺寸在关卡加载时把小道具改成可淡出，首张地图 660 个网格里分出 289 个；Masked Nanite 的像素可编程距离限制到 1000 cm 后，NaniteVisBuffer 从 0.70 ms 回到 0.59 ms&lt;/a&gt;(DevCol 开发日志（In Goo Lee / in9，游戏 PSEUDO） · 原文写 UE5，未标注具体小版本)&lt;br&gt;【解决什么问题】
 第三人称动作游戏里，玩家背靠栏杆、箱子或短柱时，弹簧臂会撞上这些小道具，镜头被推到角色跟前。作者在第一张地图测到：镜头从正常距离收到大约 72 cm，角色自身几乎完全淡出（淡出值 0.92），画面只剩一团外套，看不见战斗。项目里原本可以给单个道具手工挂“镜头挡住就淡出”的组件，但走廊两侧的碎石、栏杆和 1 到 2.4 m 高的短柱有几百个，几乎都没被标记。没标记的道具就退回最差的行为：镜头被顶近，角色消失。作者因此改了默认规则：小道具自动淡出，手工组件改成例外。
